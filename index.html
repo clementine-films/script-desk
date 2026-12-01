@@ -58,7 +58,9 @@ body.narrow #nav{left:0}body.narrow #side{right:0}
 #title{flex:0 1 240px;min-width:60px;background:transparent;border:1px solid transparent;border-radius:6px;padding:5px 7px;font-weight:600;font-size:14px}
 #title:hover,#title:focus{border-color:var(--line);background:var(--paper)}
 #stats{font:12px var(--mono);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0}
-#save{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--sub);white-space:nowrap}
+#save{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink);white-space:nowrap}
+#bAcct{display:inline-flex;align-items:center;gap:7px}#bAcct .av{width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accentInk);font:700 11px/20px var(--sans);text-align:center;flex:none}#bAcct.on{padding:4px 9px 4px 5px}#bAcct.out{border-color:var(--accent);color:var(--accent);font-weight:600}#bAcct.out:hover{background:var(--accentSoft)}
+@media (max-width:900px){#save span{display:none}#bAcct .nm{display:none}#bAcct.on{padding:4px}}
 #save i{width:7px;height:7px;border-radius:50%;background:var(--good)}
 #save.busy i{background:var(--warn)}#save.warn i{background:var(--bad)}#save.nb i{background:var(--warn)}#save.nb span{color:var(--ink)}
 #save{border:0;background:transparent;padding:4px 7px;border-radius:6px;cursor:pointer}#save:hover{background:var(--panel2);color:var(--ink)}
@@ -337,6 +339,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
     <input id="title" spellcheck="false" aria-label="Script title">
     <div id="stats"></div><span class="sp"></span>
     <button id="save" type="button" title="Saving and backups"><i></i><span>Starting…</span></button>
+    <button class="btn" id="bAcct" type="button" hidden></button>
     <button class="btn" id="bUndo" title="Undo (Ctrl/⌘ Z)" disabled>Undo</button>
     <div class="seg" id="views"><button data-v="script" class="on">Script</button><button data-v="report">Breakdown</button></div>
     <button class="btn pri" id="bImport">Import</button>
@@ -893,7 +896,11 @@ function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
     else if(FOLDER.state==='ask'){c='nb';t='Saved in this browser · reconnect your folder';}
     else if(FOLDER.state==='err'){c='nb';t='Saved in this browser · folder not reachable';}
     else if(needsBackup()){c='nb';t='Saved in this browser only · back up';}}
-  const s=$('#save');s.className=c;s.querySelector('span').textContent=t;s.title=t+'. Click for saving and backups.';}
+  const s=$('#save');s.className=c;s.querySelector('span').textContent=t;s.title=t+'. Click for saving and backups.';renderAcctBtn();}
+function renderAcctBtn(){const b=$('#bAcct');if(!b)return;if(typeof ACCT_FB==='undefined'||!ACCT_FB){b.hidden=true;return;}b.hidden=false;
+  const u=ACCT_UID&&window.CFAccount&&CFAccount.user();
+  if(u){const nm=u.displayName||u.email||'Account';b.className='btn on';b.innerHTML=`<span class="av">${esc((nm.trim()[0]||'A').toUpperCase())}</span><span class="nm">${esc(u.email||nm)}</span>`;b.title='Signed in as '+(u.email||nm)+'. Account, folder and backups.';}
+  else{b.className='btn out';b.textContent='Sign in';b.title='Sign in to sync your scripts, or link a folder';}}
 const refreshSave=()=>setSave(LASTSAVE[0],LASTSAVE[1]);
 
 /* ---- Keeping work safe: protected browser storage, a linked folder, backups ---- */
@@ -932,7 +939,7 @@ function openStorage(){const bk=bkTimes()[S&&S.id]||0;const when=t=>t?new Date(t
   else if(!FOLDER.h&&COL)fold=`<p>Optional. Your account already keeps your scripts safe. You can also keep a copy of each script as a file in a folder on this computer.</p><button class="btn" data-st="link">Link a folder…</button>`;
   else if(!FOLDER.h)fold=`<p>Link a folder on this computer and every change is also saved there as a <b>.scriptdesk.json</b> file. To reach it from other computers, pick a folder that syncs to the cloud: one inside Google Drive, Dropbox, OneDrive or iCloud Drive. Those need the service’s desktop app installed, because the folder has to exist on this computer. Link the same folder on another computer and your scripts appear under <b>My scripts</b>.</p><p>If the browser says a folder “contains system files”, it won’t let websites save there. Pick a different folder, or set the service to keep a full copy of your files on this computer (in Google Drive, that’s <b>Mirror files</b>).</p><button class="btn pri" data-st="link">Link a folder…</button>`;
   else fold=`<p>Linked to <b>${esc(FOLDER.name||'a folder')}</b>. ${FOLDER.state==='on'?'Every change saves there a few seconds after you make it.':FOLDER.state==='ask'?'The browser needs your permission again before it can save there.':'The folder could not be reached. Check that it still exists.'}</p>${FOLDER.state!=='on'?'<button class="btn pri" data-st="reconnect">Reconnect</button>':''}<button class="btn" data-st="link">Change folder…</button><button class="btn danger" data-st="unlink">Unlink</button>`;
-  openModal(`<h3 data-sto>Saving and backups</h3>${acctHTML()}
+  openModal(`<h3 data-sto>Account and saving</h3>${acctHTML()}
     <div class="stoBox"><h4>This browser</h4><p>${COL?'This browser also keeps a working copy, so you can keep going offline.':'Everything saves in this browser as you work. It stays only on this computer, in this browser, and clearing your browsing data erases it.'} ${PERSIST?'This browser has agreed not to clear it on its own when space runs low.':''}</p></div>
     <div class="stoBox"><h4>Linked folder</h4>${fold}</div>
     <div class="stoBox"><h4>Backup of this script</h4><p>${sample?'The example script doesn’t need a backup.':`Last backup: <b>${when(bk)}</b>. A backup holds the script with every highlight, tag, note and camera setup. To restore one, choose <b>Import</b> and pick the .scriptdesk.json file.`}</p>${sample?'':'<button class="btn" data-st="backup">Download a backup</button>'}</div>
@@ -942,7 +949,7 @@ function openStorage(){const bk=bkTimes()[S&&S.id]||0;const when=t=>t?new Date(t
   $('#modalBox').onclick=async e=>{const ac=e.target.closest('[data-ac]');if(ac){ac.disabled=true;await acctAct(ac.dataset.ac);ac.disabled=false;return;}const b=e.target.closest('[data-st]');if(!b)return;const a=b.dataset.st;
     if(a==='link')await folderLink();else if(a==='reconnect')await folderReconnect();else if(a==='unlink')await folderUnlink();else if(a==='backup'){await saveFile(`${slug(S.title)}.scriptdesk.json`,backupJSON());markBackup(S.id);refreshSave();}
     openStorage();};}
-$('#save').onclick=()=>openStorage();
+$('#save').onclick=()=>openStorage();$('#bAcct').onclick=()=>openStorage();
 window.addEventListener('pagehide',()=>{if(dirty&&S)doSave();});
 function scheduleSave(){if(!S)return;S.sample=false;dirty=true;S.updated=Date.now();setSave('busy','Unsaved changes…');clearTimeout(saveTimer);saveTimer=setTimeout(doSave,1000);}
 async function doSave(){if(saving){clearTimeout(saveTimer);saveTimer=setTimeout(doSave,700);return;}saving=true;dirty=false;const id=S.id;let localOK=true,cloudMsg='';
