@@ -8,8 +8,47 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* ---- Welcome: first visit, sign in or carry on without an account ---- */
+#welcome{position:fixed;inset:0;z-index:150;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);background:#100e0c;font-family:Lato,system-ui,sans-serif;color:#16130f}
+#welcome[hidden]{display:none}
+.wl-art{position:relative;overflow:hidden;background:#100e0c;color:#f3e9d7;padding:44px clamp(28px,5vw,72px);display:flex;flex-direction:column}
+.wl-mark{font:italic 400 22px/1 'EB Garamond',Garamond,Georgia,serif;color:#f3e9d7}
+.wl-page{position:relative;margin:auto 0;max-width:600px;background:#f6efe3;color:#16130f;padding:30px 34px 32px 86px;font:16px/1.4 'Courier Prime','Courier New',monospace;box-shadow:0 30px 60px rgba(0,0,0,.55);transform:rotate(-1.6deg)}
+.wl-page .h{font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.wl-page .n{position:absolute;left:30px;font-weight:400}
+.wl-page .e8{font:600 12px 'IBM Plex Mono',monospace;color:#bd5103;align-self:center}
+.wl-page p{margin:12px 0 0}
+.wl-page .tag{border-bottom:3px solid #bd5103;background:rgba(189,81,3,.14)}
+.wl-page .hl{background:#ffd60a}
+.wl-page .ln{position:absolute;left:66px;top:70px;bottom:34px;border-left:2.5px solid #bd5103}
+.wl-page .ln::before,.wl-page .ln::after{content:"";position:absolute;left:-6px;width:10px;border-top:2.5px solid #bd5103}.wl-page .ln::before{top:0}.wl-page .ln::after{bottom:0}
+.wl-page .lt{position:absolute;left:20px;top:66px;background:#bd5103;color:#fff;font:700 11px 'IBM Plex Mono',monospace;padding:2px 5px;border-radius:3px}
+.wl-head{margin:0;font:400 clamp(52px,7.6vw,112px)/.95 'EB Garamond',Garamond,Georgia,serif;letter-spacing:-.01em;color:#f3e9d7}
+.wl-head em{color:#f0935a;font-style:italic}
+.wl-name{margin-top:18px;font:900 13px Lato,sans-serif;letter-spacing:.32em;color:#f0935a}
+.wl-form{background:#f6efe3;display:flex;flex-direction:column;justify-content:center;padding:44px clamp(28px,4vw,64px);overflow:auto}
+.wl-box{width:100%;max-width:380px;margin:0 auto}
+.wl-box h2{margin:0;font:500 34px/1.1 'EB Garamond',Garamond,Georgia,serif;color:#16130f}
+.wl-box .lead{margin:8px 0 22px;font-size:15px;line-height:1.45;color:#16130f}
+.wl-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:8px;padding:12px 14px;font:700 15px Lato,sans-serif;cursor:pointer}
+.wl-g{background:#16130f;color:#f6efe3}.wl-g:hover{background:#000}
+.wl-g svg{flex:none}
+.wl-or{display:flex;align-items:center;gap:10px;margin:18px 0;font:700 11px Lato,sans-serif;letter-spacing:.2em;color:#16130f}.wl-or::before,.wl-or::after{content:"";flex:1;border-top:1px solid #16130f;opacity:.25}
+.wl-in{display:block;width:100%;border:1.5px solid #16130f;background:#fffdf8;border-radius:8px;padding:11px 12px;font:15px Lato,sans-serif;color:#16130f;margin-bottom:8px}
+.wl-in::placeholder{color:#6b5e50}
+.wl-in:focus{outline:2px solid #bd5103;outline-offset:1px;border-color:#bd5103}
+.wl-go{background:#bd5103;color:#fff;margin-top:4px}.wl-go:hover{background:#a34502}
+.wl-row{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font-size:14px}
+.wl-link{border:0;background:none;padding:0;font:700 14px Lato,sans-serif;color:#bd5103;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.wl-err{margin:10px 0 0;font-weight:700;font-size:14px;color:#b42318}.wl-err.ok{color:#1a7f43}.wl-err:empty{display:none}
+.wl-skip{margin-top:28px;padding-top:18px;border-top:1px solid rgba(22,19,15,.2);font-size:14px;line-height:1.45;color:#16130f}
+.wl-skip .wl-link{font-size:15px}
+#welcome .new-only{display:none}#welcome.up .new-only{display:block}#welcome.up .old-only{display:none}
+@media (max-width:860px){#welcome{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}
+  .wl-art{padding:24px 24px 26px}.wl-page{display:none}.wl-head{margin-top:22px;font-size:56px}.wl-name{margin-top:12px}
+  .wl-form{justify-content:flex-start;padding:28px 24px 36px}}
 /* Layout idea: the script page is the desk; scene list on the left, breakdown sheet on the right, both fold away. */
 :root{
   --bg:#e9ecef;--panel:#f7f8fa;--panel2:#eef0f3;--line:#d5d9df;--ink:#1c2128;--sub:#5b6470;--dim:#8a929c;
@@ -61,6 +100,9 @@ body.narrow #nav{left:0}body.narrow #side{right:0}
 #save{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink);white-space:nowrap}
 #bAcct{display:inline-flex;align-items:center;gap:7px}#bAcct .av{width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accentInk);font:700 11px/20px var(--sans);text-align:center;flex:none}#bAcct.on{padding:4px 9px 4px 5px}#bAcct.out{border-color:var(--accent);color:var(--accent);font-weight:600}#bAcct.out:hover{background:var(--accentSoft)}
 @media (max-width:900px){#save span{display:none}#bAcct .nm{display:none}#bAcct.on{padding:4px}}
+#bAcct .ico{display:none}.phoneOnly{display:none!important}
+@media (max-width:520px){#top{gap:5px;padding:0 6px}#bNav,#bSide{padding:6px 5px}#bImport,#bMore{padding-left:7px!important;padding-right:7px!important}#save,#bTheme,#title,#stats,#top .sp{display:none}#bAcct.out .lbl{display:none}#bAcct.out .ico{display:block}#bAcct.out{padding:5px 6px}.menu button.phoneOnly{display:block!important}}
+@media (max-width:379px){#top .seg button{padding:6px 5px;font-size:12px}#bImport,#bMore{font-size:12px}#top{gap:4px}}
 #save i{width:7px;height:7px;border-radius:50%;background:var(--good)}
 #save.busy i{background:var(--warn)}#save.warn i{background:var(--bad)}#save.nb i{background:var(--warn)}#save.nb span{color:var(--ink)}
 #save{border:0;background:transparent;padding:4px 7px;border-radius:6px;cursor:pointer}#save:hover{background:var(--panel2);color:var(--ink)}
@@ -367,6 +409,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
         <button data-m="layers">Layers…</button>
         <hr>
         <button data-m="backup">Backup this script with its notes, JSON</button>
+        <button data-m="theme" class="phoneOnly">Light or dark mode</button>
         <button data-m="help">How it works</button>
       </div>
     </div>
@@ -389,6 +432,31 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
     <div class="tabs" id="tabs"><button data-t="scene">Scene</button><button data-t="notes">Notes</button><button data-t="els">Elements</button><button data-t="story">Story</button></div>
     <div id="panel"></div>
   </aside>
+</div>
+<div id="welcome" hidden role="dialog" aria-modal="true" aria-labelledby="wlTitle">
+  <div class="wl-art">
+    <div class="wl-mark">Clementine Films</div>
+    <div class="wl-page" aria-hidden="true">
+      <span class="lt">12A</span><span class="ln"></span>
+      <div class="h"><span class="n">12</span><span>EXT. HARBOR - FERRY DOCK - DUSK</span><span class="e8">2 3/8</span></div>
+      <p>Gulls wheel over a rusted ferry. <span class="tag">NORA VALE</span> (30s) drags a battered <span class="tag">suitcase</span> down the ramp. A DOCKHAND coils rope and <span class="hl">watches her come.</span></p>
+    </div>
+    <h1 class="wl-head" id="wlTitle">Script <em>Desk</em></h1>
+  </div>
+  <div class="wl-form"><div class="wl-box">
+    <h2><span class="old-only">Sign in</span><span class="new-only">Create your account</span></h2>
+    <p class="lead">Your scripts, tags, notes and breakdowns, saved to your account and open in any browser, on any device.</p>
+    <button class="wl-btn wl-g" data-ac="google"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.83.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72a5.4 5.4 0 0 1 0-3.44V4.95H.96a9 9 0 0 0 0 8.1l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>Continue with Google</button>
+    <div class="wl-or">OR</div>
+    <input class="wl-in new-only" id="acNewName" autocomplete="name" maxlength="60" placeholder="Your name">
+    <input class="wl-in" id="acEmail" type="email" autocomplete="email" placeholder="Email">
+    <input class="wl-in" id="acPw" type="password" autocomplete="current-password" placeholder="Password, 8 characters or more">
+    <button class="wl-btn wl-go old-only" data-ac="signin">Sign in</button>
+    <button class="wl-btn wl-go new-only" data-ac="create">Create account</button>
+    <p class="wl-err" id="acErr"></p>
+    <div class="wl-row"><span class="old-only">New here? <button class="wl-link" data-wl="up">Create an account</button></span><span class="new-only">Have an account? <button class="wl-link" data-wl="in">Sign in</button></span><button class="wl-link old-only" data-ac="reset">Forgot password?</button></div>
+    <div class="wl-skip"><button class="wl-link" data-wl="skip">Continue without an account →</button><br>Your work saves in this browser only. You can sign in any time from the top bar.</div>
+  </div></div>
 </div>
 <div id="modal"><div id="modalBox"></div></div>
 <div id="toast"></div>
@@ -829,7 +897,8 @@ function menuAct(m){if(m==='scripts')openLibrary();else if(m==='csvScenes')saveF
   else if(m==='csvSetups')saveFile(`${slug(S.title)}-setups.csv`,setupsCSV());
   else if(m==='annotated')openAnnotated();
   else if(m==='cats')openCats();
-  else if(m==='help')openHelp();}
+  else if(m==='help')openHelp();
+  else if(m==='theme')$('#bTheme').click();}
 $('#bMore').onclick=e=>{e.stopPropagation();$('#moreMenu').classList.toggle('open');};
 document.addEventListener('click',e=>{if(!e.target.closest('.menuWrap'))$('#moreMenu').classList.remove('open');});
 $('#moreMenu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#moreMenu').classList.remove('open');menuAct(b.dataset.m);});
@@ -895,12 +964,12 @@ function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
     if(FOLDER.state==='on')t='Saved here and in '+fName();
     else if(FOLDER.state==='ask'){c='nb';t='Saved in this browser · reconnect your folder';}
     else if(FOLDER.state==='err'){c='nb';t='Saved in this browser · folder not reachable';}
-    else if(needsBackup()){c='nb';t='Saved in this browser only · back up';}}
+    else if(needsBackup()){c='nb';t=ACCT_FB?'Saved in this browser only · sign in to keep it safe':'Saved in this browser only · back up';}}
   const s=$('#save');s.className=c;s.querySelector('span').textContent=t;s.title=t+'. Click for saving and backups.';renderAcctBtn();}
 function renderAcctBtn(){const b=$('#bAcct');if(!b)return;if(typeof ACCT_FB==='undefined'||!ACCT_FB){b.hidden=true;return;}b.hidden=false;
   const u=ACCT_UID&&window.CFAccount&&CFAccount.user();
   if(u){const nm=(u.displayName||'').trim()||u.email||'Account';b.className='btn on';b.innerHTML=`<span class="av">${esc((nm[0]||'A').toUpperCase())}</span><span class="nm">${esc(nm)}</span>`;b.title='Signed in as '+nm+(u.email&&nm!==u.email?' ('+u.email+')':'')+'. Account, folder and backups.';}
-  else{b.className='btn out';b.textContent='Sign in';b.title='Sign in to sync your scripts, or link a folder';}}
+  else{b.className='btn out';b.innerHTML='<svg class="ico" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="6.2" r="3.2"/><path d="M2.8 16c.7-3.2 3.2-5 6.2-5s5.5 1.8 6.2 5"/></svg><span class="lbl">Sign in</span>';b.setAttribute('aria-label','Sign in');b.title='Sign in to sync your scripts, or link a folder';}}
 const refreshSave=()=>setSave(LASTSAVE[0],LASTSAVE[1]);
 
 /* ---- Keeping work safe: protected browser storage, a linked folder, backups ---- */
@@ -984,7 +1053,7 @@ async function openLibrary(){openModal(`<h3>My scripts</h3><div class="pSub">Loa
   draw();}
 async function boot(){const last=LS.get('sdesk.last');let ok=false;if(last){const st=LS.get('sdesk.a.'+last),body=LS.get('sdesk.b.'+last);if(st&&body){setScript(Object.assign({},st,{els:unpack(body)}),true);ok=true;}}if(!ok)loadSample();
   await folderInit();if(FOLDER.state==='on')await folderPull();
-  if(!(window.claude&&window.claude.use)){setSave('ok',S.sample?'Example script. Import your own to begin.':'Saved in this browser');if(ACCT_FB&&LS.get('sdesk.acct'))startAccount().catch(()=>{});return;}
+  if(!(window.claude&&window.claude.use)){setSave('ok',S.sample?'Example script. Import your own to begin.':'Saved in this browser');if(ACCT_FB&&LS.get('sdesk.acct'))startAccount().catch(()=>{});else if(ACCT_FB&&!LS.get('sdesk.welcomed'))showWelcome();return;}
   try{const [u,d,dl]=await Promise.all([window.claude.use('user'),window.claude.use('db'),window.claude.use('downloads')]);DL=dl||null;
     if(u&&d){const id=await u.id();if(id){COL=d.collection('data/users/'+id);await connectAccount(false);return;}}
     setSave('ok','Saved in this browser');
@@ -994,7 +1063,7 @@ const ACCT_FB=!(window.claude&&window.claude.use)&&!!window.CFAccount;let ACCT_U
 function CW(p){p.catch(()=>{});return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'pending'}),10000))]);}
 async function startAccount(){if(!ACCT_FB||acctStarted)return;acctStarted=true;
   try{await CFAccount.onChange(async u=>{
-      if(u){if(ACCT_UID!==u.uid){ACCT_UID=u.uid;LS.set('sdesk.acct',1);COL=CFAccount.collection('scriptdesk');await connectAccount(true);}}
+      if(u){hideWelcome();if(ACCT_UID!==u.uid){ACCT_UID=u.uid;LS.set('sdesk.acct',1);COL=CFAccount.collection('scriptdesk');await connectAccount(true);}}
       else{ACCT_UID=null;COL=null;refreshSave();}
       if(stoOpen())openStorage();});}
   catch(e){acctStarted=false;throw e;}}
@@ -1013,6 +1082,12 @@ async function connectAccount(fb){setSave('busy','Syncing with your account…')
       if(S&&S.id!=='sample')own[S.id]=ACCT_UID;LS.set('sdesk.owner',own);if(n)toast(`Moved ${n} script${n===1?'':'s'} from this browser into your account`,5000);}
     if(!saving&&!dirty)setSave('ok','Saved to your account');}
   catch(e){setSave('warn',e&&e.code==='permission-denied'?CFAccount.friendly(e):'Couldn’t reach your account. Saved in this browser.');}}
+function showWelcome(){if(!ACCT_FB)return;const w=$('#welcome');w.hidden=false;w.classList.remove('up');startAccount().catch(()=>{const e=w.querySelector('#acErr');if(e)e.textContent=CFAccount.friendly({code:'load'});acctStarted=false;});}
+function hideWelcome(){const w=$('#welcome');if(w&&!w.hidden){w.hidden=true;}}
+$('#welcome').addEventListener('click',async e=>{const w=$('#welcome');const t=e.target.closest('[data-wl]');
+  if(t){const m=t.dataset.wl;if(m==='skip'){LS.set('sdesk.welcomed',1);hideWelcome();return;}w.classList.toggle('up',m==='up');const f=w.querySelector(m==='up'?'#acNewName':'#acEmail');if(f)f.focus();const pw=w.querySelector('#acPw');if(pw)pw.autocomplete=m==='up'?'new-password':'current-password';w.querySelector('#acErr').textContent='';return;}
+  const ac=e.target.closest('[data-ac]');if(ac){ac.disabled=true;await acctAct(ac.dataset.ac,w);ac.disabled=false;}});
+$('#welcome').addEventListener('keydown',e=>{if(e.key==='Enter'&&/^(acEmail|acPw|acNewName)$/.test(e.target.id)){e.preventDefault();acctAct($('#welcome').classList.contains('up')?'create':'signin',$('#welcome'));}if(e.key==='Escape'){LS.set('sdesk.welcomed',1);hideWelcome();}});
 const stoOpen=()=>$('#modal').classList.contains('open')&&!!$('#modalBox [data-sto]');
 function acctHTML(){
   if(!ACCT_FB)return `<div class="stoBox"><h4>Your account</h4><p>${COL?'Your scripts save to your account.':'Saved in this browser.'}</p></div>`;
@@ -1031,14 +1106,14 @@ function acctHTML(){
     <input class="in" id="acPw" type="password" autocomplete="current-password" placeholder="Password, 8 characters or more" style="margin-bottom:8px">
     <button class="btn" data-ac="signin">Sign in</button><button class="btn" data-ac="create">Create account</button><button class="btn acLink" data-ac="reset">Forgot password?</button>
     <p class="acErr" id="acErr"></p></div>`;}
-async function acctAct(a){const err=t=>{const e=$('#acErr');if(e){e.textContent=t||'';e.classList.remove('ok');}};const ok=t=>{const e=$('#acErr');if(e){e.textContent=t;e.classList.add('ok');}};
-  const em=()=>($('#acEmail')||{}).value||'',pw=()=>($('#acPw')||{}).value||'';err('');
+async function acctAct(a,root){root=root||$('#modalBox');const $r=q=>root.querySelector(q);const err=t=>{const e=$r('#acErr');if(e){e.textContent=t||'';e.classList.remove('ok');}};const ok=t=>{const e=$r('#acErr');if(e){e.textContent=t;e.classList.add('ok');}};
+  const em=()=>($r('#acEmail')||{}).value||'',pw=()=>($r('#acPw')||{}).value||'';err('');
   try{
     if(a==='google'){await CFAccount.google();}
     else if(a==='signin'){if(!em())return err('Enter your email.');await CFAccount.signIn(em(),pw());}
-    else if(a==='create'){if(!em())return err('Enter your email.');await CFAccount.create(em(),pw(),($('#acNewName')||{}).value||'');renderAcctBtn();if(stoOpen())openStorage();toast('Account created. Check your inbox to confirm your email.',6000);}
+    else if(a==='create'){if(!em())return err('Enter your email.');await CFAccount.create(em(),pw(),($r('#acNewName')||{}).value||'');renderAcctBtn();if(stoOpen())openStorage();toast('Account created. Check your inbox to confirm your email.',6000);}
     else if(a==='reset'){if(!em())return err('Enter your email above, then choose Forgot password.');await CFAccount.reset(em());ok('If there’s an account for '+em().trim()+', a reset link is on its way. Check your inbox.');}
-    else if(a==='name'){await CFAccount.setName(($('#acName')||{}).value||'');renderAcctBtn();openStorage();toast('Name saved');}
+    else if(a==='name'){await CFAccount.setName(($r('#acName')||{}).value||'');renderAcctBtn();openStorage();toast('Name saved');}
     else if(a==='resend'){await CFAccount.resend();ok('Sent. Check your inbox.');}
     else if(a==='signout'||a==='signoutClear'){
       if(dirty)await doSave();
