@@ -471,6 +471,21 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 .nt{border-bottom-color:var(--ntc,var(--note))}.nt.hot{background:color-mix(in srgb,var(--ntc,var(--note)) 20%,transparent)}
 .nend::after{background:var(--ntc,var(--note))}.nt.open.nend::after{display:none}
 .mnote .mnText:focus{outline:2px solid var(--nc);outline-offset:1px}
+#ink{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+#ink path{fill:none;stroke-linecap:round;stroke-linejoin:round}#ink path.hl{opacity:.32;mix-blend-mode:multiply}
+body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
+#bDraw.on{background:var(--accentSoft);border-color:var(--accent);color:var(--accent)}
+#inkBar{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:7px 10px;max-width:calc(100vw - 20px)}
+#inkBar[hidden]{display:none}.ibTools,.ibLy{display:flex;gap:4px}
+.ibT{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 10px;font:600 12.5px var(--sans);color:var(--ink);cursor:pointer}.ibT.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.ibC{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:4px 9px;font:600 12px var(--sans);color:var(--ink);cursor:pointer}.ibC i{width:11px;height:11px;border-radius:50%;background:var(--c)}.ibC.on{border-color:var(--c);box-shadow:0 0 0 1.5px var(--c) inset}
+.catRow.hasSw .swNow{width:22px;height:22px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 1px var(--line)}
+.swRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-2px 0 10px 32px}
+.sw{width:22px;height:22px;border-radius:50%;background:var(--c);border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 2px var(--c)}
+.swCustom{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--sans);color:var(--ink);cursor:pointer;margin-left:4px}.swCustom input{width:22px;height:22px;padding:0;border:0;background:none}
+.roleAdd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}.roleAdd>span{font:600 12px var(--sans);color:var(--ink);margin-right:2px}
+.ibMore{padding:4px 8px;font-size:12px;width:auto}
 </style>
 </head>
 <body>
@@ -529,7 +544,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
     <div id="scriptWrap"><div id="exBar" hidden></div><div id="page"></div></div>
     <div id="reportWrap" hidden></div>
     <div id="lyPop" hidden></div>
-     <div id="zoom"><button class="btn sm" id="bNotesAll" title="Show every note in the margin, or only the one you click">All notes</button><button class="btn sm" id="bLayers" title="Show or hide layers of notes">Layers</button><button class="btn sm" id="zOut" title="Smaller text" aria-label="Smaller text">A−</button><button class="btn sm" id="zIn" title="Larger text" aria-label="Larger text">A+</button></div>
+     <div id="zoom"><button class="btn sm" id="bDraw" title="Draw on the script (P). Apple Pencil always draws." aria-pressed="false">Draw</button><button class="btn sm" id="bNotesAll" title="Show every note in the margin, or only the one you click">All notes</button><button class="btn sm" id="bLayers" title="Show or hide layers of notes">Layers</button><button class="btn sm" id="zOut" title="Smaller text" aria-label="Smaller text">A−</button><button class="btn sm" id="zIn" title="Larger text" aria-label="Larger text">A+</button></div>
     <div id="dock" hidden></div>
   </main>
   <aside id="side">
@@ -668,15 +683,18 @@ function applyCats(list){CATS=(list&&list.length?list:BASE_CATS).map(c=>c.slice(
 const CAT_COLORS=['#e8590c','#2b8a3e','#1864ab','#862e9c','#a61e4d','#5f3dc4','#087f5b','#e67700','#364fc7','#c92a2a'];
 function listEditor(o){let list=o.list.map(c=>c.slice());
   const draw=focusLast=>{openModal(`<h3>${o.title}</h3><div class="pSub">${o.intro}</div>
-    <div id="catList">${list.map((c,i)=>{const n=o.used(c[0]);return `<div class="catRow"><input type="color" value="${esc(c[2])}" data-ci="${i}" data-f="2" aria-label="Color"><input class="in" value="${esc(c[1])}" data-ci="${i}" data-f="1" aria-label="Name" maxlength="28"><button class="btn sm" data-mv="${i}" data-by="-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="btn sm" data-mv="${i}" data-by="1" ${i<list.length-1?'':'disabled'} aria-label="Move down">↓</button>${c[0]===o.fixed?'<span class="catUse">always kept</span>':n?`<span class="catUse">${n} in use</span>`:`<button class="btn sm danger catUse" data-rmc="${i}" ${list.length>1?'':'disabled'}>Remove</button>`}</div>`;}).join('')}</div>
+    <div id="catList">${list.map((c,i)=>{const n=o.used(c[0]);return `<div class="catRow${o.swatches?' hasSw':''}">${o.swatches?`<i class="swNow" style="--c:${esc(c[2])}"></i>`:`<input type="color" value="${esc(c[2])}" data-ci="${i}" data-f="2" aria-label="Color">`}<input class="in" value="${esc(c[1])}" data-ci="${i}" data-f="1" aria-label="Name" maxlength="28"><button class="btn sm" data-mv="${i}" data-by="-1" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="btn sm" data-mv="${i}" data-by="1" ${i<list.length-1?'':'disabled'} aria-label="Move down">↓</button>${c[0]===o.fixed?'<span class="catUse">always kept</span>':n?`<span class="catUse">${n} in use</span>`:`<button class="btn sm danger catUse" data-rmc="${i}" ${list.length>1?'':'disabled'}>Remove</button>`}</div>${o.swatches?`<div class="swRow">${o.swatches.map(([col,nm])=>`<button class="sw${String(c[2]).toLowerCase()===col?' on':''}" data-swi="${i}" data-swc="${col}" style="--c:${col}" title="${nm}" aria-label="${nm}"></button>`).join('')}<label class="swCustom" title="Any colour"><input type="color" value="${esc(c[2])}" data-ci="${i}" data-f="2" aria-label="Custom colour">Custom</label></div>`:''}`;}).join('')}</div>
+    ${o.roles&&o.roles.some(r=>!list.some(c=>c[0]===r[0]))?`<div class="roleAdd"><span>Add a role</span>${o.roles.filter(r=>!list.some(c=>c[0]===r[0])).map(r=>`<button class="ibC" data-role="${r[0]}" style="--c:${r[2]}"><i></i>${esc(r[1])}</button>`).join('')}</div>`:''}
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="catAdd">Add one</button><button class="btn" id="catReset">Restore the standard list</button></div>
     <div class="pSub" style="margin-top:10px">${o.foot}</div>
     <div class="mFoot"><button class="btn" data-close>Cancel</button><button class="btn pri" id="catSave">Save</button></div>`);
-    const mb=$('#modalBox');mb.oninput=e=>{const t=e.target;if(t.dataset.ci!=null)list[+t.dataset.ci][+t.dataset.f]=t.value;};
+    const mb=$('#modalBox');mb.oninput=e=>{const t=e.target;if(t.dataset.ci!=null){list[+t.dataset.ci][+t.dataset.f]=t.value;if(t.type==='color'&&o.swatches){const row=t.closest('.swRow');const dot=row&&row.previousElementSibling&&row.previousElementSibling.querySelector('.swNow');if(dot)dot.style.setProperty('--c',t.value);row.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on',b.dataset.swc===t.value.toLowerCase()));}}};
     mb.onclick=e=>{const mv=e.target.closest('[data-mv]'),rm=e.target.closest('[data-rmc]');
       if(mv){const i=+mv.dataset.mv,j=i+ +mv.dataset.by;if(j>=0&&j<list.length){[list[i],list[j]]=[list[j],list[i]];draw();}return;}
       if(rm){list.splice(+rm.dataset.rmc,1);draw();return;}
-      if(e.target.id==='catAdd'){list.push(['c'+uid(),o.addName,CAT_COLORS[list.length%CAT_COLORS.length]]);draw(true);return;}
+      const sw=e.target.closest('[data-swi]');if(sw){list[+sw.dataset.swi][2]=sw.dataset.swc;draw();return;}
+      const ro=e.target.closest('[data-role]');if(ro&&o.roles){const r=o.roles.find(x=>x[0]===ro.dataset.role);if(r&&!list.some(c=>c[0]===r[0]))list.push(r.slice());draw();return;}
+      if(e.target.id==='catAdd'){const pal=o.swatches?o.swatches.map(x=>x[0]):CAT_COLORS;const free=pal.find(col=>!list.some(c=>String(c[2]).toLowerCase()===col))||pal[list.length%pal.length];list.push(['c'+uid(),o.addName,free]);draw(true);return;}
       if(e.target.id==='catReset'){const keep=list.filter(c=>!o.base.some(b=>b[0]===c[0])&&o.used(c[0]));list=o.base.map(c=>c.slice()).concat(keep);draw();return;}
       if(e.target.id==='catSave'){list.forEach(c=>{c[1]=String(c[1]).trim()||'Untitled';});o.onSave(list);closeModal();renderAll(true);if(dockMode==='sel'&&curSel)showSelDock();else if(dockMode==='card')openCard(cardIds);scheduleSave();toast('Saved');}};
     if(focusLast){const f=mb.querySelectorAll('#catList .in');const x=f[f.length-1];if(x)setTimeout(()=>{x.focus();x.select();},30);}};
@@ -686,12 +704,16 @@ function openCats(){listEditor({title:'Tag categories',intro:'Rename, recolor, r
   foot:'A category with tagged elements can’t be removed until those tags are moved or removed. Cast is always kept because speaking characters are added to it automatically.',
   onSave:list=>{S.cats=list;LS.set('sdesk.cats',list);applyCats(list);}});}
 const BASE_NT=[['story','Story','#1971c2'],['char','Character','#c2255c'],['dial','Dialogue','#2f9e44'],['logic','Logic','#e8590c'],['pace','Pacing','#7048e8'],['prod','Production','#8a6d3b'],['gen','General','#868e96']];
-const BASE_LY=[['dev','Development','#1f4fd8'],['prod','Producing','#2b8a3e'],['dir','Directing','#a61e4d']];
+const BASE_LY=[['dev','Development','#1f4fd8'],['prod','Producing','#2b8a3e'],['dir','Directing','#a61e4d'],['pen','My pen','#1f2328']];
+// eight inks chosen to stay apart from each other and from the highlighter colours; red is left for cuts
+const LY_SW=[['#1f4fd8','Blue'],['#2b8a3e','Green'],['#a61e4d','Crimson'],['#d9480f','Orange'],['#0b7285','Teal'],['#6741d9','Violet'],['#8a4b0f','Brown'],['#1f2328','Near-black']];
+const LY_ROLES=[['ad','1st AD · Scheduling','#d9480f'],['cam','Camera · DP','#0b7285'],['art','Art · Design','#6741d9'],['sup','Script supervisor','#8a4b0f'],['pen','My pen','#1f2328']];
 const toMap=l=>Object.fromEntries(l.map(c=>[c[0],{name:c[1],color:c[2]}]));
 let NT=BASE_NT.map(c=>c.slice()),NTM=toMap(NT),LY=BASE_LY.map(c=>c.slice()),LYM=toMap(LY),beatAt={};
 function applyLists(){const pick=(own,key,base)=>((own&&own.length?own:null)||LS.get(key)||base).map(c=>c.slice());NT=pick(S&&S.ntypes,'sdesk.ntypes',BASE_NT);LY=pick(S&&S.layers,'sdesk.layers',BASE_LY);
   if(S){const ut=new Set(),ul=new Set();S.an.forEach(a=>{if(a.k==='note'&&a.ty)ut.add(a.ty);if(a.k!=='tag'&&a.ly)ul.add(a.ly);});S.gn.forEach(n=>{if(n.ty)ut.add(n.ty);if(n.ly)ul.add(n.ly);});
-    ut.forEach(id=>{if(!NT.some(c=>c[0]===id)){const b=BASE_NT.find(c=>c[0]===id);NT.push(b?b.slice():[id,'Other','#868e96']);}});ul.forEach(id=>{if(!LY.some(c=>c[0]===id)){const b=BASE_LY.find(c=>c[0]===id);LY.push(b?b.slice():[id,'Other layer','#868e96']);}});}
+    ut.forEach(id=>{if(!NT.some(c=>c[0]===id)){const b=BASE_NT.find(c=>c[0]===id);NT.push(b?b.slice():[id,'Other','#868e96']);}});(S.ink||[]).forEach(k=>k.ly&&ul.add(k.ly));ul.forEach(id=>{if(!LY.some(c=>c[0]===id)){const b=BASE_LY.find(c=>c[0]===id)||LY_ROLES.find(c=>c[0]===id);LY.push(b?b.slice():[id,'Other layer','#868e96']);}});}
+  if(!LY.some(c=>c[0]==='pen'))LY.push(['pen','My pen','#1f2328']);
   NTM=toMap(NT);LYM=toMap(LY);}
 const lyOf=a=>LYM[a.ly]?a.ly:LY[0][0];const tyOf=a=>NTM[a.ty]?a.ty:(NTM.gen?'gen':NT[0][0]);
 const activeLy=()=>S&&LYM[S.lyActive]?S.lyActive:LY[0][0];const defTy=()=>NTM[V.lastTy]?V.lastTy:(NTM.gen?'gen':NT[0][0]);
@@ -701,7 +723,7 @@ let S=null,SC=[],elSc=[],byEl={},cur=0,elNode=[],heads=[];
 applyCats();
 const V=Object.assign({view:'script',tab:'scene',nav:true,side:true,narrow:null,z:1,noteFilter:'notes'},(()=>{try{return JSON.parse(localStorage.getItem('sdesk.ui'))||{};}catch(e){return {};}})());
 V.view='script';V.narrow=null;
-function saveUI(){try{localStorage.setItem('sdesk.ui',JSON.stringify({notesAll:!!V.notesAll,tab:V.tab,nav:V.nav,side:V.side,z:V.z,noteFilter:V.noteFilter,recent:V.recent||[],dkMore:!!V.dkMore}));}catch(e){}}
+function saveUI(){try{localStorage.setItem('sdesk.ui',JSON.stringify({inkTool:V.inkTool||'pen',notesAll:!!V.notesAll,tab:V.tab,nav:V.nav,side:V.side,z:V.z,noteFilter:V.noteFilter,recent:V.recent||[],dkMore:!!V.dkMore}));}catch(e){}}
 function fmt8(e){e=Math.max(0,Math.round(e));const p=Math.floor(e/8),r=e%8;return r?(p?p+' ':'')+r+'/8':String(p);}
 function parse8(s){s=String(s).trim();let m=s.match(/^(\d+)\s+(\d)\s*\/\s*8$/);if(m)return +m[1]*8+ +m[2];m=s.match(/^(\d)\s*\/\s*8$/);if(m)return +m[1];m=s.match(/^\d*\.?\d+$/);if(m)return Math.round(parseFloat(s)*8);return NaN;}
 const keyOf=n=>String(n).trim().toLowerCase();
@@ -968,10 +990,10 @@ $('#title').addEventListener('input',e=>{S.title=e.target.value;sizeTitle();sche
    ============================================================ */
 let undoStack=[];
 let redoStack=[];
-const snapState=()=>JSON.stringify({an:S.an,sc:S.sc,splits:S.splits,unhead:S.unhead,gn:S.gn,beats:S.beats,setups:S.setups,lost:S.lost,alias:S.alias,notCast:S.notCast,locNeeds:S.locNeeds,bdEdit:S.bdEdit,minors:S.minors,clear:S.clear,clearNo:S.clearNo,nyu:S.nyu});
+const snapState=()=>JSON.stringify({ink:S.ink||[],an:S.an,sc:S.sc,splits:S.splits,unhead:S.unhead,gn:S.gn,beats:S.beats,setups:S.setups,lost:S.lost,alias:S.alias,notCast:S.notCast,locNeeds:S.locNeeds,bdEdit:S.bdEdit,minors:S.minors,clear:S.clear,clearNo:S.clearNo,nyu:S.nyu});
 function undoBtns(){$('#bUndo').disabled=!undoStack.length;$('#bRedo').disabled=!redoStack.length;}
 function pushUndo(){undoStack.push(snapState());if(undoStack.length>60)undoStack.shift();redoStack=[];undoBtns();}
-function restoreState(j){const o=JSON.parse(j);S.an=o.an;S.sc=o.sc;S.splits=o.splits||{};S.unhead=o.unhead||{};S.gn=o.gn||[];S.beats=o.beats||[];S.setups=o.setups||[];S.lost=o.lost||[];S.alias=o.alias||{};S.notCast=o.notCast||{};S.minors=o.minors||S.minors||{};S.clear=o.clear||{};S.clearNo=o.clearNo||{};S.locNeeds=o.locNeeds||{};S.bdEdit=o.bdEdit||S.bdEdit||{};if('nyu' in o)S.nyu=o.nyu;hideDock();renderAll(true);scheduleSave();}
+function restoreState(j){const o=JSON.parse(j);S.an=o.an;S.ink=o.ink||[];S.sc=o.sc;S.splits=o.splits||{};S.unhead=o.unhead||{};S.gn=o.gn||[];S.beats=o.beats||[];S.setups=o.setups||[];S.lost=o.lost||[];S.alias=o.alias||{};S.notCast=o.notCast||{};S.minors=o.minors||S.minors||{};S.clear=o.clear||{};S.clearNo=o.clearNo||{};S.locNeeds=o.locNeeds||{};S.bdEdit=o.bdEdit||S.bdEdit||{};if('nyu' in o)S.nyu=o.nyu;hideDock();renderAll(true);scheduleSave();}
 function undo(){if(!undoStack.length)return;redoStack.push(snapState());restoreState(undoStack.pop());undoBtns();}
 function redo(){if(!redoStack.length)return;undoStack.push(snapState());restoreState(redoStack.pop());undoBtns();}
 $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
@@ -1085,7 +1107,7 @@ async function handleFile(f){const name=f.name||'script';const ext=(name.split('
 function finishImport(res,fallback){if(typeof importMode!=='undefined'&&importMode){finishDraft(res);return;}if(!res.els.length){toast('No script text was found in that file.',5000);return;}
   setScript({v:1,id:'s'+uid(),title:res.title||fallback,updated:Date.now(),R:res.R||54,els:res.els,sc:{},an:[],chunks:0,nyu:nyuDefault()},false);closeModal();scheduleSave();
   const pages=S.els[S.els.length-1].pg;toast(SC.length?`Imported ${pages} page${pages===1?'':'s'} and ${SC.length} scene${SC.length===1?'':'s'}`:'Imported, but no scene headings were found. Headings must start with INT. or EXT.',5000);}
-function setScript(o,saved){S=o;S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{};S.unhead=S.unhead||{};S.gn=S.gn||[];S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.lyHidden=S.lyHidden||{};S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.days=S.days||[];S.lost=S.lost||[];S.alias=S.alias||{};S.notCast=S.notCast||{};S.minors=S.minors||{};S.clear=S.clear||{};S.clearNo=S.clearNo||{};S.locNeeds=S.locNeeds||{};S.credit=S.credit||'';S.bdEdit=S.bdEdit||{};applyCats(S.cats||LS.get('sdesk.cats'));applyLists();S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
+function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{};S.unhead=S.unhead||{};S.gn=S.gn||[];S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.lyHidden=S.lyHidden||{};S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.days=S.days||[];S.lost=S.lost||[];S.alias=S.alias||{};S.notCast=S.notCast||{};S.minors=S.minors||{};S.clear=S.clear||{};S.clearNo=S.clearNo||{};S.locNeeds=S.locNeeds||{};S.credit=S.credit||'';S.bdEdit=S.bdEdit||{};applyCats(S.cats||LS.get('sdesk.cats'));applyLists();S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
 
 /* ============================================================
    Saving: this browser first, then the viewer's own account space
@@ -1093,7 +1115,7 @@ function setScript(o,saved){S=o;S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const pack=els=>els.map(e=>[e.t,e.x,e.pg,e.row,e.n,e.num||'']);
 const unpack=b=>b.map(a=>({t:a[0],x:a[1],pg:a[2],row:a[3],n:a[4],num:a[5]||''}));
-const stateOf=()=>({v:1,id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
+const stateOf=()=>({v:1,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
 let COL=null,bodySaved=true,saveTimer=0,saving=false,dirty=false;
 let LASTSAVE=['ok',''];
 function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
@@ -1117,7 +1139,7 @@ const FOLDER={h:null,name:'',state:'none'};const fName=()=>FOLDER.name?'“'+FOL
 const FS_OK=typeof window.showDirectoryPicker==='function';
 const bkTimes=()=>LS.get('sdesk.bk')||{};
 function markBackup(id){const b=bkTimes();b[id]=Date.now();LS.set('sdesk.bk',b);}
-function needsBackup(){if(COL||!S||S.sample||S.id==='sample')return false;const has=(S.an&&S.an.length)||(S.setups&&S.setups.length)||Object.keys(S.sc||{}).length;if(!has)return false;const b=bkTimes()[S.id]||0;return (S.updated||0)>b&&(!b||Date.now()-b>3*864e5);}
+function needsBackup(){if(COL||!S||S.sample||S.id==='sample')return false;const has=(S.ink&&S.ink.length)||(S.an&&S.an.length)||(S.setups&&S.setups.length)||Object.keys(S.sc||{}).length;if(!has)return false;const b=bkTimes()[S.id]||0;return (S.updated||0)>b&&(!b||Date.now()-b>3*864e5);}
 async function askPersist(){if(persistTried)return;persistTried=true;try{if(navigator.storage&&navigator.storage.persisted){PERSIST=await navigator.storage.persisted();if(!PERSIST&&navigator.storage.persist)PERSIST=await navigator.storage.persist();}}catch(e){}}
 const backupJSON=()=>JSON.stringify({kind:'scriptdesk',state:stateOf(),body:pack(S.els)});
 async function folderInit(){if(!FS_OK||!window.indexedDB)return;const h=await IDB.get('folder');if(!h)return;FOLDER.h=h;FOLDER.name=h.name;
@@ -1276,8 +1298,8 @@ const tchip=ty=>{const t=NTM[ty]||NTM[NT[0][0]];return `<span class="tchip" styl
 function openNoteTypes(){listEditor({title:'Note types',intro:'The labels you give notes, such as story, character or pacing. The list is saved with this script and becomes the starting list for scripts you import later.',list:NT,base:BASE_NT,addName:'New type',
   used:id=>S.an.filter(a=>a.k==='note'&&tyOf(a)===id).length+S.gn.filter(n=>tyOf(n)===id).length,foot:'A type that notes are using can’t be removed until those notes are changed to another type.',
   onSave:list=>{S.ntypes=list;LS.set('sdesk.ntypes',list);applyLists();}});}
-function openLayers(){listEditor({title:'Layers',intro:'A layer is a separate set of notes and highlights, for example your development notes and your producing notes. Show or hide each one from the Layers button under the script.',list:LY,base:BASE_LY,addName:'New layer',
-  used:id=>S.an.filter(a=>a.k!=='tag'&&lyOf(a)===id).length+S.gn.filter(n=>lyOf(n)===id).length,foot:'A layer that holds notes or highlights can’t be removed until they are moved to another layer or removed.',
+function openLayers(){listEditor({title:'Layers',intro:'A layer is one person’s pen: their notes, highlights and drawings, in their own colour. Show or hide each one from the Layers button under the script.',list:LY,base:BASE_LY,addName:'New layer',swatches:LY_SW,roles:LY_ROLES,fixed:'pen',
+  used:id=>S.an.filter(a=>a.k!=='tag'&&lyOf(a)===id).length+S.gn.filter(n=>lyOf(n)===id).length+(S.ink||[]).filter(k=>k.ly===id).length,foot:'A layer that holds notes, highlights or drawings can’t be removed until they are moved to another layer or removed. My pen is always kept.',
   onSave:list=>{S.layers=list;LS.set('sdesk.layers',list);applyLists();}});}
 
 /* ---- layers popover ---- */
@@ -1557,6 +1579,8 @@ function buildDraft(res,label){const oldE=S.els,newE=res.els;const A=tokenize(ol
   Object.keys(S.sc).forEach(k=>{const m=keyMap[k];if(m)N.sc[m.key]=JSON.parse(JSON.stringify(S.sc[k]));});
   Object.keys(S.splits).forEach(i=>{const sp=S.splits[i];const s=SC.find(x=>x.i===+i&&(x.manual||x.split));if(s&&keyMap[s.key])N.splits[keyMap[s.key].ne]=JSON.parse(JSON.stringify(sp));});
   Object.keys(S.unhead).forEach(i=>{const ne=major(+i);if(ne>=0&&newE[ne].t==='h')N.unhead[ne]=1;});
+  // drawings come forward only if asked, and only on lines that didn't change at all
+  N.ink=[];if(draftInk)(S.ink||[]).forEach(st=>{const i=st.e;if(!A.range[i])return;const [s0,t0]=A.range[i];if(t0<=s0)return;let ne=-1;for(let k=s0;k<t0;k++){if(ma[k]<0)return;const be=B.T[ma[k]].e;if(ne<0)ne=be;else if(be!==ne)return;}if(ne>=0&&newE[ne].x===oldE[i].x&&newE[ne].t===oldE[i].t)N.ink.push(Object.assign({},st,{id:'k'+uid(),e:ne,pts:st.pts.map(p=>p.slice())}));});
   // marks on the page
   const cnt={kept:0,flag:0,lost:0,tagsLost:0};
   S.an.forEach(a=>{const r=mapRange(a.s,a.t,a.k!=='tag');if(!r){if(a.k==='tag'){cnt.tagsLost++;return;}cnt.lost++;N.lost.push({id:'l'+uid(),k:a.k,x:a.x||'',ty:a.ty,ly:a.ly,c:a.c,q:a.q,sc:(SC[elSc[a.s[0]]]||{}).num||'',from:fromLabel});return;}
@@ -1576,14 +1600,16 @@ function revSceneRows(){const r=S.rev;if(!r)return [];const A=new Set(r.add),C=n
 
 /* ---- import flow ---- */
 let importMode=null;
-function openNewDraft(){if(!S||!S.els.length||S.sample&&!S.an.length){if(!S||!S.els.length){toast('Open the script you want to revise first');return;}}
+let draftInk=false;
+function openNewDraft(){draftInk=false;if(!S||!S.els.length||S.sample&&!S.an.length){if(!S||!S.els.length){toast('Open the script you want to revise first');return;}}
   const m=(S.draft||'').match(/(\d+)\s*$/);const next=S.draft?(m?S.draft.replace(/(\d+)\s*$/,String(+m[1]+1)):S.draft+' (revised)'):'Draft 2';
   openModal(`<h3>Import a new draft</h3><div class="pSub">The new draft is compared with <b>${esc(S.title)}${S.draft?' · '+esc(S.draft):''}</b>, and your highlights, notes, tags, shots and scene details move to the matching lines. Notes on rewritten lines are flagged for review; notes on cut lines are kept in a separate list. The current draft stays in <b>My scripts</b>, untouched.</div>
    <div class="f"><label for="ndLabel">Name this draft</label><input class="in" id="ndLabel" value="${esc(next)}" placeholder="Blue revisions · Nov 14"></div>
    <div id="drop"><b>Drop the new draft here</b><div class="pSub" style="margin:6px 0 10px">PDF, Final Draft (.fdx), Fountain or plain text</div><button class="btn pri" id="ndPick">Choose a file</button></div>
    <div class="f"><label for="ndPaste">Or paste the new draft’s text</label><textarea class="in" id="ndPaste" style="height:90px;font:12px var(--script)"></textarea></div>
+   ${S.ink&&S.ink.length?`<label class="chk"><input type="checkbox" id="ndInk"> Bring my drawings forward <span style="color:var(--ink)">· only on lines that didn’t change</span></label>`:''}
    <div class="mFoot"><button class="btn" data-close>Cancel</button><button class="btn pri" id="ndGo">Compare pasted text</button></div>`);
-  const arm=()=>{importMode={label:$('#ndLabel').value.trim()||next};};
+  const arm=()=>{draftInk=!!($('#ndInk')&&$('#ndInk').checked);importMode={label:$('#ndLabel').value.trim()||next};};
   $('#ndPick').onclick=()=>{arm();$('#fileIn').click();};
   $('#ndGo').onclick=()=>{const t=$('#ndPaste').value;if(t.trim().length<20){toast('Paste the new draft’s text first');return;}arm();finishImport(parseText(t),'');};
   const d=$('#drop');d.ondragover=e=>{e.preventDefault();d.classList.add('over');};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const f=e.dataTransfer.files[0];if(f){arm();handleFile(f);}};}
@@ -1723,7 +1749,7 @@ function annotatedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new j
   const SCL=.8,X=x=>28+(x-72)*SCL,CW=7.2*SCL,NX=418,NW=166;const lyOn=a=>a.ly==='*'||opt.layers[lyOf(a)]!==false;
   const marks=S.an.filter(a=>((a.k==='hl'&&opt.hl!==false)||(a.k==='note'&&opt.notes!==false)||(a.k==='tx'&&opt.tx!==false))&&lyOn(a)).sort((a,b)=>a.s[0]-b.s[0]||a.s[1]-b.s[1]);const tags=opt.tags?S.an.filter(a=>a.k==='tag'):[];const cuts=opt.cuts===false?[]:S.an.filter(a=>a.k==='cut');const RVS=new Set(opt.rev&&S.rev?[...S.rev.add,...S.rev.chg]:[]);
   const gns=opt.scene?S.gn.filter(n=>n.x&&n.x.trim()&&lyOn(n)):[];const scNotes=i=>{const k=elSc[i];if(k<0||SC[k].i!==i)return [];return gns.filter(n=>n.scope==='scene'&&n.key===SC[k].key);};
-  const hasMark=pg=>byPg[pg].some(i=>marks.some(a=>a.s[0]<=i&&a.t[0]>=i)||RVS.has(i)||(opt.lines&&S.setups.some(u=>u.e0<=i&&u.e1>=i))||(opt.tags&&tags.some(a=>a.s[0]<=i&&a.t[0]>=i))||scNotes(i).length);
+  const inkOn=opt.ink!==false?(S.ink||[]).filter(k=>opt.layers[k.ly]!==false):[];const hasMark=pg=>byPg[pg].some(i=>inkOn.some(k=>k.e===i)||marks.some(a=>a.s[0]<=i&&a.t[0]>=i)||RVS.has(i)||(opt.lines&&S.setups.some(u=>u.e0<=i&&u.e1>=i))||(opt.tags&&tags.some(a=>a.s[0]<=i&&a.t[0]>=i))||scNotes(i).length);
   let pages=Object.keys(byPg).map(Number).sort((a,b)=>a-b);if(opt.only)pages=pages.filter(hasMark);
   const label=pdfSafe(`${S.title}${S.draft?' · '+S.draft:''} · annotated`);let first=true,nNotes=0;const newPage=()=>{if(!first)doc.addPage();first=false;};
   const tyLab=t=>{const r=NT.find(q=>q[0]===t);return r?[r[1],rgbOf(r[2])]:['Note',[0,0,0]];};
@@ -1736,6 +1762,10 @@ function annotatedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new j
     const span=(o,ln,c0,c1)=>{const hit=ln.toks.filter(t=>t.o<c1&&t.o+t.l>c0);if(!hit.length)return null;const bx=X(PX[o.e.t]||108);if(o.e.t==='tr'){const x1=X(PX.tr);return [x1-ln.len*CW,x1];}const a0=hit[0],a1=hit[hit.length-1];return [bx+a0.col*CW,bx+(a1.col+pdfSafe(o.e.x.substr(a1.o,a1.l)).length)*CW];};
     const rng=(a,i)=>[a.s[0]<i?0:a.s[1],a.t[0]>i?1e9:a.t[1]];const boxes=[];
     lay.forEach(o=>{marks.forEach(a=>{if(a.k!=='hl'||a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);const col=HLRGB[a.c||0]||HLRGB[0];doc.setFillColor(col[0],col[1],col[2]);o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(sp)doc.rect(sp[0]-1,Y(o.row+j)-lh*.72,sp[1]-sp[0]+2,lh*.98,'F');});});});
+    const drawInk=hlPass=>{if(!inkOn.length)return;const pxOf=xe=>X((xe-3.6)*12+108);const ux=lh/(1.2*12)*12;lay.forEach(o=>{inkOn.filter(k=>k.e===o.i&&(k.tool==='hl')===hlPass).forEach(k=>{let col=rgbOf(inkColor(k));if(hlPass)col=col.map(c=>Math.round(255-(255-c)*.35));const top=Y(o.row)-lh*.78;const pts=k.pts.map(([x,y])=>[pxOf(x),top+y*ux]);
+        doc.setDrawColor(col[0],col[1],col[2]);doc.setLineWidth(hlPass?lh*.8:1);doc.setLineCap('round');doc.setLineJoin('round');
+        if(pts.length===1)doc.line(pts[0][0],pts[0][1],pts[0][0]+.1,pts[0][1]);else for(let q=1;q<pts.length;q++)doc.line(pts[q-1][0],pts[q-1][1],pts[q][0],pts[q][1]);});});doc.setLineCap('butt');doc.setLineWidth(1);};
+    drawInk(true);
     lay.forEach(o=>{const k=elSc[o.i];const start=k>=0&&SC[k].i===o.i?SC[k]:null;doc.setFontSize(12*SCL);doc.setTextColor(0);doc.setFont('courier',o.e.t==='h'?'bold':'normal');const bx=X(PX[o.e.t]||108);
       o.lines.forEach((ln,j)=>{if(o.e.t==='tr')doc.text(ln.text,X(PX.tr),Y(o.row+j),{align:'right'});else doc.text(ln.text,bx,Y(o.row+j));});
       if(start){doc.setFont('courier','normal');doc.setFontSize(o.e.t==='h'?12*SCL:8);doc.text(pdfSafe(start.num),X(96),Y(o.row),{align:'right'});}
@@ -1746,6 +1776,7 @@ function annotatedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new j
       scNotes(o.i).forEach(n=>boxes.push({y:Y(o.row),ty:tyOf(n),x:n.x.trim(),sc:start?start.num:''}));
       marks.forEach(a=>{if(a.k!=='note'||a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);doc.setDrawColor(194,65,12);doc.setLineWidth(.8);doc.setLineDashPattern([1.4,1.4],0);let lastSp=null,lastJ=0;o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(sp){doc.line(sp[0],Y(o.row+j)+2.2,sp[1],Y(o.row+j)+2.2);lastSp=sp;lastJ=j;}});doc.setLineDashPattern([],0);
         if(a.t[0]===o.i||(a.t[0]>o.i&&o===lay[lay.length-1])){if(a.t[0]===o.i&&lastSp){boxes.push({y:Y(o.row+lastJ),ty:tyOf(a),x:(a.x||'').trim(),ax:lastSp[1],a});}else if(lastSp)boxes.push({y:Y(o.row+lastJ),ty:tyOf(a),x:(a.x||'').trim(),ax:lastSp[1],a,cont:true});}});});
+    drawInk(false);
     if(opt.lines&&S.setups.length){const first=lay[0].i,last=lay[lay.length-1].i;const rowOf=(i,end)=>{const o=lay.find(q=>q.i===i);return o?(end?o.row+o.lines.length-1:o.row):null;};
       const L=S.setups.filter(u=>u.e0<=last&&u.e1>=first).map(u=>({u,r0:u.e0>=first?rowOf(u.e0):-0.6,r1:u.e1<=last?rowOf(u.e1,true):curRow-.4,c0:u.e0>=first,c1:u.e1<=last})).sort((a,b)=>a.r0-b.r0);const ends=[];let tagY=0;
       L.forEach((o,n)=>{let lane=ends.findIndex(e=>e<o.r0-.2);if(lane<0){lane=ends.length;ends.push(0);}ends[lane]=o.r1;const col=rgbOf(LINE_COLS[n%LINE_COLS.length]);const x=X(150)+lane*7;const y0=Y(o.r0)-lh*.8,y1=Y(o.r1)+lh*.25;
@@ -1775,13 +1806,13 @@ function openAnnotated(){if(!S||!S.els.length){toast('Import a script first');re
    <label class="chk"><input type="checkbox" id="anNotes" checked> Notes in the margin</label>
    <label class="chk"><input type="checkbox" id="anTx" checked> Text on the script <span style="color:var(--sub)">· ${S.an.filter(a=>a.k==='tx').length}</span></label>
    <label class="chk"><input type="checkbox" id="anTags"> Element tags, underlined in their category colors</label>
-   <label class="chk"><input type="checkbox" id="anLines" ${S.setups.length?'':'disabled'}> Shot lines <span style="color:var(--sub)">· ${S.setups.length}</span></label>
+   <label class="chk"><input type="checkbox" id="anInk" ${S.ink&&S.ink.length?'checked':'disabled'}> Drawings <span style="color:var(--ink)">· ${(S.ink||[]).length}</span></label>    <label class="chk"><input type="checkbox" id="anLines" ${S.setups.length?'':'disabled'}> Shot lines <span style="color:var(--sub)">· ${S.setups.length}</span></label>
    <label class="chk"><input type="checkbox" id="anRev" ${S.rev?'checked':'disabled'}> Revision marks (*) <span style="color:var(--sub)">${S.rev?'· vs '+esc(S.rev.from||'last draft'):'· no earlier draft'}</span></label>
    <label class="chk"><input type="checkbox" id="anCuts" checked> Cut-on-the-day strikes</label></div>
    <div class="f" style="margin:8px 0 2px"><label>Pages</label></div>
    <label class="chk"><input type="checkbox" id="anOnly"> Only pages with the marks chosen above</label>
    <div class="mFoot"><button class="btn" data-close>Cancel</button><button class="btn pri" id="anGo">Download PDF</button></div>`);
-  $('#modalBox').onclick=async ev=>{if(ev.target.id!=='anGo')return;document.querySelectorAll('#modalBox [data-aly]').forEach(c=>opt.layers[c.dataset.aly]=c.checked);opt.scene=$('#anScene').checked;opt.tags=$('#anTags').checked;opt.only=$('#anOnly').checked;opt.hl=$('#anHl').checked;opt.notes=$('#anNotes').checked;opt.tx=$('#anTx').checked;opt.lines=$('#anLines').checked;opt.rev=$('#anRev').checked;opt.cuts=$('#anCuts').checked;
+  $('#modalBox').onclick=async ev=>{if(ev.target.id!=='anGo')return;document.querySelectorAll('#modalBox [data-aly]').forEach(c=>opt.layers[c.dataset.aly]=c.checked);opt.scene=$('#anScene').checked;opt.tags=$('#anTags').checked;opt.only=$('#anOnly').checked;opt.hl=$('#anHl').checked;opt.notes=$('#anNotes').checked;opt.tx=$('#anTx').checked;opt.lines=$('#anLines').checked;opt.ink=$('#anInk').checked;opt.rev=$('#anRev').checked;opt.cuts=$('#anCuts').checked;
     if(!(await ensureJsPDF0())){toast('The PDF maker did not load. Check your connection and try again.',5000);return;}const r=annotatedPDF(opt);saveFile(`${slug(S.title)}-annotated.pdf`,r.blob);closeModal();};}
 
 /* ---- text typed on the script: under a line or a scene heading, on one layer or all ---- */
@@ -2441,6 +2472,63 @@ pgEl.addEventListener('mouseover',e=>{if(e.target.closest('#mnotes .mnote'))requ
 pgEl.addEventListener('mouseout',e=>{if(e.target.closest('#mnotes .mnote'))requestAnimationFrame(drawLeads);});
 pgEl.addEventListener('focusin',e=>{if(e.target.closest('#mnotes .mnote'))requestAnimationFrame(drawLeads);});
 pgEl.addEventListener('focusout',e=>{if(e.target.closest('#mnotes .mnote'))setTimeout(drawLeads,10);});
+/* ============================================================
+   Pen drawing. Apple Pencil always draws and your finger scrolls.
+   On a computer, turn on Draw (or press P) and draw with the mouse.
+   Each stroke is pinned to the script line it starts on, stored in
+   em so it stays put at any zoom, and coloured by its layer.
+   ============================================================ */
+const INK_W={pen:.11,hl:.95};
+function inkColor(st){const l=LY.find(x=>x[0]===st.ly);return l?l[2]:'#1f2328';}
+function inkPath(pts){if(!pts.length)return '';if(pts.length===1){const [x,y]=pts[0];return `M${x} ${y}l.01 0`;}let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1];d+=` Q${x0} ${y0} ${(x0+x1)/2} ${(y0+y1)/2}`;}const L=pts[pts.length-1];return d+` L${L[0]} ${L[1]}`;}
+function inkHost(){const pg=$('#page');let h=document.getElementById('ink');if(!h&&pg){h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.id='ink';pg.insertBefore(h,pg.firstChild);}return h;}
+function inkPx(st,fs){const n=elNode[st.e];if(!n)return null;const top=n.offsetTop;return st.pts.map(([x,y])=>[+(x*fs).toFixed(1),+(top+y*fs).toFixed(1)]);}
+function renderInk(){if(!S)return;const h=inkHost();if(!h)return;const pg=$('#page');const fs=parseFloat(getComputedStyle(pg).fontSize)||15;let out='';
+  (S.ink||[]).forEach(st=>{if(S.lyHidden&&S.lyHidden[st.ly])return;const p=inkPx(st,fs);if(!p)return;const w=(st.w||INK_W[st.tool]||INK_W.pen)*fs;
+    out+=`<path class="${st.tool==='hl'?'hl':'pn'}" d="${inkPath(p)}" stroke="${inkColor(st)}" stroke-width="${w.toFixed(2)}"/>`;});
+  h.innerHTML=out+'<g id="inkLive"></g>';}
+{const _rs=renderScript;renderScript=function(){_rs.apply(this,arguments);renderInk();};}
+{const _d=drawShotHL;drawShotHL=function(){_d.apply(this,arguments);renderInk();};}
+// the ink bar
+V.inkTool=V.inkTool||'pen';
+function inkBarHTML(){const ly=activeLy();return `<div class="ibTools">${[['pen','Pen'],['hl','Highlighter'],['er','Eraser']].map(([k,n])=>`<button class="ibT${V.inkTool===k?' on':''}" data-it="${k}">${n}</button>`).join('')}</div>
+  <div class="ibLy">${LY.length<=5?LY.map(l=>`<button class="ibC${l[0]===ly?' on':''}" data-ily="${l[0]}" title="${esc(l[1])} layer" style="--c:${l[2]}"><i></i>${esc(l[1])}</button>`).join(''):(()=>{const a=LY.find(l=>l[0]===ly)||LY[0];return `<button class="ibC on" data-ily="${a[0]}" style="--c:${a[2]}"><i></i>${esc(a[1])}</button><select class="in ibMore" data-ilysel aria-label="Other layers"><option value="">Other layers</option>${LY.filter(l=>l[0]!==a[0]).map(l=>`<option value="${l[0]}">${esc(l[1])}</option>`).join('')}</select>`;})()}</div>
+  <button class="btn sm" data-idone>Done</button>`;}
+function showInkBar(on){let b=$('#inkBar');if(on){if(!b){b=document.createElement('div');b.id='inkBar';$('#scriptWrap').parentNode.appendChild(b);}b.innerHTML=inkBarHTML();b.hidden=false;}else if(b)b.hidden=true;}
+function setPen(on){V.pen=!!on;document.body.classList.toggle('penOn',V.pen);const d=$('#bDraw');if(d){d.classList.toggle('on',V.pen);d.setAttribute('aria-pressed',V.pen?'true':'false');}showInkBar(V.pen||V.pencilSeen);if(V.pen){hideDock();window.getSelection().removeAllRanges();}}
+document.addEventListener('change',e=>{if(!e.target.matches('#inkBar [data-ilysel]')||!e.target.value)return;S.lyActive=e.target.value;delete S.lyHidden[S.lyActive];scheduleSave();showInkBar(true);renderInk();});
+document.addEventListener('click',e=>{const b=e.target.closest('#inkBar');if(!b)return;const t=e.target.closest('[data-it]');if(t){V.inkTool=t.dataset.it;saveUI();showInkBar(true);return;}
+  const c=e.target.closest('[data-ily]');if(c){S.lyActive=c.dataset.ily;delete S.lyHidden[S.lyActive];scheduleSave();showInkBar(true);renderInk();return;}
+  if(e.target.closest('[data-idone]')){V.pencilSeen=false;setPen(false);}});
+// drawing
+let inkDraw=null;
+function inkPoint(e,pr,fs){return [(e.clientX-pr.left)/fs,(e.clientY-pr.top)/fs];}
+function inkAnchor(yEm,fs){const y=yEm*fs;let best=-1,bd=1e9;for(let i=0;i<S.els.length;i++){const n=elNode[i];if(!n)continue;const t=n.offsetTop,b=t+n.offsetHeight;const d=y<t?t-y:y>b?y-b:0;if(d<bd){bd=d;best=i;if(!d)break;}else if(t>y+400)break;}return best;}
+function inkHit(x,y,fs){const r=.55*fs;const hits=[];(S.ink||[]).forEach(st=>{if(S.lyHidden&&S.lyHidden[st.ly])return;const p=inkPx(st,fs);if(!p)return;const rr=r+(st.tool==='hl'?.45*fs:0);for(let i=0;i<p.length;i++){const a=p[i],b=p[i+1]||a;const dx=b[0]-a[0],dy=b[1]-a[1];const L=dx*dx+dy*dy;let t=L?((x-a[0])*dx+(y-a[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));const qx=a[0]+t*dx-x,qy=a[1]+t*dy-y;if(qx*qx+qy*qy<=rr*rr){hits.push(st);break;}}});return hits;}
+pgEl.addEventListener('pointerdown',e=>{if(!S||V.view!=='script')return;const pen=e.pointerType==='pen';if(!pen&&!(V.pen&&e.pointerType==='mouse'&&e.button===0))return;
+  if(e.target.closest('.mnote,.lnTag,#lines b,#dock,#mnotes,a,button,input,select,textarea'))return;
+  e.preventDefault();e.stopPropagation();if(pen&&!V.pencilSeen){V.pencilSeen=true;showInkBar(true);}
+  const pg=$('#page');const pr=pg.getBoundingClientRect();const fs=parseFloat(getComputedStyle(pg).fontSize)||15;try{pg.setPointerCapture(e.pointerId);}catch(_){}
+  if(V.inkTool==='er'){inkDraw={er:true,fs,pr,undone:false,id:e.pointerId};inkErase(e);return;}
+  inkDraw={id:e.pointerId,fs,pr,tool:V.inkTool,ly:activeLy(),pts:[inkPoint(e,pr,fs)]};inkLive();},true);
+function inkErase(e){const d=inkDraw;const hits=inkHit(e.clientX-d.pr.left,e.clientY-d.pr.top,d.fs);if(!hits.length)return;if(!d.undone){pushUndo();d.undone=true;}S.ink=S.ink.filter(st=>!hits.includes(st));renderInk();}
+function inkLive(){const d=inkDraw;const g=document.getElementById('inkLive');if(!g||!d)return;const fs=d.fs;const p=d.pts.map(([x,y])=>[x*fs,y*fs]);const w=(INK_W[d.tool]||INK_W.pen)*fs;g.innerHTML=`<path class="${d.tool==='hl'?'hl':'pn'}" d="${inkPath(p)}" stroke="${inkColor(d)}" stroke-width="${w.toFixed(2)}"/>`;}
+pgEl.addEventListener('pointermove',e=>{const d=inkDraw;if(!d||e.pointerId!==d.id)return;e.preventDefault();if(d.er){inkErase(e);return;}
+  let evs=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!evs.length)evs=[e];evs.forEach(ev=>{const p=inkPoint(ev,d.pr,d.fs);const L=d.pts[d.pts.length-1];if(Math.hypot(p[0]-L[0],p[1]-L[1])>.06)d.pts.push(p);});inkLive();},true);
+let inkAt=0;document.addEventListener('click',e=>{if(Date.now()-inkAt<350&&e.target.closest&&e.target.closest('#page')){e.stopPropagation();e.preventDefault();}},true);
+function inkEnd(e){const d=inkDraw;if(!d||e.pointerId!==d.id)return;inkDraw=null;inkAt=Date.now();if(d.er){if(d.undone)scheduleSave();return;}
+  const fs=d.fs;const a=inkAnchor(d.pts[0][1],fs);if(a<0){renderInk();return;}const top=elNode[a].offsetTop/fs;
+  pushUndo();(S.ink||(S.ink=[])).push({id:'k'+uid(),tool:d.tool,ly:d.ly,e:a,pts:d.pts.map(([x,y])=>[+x.toFixed(3),+(y-top).toFixed(3)])});scheduleSave();renderInk();}
+pgEl.addEventListener('pointerup',inkEnd,true);pgEl.addEventListener('pointercancel',inkEnd,true);
+// Apple Pencil: stop the page scrolling or selecting under the pen; fingers still scroll
+pgEl.addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&t.touchType==='stylus')e.preventDefault();},{passive:false});
+pgEl.addEventListener('touchmove',e=>{const t=e.touches[0];if(t&&t.touchType==='stylus')e.preventDefault();},{passive:false});
+// the Draw button and P
+$('#bDraw').addEventListener('click',()=>{setPen(!V.pen);if(V.pen)toast('Drawing · press P or Done to stop');});
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const ae=document.activeElement;if(ae&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable))return;if($('#modal').classList.contains('open'))return;
+  if(e.key==='p'||e.key==='P'){if(dockMode==='sel'&&curSel)return;e.preventDefault();setPen(!V.pen);}else if(e.key==='Escape'&&V.pen){setPen(false);}});
+setPen(false);
+
 /* ============================================================
    Sample + init
    ============================================================ */
