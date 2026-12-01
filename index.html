@@ -387,6 +387,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 ::highlight(sdPending){background-color:#9ec5fe;color:inherit}.pendFb{position:absolute;background:#9ec5fe;opacity:.55;pointer-events:none;z-index:1;border-radius:2px}
 .pmList{display:flex;flex-direction:column;gap:4px}.pmRow{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:6px 9px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;width:100%}.pmRow span{font-weight:700;font-size:12.5px}.pmRow small{flex-basis:100%;font-size:12px;color:var(--ink)}.pmSug{display:inline-flex;align-items:center;gap:2px}.pmSug>button:first-child{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
 .pmLoc{border-bottom:1px solid var(--line);padding:8px 0}.pmLocH{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}.pmLocH .btn{margin-left:auto}.pmLine{display:flex;gap:6px;align-items:center;margin:3px 0}.pmLine .pmRow{flex:1}.pmLine select{width:auto}.pmOver{max-height:62vh;overflow:auto}.pmLoc .chips,.cat .chips{display:flex;flex-wrap:wrap;gap:6px}.sdWarn{border:1.5px solid #c92a2a;border-radius:8px;padding:6px 9px;font-size:13px;color:#1d2024;margin:4px 0 8px}.sdWarn b{color:#c92a2a}
+body.shareView #side,body.shareView #dock,body.shareView #bDraw,body.shareView #exBar,body.shareView #lyPop,body.shareView #inkBar,body.shareView .ink-bar{display:none!important}body.shareView #app{--sw:0px}#shareBar{display:flex;align-items:center;gap:14px;width:100%;min-width:0}#shareBar .shBrand{font:italic 500 15px/1 'EB Garamond',serif;color:var(--accent);white-space:nowrap}#shareBar .shMid{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}.shRow{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:8px;padding:7px 9px;margin:5px 0}.shWho{display:flex;flex-direction:column;min-width:0}.shBtns{display:flex;gap:5px;flex-shrink:0}.shOff{font-size:11.5px;font-weight:700;color:#c92a2a}
 .sdGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 #sdList{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
 .sdRow{display:grid;grid-template-columns:auto 38px 1fr auto;gap:8px;align-items:baseline;padding:6px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px}
@@ -535,6 +536,7 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
           <button data-m="revReport">Changes in this draft</button>
           <button data-m="compare">Compare side by side with the earlier draft</button>
           <hr>
+          <button data-m="share">Share script…<small>A private read-only link, with the layers you choose</small></button>
           <button data-m="backup">Download a backup (JSON)<small>The script with every highlight, tag and note</small></button>
         </div>
       </div>
@@ -1213,7 +1215,7 @@ async function handleFile(f){const name=f.name||'script';const ext=(name.split('
 function finishImport(res,fallback){if(typeof importMode!=='undefined'&&importMode){finishDraft(res);return;}if(!res.els.length){toast('No script text was found in that file.',5000);return;}
   setScript({v:1,id:'s'+uid(),title:res.title||fallback,updated:Date.now(),R:res.R||54,els:res.els,sc:{},an:[],chunks:0,nyu:nyuDefault()},false);closeModal();scheduleSave();
   const pages=S.els[S.els.length-1].pg;toast(SC.length?`Imported ${pages} page${pages===1?'':'s'} and ${SC.length} scene${SC.length===1?'':'s'}`:'Imported, but no scene headings were found. Headings must start with INT. or EXT.',5000);}
-function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{};S.unhead=S.unhead||{};S.gn=S.gn||[];S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.lyHidden=S.lyHidden||{};S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.days=S.days||[];S.lost=S.lost||[];S.alias=S.alias||{};S.notCast=S.notCast||{};S.minors=S.minors||{};S.clear=S.clear||{};S.clearNo=S.clearNo||{};S.locNeeds=S.locNeeds||{};S.permits=S.permits||{};S.permitNo=S.permitNo||{};S.credit=S.credit||'';S.bdEdit=S.bdEdit||{};applyCats(S.cats||LS.get('sdesk.cats'));applyLists();S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
+function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{};S.unhead=S.unhead||{};S.gn=S.gn||[];S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.lyHidden=S.lyHidden||{};S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.days=S.days||[];S.lost=S.lost||[];S.alias=S.alias||{};S.notCast=S.notCast||{};S.minors=S.minors||{};S.clear=S.clear||{};S.clearNo=S.clearNo||{};S.locNeeds=S.locNeeds||{};S.permits=S.permits||{};S.permitNo=S.permitNo||{};S.credit=S.credit||'';S.shareOpt=S.shareOpt||null;S.bdEdit=S.bdEdit||{};applyCats(S.cats||LS.get('sdesk.cats'));applyLists();S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
 
 /* ============================================================
    Saving: this browser first, then the viewer's own account space
@@ -1221,7 +1223,7 @@ function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const pack=els=>els.map(e=>[e.t,e.x,e.pg,e.row,e.n,e.num||'']);
 const unpack=b=>b.map(a=>({t:a[0],x:a[1],pg:a[2],row:a[3],n:a[4],num:a[5]||''}));
-const stateOf=()=>({rep:S.rep||{},v:1,spotNo:S.spotNo||{},sugHidden:!!S.sugHidden,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},permits:S.permits||{},permitNo:S.permitNo||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
+const stateOf=()=>({rep:S.rep||{},v:1,spotNo:S.spotNo||{},sugHidden:!!S.sugHidden,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},permits:S.permits||{},permitNo:S.permitNo||{},credit:S.credit||'',shareOpt:S.shareOpt||null,bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
 let COL=null,bodySaved=true,saveTimer=0,saving=false,dirty=false;
 let LASTSAVE=['ok',''];
 function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
@@ -1891,7 +1893,7 @@ function linkData(scope,withText){const IE={'INT':'INT.','EXT':'EXT.','INT/EXT':
   if(scope==='all')pick=()=>true;else if(scope.startsWith('day:')){const d=S.days.find(x=>x.id===scope.slice(4));const ks=new Set(d?d.keys:[]);pick=s=>ks.has(s.key);}else pick=(s,k)=>S.setups.some(u=>elSc[u.e0]===k);
   const scenes=[];SC.forEach((s,k)=>{if(!pick(s,k))return;const {t,off}=sceneLinkText(s);const o={num:s.num,ie:IE[s.ie]||'',loc:s.set,tod:s.tod,slug:s.slug,syn:s.syn||'',pages:fmt8(s.e8),cast:sceneCast(s).map(c=>c.name),status:stOf(s),setups:[]};if(withText)o.text=t;
     setupsIn(k).forEach(u=>{const a=Math.max(u.e0,s.i),b=Math.min(u.e1,s.end);o.setups.push({label:u.label,desc:u.desc||specTxt(u,true),sz:u.sz||'',ang:u.ang||'',mv:u.mv||'',lens:u.lens||'',grp:u.grp||0,shot:!!u.shot,pages:fmt8(setupE8(u)),s:off[a]?off[a][0]+(a===u.e0?suO0(u):0):0,e:off[b]?(b===u.e1?off[b][0]+suO1(u):off[b][1]):0});});scenes.push(o);});
-  return {kind:'scriptdesk-link',v:1,title:S.title,draft:S.draft||'',credit:S.credit||'',exported:new Date().toISOString(),scenes};}
+  return {kind:'scriptdesk-link',v:1,title:S.title,draft:S.draft||'',credit:S.credit||'',shareOpt:S.shareOpt||null,exported:new Date().toISOString(),scenes};}
 function openLink(){if(!SC.length){toast('Import a script with scenes first');return;}let scope=S.setups.length?'setups':'all',withText=true;
   const draw=()=>{const d=linkData(scope,withText);const json=JSON.stringify(d);const nSet=d.scenes.reduce((t,s)=>t+s.setups.length,0);const big=json.length>150000;
     openModal(`<h3>Send to the Shot Plot</h3><div class="pSub">This packs scenes, their script pages and your shots into one file. In the Shot Plot, open <b>Shot list → Import from Script Desk</b> and choose the file or paste it. Each scene arrives with its heading and sides, and each shot comes in already linked to the lines it covers. Sending again updates the same scenes and shots.</div>
@@ -3091,7 +3093,7 @@ function openCSV(kind){const make={csvSetups:()=>setupsCSV(),csvScenes:()=>scene
   $('#modalBox').onclick=e=>{if(e.target.id==='cvGo')saveFile(`${slug(S.title)}-${file}.csv`,make());};}
 // every way in opens here: the Print & Export button, the More menu's export items, and Make sides
 openExportHub=function(){openStudio(V.stLast||'annotated');};$('#bExport').onclick=openExportHub;
-{const _ma=menuAct;const route={locPDF:'locs',dayLined:'dayLined'};menuAct=function(m){const id=route[m]||m;if(ST_OPEN[id]&&!stOpening)return openStudio(id);return _ma(m);};}
+{const _ma=menuAct;const route={locPDF:'locs',dayLined:'dayLined'};menuAct=function(m){if(m==='share')return openShare();const id=route[m]||m;if(ST_OPEN[id]&&!stOpening)return openStudio(id);return _ma(m);};}
 
 /* ============================================================
    Keyboard selection (Option+K): a word cursor in the script, moved with Mac text keys.
@@ -3247,6 +3249,66 @@ function sdPmWarn(picked){if(typeof pmLocs!=='function'||!picked.length)return '
   return lines.length?`<div class="sdWarn"><b>Permits not approved yet</b><br>${lines.join('<br>')}</div>`:'';}
 
 /* ============================================================
+   Share script: a private read-only link to the current draft. The link holds a snapshot
+   (the script plus only the layers you tick); recipients read it in a stripped-down view
+   and can download a PDF with their name on each page. No files are stored.
+   ============================================================ */
+const SHARE_ID=(new URLSearchParams(location.search)).get('share');
+const shareUrl=id=>location.origin+location.pathname+'?share='+id;
+const newShareId=()=>{const a=new Uint8Array(15);crypto.getRandomValues(a);return [...a].map(b=>b.toString(36).padStart(2,'0')).join('').slice(0,24);};
+function shareSnapshot(o){const ly=new Set(o.layers||[]);const keep=a=>ly.has(lyOf(a));
+  const an=S.an.filter(a=>(a.k==='hl'||a.k==='note'||a.k==='tx')&&keep(a)).map(a=>Object.assign({},a));
+  return JSON.stringify({v:1,title:S.title,draft:S.draft||'',credit:S.credit||'',shareOpt:S.shareOpt||null,R:S.R,body:pack(S.els),an,gn:(S.gn||[]).filter(keep),ink:(S.ink||[]).filter(k=>ly.has(k.ly||'pen')),
+    layers:LY.filter(l=>ly.has(l[0])),ntypes:NT,rev:o.rev&&S.rev?S.rev:null,revStyle:S.revStyle||null,sc:Object.fromEntries(Object.entries(S.sc||{}).map(([k,v])=>[k,{tod:v&&v.tod,ie:v&&v.ie}]))});}
+async function openShare(){if(!S||!S.els||!S.els.length){toast('Import a script first');return;}
+  if(!(ACCT_FB&&window.CFAccount&&CFAccount.user())){openModal(`<h3>Share script</h3><div class="pSub">Share links live in your Clementine Films account, so sign in first. Your script stays private until you make a link.</div><div class="mFoot"><button class="btn" data-close>Close</button><button class="btn pri" id="shSign">Sign in</button></div>`);$('#shSign').onclick=()=>{closeModal();showWelcome();};return;}
+  S.shareOpt=S.shareOpt||{layers:[],rev:false};const o=S.shareOpt;let list=null;
+  const fmtD=ms=>ms?new Date(ms).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
+  const draw=()=>{openModal(`<h3>Share script</h3><div class="pSub">A private, read-only link to this draft. Anyone with the link can read it and download a PDF, no account needed, until you turn it off.</div>
+    <div class="f"><label>Include these layers</label><div class="pSub" style="margin:0 0 4px">None ticked shares a clean script.</div>${LY.map(([id,n,c])=>`<label class="chk"><input type="checkbox" data-shly="${id}" ${o.layers.includes(id)?'checked':''}> <i class="lySw" style="background:${c}"></i>${esc(n)}${id==='pen'?' (private unless ticked)':''}</label>`).join('')}
+      ${S.rev?`<label class="chk" style="margin-top:4px"><input type="checkbox" id="shRev" ${o.rev?'checked':''}> Revision marks</label>`:''}</div>
+    <div class="f" style="display:flex;gap:10px"><div style="flex:2"><label for="shFor">Who it’s for (optional)</label><input class="in" id="shFor" placeholder="Name, printed on their PDF"></div><div style="flex:1"><label for="shExp">Expires (optional)</label><input class="in" type="date" id="shExp"></div></div>
+    <button class="btn pri" id="shGo">Create link</button>
+    <div class="f" style="margin-top:14px"><label>Your links for this script</label><div id="shList">${list===null?'<div class="pSub">Loading…</div>':list.length?list.map(x=>{const off=x.off||(x.expiresMs&&x.expiresMs<Date.now());return `<div class="shRow"><div class="shWho"><b>${esc(x.for||'Anyone with the link')}</b><span class="pSub" style="margin:0">${esc(x.draft||'')}${x.draft?' · ':''}updated ${fmtD(x.updated)}${x.expiresMs?' · expires '+fmtD(x.expiresMs):''}${(x.layers||[]).length?' · '+x.layers.map(l=>(LY.find(z=>z[0]===l)||[0,l])[1]).join(', '):' · clean'}</span>${off?'<span class="shOff">Off</span>':''}</div>
+        <div class="shBtns">${off?`<button class="btn sm" data-shon="${x.id}">Turn on</button>`:`<button class="btn sm" data-shcp="${x.id}">Copy link</button><button class="btn sm" data-shup="${x.id}" title="Replace with the current draft and layers">Update</button><button class="btn sm" data-shoff="${x.id}">Turn off</button>`}<button class="btn sm" data-shdel="${x.id}" aria-label="Delete link">×</button></div></div>`;}).join(''):'<div class="pSub">No links yet.</div>'}</div></div>
+    <div class="mFoot"><button class="btn" data-close>Done</button></div>`);
+    const mb=$('#modalBox');
+    mb.onchange=e=>{const t=e.target;if(t.dataset.shly){const s=new Set(o.layers);t.checked?s.add(t.dataset.shly):s.delete(t.dataset.shly);o.layers=[...s];scheduleSave();}if(t.id==='shRev'){o.rev=t.checked;scheduleSave();}};
+    mb.onclick=async e=>{const t=e.target.closest('button');if(!t)return;
+      const copy=async id=>{try{await navigator.clipboard.writeText(shareUrl(id));toast('Link copied');}catch(err){prompt('Copy this link',shareUrl(id));}};
+      try{
+        if(t.id==='shGo'){t.disabled=true;t.textContent='Creating…';const id=newShareId();const exp=$('#shExp').value?new Date($('#shExp').value+'T23:59:59').getTime():0;
+          await CFAccount.shareSave(id,{tool:'scriptdesk',script:S.id,title:S.title||'Untitled',draft:S.draft||'',for:$('#shFor').value.trim().slice(0,80),by:(CFAccount.user().displayName||''),layers:o.layers.slice(),rev:!!o.rev,expiresMs:exp,off:false},shareSnapshot(o));
+          await copy(id);list=null;draw();load();return;}
+        const id=t.dataset.shcp||t.dataset.shup||t.dataset.shoff||t.dataset.shon||t.dataset.shdel;if(!id)return;
+        if(t.dataset.shcp)return copy(id);
+        if(t.dataset.shup){t.textContent='Updating…';await CFAccount.shareSave(id,{draft:S.draft||'',title:S.title||'Untitled',layers:o.layers.slice(),rev:!!o.rev},shareSnapshot(o));toast('Link now shows this draft');}
+        if(t.dataset.shoff){await CFAccount.shareSet(id,{off:true});toast('Link turned off');}
+        if(t.dataset.shon){await CFAccount.shareSet(id,{off:false,expiresMs:0});toast('Link turned on');}
+        if(t.dataset.shdel){if(!confirm('Delete this link? Anyone who has it won’t be able to open it.'))return;await CFAccount.shareDelete(id);}
+        load();
+      }catch(err){console.error(err);toast(/permission/i.test(String(err&&(err.code||err.message)))?'Sharing isn’t set up in Firebase yet. The share rules need publishing.':'Couldn’t reach your account. Check your connection.',6000);draw();}};};
+  const load=async()=>{try{list=(await CFAccount.shareList('scriptdesk')).filter(x=>x.script===S.id);}catch(e){list=[];}if($('#shList'))draw();};
+  draw();load();}
+/* the recipient's view */
+async function bootShare(){document.body.classList.add('shareView');
+  const bar=document.createElement('div');bar.id='shareBar';bar.innerHTML='<div class="shBrand">Clementine Films · Script Desk</div><div class="shMid">Opening the script…</div><div></div>';const top=$('#top');[...top.children].forEach(c=>c.style.display='none');top.appendChild(bar);
+  scheduleSave=function(){};showSelDock=function(){};showWelcome=function(){};
+  document.addEventListener('keydown',e=>{const ok=/^(Arrow|Page|Home|End|Tab|Escape)/.test(e.key)||(e.metaKey||e.ctrlKey)&&/^[cf=+\-0]$/i.test(e.key);if(!ok)e.stopImmediatePropagation();},true);
+  let r=null,err='';try{r=await CFAccount.shareGet(SHARE_ID);}catch(e){err=String(e&&(e.code||e.message)||'');}
+  if(!r||!r.json){bar.querySelector('.shMid').innerHTML=`<b>${/permission/i.test(err)||!r?'This link has been turned off or has expired.':'This script couldn’t be opened. Check your connection and reload.'}</b>`;$('#main').style.visibility='hidden';$('#nav').style.visibility='hidden';return;}
+  const d=JSON.parse(r.json),m=r.meta;
+  setScript({v:1,id:'share-'+SHARE_ID,title:d.title,draft:d.draft,credit:d.credit,R:d.R||54,els:unpack(d.body),sc:d.sc||{},an:d.an||[],gn:d.gn||[],ink:d.ink||[],layers:d.layers&&d.layers.length?d.layers:[['none','None','#1f2328']],ntypes:d.ntypes,rev:d.rev||null,revStyle:d.revStyle||null,tagsHidden:true,chunks:0},false);
+  S.tagsHidden=true;S.sugHidden=true;try{SUGC=null;}catch(e){}renderAll(false);
+  bar.innerHTML=`<div class="shBrand">Clementine Films · Script Desk</div><div class="shMid"><b>${esc(d.title||'Untitled')}</b>${d.draft?` · ${esc(d.draft)}`:''}<span class="pSub" style="margin:0 0 0 8px">${m.for?'Shared for '+esc(m.for):'Read-only'}${m.by?' by '+esc(m.by):''}${(d.layers||[]).length?' · with '+esc(d.layers.map(l=>l[1]).join(', '))+' notes':''}</span></div><button class="btn pri" id="shPdf">Download PDF</button>`;
+  $('#shPdf').onclick=async()=>{if(!(await ensureJsPDF())){toast('The PDF maker didn’t load. Check your connection.');return;}const layers={};LY.forEach(l=>layers[l[0]]=true);
+    window.SD_WM=m.for?('Prepared for '+m.for):'Read-only copy';let out;try{out=(d.layers||[]).length?annotatedPDF({layers,tags:false,scene:true,only:false,hl:true,notes:true,tx:true,lines:false,ink:true,rev:!!d.rev,cuts:false}):sidesPDF({id:'share',label:'',keys:SC.map(s=>s.key),cover:false,cross:false,half:false});}finally{window.SD_WM=null;}saveFile(`${slug(d.title)}${d.draft?'-'+slug(d.draft):''}.pdf`,out.blob);};
+  document.title=(d.title||'Script')+' · Script Desk';}
+
+// a name on every page of a PDF made from a share link
+{const _bf=brandFonts;brandFonts=function(doc){const d=_bf(doc);if(window.SD_WM){const o=d.output.bind(d);const wm=window.SD_WM;d.output=function(){const n=d.getNumberOfPages(),W=d.internal.pageSize.getWidth(),H=d.internal.pageSize.getHeight();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(0);d.text(pdfSafe(wm),W/2,H-14,{align:'center'});}return o.apply(null,arguments);};}return d;};}
+
+/* ============================================================
    Sample + init
    ============================================================ */
 const SAMPLE=`Title: The Last Ferry (example)
@@ -3340,7 +3402,7 @@ function renderExBar(){const b=$('#exBar');if(!b)return;const on=!!(S&&S.example
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';
 // light / dark switch (first visit follows the device setting)
 $('#bTheme').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');const t=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sdesk.theme',t);}catch(e){}};
-window.addEventListener('resize',onResize);onResize();applyUI();boot();
+window.addEventListener('resize',onResize);onResize();applyUI();if(SHARE_ID)bootShare();else boot();
 /* offline: keep a copy of the app on this device; say so in the save status when the connection drops */
 if('serviceWorker' in navigator&&!(window.claude&&window.claude.use)&&/^(https:|http:\/\/localhost)/.test(location.href))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 window.addEventListener('offline',()=>{if(COL&&!saving)setSave('nb','Offline · saving on this device, syncs when you’re back online');});

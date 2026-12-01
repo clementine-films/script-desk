@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each signed-in person can read and write only their own folder: users/{their id}/...
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Share links (Script Desk "Share script", Shot Plot "Share plan").
+    // Anyone with a link's id can open it while it's on and not expired; nobody can list other people's links.
+    // Only the person who made a link can change, turn off or delete it.
+    function isOwner(d) { return request.auth != null && d.owner == request.auth.uid; }
+    function isOpen(d) { return d.off != true && (d.expiresMs == 0 || d.expiresMs == null || d.expiresMs > request.time.toMillis()); }
+
+    match /shares/{id} {
+      allow get: if isOpen(resource.data) || isOwner(resource.data);
+      allow list: if request.auth != null && resource.data.owner == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid;
+      allow update: if isOwner(resource.data) && request.resource.data.owner == resource.data.owner;
+      allow delete: if isOwner(resource.data);
+
+      match /parts/{k} {
+        allow get: if isOpen(get(/databases/$(database)/documents/shares/$(id)).data)
+                   || isOwner(get(/databases/$(database)/documents/shares/$(id)).data);
+        allow write: if isOwner(get(/databases/$(database)/documents/shares/$(id)).data);
+      }
+    }
+  }
+}

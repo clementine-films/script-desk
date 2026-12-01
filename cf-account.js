@@ -61,6 +61,24 @@
     async signOut(){await init();return auth.signOut();},
     // the signed-in person's own storage for one tool, e.g. collection('scriptdesk')
     collection(tool){const u=auth&&auth.currentUser;if(!u)return null;return db.collection('users/'+u.uid+'/'+tool);},
+
+    // ---- share links: shares/{id} holds the details, shares/{id}/parts/{k} the snapshot in pieces.
+    // Anyone with the link can read it while it's on and not expired; only the person who made it can change it.
+    async shareSave(id,meta,json){await init();const u=auth.currentUser;if(!u)throw {code:'auth/required'};
+      const parts=[];for(let i=0;i<json.length;i+=700000)parts.push(json.slice(i,i+700000));
+      const ref=db.collection('shares').doc(id);const now=Date.now();
+      let old=0;try{const s=await ref.get({source:'server'});if(s.exists)old=s.data().n||0;}catch(e){}
+      await ref.set(Object.assign({},meta,{owner:u.uid,n:parts.length,updated:now},old?{}:{created:now}),{merge:true});
+      for(let k=0;k<parts.length;k++)await ref.collection('parts').doc(String(k)).set({j:parts[k]});
+      for(let k=parts.length;k<old;k++)try{await ref.collection('parts').doc(String(k)).delete();}catch(e){}
+      return id;},
+    async shareSet(id,patch){await init();return db.collection('shares').doc(id).set(Object.assign({},patch,{updated:Date.now()}),{merge:true});},
+    async shareDelete(id){await init();const ref=db.collection('shares').doc(id);let n=0;try{const s=await ref.get();if(s.exists)n=s.data().n||0;}catch(e){}
+      for(let k=0;k<n;k++)try{await ref.collection('parts').doc(String(k)).delete();}catch(e){}return ref.delete();},
+    async shareList(tool){await init();const u=auth.currentUser;if(!u)return [];const q=await db.collection('shares').where('owner','==',u.uid).get();
+      return q.docs.map(d=>Object.assign({id:d.id},d.data())).filter(x=>!tool||x.tool===tool).sort((a,b)=>(b.updated||0)-(a.updated||0));},
+    async shareGet(id){await init();const ref=db.collection('shares').doc(id);const s=await ref.get({source:'server'});if(!s.exists)return null;const m=s.data();
+      let j='';for(let k=0;k<(m.n||0);k++){const p=await ref.collection('parts').doc(String(k)).get({source:'server'});j+=p.exists?p.data().j:'';}return {meta:m,json:j};},
     // true once every change has reached the account (false if still waiting after ms)
     async synced(ms){if(!db||!db.waitForPendingWrites)return true;return Promise.race([db.waitForPendingWrites().then(()=>true,()=>false),new Promise(r=>setTimeout(()=>r(false),ms||8000))]);},
     // forget the copy of account data kept on this device (after signing out)
