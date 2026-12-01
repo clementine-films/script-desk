@@ -7,6 +7,12 @@
 <script>try{var t=localStorage.getItem('sdesk.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Script Desk">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -1028,7 +1034,7 @@ async function doSave(){if(saving){clearTimeout(saveTimer);saveTimer=setTimeout(
       bodySaved=true;}
     const st=stateOf();localOK=LS.set('sdesk.a.'+id,st)&&localOK;const idx=LS.get('sdesk.index')||{};idx[id]={title:listTitle(),updated:S.updated};LS.set('sdesk.index',idx);LS.set('sdesk.last',id);
     if(COL){const json=JSON.stringify(st);if(json.length>(ACCT_FB?900000:230000))throw {code:'too_big'};await CW(COL.doc('m_'+id).set({kind:'m',title:listTitle(),updated:S.updated,chunks:S.chunks||0,json}));if(ACCT_UID){const own=LS.get('sdesk.owner')||{};if(own[id]!==ACCT_UID){own[id]=ACCT_UID;LS.set('sdesk.owner',own);}}}
-  }catch(err){const c=err&&err.code;cloudMsg=c==='pending'?'PENDING':c==='permission-denied'?CFAccount.friendly(err):c==='too_big'?'Too many notes for account saving. Download a backup from More.':c==='quota_exceeded'?'Account storage is full. Download a backup from More.':localOK?'Saved in this browser only':'Not saved. Download a backup from More.';if(c==='unavailable'){dirty=true;}}
+  }catch(err){const c=err&&err.code;cloudMsg=(c==='pending'||!navigator.onLine)?'PENDING':c==='permission-denied'?CFAccount.friendly(err):c==='too_big'?'Too many notes for account saving. Download a backup from More.':c==='quota_exceeded'?'Account storage is full. Download a backup from More.':localOK?'Saved in this browser only':'Not saved. Download a backup from More.';if(c==='unavailable'){dirty=true;}}
   if(cloudMsg==='PENDING')setSave('nb','Saved on this device · syncs to your account when you’re online');else if(cloudMsg)setSave('warn',cloudMsg);else setSave(localOK?'ok':'warn',COL?'Saved to your account':localOK?'Saved in this browser':'Browser storage is full. Download a backup from More.');
   saving=false;if(localOK)askPersist();folderQueue();if(dirty){clearTimeout(saveTimer);saveTimer=setTimeout(doSave,dirty&&cloudMsg?4000:700);}}
 async function listScripts(){const out={};const idx=LS.get('sdesk.index')||{};Object.entries(idx).forEach(([id,v])=>out[id]={id,title:v.title,updated:v.updated,where:'this browser'});
@@ -1074,7 +1080,7 @@ async function pushLocal(id){const st=LS.get('sdesk.a.'+id),body=LS.get('sdesk.b
 async function connectAccount(fb){setSave('busy','Syncing with your account…');
   try{const list=await listScripts();const mine=list.find(x=>x.id===S.id);
     // only move anything once the account has answered, so an old copy here can never replace a newer one there
-    if(!LIST_OK){if(connectTry<6){const wait=[5,10,20,30,60,120][connectTry++]*1000;setSave('busy','Couldn’t load your account’s scripts yet · trying again');setTimeout(()=>{if(COL)connectAccount(fb);},wait);}else setSave('warn','Couldn’t reach your account. Saved in this browser; open My scripts to try again.');return;}
+    if(!LIST_OK){if(!navigator.onLine){setSave('nb','Offline · saving on this device, syncs when you’re back online');return;}if(connectTry<6){const wait=[5,10,20,30,60,120][connectTry++]*1000;setSave('busy','Couldn’t load your account’s scripts yet · trying again');setTimeout(()=>{if(COL)connectAccount(fb);},wait);}else setSave('warn','Couldn’t reach your account. Saved in this browser; open My scripts to try again.');return;}
     connectTry=0;const seenKey='sdesk.seen.'+(ACCT_UID||'claude');const firstHere=fb&&!LS.get(seenKey);LS.set(seenKey,1);
     if(fb&&(S.sample||firstHere)&&!undoStack.length&&!dirty){let keep=false;try{keep=S.sample&&!firstHere&&!!sessionStorage.getItem('sdesk.keepex');}catch(_){}
       if(!keep&&list.some(x=>x.where==='your account'&&x.id!==S.id))setTimeout(()=>{if(!$('#modal').classList.contains('open')&&$('#welcome').hidden)openLibrary(true);},350);}
@@ -2173,6 +2179,10 @@ if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';
 // light / dark switch (first visit follows the device setting)
 $('#bTheme').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');const t=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sdesk.theme',t);}catch(e){}};
 window.addEventListener('resize',onResize);onResize();applyUI();boot();
+/* offline: keep a copy of the app on this device; say so in the save status when the connection drops */
+if('serviceWorker' in navigator&&!(window.claude&&window.claude.use)&&/^(https:|http:\/\/localhost)/.test(location.href))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+window.addEventListener('offline',()=>{if(COL&&!saving)setSave('nb','Offline · saving on this device, syncs when you’re back online');});
+window.addEventListener('online',()=>{if(COL){connectTry=0;if(!LIST_OK)connectAccount(ACCT_FB);else if(dirty)doSave();else setSave('ok','Saved to your account');}});
 </script>
 </body>
 </html>
