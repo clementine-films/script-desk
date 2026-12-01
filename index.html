@@ -384,6 +384,8 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 @media (max-width:760px){#modal.studio{flex-direction:column;align-items:stretch}#modal.studio #stRail{width:auto;height:auto;display:flex;overflow-x:auto;white-space:nowrap;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:6px}.stH,.stTitle{display:none}.stI{width:auto;border-left:0;border-bottom:3px solid transparent;padding:6px 10px}.stI.on{border-bottom-color:var(--accent)}#modal.studio #modalBox{width:auto!important;height:auto;max-height:80vh;border-radius:0 0 12px 12px}}
 #kbHint{position:fixed;left:50%;transform:translateX(-50%);top:72px;z-index:90;background:var(--panel);color:var(--ink);border:1.5px solid var(--accent);border-radius:10px;padding:7px 12px;font-size:12.5px;box-shadow:var(--shadow);max-width:min(860px,94vw);line-height:1.6}body.kbOn #page ::selection{background:#9ec5fe}#kbHint kbd{font:600 11px/1 var(--sans,inherit);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 4px;background:var(--bg)}
 ::highlight(sdPending){background-color:#9ec5fe;color:inherit}.pendFb{position:absolute;background:#9ec5fe;opacity:.55;pointer-events:none;z-index:1;border-radius:2px}
+.pmList{display:flex;flex-direction:column;gap:4px}.pmRow{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:6px 9px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;width:100%}.pmRow span{font-weight:700;font-size:12.5px}.pmRow small{flex-basis:100%;font-size:12px;color:var(--ink)}.pmSug{display:inline-flex;align-items:center;gap:2px}.pmSug>button:first-child{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
+.pmLoc{border-bottom:1px solid var(--line);padding:8px 0}.pmLocH{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}.pmLocH .btn{margin-left:auto}.pmLine{display:flex;gap:6px;align-items:center;margin:3px 0}.pmLine .pmRow{flex:1}.pmLine select{width:auto}.pmOver{max-height:62vh;overflow:auto}.pmLoc .chips,.cat .chips{display:flex;flex-wrap:wrap;gap:6px}.sdWarn{border:1.5px solid #c92a2a;border-radius:8px;padding:6px 9px;font-size:13px;color:#1d2024;margin:4px 0 8px}.sdWarn b{color:#c92a2a}
 .sdGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 #sdList{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
 .sdRow{display:grid;grid-template-columns:auto 38px 1fr auto;gap:8px;align-items:baseline;padding:6px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px}
@@ -1020,10 +1022,10 @@ $('#title').addEventListener('input',e=>{S.title=e.target.value;sizeTitle();sche
    ============================================================ */
 let undoStack=[];
 let redoStack=[];
-const snapState=()=>JSON.stringify({spotNo:S.spotNo||{},ink:S.ink||[],an:S.an,sc:S.sc,splits:S.splits,unhead:S.unhead,gn:S.gn,beats:S.beats,setups:S.setups,lost:S.lost,alias:S.alias,notCast:S.notCast,locNeeds:S.locNeeds,bdEdit:S.bdEdit,minors:S.minors,clear:S.clear,clearNo:S.clearNo,nyu:S.nyu});
+const snapState=()=>JSON.stringify({permits:S.permits||{},permitNo:S.permitNo||{},spotNo:S.spotNo||{},ink:S.ink||[],an:S.an,sc:S.sc,splits:S.splits,unhead:S.unhead,gn:S.gn,beats:S.beats,setups:S.setups,lost:S.lost,alias:S.alias,notCast:S.notCast,locNeeds:S.locNeeds,bdEdit:S.bdEdit,minors:S.minors,clear:S.clear,clearNo:S.clearNo,nyu:S.nyu});
 function undoBtns(){$('#bUndo').disabled=!undoStack.length;$('#bRedo').disabled=!redoStack.length;}
 function pushUndo(){undoStack.push(snapState());if(undoStack.length>60)undoStack.shift();redoStack=[];undoBtns();}
-function restoreState(j){const o=JSON.parse(j);S.an=o.an;S.ink=o.ink||[];S.spotNo=o.spotNo||{};SUGC=null;S.sc=o.sc;S.splits=o.splits||{};S.unhead=o.unhead||{};S.gn=o.gn||[];S.beats=o.beats||[];S.setups=o.setups||[];S.lost=o.lost||[];S.alias=o.alias||{};S.notCast=o.notCast||{};S.minors=o.minors||S.minors||{};S.clear=o.clear||{};S.clearNo=o.clearNo||{};S.locNeeds=o.locNeeds||{};S.bdEdit=o.bdEdit||S.bdEdit||{};if('nyu' in o)S.nyu=o.nyu;hideDock();renderAll(true);scheduleSave();}
+function restoreState(j){const o=JSON.parse(j);S.permits=o.permits||{};S.permitNo=o.permitNo||{};S.an=o.an;S.ink=o.ink||[];S.spotNo=o.spotNo||{};SUGC=null;S.sc=o.sc;S.splits=o.splits||{};S.unhead=o.unhead||{};S.gn=o.gn||[];S.beats=o.beats||[];S.setups=o.setups||[];S.lost=o.lost||[];S.alias=o.alias||{};S.notCast=o.notCast||{};S.minors=o.minors||S.minors||{};S.clear=o.clear||{};S.clearNo=o.clearNo||{};S.locNeeds=o.locNeeds||{};S.bdEdit=o.bdEdit||S.bdEdit||{};if('nyu' in o)S.nyu=o.nyu;hideDock();renderAll(true);scheduleSave();}
 function undo(){if(!undoStack.length)return;redoStack.push(snapState());restoreState(undoStack.pop());undoBtns();}
 function redo(){if(!redoStack.length)return;undoStack.push(snapState());restoreState(redoStack.pop());undoBtns();}
 $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
@@ -1138,7 +1140,7 @@ async function handleFile(f){const name=f.name||'script';const ext=(name.split('
 function finishImport(res,fallback){if(typeof importMode!=='undefined'&&importMode){finishDraft(res);return;}if(!res.els.length){toast('No script text was found in that file.',5000);return;}
   setScript({v:1,id:'s'+uid(),title:res.title||fallback,updated:Date.now(),R:res.R||54,els:res.els,sc:{},an:[],chunks:0,nyu:nyuDefault()},false);closeModal();scheduleSave();
   const pages=S.els[S.els.length-1].pg;toast(SC.length?`Imported ${pages} page${pages===1?'':'s'} and ${SC.length} scene${SC.length===1?'':'s'}`:'Imported, but no scene headings were found. Headings must start with INT. or EXT.',5000);}
-function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{};S.unhead=S.unhead||{};S.gn=S.gn||[];S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.lyHidden=S.lyHidden||{};S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.days=S.days||[];S.lost=S.lost||[];S.alias=S.alias||{};S.notCast=S.notCast||{};S.minors=S.minors||{};S.clear=S.clear||{};S.clearNo=S.clearNo||{};S.locNeeds=S.locNeeds||{};S.credit=S.credit||'';S.bdEdit=S.bdEdit||{};applyCats(S.cats||LS.get('sdesk.cats'));applyLists();S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
+function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{};S.unhead=S.unhead||{};S.gn=S.gn||[];S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.lyHidden=S.lyHidden||{};S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.days=S.days||[];S.lost=S.lost||[];S.alias=S.alias||{};S.notCast=S.notCast||{};S.minors=S.minors||{};S.clear=S.clear||{};S.clearNo=S.clearNo||{};S.locNeeds=S.locNeeds||{};S.permits=S.permits||{};S.permitNo=S.permitNo||{};S.credit=S.credit||'';S.bdEdit=S.bdEdit||{};applyCats(S.cats||LS.get('sdesk.cats'));applyLists();S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
 
 /* ============================================================
    Saving: this browser first, then the viewer's own account space
@@ -1146,7 +1148,7 @@ function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const pack=els=>els.map(e=>[e.t,e.x,e.pg,e.row,e.n,e.num||'']);
 const unpack=b=>b.map(a=>({t:a[0],x:a[1],pg:a[2],row:a[3],n:a[4],num:a[5]||''}));
-const stateOf=()=>({rep:S.rep||{},v:1,spotNo:S.spotNo||{},sugHidden:!!S.sugHidden,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
+const stateOf=()=>({rep:S.rep||{},v:1,spotNo:S.spotNo||{},sugHidden:!!S.sugHidden,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},permits:S.permits||{},permitNo:S.permitNo||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
 let COL=null,bodySaved=true,saveTimer=0,saving=false,dirty=false;
 let LASTSAVE=['ok',''];
 function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
@@ -1532,7 +1534,7 @@ function openSides(mode){if(!SC.length){toast('Import a script with scenes first
   const draw=()=>{V.dayId=day.id;const keys=new Set(day.keys);const picked=SC.filter(s=>keys.has(s.key));
     openModal(`<h3>Shoot day</h3><div class="pSub">Sides for everyone, and a lined script with room for notes for the AD and script supervisor. Two separate PDFs.</div><div class="sdTop"><select class="in" id="sdDay" aria-label="Shoot day">${S.days.map(d=>`<option value="${d.id}" ${d===day?'selected':''}>${esc(d.label||'Untitled day')}</option>`).join('')}<option value="__new">New day…</option></select><input class="in" id="sdLabel" value="${esc(day.label)}" placeholder="Day 3 · Thu Nov 14" aria-label="Day label">${S.days.length>1?'<button class="btn sm danger" id="sdDel">Delete day</button>':''}</div>
      <div class="sdGrid"><div><input class="in" id="sdQ" placeholder="Find a scene" value="${esc(q)}" aria-label="Find a scene" style="margin-bottom:6px"><div id="sdList">${SC.map((s,k)=>({s,k})).filter(({s})=>!q||(s.num+' '+s.slug).toLowerCase().includes(q.toLowerCase())).map(({s})=>`<label class="sdRow"><input type="checkbox" data-sk="${s.key}" ${keys.has(s.key)?'checked':''}><span class="n">${esc(s.num)}</span><span class="s">${esc(s.slug)}</span><span class="e">${fmt8(s.e8)}</span></label>`).join('')}</div>
-       <div class="pSub" id="sdCount" style="margin:6px 0">${picked.length} scene${picked.length===1?'':'s'} · ${fmt8(picked.reduce((t,s)=>t+s.e8,0))} pages</div>
+       <div class="pSub" id="sdCount" style="margin:6px 0">${picked.length} scene${picked.length===1?'':'s'} · ${fmt8(picked.reduce((t,s)=>t+s.e8,0))} pages</div><div id="sdPmWarn">${sdPmWarn(picked)}</div>
        <label class="chk"><input type="checkbox" data-so="cross" ${day.cross!==false?'checked':''}> Show other scenes on the page, crossed out</label>
        <div class="sdPart"><div class="sdPh"><b>Sides</b><button class="btn sm ${pv==='sides'?'pri':''}" data-pv="sides">Preview</button></div>
          <label class="chk"><input type="checkbox" data-so="cover" ${day.cover!==false?'checked':''}> Cover</label><label class="chk"><input type="checkbox" data-so="half" ${day.half?'checked':''}> Half-size booklet, two pages per sheet</label>
@@ -1548,7 +1550,7 @@ function openSides(mode){if(!SC.length){toast('Import a script with scenes first
     const mb=$('#modalBox');
     mb.oninput=e=>{if(e.target.id==='sdLabel'){day.label=e.target.value;const o=$('#sdDay').selectedOptions[0];if(o)o.textContent=day.label||'Untitled day';scheduleSave();}if(e.target.id==='sdQ'){q=e.target.value;const ql=q.toLowerCase();document.querySelectorAll('#sdList .sdRow').forEach(r=>{r.hidden=!!ql&&!r.textContent.toLowerCase().includes(ql);});}};
     mb.onchange=e=>{const t=e.target;if(t.id==='sdDay'){if(t.value==='__new'){day={id:'d'+uid(),label:'Day '+(S.days.length+1),keys:[],cover:true,cross:true,half:false};S.days.push(day);}else day=S.days.find(d=>d.id===t.value)||day;pvPage=1;scheduleSave();draw();return;}
-      if(t.dataset.sk){if(t.checked){if(!day.keys.includes(t.dataset.sk))day.keys.push(t.dataset.sk);}else day.keys=day.keys.filter(x=>x!==t.dataset.sk);scheduleSave();const pk=SC.filter(s=>day.keys.includes(s.key));$('#sdCount').textContent=`${pk.length} scene${pk.length===1?'':'s'} · ${fmt8(pk.reduce((a,s)=>a+s.e8,0))} pages`;$('#sdGo').disabled=!pk.length;$('#sdGoL').disabled=!pk.length;preview();return;}
+      if(t.dataset.sk){if(t.checked){if(!day.keys.includes(t.dataset.sk))day.keys.push(t.dataset.sk);}else day.keys=day.keys.filter(x=>x!==t.dataset.sk);scheduleSave();const pk=SC.filter(s=>day.keys.includes(s.key));$('#sdCount').textContent=`${pk.length} scene${pk.length===1?'':'s'} · ${fmt8(pk.reduce((a,s)=>a+s.e8,0))} pages`;$('#sdGo').disabled=!pk.length;$('#sdGoL').disabled=!pk.length;$('#sdPmWarn').innerHTML=sdPmWarn(pk);preview();return;}
       if(t.dataset.sly){const s=new Set(day.ly||[]);if(t.checked)s.add(t.dataset.sly);else s.delete(t.dataset.sly);day.ly=[...s];scheduleSave();if(pv!=='lined'){pv='lined';draw();return;}pvPage=1;preview();return;}
       if(t.dataset.so){day[t.dataset.so]=t.checked;scheduleSave();pvPage=1;const want=t.dataset.so==='lcover'?'lined':t.dataset.so==='cross'?pv:'sides';if(want!==pv){pv=want;draw();return;}preview();}};
     mb.onclick=async e=>{const id=e.target.id;if(id==='sdDel'){S.days=S.days.filter(d=>d!==day);day=S.days[S.days.length-1];scheduleSave();draw();return;}
@@ -2144,6 +2146,7 @@ function locationsPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPD
   pdfHead(doc,S.title,'Locations & set needs'+(S.draft?' · '+S.draft:''),`${sets.size} sets`,W);let y=76;
   const need=n=>{if(y>H-50){pdfFoot(doc,W,H,draft);doc.addPage();pdfHead(doc,S.title,'Locations & set needs, continued','',W);y=76;}};
   byLoc.forEach((list,loc)=>{need();y+=4;doc.setFont('garamond','bold');doc.setFontSize(15);doc.text(pdfSafe(loc||'Unnamed'),28,y);y+=6;doc.setDrawColor(189,81,3);doc.setLineWidth(1);doc.line(28,y,W-28,y);y+=14;
+    {const P=typeof permitsOf==='function'?permitsOf(keyOf(loc||'(no location)')):[];if(P.length){doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(0);doc.text('PERMITS',36,y);P.forEach((p,i)=>{need();doc.setFont('helvetica','normal');doc.setFontSize(9);const col=rgbOf(PM_COL[p.status]||'#1d2024');doc.text(pdfSafe(pmName(p)+(p.by?' · '+p.by:'')+([p.from,p.to].filter(Boolean).length?' · '+[p.from,p.to].filter(Boolean).join(' to '):'')),140,y);doc.setFont('helvetica','bold');doc.setTextColor(col[0],col[1],col[2]);doc.text(pdfSafe(p.status||'Not started'),W-28,y,{align:'right'});doc.setTextColor(0);y+=12;});y+=6;}}
     list.forEach(o=>{need();const N=needsOf(o.scenes[0]);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text(pdfSafe(o.set),28,y);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(0);doc.text(pdfSafe(`${[...o.ie].join('/')} · ${[...o.tod].join(', ')} · scenes ${o.scenes.map(s=>s.num).join(', ')} · ${fmt8(o.e8)} pgs`),W-28,y,{align:'right'});doc.setTextColor(0);y+=14;
       const lv=Math.max(1,...o.scenes.map(sceneLevel));const risks=o.scenes.flatMap(s=>riskOf(s).map(r=>({s,it:riskItem(r)})));
       const rows=[['Must have',N.map(n=>n.x).join(' · ')||'—'],['Set dressing',[...new Set(o.scenes.flatMap(s=>sceneEls(s,'setdress').map(e=>e.name)))].join(', ')],['Props',[...new Set(o.scenes.flatMap(s=>sceneEls(s,'props').map(e=>e.name)))].join(', ')],['Vehicles',[...new Set(o.scenes.flatMap(s=>sceneEls(s,'vehicles').map(e=>e.name)))].join(', ')],['Animals',[...new Set(o.scenes.flatMap(s=>sceneEls(s,'animals').map(e=>e.name)))].join(', ')],['Most cast at once',String(Math.max(0,...o.scenes.map(s=>sceneCast(s).length)))+' speaking · '+([...new Set(o.scenes.flatMap(s=>sceneEls(s,'extras').map(e=>e.name)))].join(', ')||'no background tagged')],['Special scenes',risks.map(r=>`Sc ${r.s.num}: L${r.it.lvl===23?'2-3':r.it.lvl} ${r.it.cat} — ${r.it.short}`).join(' · ')]].filter(r=>r[1]);
@@ -2920,6 +2923,7 @@ function reportPDF(o){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF(
   const op=o.open||{};if(op.on){const groups=[];
     if(op.cl!==false){const cl=clAll().filter(({c})=>!/Cleared|Replaced|Not needed/.test(c.status||'Open'));if(cl.length)groups.push(['Clearances not confirmed',cl.map(({s,c})=>[s.num,`${c.x}${c.type?' ('+c.type+')':''}`,c.status||'Open'])]);}
     if(op.bare!==false){const bare=SC.filter(s=>!['props','wardrobe','setdress','stunts','vehicles','extras','sfx','makeup','animals','vfx','sound','equip'].some(c=>sceneEls(s,c).length));if(bare.length)groups.push(['Scenes with no breakdown beyond cast',bare]);}
+    if(op.permits!==false&&typeof pmLocs==='function'){const rows=pmLocs().flatMap(o=>permitsOf(o.key).filter(p=>!pmDone(p)).map(p=>['',`${o.name}: ${pmName(p)}${p.by?' ('+p.by+')':''}`,p.status||'Not started']));if(rows.length)groups.push(['Permits not yet approved',rows]);}
     if(op.tod!==false){const nt=SC.filter(s=>!s.tod);if(nt.length)groups.push(['Scenes missing a time of day',nt]);}
     if(op.shots){const ns=SC.filter((s,k)=>!covShots(k).length);if(ns.length)groups.push(['Scenes with no shots lined',ns]);}
     const own=String(op.custom||'').split('\n').map(t=>t.trim()).filter(Boolean);
@@ -2928,7 +2932,7 @@ function reportPDF(o){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF(
     if(!own.length&&!groups.length)text('Nothing open.');}
   return {blob:doc.output('blob'),pages:doc.getNumberOfPages()};}
 /* the dialog: your limits and what goes in on the left, the report previewed on the right */
-function openReport(){if(!SC.length){toast('Import a script with scenes first');return;}S.rep=S.rep||{};const o={ppd:S.rep.ppd||3,avail:S.rep.avail||'',open:Object.assign({on:false,cl:true,bare:true,tod:true,shots:false,custom:''},S.rep.open||{})};let pdfDoc=null,pv=1,token=0,t0=0;const op=o.open;
+function openReport(){if(!SC.length){toast('Import a script with scenes first');return;}S.rep=S.rep||{};const o={ppd:S.rep.ppd||3,avail:S.rep.avail||'',open:Object.assign({on:false,cl:true,permits:true,bare:true,tod:true,shots:false,custom:''},S.rep.open||{})};let pdfDoc=null,pv=1,token=0,t0=0;const op=o.open;
   openModal(`<h3>Production report</h3><div class="pSub">The scale and complexity of this shoot, and a potential schedule to judge against the days you have.</div>
    <div class="sdGrid"><div>
      <div class="f"><label for="rpPpd">Pages per day</label><input class="in" id="rpPpd" type="number" min="0.5" max="12" step="0.25" value="${o.ppd}" style="width:110px"></div>
@@ -2937,6 +2941,7 @@ function openReport(){if(!SC.length){toast('Import a script with scenes first');
      <label class="chk" style="margin-top:12px"><input type="checkbox" id="rpOpen" ${op.on?'checked':''}> Open items page</label>
      <div id="rpOpenBox" style="margin:4px 0 0 22px;${op.on?'':'display:none'}">
        <label class="chk"><input type="checkbox" id="rpOcl" ${op.cl?'checked':''}> Clearances not confirmed</label>
+       <label class="chk"><input type="checkbox" id="rpOpm" ${op.permits?'checked':''}> Permits not yet approved</label>
        <label class="chk"><input type="checkbox" id="rpObare" ${op.bare?'checked':''}> Scenes with no breakdown</label>
        <label class="chk"><input type="checkbox" id="rpOtod" ${op.tod?'checked':''}> Scenes missing a time of day</label>
        <label class="chk"><input type="checkbox" id="rpOshots" ${op.shots?'checked':''}> Scenes with no shots lined</label>
@@ -2946,7 +2951,7 @@ function openReport(){if(!SC.length){toast('Import a script with scenes first');
    <div class="mFoot"><button class="btn" data-close>Close</button></div>`,true);
   const show=async()=>{const cv=$('#sdCv');if(!cv||!pdfDoc)return;const mine=token;const p=await pdfDoc.getPage(pv);if(mine!==token||!$('#sdCv'))return;const base=p.getViewport({scale:1});const w=Math.min(520,cv.parentElement.clientWidth||360);const vp=p.getViewport({scale:w/base.width*1.5});cv.width=vp.width;cv.height=vp.height;cv.style.width=w+'px';await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;const g=$('#sdPg');if(g)g.textContent=`Page ${pv} of ${pdfDoc.numPages}`;};
   const preview=async()=>{const mine=++token;const g=$('#sdPg');if(g)g.textContent='Building preview…';if(!(await ensureJsPDF())||!window.pdfjsLib){if(g)g.textContent='Preview unavailable';return;}try{const r=reportPDF(o);const buf=await r.blob.arrayBuffer();if(mine!==token)return;pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;if(mine!==token)return;pv=Math.min(pv,pdfDoc.numPages);show();}catch(err){console.error(err);if(g)g.textContent='Preview unavailable';}};
-  const read=()=>{o.ppd=Math.max(.5,+$('#rpPpd').value||3);o.avail=+$('#rpAvail').value||'';Object.assign(op,{on:$('#rpOpen').checked,cl:$('#rpOcl').checked,bare:$('#rpObare').checked,tod:$('#rpOtod').checked,shots:$('#rpOshots').checked,custom:$('#rpOcustom').value});
+  const read=()=>{o.ppd=Math.max(.5,+$('#rpPpd').value||3);o.avail=+$('#rpAvail').value||'';Object.assign(op,{on:$('#rpOpen').checked,cl:$('#rpOcl').checked,permits:$('#rpOpm').checked,bare:$('#rpObare').checked,tod:$('#rpOtod').checked,shots:$('#rpOshots').checked,custom:$('#rpOcustom').value});
     $('#rpOpenBox').style.display=op.on?'':'none';S.rep={ppd:o.ppd,avail:o.avail,open:Object.assign({},op)};scheduleSave();clearTimeout(t0);t0=setTimeout(preview,400);};
   const mb=$('#modalBox');mb.oninput=read;mb.onchange=read;
   mb.onclick=async e=>{const id=e.target.id;if(id==='sdPrevB'&&pdfDoc&&pv>1){pv--;show();}if(id==='sdNextB'&&pdfDoc&&pv<pdfDoc.numPages){pv++;show();}
@@ -3066,6 +3071,105 @@ function pendClear(){if(window.CSS&&CSS.highlights)CSS.highlights.delete('sdPend
 {const _s=showSelDock;showSelDock=function(){_s.apply(this,arguments);pendShow();};const _h=hideDock;hideDock=function(){_h.apply(this,arguments);pendClear();};}
 {const _r=renderAll;renderAll=function(){const out=_r.apply(this,arguments);if(dockMode==='sel'&&curSel)pendShow();else pendClear();return out;};}
 new MutationObserver(()=>{if(dockMode!=='sel'||$('#dock').hidden)pendClear();}).observe($('#dock'),{attributes:true,childList:true});
+
+/* ============================================================
+   Permits: kept per location (every scene shot there shares them). Each permit has a
+   type, who issues it, a status, the dates it covers, a contact and a note. Suggestions
+   come from the scenes at the location and their safety flags; you accept or dismiss them.
+   ============================================================ */
+const PM_GROUPS=[['Government and public space',[['city','City or county film permit'],['state','State or federal land'],['parks','Parks department'],['street','Street, sidewalk or lane closure'],['parking','Parking permit or no-parking signs'],['police','Police or traffic control'],['fire','Fire department'],['drone','Drone or aviation'],['transit','Transit'],['ports','Ports and waterways']]],
+ ['Private property and agreements',[['agreement','Location agreement or release'],['building','Building management or board approval'],['business','Business or shop permission'],['neighbors','Neighbor notification or sign-offs']]],
+ ['School and institution',[['school','School production approval'],['campus','Campus location or facilities booking'],['equip','Equipment checkout or special-equipment sign-off']]],
+ ['Safety and specialty',[['weapons','Weapons or prop firearms'],['specialty','Stunts, animals or minors'],['hazard','Hazardous effects']]],
+ ['Insurance and paperwork',[['coi','Certificate of insurance (COI)'],['ai','Additional insured endorsement'],['other','Other']]]];
+const PMT={};PM_GROUPS.forEach(([g,l])=>l.forEach(([id,n])=>PMT[id]=n));
+const PM_STATUS=['Not started','Applied','Approved','Denied','Not needed'];
+const PM_COL={'Not started':'#c92a2a','Applied':'#b35c00','Approved':'#2b8a3e','Denied':'#c92a2a','Not needed':'#1d2024'};
+const pmDone=p=>p.status==='Approved'||p.status==='Not needed';
+const locKeyOf=s=>keyOf(locOf(s.set)||'(no location)');
+function pmLocs(){const m=new Map();SC.forEach(s=>{const k=locKeyOf(s);const o=m.get(k)||{key:k,name:locOf(s.set)||'(no location)',scenes:[]};o.scenes.push(s);m.set(k,o);});return [...m.values()];}
+function permitsOf(k){S.permits=S.permits||{};return S.permits[k]||[];}
+const pmName=p=>p.type==='other'?(p.name||'Other'):(PMT[p.type]||p.type);
+// what the scenes at a location suggest: [type, why]
+function pmSuggest(k){const L=pmLocs().find(o=>o.key===k);if(!L)return [];const out=new Map();const add=(t,why)=>{if(!out.has(t))out.set(t,why);};const nm=[L.name,...L.scenes.map(s=>s.set||'')].join(' ').toUpperCase();
+  const ext=L.scenes.some(s=>/^EXT|I\/E|INT.*EXT/i.test(s.ie||''));const int=L.scenes.some(s=>/^INT/i.test(s.ie||''));
+  if(ext){add('city','exterior scenes');add('parking','exterior scenes');}
+  if(/\bPARK\b|MEADOW|TERRACE|PLAYGROUND|GARDEN|FOUNTAIN/.test(nm))add('parks','a park');
+  if(/SUBWAY|TRAIN|STATION|PLATFORM|\bBUS\b|\bL TRAIN\b/.test(nm))add('transit','transit');
+  if(/FERRY|PIER|RIVER|HARBOR|HARBOUR|\bBOAT\b|DOCK|WATERFRONT/.test(nm))add('ports','on or by the water');
+  if(/ROOF/.test(nm)){add('building','a rooftop');add('coi','a rooftop');}
+  if(int&&/APARTMENT|HOUSE|HOME|BROWNSTONE|BUILDING|STAIRWELL|HALLWAY|LOBBY/.test(nm)){add('agreement','a private home or building');add('coi','a private location');}
+  if(/BAR\b|RESTAURANT|BODEGA|SHOP|STORE|DINER|LAUNDROMAT|CAFE|PHARMACY|STUDIO|OFFICE|HOTEL|GYM|CLUB/.test(nm)){add('business','a business');add('agreement','a business');add('coi','a business');}
+  if(/\bCAB\b|TAXI|\bCAR\b|TRUCK|VAN\b/.test(nm)&&L.scenes.some(s=>/MOVING/i.test(s.slug)))add('police','a moving vehicle');
+  L.scenes.forEach(s=>{riskOf(s).forEach(r=>{const c=r.cat;if(c==='weapons'||c==='tools')add('weapons','a weapon flagged in sc '+s.num);if(c==='fire')add('fire','fire flagged in sc '+s.num);if(c==='air')add('drone','aircraft or drone in sc '+s.num);if(c==='stunts'||c==='animals'||c==='minors')add('specialty',riskItem(r).cat.toLowerCase()+' in sc '+s.num);if(c==='sfxmu'||c==='haz')add('hazard','effects in sc '+s.num);if(c==='vehicles'&&ext){add('street','vehicles in sc '+s.num);add('police','vehicles in sc '+s.num);}});
+    if(sceneEls(s,'animals').length)add('specialty','animals in sc '+s.num);if(sceneCast(s).some(c=>isMinor(c.name)))add('specialty','a minor in sc '+s.num);});
+  const have=new Set(permitsOf(k).map(p=>p.type));const no=new Set((S.permitNo||{})[k]||[]);return [...out.entries()].filter(([t])=>!have.has(t)&&!no.has(t));}
+// the permits section on the Scene tab
+{const _ps=panelScene;panelScene=function(){let h=_ps();const s=SC[cur];if(!s||!S)return h;const k=locKeyOf(s);const P=permitsOf(k);const sg=pmSuggest(k);const L=pmLocs().find(o=>o.key===k);
+  h+=`<div class="cat"><h4><i style="background:#1c64c4"></i>Permits <span>${esc(L?L.name:'')}</span></h4><div class="pSub" style="margin:0 0 6px">For every scene shot at this location${L&&L.scenes.length>1?` (${L.scenes.length} scenes)`:''}.</div>
+    <div class="pmList">${P.map(p=>`<button class="pmRow" data-pm="${p.id}"><b>${esc(pmName(p))}</b><span style="color:${PM_COL[p.status]||'#1d2024'}">${esc(p.status||'Not started')}</span>${p.by?`<small>${esc(p.by)}</small>`:''}</button>`).join('')||'<span class="pSub" style="margin:0">None yet.</span>'}</div>
+    <button class="btn sm" data-act="addPm" style="margin-top:6px">Add a permit</button>
+    ${sg.length?`<div class="pSub" style="margin:8px 0 2px">Suggested for this location:</div><div class="chips">${sg.map(([t,why])=>`<span class="chip sugChip pmSug"><button data-pmadd="${t}" title="Because of ${esc(why)}">+ ${esc(PMT[t])}</button><button class="x" data-pmno="${t}" aria-label="Not needed">×</button></span>`).join('')}</div>`:''}</div>`;
+  return h;};}
+function pmDialog(k,p,type){const L=pmLocs().find(o=>o.key===k);const isNew=!p;p=p||{type:type||'city',status:'Not started'};
+  const opts=PM_GROUPS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(([id,n])=>`<option value="${id}" ${p.type===id?'selected':''}>${esc(n)}</option>`).join('')}</optgroup>`).join('');
+  openModal(`<h3>${isNew?'Add a permit':'Permit'}</h3><div class="pSub">${esc(L?L.name:'')} · scenes ${L?L.scenes.map(s=>s.num).join(', '):''}</div>
+   <div class="f"><label for="pmType">Type</label><select class="in" id="pmType">${opts}</select></div>
+   <div class="f" id="pmNameF" ${p.type==='other'?'':'hidden'}><label for="pmName">Name</label><input class="in" id="pmName" value="${esc(p.name||'')}" placeholder="What the permit is"></div>
+   <div class="f"><label for="pmBy">Issued by</label><input class="in" id="pmBy" value="${esc(p.by||'')}" placeholder="Agency or person"></div>
+   <div class="f"><label for="pmStatus">Status</label><select class="in" id="pmStatus">${PM_STATUS.map(x=>`<option ${x===(p.status||'Not started')?'selected':''}>${x}</option>`).join('')}</select></div>
+   <div class="f" style="display:flex;gap:10px"><div style="flex:1"><label for="pmFrom">Covers from</label><input class="in" type="date" id="pmFrom" value="${esc(p.from||'')}"></div><div style="flex:1"><label for="pmTo">To</label><input class="in" type="date" id="pmTo" value="${esc(p.to||'')}"></div></div>
+   <div class="f"><label for="pmContact">Contact</label><input class="in" id="pmContact" value="${esc(p.contact||'')}" placeholder="Name, phone or email"></div>
+   <div class="f"><label for="pmNote">Note</label><textarea class="in" id="pmNote" rows="2">${esc(p.note||'')}</textarea></div>
+   <div class="mFoot">${isNew?'':'<button class="btn danger" id="pmDel">Delete</button>'}<button class="btn" data-close>Cancel</button><button class="btn pri" id="pmSave">Save</button></div>`);
+  const mb=$('#modalBox');mb.onchange=e=>{if(e.target.id==='pmType')$('#pmNameF').hidden=e.target.value!=='other';};
+  mb.onclick=e=>{if(e.target.id==='pmDel'){pushUndo();S.permits[k]=permitsOf(k).filter(x=>x!==p);scheduleSave();renderAll(true);closeModal();return;}
+    if(e.target.id!=='pmSave')return;pushUndo();Object.assign(p,{type:$('#pmType').value,name:$('#pmName').value.trim(),by:$('#pmBy').value.trim(),status:$('#pmStatus').value,from:$('#pmFrom').value,to:$('#pmTo').value,contact:$('#pmContact').value.trim(),note:$('#pmNote').value.trim()});
+    if(isNew){p.id='pm'+uid();S.permits=S.permits||{};(S.permits[k]||(S.permits[k]=[])).push(p);}scheduleSave();renderAll(true);closeModal();};}
+let pmAfter=null;
+document.addEventListener('click',e=>{if(!S)return;const s=SC[cur];const t=e.target;if(!s||!t.closest('#panel'))return;const k=locKeyOf(s);
+  if(t.closest('[data-act="addPm"]')){e.stopPropagation();pmDialog(k,null);return;}
+  const r=t.closest('[data-pm]');if(r){e.stopPropagation();const p=permitsOf(k).find(x=>x.id===r.dataset.pm);if(p)pmDialog(k,p);return;}
+  const a=t.closest('[data-pmadd]');if(a){e.stopPropagation();pmDialog(k,null,a.dataset.pmadd);return;}
+  const n=t.closest('[data-pmno]');if(n){e.stopPropagation();pushUndo();S.permitNo=S.permitNo||{};(S.permitNo[k]||(S.permitNo[k]=[])).push(n.dataset.pmno);scheduleSave();renderAll(true);}});
+// the permits list for Print & Export: every location, its permits and what's suggested
+function permitsPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF({unit:'pt',format:'letter'}));const L=40,R=572;let y=0,pg=0;const draft=`${S.title}${S.draft?' · '+S.draft:''}`;
+  const head=()=>{pg++;if(pg>1)doc.addPage();doc.setTextColor(0);doc.setFont('garamond','bold');doc.setFontSize(12);doc.text(pdfSafe(S.title||'Untitled'),L,36);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(pdfSafe(`Permits${S.draft?' · '+S.draft:''} · ${new Date().toLocaleDateString()}`),R,36,{align:'right'});doc.setDrawColor(0);doc.setLineWidth(.8);doc.line(L,43,R,43);cfDraw(doc,26,767,8);doc.text(String(pg),R,770,{align:'right'});y=70;};
+  head();const locs=pmLocs();const all=locs.flatMap(o=>permitsOf(o.key));const open=all.filter(p=>!pmDone(p)).length;
+  doc.setFont('garamond','bold');doc.setFontSize(20);doc.text('Permits',L,y);y+=16;doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pdfSafe(`${all.length} permit${all.length===1?'':'s'} across ${locs.length} location${locs.length===1?'':'s'} · ${open} not yet approved`),L,y);y+=22;
+  const C=[['Permit',L,170],['Issued by',L+176,100],['Status',L+282,62],['Dates',L+350,80],['Contact and note',L+436,R-L-436]];
+  locs.forEach(o=>{const P=permitsOf(o.key),sg=pmSuggest(o.key);if(y>700)head();doc.setFont('garamond','bold');doc.setFontSize(13);doc.setTextColor(0);doc.text(pdfSafe(o.name),L,y);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(pdfSafe('Scenes '+o.scenes.map(s=>s.num).join(', ')),R,y,{align:'right'});y+=6;doc.setLineWidth(.8);doc.line(L,y,R,y);y+=12;
+    if(P.length){doc.setFont('helvetica','bold');doc.setFontSize(7.8);C.forEach(([t,x])=>doc.text(t,x,y));y+=11;
+      P.forEach(p=>{doc.setFontSize(8.8);const cells=[pmName(p),p.by||'',p.status||'Not started',[p.from,p.to].filter(Boolean).join(' to '),[p.contact,p.note].filter(Boolean).join(' · ')].map((v,j)=>doc.splitTextToSize(pdfSafe(v),C[j][2]-6));const h=Math.max(...cells.map(c=>c.length))*10.5+4;if(y+h>748)head();
+        cells.forEach((c,j)=>{doc.setFont('helvetica',j===0||j===2?'bold':'normal');if(j===2){const col=rgbOf(PM_COL[p.status]||'#1d2024');doc.setTextColor(col[0],col[1],col[2]);}else doc.setTextColor(0);doc.text(c,C[j][1],y);});doc.setTextColor(0);y+=h;doc.setDrawColor(205);doc.setLineWidth(.4);doc.line(L,y-8,R,y-8);});}
+    else{doc.setFontSize(9);doc.text('No permits entered.',L,y);y+=12;}
+    if(sg.length){doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('Suggested, not added:',L,y+2);doc.setFont('helvetica','normal');const ls=doc.splitTextToSize(pdfSafe(sg.map(([t,w])=>`${PMT[t]} (${w})`).join(' · ')),R-L-104);doc.text(ls,L+104,y+2);y+=ls.length*10.5+4;}
+    y+=14;});
+  return doc.output('blob');}
+function pmCSV(){const q=csvq;return 'Location,Scenes,Permit,Issued by,Status,From,To,Contact,Note\n'+pmLocs().flatMap(o=>permitsOf(o.key).map(p=>[o.name,o.scenes.map(s=>s.num).join(' '),pmName(p),p.by,p.status,p.from,p.to,p.contact,p.note].map(q).join(','))).join('\n');}
+function openPermits(){const draw=()=>{const locs=pmLocs();
+  openModal(`<h3>Permits</h3><div class="pSub"></div><div class="sdGrid"><div class="pmOver">${locs.map(o=>{const P=permitsOf(o.key),sg=pmSuggest(o.key);return `<div class="pmLoc"><div class="pmLocH"><b>${esc(o.name)}</b><span class="pSub" style="margin:0">sc ${esc(o.scenes.map(s=>s.num).join(', '))}</span><button class="btn sm" data-pmnew="${esc(o.key)}">Add</button></div>
+     ${P.map(p=>`<div class="pmLine"><button class="pmRow" data-pmk="${esc(o.key)}" data-pme="${p.id}"><b>${esc(pmName(p))}</b>${p.by?`<small>${esc(p.by)}</small>`:''}</button><select class="in sm" data-pmk="${esc(o.key)}" data-pms="${p.id}" aria-label="Status">${PM_STATUS.map(x=>`<option ${x===(p.status||'Not started')?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')}
+     ${sg.length?`<div class="chips" style="margin-top:4px">${sg.map(([t,why])=>`<span class="chip sugChip pmSug"><button data-pmk="${esc(o.key)}" data-pmadd2="${t}" title="Because of ${esc(why)}">+ ${esc(PMT[t])}</button><button class="x" data-pmk="${esc(o.key)}" data-pmno2="${t}" aria-label="Not needed">×</button></span>`).join('')}</div>`:''}</div>`;}).join('')}</div>${pvPaneHTML()}</div>
+   <div class="mFoot"><button class="btn" id="pmCsv">Download CSV</button><button class="btn" data-close>Close</button><button class="btn pri" id="pmPdf">Download PDF</button></div>`,true);
+  if($('#modal').classList.contains('studio'))stDecorate();const P=pvBind(()=>permitsPDF());
+  const mb=$('#modalBox');const inSt=$('#modal').classList.contains('studio');const back=()=>{pmAfter=null;if(inSt)openStudio('permits');else openPermits();};
+  mb.onchange=e=>{const t=e.target;if(t.dataset.pms){const p=permitsOf(t.dataset.pmk).find(x=>x.id===t.dataset.pms);if(p){pushUndo();p.status=t.value;scheduleSave();renderSide();P.refresh();}}};
+  mb.onclick=async e=>{const t=e.target;const sub=f=>{pmAfter=back;if($('#modal').classList.contains('studio'))stCur=null;f();};const nw=t.closest('[data-pmnew]');if(nw){sub(()=>pmDialog(nw.dataset.pmnew,null));return;}
+    const ed=t.closest('[data-pme]');if(ed){const p=permitsOf(ed.dataset.pmk).find(x=>x.id===ed.dataset.pme);if(p)sub(()=>pmDialog(ed.dataset.pmk,p));return;}
+    const ad=t.closest('[data-pmadd2]');if(ad){sub(()=>pmDialog(ad.dataset.pmk,null,ad.dataset.pmadd2));return;}
+    const no=t.closest('[data-pmno2]');if(no){pushUndo();S.permitNo=S.permitNo||{};(S.permitNo[no.dataset.pmk]||(S.permitNo[no.dataset.pmk]=[])).push(no.dataset.pmno2);scheduleSave();draw();return;}
+    if(t.id==='pmCsv')saveFile(`${slug(S.title)}-permits.csv`,pmCSV());if(t.id==='pmPdf'&&(await needPDF()))saveFile(`${slug(S.title)}-permits.pdf`,permitsPDF());};};
+  if(!SC.length){toast('Import a script with scenes first');return;}draw();}
+// Print & Export: Permits under Prep, after Clearances
+{const prep=STUDIO.find(x=>x[0]==='Prep')[1];const i=prep.findIndex(x=>x[0]==='clearances');prep.splice(i+1,0,['permits','Permits','Every location’s permits: who issues them, status and dates.']);STM.permits={g:'Prep',n:'Permits',d:'Every location’s permits: who issues them, status and dates.'};ST_OPEN.permits=()=>openPermits();}
+// a permit dialog opened from the Permits list goes back to the list when it closes
+{const _cm=closeModal;closeModal=function(){const f=pmAfter;pmAfter=null;_cm();if(f)setTimeout(f,0);};}
+
+// shoot day: a warning when the day's locations have permits that aren't approved yet, or none entered where some are suggested
+function sdPmWarn(picked){if(typeof pmLocs!=='function'||!picked.length)return '';const ks=[...new Set(picked.map(locKeyOf))];const lines=[];
+  ks.forEach(k=>{const L=pmLocs().find(o=>o.key===k);if(!L)return;const P=permitsOf(k);const open=P.filter(p=>!pmDone(p));if(open.length)lines.push(`${esc(L.name)}: ${open.map(p=>`${esc(pmName(p))} (${esc(p.status||'Not started')})`).join(', ')}`);else if(!P.length&&pmSuggest(k).length)lines.push(`${esc(L.name)}: no permits entered`);});
+  return lines.length?`<div class="sdWarn"><b>Permits not approved yet</b><br>${lines.join('<br>')}</div>`:'';}
 
 /* ============================================================
    Sample + init
