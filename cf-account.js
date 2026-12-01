@@ -10,6 +10,7 @@
   const url=f=>new URL('vendor/'+f,here).href;
   const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
   let ready=null,auth=null,db=null;
+  const SAFARI=/^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(navigator.userAgent);
   function init(){
     if(ready)return ready;
     ready=(async()=>{
@@ -20,7 +21,10 @@
       auth=firebase.auth();if(TEST&&TEST.auth)auth.useEmulator(TEST.auth,{disableWarnings:true});
       try{await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}catch(e){}
       if(TEST&&TEST.db)db=TEST.db;
-      else{db=firebase.firestore();try{await db.enablePersistence({synchronizeTabs:true});}catch(e){/* private window or another tab owns it: works online only */}}
+      else{db=firebase.firestore();
+        // Safari often stalls on Firestore's default streaming connection; plain long polling is reliable there
+        try{if(SAFARI)db.settings({experimentalForceLongPolling:true,merge:true});}catch(e){}
+        try{await db.enablePersistence({synchronizeTabs:true});}catch(e){/* private window or another tab owns it: works online only */}}
       return true;})().catch(e=>{ready=null;throw e;});
     return ready;}
   const MSG={

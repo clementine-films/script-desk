@@ -1032,7 +1032,7 @@ async function doSave(){if(saving){clearTimeout(saveTimer);saveTimer=setTimeout(
   if(cloudMsg==='PENDING')setSave('nb','Saved on this device · syncs to your account when you’re online');else if(cloudMsg)setSave('warn',cloudMsg);else setSave(localOK?'ok':'warn',COL?'Saved to your account':localOK?'Saved in this browser':'Browser storage is full. Download a backup from More.');
   saving=false;if(localOK)askPersist();folderQueue();if(dirty){clearTimeout(saveTimer);saveTimer=setTimeout(doSave,dirty&&cloudMsg?4000:700);}}
 async function listScripts(){const out={};const idx=LS.get('sdesk.index')||{};Object.entries(idx).forEach(([id,v])=>out[id]={id,title:v.title,updated:v.updated,where:'this browser'});
-  if(COL){try{const q=await Promise.race([COL.where('kind','==','m').get(),new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),10000))]);q.docs.forEach(d=>{const v=d.data();const id=d.id.replace(/^m_/,'');if(!out[id]||(v.updated||0)>=(out[id].updated||0))out[id]={id,title:v.title,updated:v.updated,chunks:v.chunks||0,where:'your account'};else out[id].chunks=v.chunks||0;});}catch(e){}}
+  LIST_OK=true;if(COL){LIST_OK=false;try{const q=await Promise.race([COL.where('kind','==','m').get(),new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),20000))]);LIST_OK=true;q.docs.forEach(d=>{const v=d.data();const id=d.id.replace(/^m_/,'');if(!out[id]||(v.updated||0)>=(out[id].updated||0))out[id]={id,title:v.title,updated:v.updated,chunks:v.chunks||0,where:'your account'};else out[id].chunks=v.chunks||0;});}catch(e){}}
   if(FOLDER.state==='on'){(await folderScan()).forEach(f=>{const o=out[f.state.id];if(!o||(f.updated||0)>(o.updated||0))out[f.state.id]={id:f.state.id,title:f.title,updated:f.updated,chunks:o?o.chunks:0,where:FOLDER.name?'your folder “'+FOLDER.name+'”':'your folder'};});}
   return Object.values(out).sort((a,b)=>(b.updated||0)-(a.updated||0));}
 async function openScript(id){const ff=FF[id];if(ff){const loc=LS.get('sdesk.a.'+id);if(!loc||(ff.updated||0)>(loc.updated||0)||!LS.get('sdesk.b.'+id)){LS.set('sdesk.a.'+id,ff.state);LS.set('sdesk.b.'+id,ff.body);}}
@@ -1044,9 +1044,9 @@ async function deleteScript(x){if(FOLDER.state==='on'){const fn=LS.get('sdesk.fn
   LS.del('sdesk.a.'+x.id);LS.del('sdesk.b.'+x.id);const idx=LS.get('sdesk.index')||{};delete idx[x.id];LS.set('sdesk.index',idx);
   if(COL){try{await COL.doc('m_'+x.id).delete();for(let k=0;k<(x.chunks||0);k++)await COL.doc('b_'+x.id+'_'+k).delete();}catch(e){}}}
 async function openLibrary(){openModal(`<h3>My scripts</h3><div class="pSub">Loading…</div>`);if(dirty)await doSave();const list=await listScripts();
-  const draw=()=>{openModal(`<h3>My scripts</h3><div class="pSub">Each script keeps its own highlights, notes and tags.</div>${list.map(x=>`<div class="libRow ${x.id===S.id?'cur':''}"><div><b>${esc(x.title||'Untitled')}</b><small>${x.updated?new Date(x.updated).toLocaleString():''} · saved in ${x.where}</small></div>${x.id===S.id?'<span class="pSub" style="margin:0">open</span>':`<button class="btn sm" data-open="${x.id}">Open</button>`}<button class="btn sm danger" data-del="${x.id}">Delete</button></div>`).join('')||'<div class="pSub">No saved scripts yet. Import one to begin.</div>'}
+  const draw=()=>{openModal(`<h3>My scripts</h3>${COL&&!LIST_OK?'<div class="stoBox"><p class="acErr" style="margin:0 0 6px!important">Couldn’t reach your account just now, so this list only shows the scripts saved in this browser.</p><button class="btn sm" id="libRetry">Try again</button></div>':''}<div class="pSub">${COL&&LIST_OK?list.filter(x=>x.where==='your account').length+' in your account. ':''}Each script keeps its own highlights, notes and tags.</div>${list.map(x=>`<div class="libRow ${x.id===S.id?'cur':''}"><div><b>${esc(x.title||'Untitled')}</b><small>${x.updated?new Date(x.updated).toLocaleString():''} · saved in ${x.where}</small></div>${x.id===S.id?'<span class="pSub" style="margin:0">open</span>':`<button class="btn sm" data-open="${x.id}">Open</button>`}<button class="btn sm danger" data-del="${x.id}">Delete</button></div>`).join('')||'<div class="pSub">No saved scripts yet. Import one to begin.</div>'}
     <div class="mFoot"><button class="btn" id="libSample">Open the example</button><button class="btn" id="libImport">Import a script</button><button class="btn pri" data-close>Done</button></div>`);
-    $('#libImport').onclick=openImport;$('#libSample').onclick=()=>{loadSample();closeModal();};
+    $('#libImport').onclick=openImport;if($('#libRetry'))$('#libRetry').onclick=()=>openLibrary();$('#libSample').onclick=()=>{loadSample();closeModal();};
     $('#modalBox').onclick=async e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
       if(o){toast('Opening…');const ok=await openScript(o.dataset.open);if(ok){closeModal();toast('Opened '+S.title);}else toast('That script could not be opened on this device.',5000);}
       if(d){const x=list.find(y=>y.id===d.dataset.del);if(!x)return;if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Delete for good?';return;}await deleteScript(x);list.splice(list.indexOf(x),1);if(x.id===S.id)loadSample();draw();}};};
@@ -1059,7 +1059,7 @@ async function boot(){const last=LS.get('sdesk.last');let ok=false;if(last){cons
     setSave('ok','Saved in this browser');
   }catch(e){setSave('ok','Saved in this browser');}}
 /* ---- Clementine Films account (Firebase): sign in from Saving and backups; scripts sync to users/{uid}/scriptdesk ---- */
-const ACCT_FB=!(window.claude&&window.claude.use)&&!!window.CFAccount;let ACCT_UID=null,acctStarted=false;
+const ACCT_FB=!(window.claude&&window.claude.use)&&!!window.CFAccount;let ACCT_UID=null,acctStarted=false,connectTry=0;var LIST_OK=true;
 function CW(p){p.catch(()=>{});return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'pending'}),10000))]);}
 async function startAccount(){if(!ACCT_FB||acctStarted)return;acctStarted=true;
   try{await CFAccount.onChange(async u=>{
@@ -1073,6 +1073,10 @@ async function pushLocal(id){const st=LS.get('sdesk.a.'+id),body=LS.get('sdesk.b
 // on signing in: open the account's newer copy, upload the open script, and move this browser's other scripts into the account
 async function connectAccount(fb){setSave('busy','Syncing with your account…');
   try{const list=await listScripts();const mine=list.find(x=>x.id===S.id);
+    // only move anything once the account has answered, so an old copy here can never replace a newer one there
+    if(!LIST_OK){if(connectTry<6){const wait=[5,10,20,30,60,120][connectTry++]*1000;setSave('busy','Couldn’t load your account’s scripts yet · trying again');setTimeout(()=>{if(COL)connectAccount(fb);},wait);}else setSave('warn','Couldn’t reach your account. Saved in this browser; open My scripts to try again.');return;}
+    connectTry=0;const seenKey='sdesk.seen.'+(ACCT_UID||'claude');const firstHere=fb&&!LS.get(seenKey);LS.set(seenKey,1);
+    if(firstHere&&!S.sample&&!undoStack.length&&!dirty){const newest=list.find(x=>x.where==='your account');if(newest&&newest.id!==S.id&&(newest.updated||0)>(S.updated||0)){await openScript(newest.id);setTimeout(()=>toast(`Opened “${newest.title}”, your most recent script. The rest are under My scripts.`,5000),600);}}
     if(S.sample&&!undoStack.length){const first=list.find(x=>x.where==='your account');if(first)await openScript(first.id);}
     else if(mine&&mine.where==='your account'&&(mine.updated||0)>(S.updated||0)&&!undoStack.length&&!dirty)await openScript(S.id);
     else if(!S.sample&&(!mine||mine.where!=='your account')){bodySaved=false;await doSave();}
