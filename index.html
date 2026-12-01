@@ -100,15 +100,17 @@ body.narrow #nav{left:0}body.narrow #side{right:0}
 .cf{flex:none}.cf.cfS{display:none}
 @media (max-width:520px){.cf.cfF{display:none}.cf.cfS{display:inline}#top{gap:6px}#top .seg{flex:none}#top .seg button{padding:6px 6px;font-size:12.5px}#title{min-width:0}#top .btn{padding-left:8px;padding-right:8px}}
 @media (max-width:379px){.cf.cfS{display:none}}
-#title{flex:0 1 240px;min-width:60px;background:transparent;border:1px solid transparent;border-radius:6px;padding:5px 7px;font-weight:600;font-size:14px}
+#title{min-width:60px;background:transparent;border:1px solid transparent;border-radius:6px;padding:5px 7px;font-weight:600;font-size:14px}
 #title:hover,#title:focus{border-color:var(--line);background:var(--paper)}
 #stats{font:12px var(--mono);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0}
 #save{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink);white-space:nowrap}
 #bAcct{display:inline-flex;align-items:center;gap:7px}#bAcct .av{width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accentInk);font:700 11px/20px var(--sans);text-align:center;flex:none}#bAcct.on{padding:4px 9px 4px 5px}#bAcct.out{border-color:var(--accent);color:var(--accent);font-weight:600}#bAcct.out:hover{background:var(--accentSoft)}
 @media (max-width:900px){#save span{display:none}#bAcct .nm{display:none}#bAcct.on{padding:4px}}
 #bAcct .ico{display:none}.phoneOnly{display:none!important}
-@media (max-width:520px){#top{gap:5px;padding:0 6px}#bNav,#bSide{padding:6px 5px}#bImport,#bMore{padding-left:7px!important;padding-right:7px!important}#save,#bTheme,#title,#stats,#top .sp{display:none}#bAcct.out .lbl{display:none}#bAcct.out .ico{display:block}#bAcct.out{padding:5px 6px}.menu button.phoneOnly{display:block!important}}
-@media (max-width:379px){#top .seg button{padding:6px 5px;font-size:12px}#bImport,#bMore{font-size:12px}#top{gap:4px}}
+@media (max-width:520px){#bLib .lbl,#bExport .lbl{display:none}#bLib,#bExport{padding:5px 7px}#gearWrap,#titleWrap,#bUndo{display:none!important}
+  #top{gap:5px;padding:0 6px}#bNav,#bSide{padding:6px 5px}#bImport,#bExport{padding-left:7px!important;padding-right:7px!important}#save,#title,#stats,#top .sp{display:none}#bAcct.out .lbl{display:none}#bAcct.out .ico{display:block}#bAcct.out{padding:5px 6px}.menu .phoneOnly{display:block!important}}
+@media (max-width:420px){#brand{display:none}}
+@media (max-width:379px){#top .seg button{padding:6px 5px;font-size:12px}#bImport,#bExport{font-size:12px}#top{gap:4px}}
 #save i{width:7px;height:7px;border-radius:50%;background:var(--good)}
 #save.busy i{background:var(--warn)}#save.warn i{background:var(--bad)}#save.nb i{background:var(--warn)}#save.nb span{color:var(--ink)}
 #save{border:0;background:transparent;padding:4px 7px;border-radius:6px;cursor:pointer}#save:hover{background:var(--panel2);color:var(--ink)}
@@ -128,9 +130,24 @@ body.narrow #nav{left:0}body.narrow #side{right:0}
 .menuWrap{position:relative}
 .menu{display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:240px;background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);padding:5px;z-index:50;max-height:calc(100vh - 62px);max-height:calc(100dvh - 62px);overflow-y:auto;overscroll-behavior:contain;max-width:calc(100vw - 12px);-webkit-overflow-scrolling:touch}
 .menu.open{display:block}
-.menu button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:6px;padding:8px 10px}
+.menu.left{left:0;right:auto}
+.nyuTgl{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px;margin:4px 0 10px;color:var(--ink)}.nyuTgl b{display:block;font-size:13px}.nyuTgl small{display:block;font-size:11.5px;line-height:1.35;margin-top:2px}
+.nyuTgl .sw{flex:none;position:relative;width:34px;height:19px;border-radius:10px;background:var(--line);margin-top:1px;transition:background .15s}.nyuTgl .sw::after{content:'';position:absolute;left:2px;top:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}.nyuTgl.on .sw{background:var(--accent)}.nyuTgl.on .sw::after{left:17px}.nyuTgl.on{border-color:var(--accent)}
+.menu .mh{padding:9px 10px 3px;font:700 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.menu .mh:first-child{padding-top:4px}
+.menu button.tgl{position:relative;padding-right:52px}.menu button.tgl::after{content:'';position:absolute;right:10px;top:10px;width:30px;height:17px;border-radius:9px;background:var(--line);transition:background .15s}.menu button.tgl::before{content:'';position:absolute;right:25px;top:12px;width:13px;height:13px;border-radius:50%;background:#fff;z-index:1;transition:right .15s;box-shadow:0 1px 2px rgba(0,0,0,.25)}.menu button.tgl.on::after{background:var(--accent)}.menu button.tgl.on::before{right:12px}
+#titleWrap{display:flex;align-items:center;gap:6px;flex:0 1 auto;min-width:60px;max-width:38%}#titleWrap #title{flex:0 1 auto;min-width:0;max-width:100%}
+.draftChip{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:3px 10px;font:600 12px var(--sans);color:var(--ink);white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}.draftChip:hover{border-color:var(--dim)}
+.nyuChip{font:800 10px var(--sans);letter-spacing:.08em;color:#57068c;border:1.5px solid #57068c;border-radius:4px;padding:1px 5px;white-space:nowrap}
+:root[data-theme=dark] .nyuChip{color:#c9a7ff;border-color:#c9a7ff}
+#bUndo:disabled{opacity:.35}
+.hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:6px}.hub h4{margin:0 0 8px;font:700 10.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.hubItem{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:9px 11px;margin-bottom:7px;font:600 13px var(--sans);color:var(--ink)}.hubItem:hover{border-color:var(--accent);background:var(--accentSoft)}.hubItem small{display:block;font-weight:400;font-size:11.5px;line-height:1.35;margin-top:2px;color:var(--ink)}
+@media (max-width:860px){.hub{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.hub{grid-template-columns:1fr}}
+#bLib,#bExport{display:inline-flex;align-items:center;gap:7px}#bLib{font-weight:600}
+.menu button{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:6px;padding:6px 10px}
 .menu button:hover{background:var(--panel2)}
-.menu small{display:block;color:var(--sub);font-size:11.5px}
+.menu small{display:block;color:var(--ink);font-size:11.5px;line-height:1.35;margin-top:1px}
 .menu hr{border:0;border-top:1px solid var(--line);margin:5px 0}
 #nav,#side{background:var(--panel);overflow:hidden;display:flex;flex-direction:column;min-height:0}
 #nav{border-right:1px solid var(--line)}#side{border-left:1px solid var(--line)}
@@ -309,6 +326,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 .rkChip.L3{border-color:#e03131;background:color-mix(in srgb,#e03131 9%,transparent)}.rkChip.L2{border-color:#f08c00;background:color-mix(in srgb,#f08c00 9%,transparent)}
 .rkChip b{font-family:var(--mono);margin-right:4px}
 .rkSubs{display:flex;flex-direction:column;gap:5px}.rkSub{display:flex;gap:8px;align-items:flex-start;padding:7px 9px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:13px}
+.sfGrid{display:flex;flex-wrap:wrap;gap:6px}.sfChip.on{border-color:var(--accent);background:var(--accentSoft);color:var(--ink);font-weight:600}.rkChip.L0{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}.rkChip.L0 b{font-family:var(--sans)}
 .rkSub.on{border-color:var(--accent,#c2410c);background:color-mix(in srgb,var(--accent,#c2410c) 7%,transparent)}.rkSub input{margin-top:3px}.rkSub em{color:var(--sub);font-style:normal;font-size:11.5px}
 .rkSub details{font-size:11.5px;color:var(--sub);margin-top:2px}.rkSub summary{cursor:pointer;list-style:none;color:var(--sub);text-decoration:underline dotted}.rkSub summary::-webkit-details-marker{display:none}
 .sugChip{border-style:dashed}.lnChip .x{margin-left:4px}
@@ -384,42 +402,46 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
   <header id="top">
     <button class="ib" id="bNav" title="Scene list" aria-label="Scene list"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4.5h12M3 9h12M3 13.5h12"/></svg></button>
     <div id="brand"><i class="cf cfF">Clementine Films</i><i class="cf cfS">CF</i><span>Script Desk</span></div>
-    <input id="title" spellcheck="false" aria-label="Script title">
+    <button class="btn" id="bLib" title="Open, import or delete your scripts"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5.5a1.5 1.5 0 0 1 1.5-1.5h3.3l1.6 1.8h6.1A1.5 1.5 0 0 1 16 7.3v6.2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 13.5z"/></svg><span class="lbl">My scripts</span></button>
+    <div id="titleWrap"><input id="title" spellcheck="false" aria-label="Script title">
+      <div class="menuWrap"><button class="draftChip" id="bScript" data-menu="scriptMenu" title="This script’s drafts and backup"><span id="draftLbl">Drafts</span> ▾</button>
+        <div class="menu left" id="scriptMenu">
+          <div class="mh">This script</div>
+          <button data-m="newDraft">Import a new draft…<small>A revision: your highlights, notes and tags carry forward</small></button>
+          <button data-m="revReport">Changes in this draft</button>
+          <button data-m="compare">Compare side by side with the earlier draft</button>
+          <hr>
+          <button data-m="backup">Download a backup (JSON)<small>The script with every highlight, tag and note</small></button>
+        </div>
+      </div>
+      <span class="nyuChip" id="nyuChip" hidden title="NYU Tisch features are on for this script. Change it in Settings.">NYU</span>
+    </div>
+    <div class="seg" id="views"><button data-v="script" class="on">Script</button><button data-v="report">Breakdown</button></div>
     <div id="stats"></div><span class="sp"></span>
     <button id="save" type="button" title="Saving and backups"><i></i><span>Starting…</span></button>
+    <button class="ib" id="bUndo" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" disabled><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5 3.5 9l4 4"/><path d="M4 9h7.5a5 5 0 0 1 0 10H9"/></svg></button>
     <button class="btn" id="bAcct" type="button" hidden></button>
-    <button class="btn" id="bUndo" title="Undo (Ctrl/⌘ Z)" disabled>Undo</button>
-    <div class="seg" id="views"><button data-v="script" class="on">Script</button><button data-v="report">Breakdown</button></div>
-    <button class="btn pri" id="bImport">Import</button>
-    <div class="menuWrap"><button class="btn" id="bMore">More ▾</button>
-      <div class="menu" id="moreMenu">
-        <button data-m="newDraft">Import a new draft…<small>Compare a revision and carry your markup forward</small></button>
-        <button data-m="revReport">Changes in this draft</button>
-        <button data-m="compare">Compare side by side with the earlier draft</button>
-        <button data-m="scripts">My scripts…<small>Open or delete saved scripts</small></button>
-        <hr>
-        <button data-m="clearances">Clearances…<small>Music, brands, artwork and screens to clear, with status; PDF or CSV</small></button>
-        <button data-m="sheetCopy">Copy for your sheets…<small>Scene Data, Full Script Breakdown, call sheet Elements</small></button>
-        <button data-m="csvScenes">Scene breakdown, CSV<small>One row per scene with eighths and every element</small></button>
-        <button data-m="sides">Make sides…<small>Pick a day’s scenes and download the pages as a PDF</small></button>
-        <button data-m="editor">Editor’s package…<small>Lined script with facing pages, takes log, shoot-day changes</small></button>
-        <button data-m="link">Send to the Shot Plot…<small>Scenes, sides and camera setups in one file</small></button>
-        <button data-m="csvSetups">Camera setup list, CSV</button>
-        <hr>
-        <button data-m="csvEls">Element list, CSV<small>Every tagged element with its scenes</small></button>
-        <button data-m="annotated">Annotated script, PDF…<small>The pages with your highlights and notes in the margin</small></button>
-        <button data-m="notes">Notes summary…<small>Every note by page, scene or type; copy or download</small></button>
-        <hr>
+    <div class="menuWrap"><button class="btn pri" id="bImport" data-menu="importMenu">Import ▾</button>
+      <div class="menu" id="importMenu">
+        <button data-m="importNew">New script…<small>Opens as its own script in My scripts</small></button>
+        <button data-m="newDraft" id="imDraft">New draft of <b id="imTitle">this script</b>…<small>A revision: your highlights, notes and tags carry forward</small></button>
+      </div>
+    </div>
+    <button class="btn" id="bExport" title="Every PDF, CSV and hand-off"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 6V2.5h8V6M5 13H3.5A1.5 1.5 0 0 1 2 11.5v-4A1.5 1.5 0 0 1 3.5 6h11A1.5 1.5 0 0 1 16 7.5v4a1.5 1.5 0 0 1-1.5 1.5H13"/><path d="M5 10.5h8v5H5z"/></svg><span class="lbl">Print &amp; Export</span></button>
+    <div class="menuWrap" id="gearWrap"><button class="ib" id="bGear" data-menu="gearMenu" title="Settings" aria-label="Settings"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <div class="menu" id="gearMenu">
+        <div class="mh">This script</div>
+        <button data-m="nyu" class="nyuItem tgl">NYU Tisch features<small>Special-scenes chart and NYU levels on breakdowns. Off: a general safety checklist instead.</small></button>
+        <div class="mh">Markup</div>
         <button data-m="cats">Tag categories…</button>
         <button data-m="ntypes">Note types…</button>
         <button data-m="layers">Layers…</button>
         <hr>
-        <button data-m="backup">Backup this script with its notes, JSON</button>
-        <button data-m="theme" class="phoneOnly">Light or dark mode</button>
+        <button data-m="theme">Light or dark mode</button>
         <button data-m="help">How it works</button>
       </div>
     </div>
-    <button class="ib" id="bTheme" title="Switch light / dark" aria-label="Switch light or dark mode"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor"/></svg></button>
+    <button class="ib" id="bTheme" hidden title="Switch light / dark" aria-label="Switch light or dark mode"></button>
     <button class="ib" id="bSide" title="Scene sheet, notes and elements" aria-label="Details panel"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M11 3v12"/></svg></button>
   </header>
   <aside id="nav">
@@ -677,7 +699,9 @@ let spyT=0,spyHold=0;$('#scriptWrap').addEventListener('scroll',()=>{if(spyT||Da
 /* ============================================================
    Rendering — chrome
    ============================================================ */
-function renderStats(){const pages=S.els.length?S.els[S.els.length-1].pg:0;$('#stats').textContent=S.els.length?`${S.draft?S.draft+' · ':''}${pages} pp · ${SC.length} scene${SC.length===1?'':'s'} · ${fmt8(sceneTotal())} pgs`:'';$('#title').value=S.title||'';}
+function renderStats(){const pages=S.els.length?S.els[S.els.length-1].pg:0;$('#stats').textContent=S.els.length?`${pages} pp · ${SC.length} scene${SC.length===1?'':'s'} · ${fmt8(sceneTotal())} pgs`:'';$('#title').value=S.title||'';sizeTitle();const dl=$('#draftLbl');if(dl)dl.textContent=S.draft||'Drafts';const nc=$('#nyuChip');if(nc)nc.hidden=!NYU();const it=$('#imTitle');if(it)it.textContent=S.title||'this script';const id=$('#imDraft');if(id)id.disabled=!!S.sample;}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>sizeTitle());
+function sizeTitle(){const t=$('#title');if(!t)return;const c=sizeTitle.c||(sizeTitle.c=document.createElement('canvas').getContext('2d'));const cs=getComputedStyle(t);c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;t.style.width=Math.max(70,Math.min(420,Math.ceil(c.measureText(t.value||' ').width)+20))+'px';}
 function todPill(t){const u=(t||'').toUpperCase();const c=/NIGHT|EVENING|DUSK|MIDNIGHT/.test(u)?'night':/DAY|MORNING|AFTERNOON|DAWN|NOON/.test(u)?'day':'';return t?`<span class="pill ${c}">${esc(t)}</span>`:'';}
 function renderNav(){const q=($('#navQ').value||'').toLowerCase();const rows=SC.map((s,k)=>({s,k})).filter(({s})=>!q||(s.num+' '+s.slug).toLowerCase().includes(q));
   $('#navCount').textContent=SC.length?fmt8(sceneTotal())+' pgs':'';
@@ -858,7 +882,7 @@ $('#bNav').onclick=()=>{V.nav=!V.nav;if(V.narrow&&V.nav)V.side=false;applyUI();}
 $('#bSide').onclick=()=>{V.side=!V.side;if(V.narrow&&V.side)V.nav=false;applyUI();if(V.side)renderSide();};
 $('#zIn').onclick=()=>{V.z=Math.min(1.8,+(V.z+.1).toFixed(2));$('#page').style.setProperty('--z',V.z);saveUI();};
 $('#zOut').onclick=()=>{V.z=Math.max(.7,+(V.z-.1).toFixed(2));$('#page').style.setProperty('--z',V.z);saveUI();};
-$('#title').addEventListener('input',e=>{S.title=e.target.value;scheduleSave();});
+$('#title').addEventListener('input',e=>{S.title=e.target.value;sizeTitle();scheduleSave();});
 
 /* ============================================================
    Undo
@@ -867,7 +891,7 @@ let undoStack=[];
 function pushUndo(){undoStack.push(JSON.stringify({an:S.an,sc:S.sc,splits:S.splits,unhead:S.unhead,gn:S.gn,beats:S.beats,setups:S.setups,lost:S.lost,alias:S.alias,notCast:S.notCast,locNeeds:S.locNeeds,bdEdit:S.bdEdit,minors:S.minors,clear:S.clear,clearNo:S.clearNo}));if(undoStack.length>60)undoStack.shift();$('#bUndo').disabled=false;}
 function undo(){if(!undoStack.length)return;const o=JSON.parse(undoStack.pop());S.an=o.an;S.sc=o.sc;S.splits=o.splits||{};S.unhead=o.unhead||{};S.gn=o.gn||[];S.beats=o.beats||[];S.setups=o.setups||[];S.lost=o.lost||[];S.alias=o.alias||{};S.notCast=o.notCast||{};S.minors=o.minors||S.minors||{};S.clear=o.clear||{};S.clearNo=o.clearNo||{};S.locNeeds=o.locNeeds||{};S.bdEdit=o.bdEdit||S.bdEdit||{};$('#bUndo').disabled=!undoStack.length;hideDock();renderAll(true);scheduleSave();}
 $('#bUndo').onclick=undo;
-document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if(e.key==='Escape'){if($('#modal').classList.contains('open'))closeModal();else if(typing)document.activeElement.blur();else hideDock();$('#moreMenu').classList.remove('open');return;}
+document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if(e.key==='Escape'){if($('#modal').classList.contains('open'))closeModal();else if(typing)document.activeElement.blur();else hideDock();closeMenus();return;}
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!typing){e.preventDefault();undo();}});
 
 /* ============================================================
@@ -904,10 +928,29 @@ function menuAct(m){if(m==='scripts')openLibrary();else if(m==='csvScenes')saveF
   else if(m==='annotated')openAnnotated();
   else if(m==='cats')openCats();
   else if(m==='help')openHelp();
-  else if(m==='theme')$('#bTheme').click();}
-$('#bMore').onclick=e=>{e.stopPropagation();$('#moreMenu').classList.toggle('open');};
-document.addEventListener('click',e=>{if(!e.target.closest('.menuWrap'))$('#moreMenu').classList.remove('open');});
-$('#moreMenu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#moreMenu').classList.remove('open');menuAct(b.dataset.m);});
+  else if(m==='theme')$('#bTheme').click();
+  else if(m==='bdPDF')openBreakdownPDF();
+  else if(m==='dood')openDOOD();
+  else if(m==='locs')downloadLocations();
+  else if(m==='nyu')setNyu(!NYU());
+  else if(m==='importNew')openImport();}
+const closeMenus=()=>document.querySelectorAll('.menu.open').forEach(m=>m.classList.remove('open'));
+document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const m=document.getElementById(b.dataset.menu);const was=m.classList.contains('open');closeMenus();if(!was){m.classList.add('open');syncNyuItems();}}));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu'))closeMenus();});
+document.querySelectorAll('.menu').forEach(m=>m.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;closeMenus();menuAct(b.dataset.m);}));
+$('#bLib').onclick=()=>openLibrary();
+/* ---- Print & Export: one hub, the four production stages side by side ---- */
+function openExportHub(){const it=(m,t,d)=>`<button class="hubItem" data-m="${m}">${t}${d?`<small>${d}</small>`:''}</button>`;const phone=matchMedia('(max-width:520px)').matches;
+  openModal(`<h3>Print &amp; Export</h3><div class="pSub">${esc(S.title||'This script')}${S.draft?' · '+esc(S.draft):''}</div><div class="hub">
+    <div><h4>Breakdown &amp; prep</h4>${it('bdPDF','Breakdown sheets &amp; stripboard','PDF')}${it('dood','Day Out of Days','PDF')}${it('locs','Locations','PDF of what each location needs')}${it('clearances','Clearances','PDF or CSV')}${it('sheetCopy','Copy for your sheets','Rows for the scheduling, breakdown and call sheet templates')}${it('csvScenes','Scene breakdown','CSV')}${it('csvEls','Element list','CSV')}</div>
+    <div><h4>Shoot</h4>${it('sides','Sides','PDF of a day’s scenes')}${it('link','Send to the Shot Plot','Scenes, sides and camera setups')}${it('csvSetups','Camera setup list','CSV')}</div>
+    <div><h4>Post</h4>${it('editor','Editor’s package','Lined script, facing pages, takes log')}</div>
+    <div><h4>Notes &amp; markup</h4>${it('annotated','Annotated script','PDF with your highlights and notes')}${it('notes','Notes summary','By page, scene or type')}</div>
+    ${phone?`<div><h4>This script</h4>${it('newDraft','Import a new draft')}${it('revReport','Changes in this draft')}${it('compare','Compare with the earlier draft')}${it('backup','Download a backup','JSON')}</div><div><h4>Settings</h4>${it('nyu','NYU Tisch features: '+(NYU()?'on':'off'))}${it('cats','Tag categories')}${it('ntypes','Note types')}${it('layers','Layers')}${it('theme','Light or dark mode')}${it('help','How it works')}</div>`:''}
+  </div><div class="mFoot"><button class="btn" data-close>Close</button></div>`,true);
+  $('#modalBox').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;closeModal();menuAct(b.dataset.m);};}
+$('#bExport').onclick=openExportHub;
+
 function openHelp(){openModal(`<h3>How it works</h3><div style="line-height:1.6">
  <p><b>Saving.</b> Your work saves in this browser as you go. Sign in (click the save status at the top) to keep your scripts in your Clementine Films account and open them in any browser, on any device. Click the save status at the top to link a folder on this computer, ideally one synced by Google Drive, Dropbox, OneDrive or iCloud Drive, so every change is also saved there, and to open your scripts on another computer. You can also download a backup. If the dot turns amber, this script has work that isn’t backed up anywhere else yet.</p>
  <p><b>Eighths.</b> Each scene owns every line up to the next scene heading, and the scenes on a full page always add up to 8/8, so the script’s total matches its page count. Type a length on the Scene tab to override it.</p>
@@ -933,15 +976,18 @@ function openHelp(){openModal(`<h3>How it works</h3><div style="line-height:1.6"
 /* ============================================================
    Import
    ============================================================ */
-function openImport(){if(typeof importMode!=='undefined')importMode=null;openModal(`<h3>Import a script</h3>
+let IMPORT_NYU=false;
+function openImport(){if(typeof importMode!=='undefined')importMode=null;IMPORT_NYU=nyuDefault();openModal(`<h3>Import a script</h3>
   <div id="drop"><b>Drop a script file here</b><div class="pSub" style="margin:6px 0 10px">PDF, Final Draft (.fdx), Fountain or plain text</div><button class="btn pri" id="pickFile">Choose a file</button></div>
   <div class="f"><label for="pasteIn">Or paste the script text</label><textarea class="in" id="pasteIn" style="height:120px;font:12px var(--script)" placeholder="INT. KITCHEN - NIGHT&#10;&#10;Maya drops her keys on the counter."></textarea></div>
+  <button class="nyuTgl ${IMPORT_NYU?'on':''}" id="imNyu" type="button" aria-pressed="${IMPORT_NYU}"><span class="sw"></span><span><b>NYU Tisch production</b><small>Adds the NYU special-scenes chart and levels to the breakdown. You can change it later in Settings.</small></span></button>
   <div class="pSub">The script opens as a new entry in <b>My scripts</b>; the one you have open stays saved. A scanned PDF (page images) has no text to read, so use a text-based PDF or the original file.</div>
   <div class="mFoot"><button class="btn" id="useSample">Open the example</button><button class="btn" data-close>Cancel</button><button class="btn pri" id="pasteGo">Import pasted text</button></div>`);
+  $('#imNyu').onclick=()=>{IMPORT_NYU=!IMPORT_NYU;$('#imNyu').classList.toggle('on',IMPORT_NYU);$('#imNyu').setAttribute('aria-pressed',IMPORT_NYU);try{localStorage.setItem('sdesk.nyuDefault',IMPORT_NYU?'1':'0');}catch(e){}};
   $('#pickFile').onclick=()=>$('#fileIn').click();$('#useSample').onclick=()=>{loadSample();closeModal();};
   $('#pasteGo').onclick=()=>{const t=$('#pasteIn').value;if(t.trim().length<20){toast('Paste the script text first');return;}finishImport(parseText(t),'Pasted script');};
   const d=$('#drop');d.ondragover=e=>{e.preventDefault();d.classList.add('over');};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const f=e.dataTransfer.files[0];if(f)handleFile(f);};}
-$('#bImport').onclick=openImport;
+
 $('#fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(f)handleFile(f);e.target.value='';});
 async function handleFile(f){const name=f.name||'script';const ext=(name.split('.').pop()||'').toLowerCase();const base=name.replace(/\.[^.]+$/,'');toast('Reading '+name+'…',20000);
   try{let res;
@@ -952,7 +998,7 @@ async function handleFile(f){const name=f.name||'script';const ext=(name.split('
     finishImport(res,base);}
   catch(err){toast(err&&err.message?err.message:'That file could not be read.',7000);}}
 function finishImport(res,fallback){if(typeof importMode!=='undefined'&&importMode){finishDraft(res);return;}if(!res.els.length){toast('No script text was found in that file.',5000);return;}
-  setScript({v:1,id:'s'+uid(),title:res.title||fallback,updated:Date.now(),R:res.R||54,els:res.els,sc:{},an:[],chunks:0},false);closeModal();scheduleSave();
+  setScript({v:1,id:'s'+uid(),title:res.title||fallback,updated:Date.now(),R:res.R||54,els:res.els,sc:{},an:[],chunks:0,nyu:nyuDefault()},false);closeModal();scheduleSave();
   const pages=S.els[S.els.length-1].pg;toast(SC.length?`Imported ${pages} page${pages===1?'':'s'} and ${SC.length} scene${SC.length===1?'':'s'}`:'Imported, but no scene headings were found. Headings must start with INT. or EXT.',5000);}
 function setScript(o,saved){S=o;S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{};S.unhead=S.unhead||{};S.gn=S.gn||[];S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.lyHidden=S.lyHidden||{};S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.days=S.days||[];S.lost=S.lost||[];S.alias=S.alias||{};S.notCast=S.notCast||{};S.minors=S.minors||{};S.clear=S.clear||{};S.clearNo=S.clearNo||{};S.locNeeds=S.locNeeds||{};S.credit=S.credit||'';S.bdEdit=S.bdEdit||{};applyCats(S.cats||LS.get('sdesk.cats'));applyLists();S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];$('#bUndo').disabled=true;cur=0;hideDock();setView('script');renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
 
@@ -962,7 +1008,7 @@ function setScript(o,saved){S=o;S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const pack=els=>els.map(e=>[e.t,e.x,e.pg,e.row,e.n,e.num||'']);
 const unpack=b=>b.map(a=>({t:a[0],x:a[1],pg:a[2],row:a[3],n:a[4],num:a[5]||''}));
-const stateOf=()=>({v:1,id:S.id,title:S.title,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
+const stateOf=()=>({v:1,id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
 let COL=null,bodySaved=true,saveTimer=0,saving=false,dirty=false;
 let LASTSAVE=['ok',''];
 function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
@@ -1408,7 +1454,7 @@ function buildDraft(res,label){const oldE=S.els,newE=res.els;const A=tokenize(ol
     const [hs,ht]=A.range[s.i];let hm=0;for(let k=hs;k<ht;k++)if(ma[k]>=0&&B.T[ma[k]].e===best)hm++;const headSame=best>=0&&ht>hs&&hm>=.8*(ht-hs);
     if(best>=0&&(bc>=.3*tot||headSame))claims.push({s,key:'h'+best,ne:best,bc});else cutScenes.push({num:s.num,slug:s.slug,e8:s.e8});});
   claims.sort((x,y)=>y.bc-x.bc).forEach(c=>{if(Object.values(keyMap).some(m=>m.key===c.key)){cutScenes.push({num:c.s.num,slug:c.s.slug,e8:c.s.e8});return;}keyMap[c.s.key]={key:c.key,ne:c.ne,old:c.s};});
-  const N={v:1,id:'s'+uid(),title:S.title,draft:label,prev:S.id,updated:Date.now(),R:res.R||54,els:newE,chunks:0,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:Object.assign({},S.lyHidden),lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,linesHidden:!!S.linesHidden,sc:{},an:[],splits:{},unhead:{},gn:[],beats:[],setups:[],days:[],lost:[],alias:JSON.parse(JSON.stringify(S.alias||{})),notCast:JSON.parse(JSON.stringify(S.notCast||{})),locNeeds:JSON.parse(JSON.stringify(S.locNeeds||{}))};
+  const N={v:1,id:'s'+uid(),title:S.title,draft:label,prev:S.id,nyu:S.nyu,updated:Date.now(),R:res.R||54,els:newE,chunks:0,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:Object.assign({},S.lyHidden),lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,linesHidden:!!S.linesHidden,sc:{},an:[],splits:{},unhead:{},gn:[],beats:[],setups:[],days:[],lost:[],alias:JSON.parse(JSON.stringify(S.alias||{})),notCast:JSON.parse(JSON.stringify(S.notCast||{})),locNeeds:JSON.parse(JSON.stringify(S.locNeeds||{}))};
   const fromLabel=S.draft||'the previous draft';
   Object.keys(S.sc).forEach(k=>{const m=keyMap[k];if(m)N.sc[m.key]=JSON.parse(JSON.stringify(S.sc[k]));});
   Object.keys(S.splits).forEach(i=>{const sp=S.splits[i];const s=SC.find(x=>x.i===+i&&(x.manual||x.split));if(s&&keyMap[s.key])N.splits[keyMap[s.key].ne]=JSON.parse(JSON.stringify(sp));});
@@ -1692,11 +1738,30 @@ const RISKM={};RISK.forEach(([c,n,note,subs])=>{RISKM[c]={name:n,note,subs:{}};s
 const RISK_REV='NYU FTV Special Scenes / Hazardous Activities Level Chart, rev. 7/8/2026';
 const lvlTxt=l=>l===23?'Level 2–3':'Level '+l;
 const apprTxt=l=>l===3?'Risk Mgmt (after PA review) · submit 10+ business days before start':l===23?'PA or Risk Mgmt · complexity TBD':'Production Advisor (PA) · simple';
-function riskOf(s){return ((S.sc[s.key]||{}).risk)||[];}
-function riskItem(r){const c=RISKM[r.cat];const sub=c&&c.subs[r.sub];return {cat:c?c.name:r.cat,short:sub?sub.short:'',full:sub?sub.full:'',lvl:r.lvl||(sub?sub.lvl:2),note:c?c.note:''};}
-function sceneLevel(s){let m=1;riskOf(s).forEach(r=>{const l=riskItem(r).lvl;m=Math.max(m,l===23?2:l);});return m;}
-function projectLevel(){return SC.reduce((m,s)=>Math.max(m,sceneLevel(s)),1);}
-function riskDialog(s,r,q){const isNew=!r;let lvl=r?(r.lvl===3?3:2):3,cat=r?r.cat:'',sub=r?r.sub:'';
+
+/* ---- NYU Tisch features, per script: the special-scenes chart and NYU levels when on, a general safety checklist when off ---- */
+const NYU=()=>!!S&&S.nyu!==false;
+function setNyu(on){if(!S)return;pushUndo();S.nyu=!!on;try{localStorage.setItem('sdesk.nyuDefault',on?'1':'0');}catch(e){}syncNyuItems();renderAll(true);scheduleSave();toast(on?'NYU Tisch features on for this script':'NYU Tisch features off for this script. Safety flags use the general checklist.',4500);}
+function syncNyuItems(){document.querySelectorAll('.nyuItem').forEach(b=>{b.classList.toggle('on',NYU());if(!b.classList.contains('tgl'))b.textContent='NYU Tisch features: '+(NYU()?'on':'off');});}
+const nyuDefault=()=>{try{return localStorage.getItem('sdesk.nyuDefault')==='1';}catch(e){return false;}};
+// general safety checklist (no levels, no approval rules)
+const SAFE=[['stunts','Stunts, fights & falls'],['weapons','Weapons & prop firearms'],['vehicles','Moving vehicles & picture cars'],['heights','Heights, rooftops & ladders'],['water','Water'],['fire','Fire, smoke, haze & effects'],['animals','Animals'],['minors','Minors on set'],['intimacy','Intimacy & nudity'],['public','Public space, crowds & uniforms'],['night','Night exteriors & weather'],['rigging','Rigging, electrical & heavy gear'],['air','Drones & aircraft'],['other','Other']];
+const SAFEM=Object.fromEntries(SAFE);
+function safeDialog(s,r,q){const isNew=!r;let cat=r?r.cat:'stunts';
+  openModal(`<h3>${isNew?'Safety flag':'Edit safety flag'} · Scene ${esc(s.num)}</h3><div class="pSub">A checklist for the AD and producer. Flag what needs a plan; nothing here is required.</div>
+    ${q?`<div class="covBox" style="margin:6px 0">“${esc(q.length>140?q.slice(0,139)+'…':q)}”</div>`:''}
+    <div class="f"><label>What it is</label><div class="sfGrid">${SAFE.map(([k,n])=>`<button class="chip sfChip ${k===cat?'on':''}" data-sf="${k}">${esc(n)}</button>`).join('')}</div></div>
+    <div class="f"><label for="sfN">Details and plan</label><textarea class="in" id="sfN" rows="3" placeholder="e.g. Rubber revolver, armorer on set; picture car towed, no driving">${esc(r&&r.note||'')}</textarea></div>
+    <div class="mFoot">${isNew?'':'<button class="btn danger" id="sfDel">Remove</button>'}<button class="btn" data-close>Cancel</button><button class="btn pri" id="sfSave">${isNew?'Add':'Save'}</button></div>`);
+  const mb=$('#modalBox');setTimeout(()=>{const n=$('#sfN');if(n&&!isNew)n.focus();},30);
+  mb.onclick=e=>{const c=e.target.closest('[data-sf]');if(c){cat=c.dataset.sf;mb.querySelectorAll('.sfChip').forEach(x=>x.classList.toggle('on',x===c));return;}
+    if(e.target.id==='sfSave'){const st=scState(s);st.safe=st.safe||[];pushUndo();const o={id:r?r.id:'f'+uid(),cat,note:$('#sfN').value.trim(),q:r?r.q||'':q||''};if(r)Object.assign(r,o);else st.safe.push(o);closeModal();renderAll(true);scheduleSave();toast(`Scene ${s.num}: ${SAFEM[cat]}`);}
+    if(e.target.id==='sfDel'){pushUndo();const st=scState(s);st.safe=(st.safe||[]).filter(x=>x!==r);closeModal();renderAll(true);scheduleSave();}};}
+function riskOf(s){const st=S.sc[s.key]||{};return (NYU()?st.risk:st.safe)||[];}
+function riskItem(r){if(!NYU()){return {cat:SAFEM[r.cat]||r.cat,short:r.note||'',full:r.note||'',lvl:0,note:''};}const c=RISKM[r.cat];const sub=c&&c.subs[r.sub];return {cat:c?c.name:r.cat,short:sub?sub.short:'',full:sub?sub.full:'',lvl:r.lvl||(sub?sub.lvl:2),note:c?c.note:''};}
+function sceneLevel(s){if(!NYU())return 0;let m=1;riskOf(s).forEach(r=>{const l=riskItem(r).lvl;m=Math.max(m,l===23?2:l);});return m;}
+function projectLevel(){if(!NYU())return 0;return SC.reduce((m,s)=>Math.max(m,sceneLevel(s)),1);}
+function riskDialog(s,r,q){if(!NYU())return safeDialog(s,r,q);const isNew=!r;let lvl=r?(r.lvl===3?3:2):3,cat=r?r.cat:'',sub=r?r.sub:'';
   const subsAt=c=>Object.entries(RISKM[c].subs).filter(([k,v])=>v.lvl===lvl||v.lvl===23);
   const cats=()=>RISK.filter(([c])=>subsAt(c).length);
   const draw=()=>{if(cat&&!subsAt(cat).length)cat='';if(!cat)cat=cats()[0][0];if(!subsAt(cat).some(([k])=>k===sub))sub=subsAt(cat)[0][0];const C=RISKM[cat];
@@ -1728,7 +1793,7 @@ function addNeed(s,x,q){x=String(x).replace(/\s+/g,' ').trim().replace(/^[\s"'�
 /* ---- scene panel sections ---- */
 {const _ps=panelScene;panelScene=function(){let h=_ps();const s=SC[cur];if(!s||!S)return h;
   const R=riskOf(s);const lv=sceneLevel(s);
-  h+=`<div class="cat rkCat"><h4><i style="background:${lv===3?'#c92a2a':lv===2?'#e8590c':'#868e96'}"></i>Special scenes <span>${R.length?'Level '+lv:''}</span></h4>${R.map(r=>{const it=riskItem(r);return `<button class="rkChip L${it.lvl===3?3:2}" data-rk="${r.id}" title="${esc(it.full)}"><b>${it.lvl===23?'L2–3':'L'+it.lvl}</b> ${esc(it.cat)} — ${esc(it.short)}</button>`;}).join('')}
+  h+=`<div class="cat rkCat"><h4><i style="background:${!NYU()?'var(--accent)':lv===3?'#c92a2a':lv===2?'#e8590c':'#868e96'}"></i>${NYU()?'Special scenes':'Safety'} <span>${R.length&&NYU()?'Level '+lv:''}</span></h4>${R.map(r=>{const it=riskItem(r);return NYU()?`<button class="rkChip L${it.lvl===3?3:2}" data-rk="${r.id}" title="${esc(it.full)}"><b>${it.lvl===23?'L2–3':'L'+it.lvl}</b> ${esc(it.cat)} — ${esc(it.short)}</button>`:`<button class="rkChip L0" data-rk="${r.id}"><b>${esc(it.cat)}</b>${it.short?' — '+esc(it.short):''}</button>`;}).join('')}
     <button class="btn sm" data-act="addRisk">${R.length?'Add another':'Flag a special scene'}</button>${R.length?'':'<span class="pSub" style="margin-left:6px">None flagged · Level 1</span>'}</div>`;
   const N=needsOf(s),sug=needSuggestions(s);
   h+=`<div class="cat"><h4><i style="background:#8a6d3b"></i>Location needs <span>${esc(s.set)}</span></h4><div class="pSub" style="margin:0 0 6px">What this set must have, for every scene shot here. Select words in the script and choose <b>Location need</b>, or add them here.</div>
@@ -1745,7 +1810,7 @@ document.addEventListener('click',e=>{if(!S)return;const s=SC[cur];const t=e.tar
   if(t.closest('#dock [data-d="risk"]')&&curSel){e.stopPropagation();const k=elSc[curSel.s[0]];if(k<0)return toast('That text comes before the first scene heading');const q=curSel.q;window.getSelection().removeAllRanges();hideDock();riskDialog(SC[k],null,q);return;}
   if(t.closest('#dock [data-d="need"]')&&curSel){e.stopPropagation();const k=elSc[curSel.s[0]];if(k<0)return toast('That text comes before the first scene heading');const q=curSel.q;window.getSelection().removeAllRanges();hideDock();addNeed(SC[k],q,q);return;}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='needIn'){e.preventDefault();const s=SC[cur];if(s)addNeed(s,e.target.value);}});
-{const _sd=showSelDock;showSelDock=function(){_sd();const row=[...$('#dock').querySelectorAll('.dkRow')].find(r=>r.querySelector('[data-d="setup"]'));if(row)row.insertAdjacentHTML('beforeend','<button class="btn sm" data-d="risk" title="Flag this as an NYU special scene (Level 2 or 3)">Special scene…</button><button class="btn sm" data-d="need" title="Add these words to what this location must have">Location need</button>');};}
+{const _sd=showSelDock;showSelDock=function(){_sd();const row=[...$('#dock').querySelectorAll('.dkRow')].find(r=>r.querySelector('[data-d="setup"]'));if(row)row.insertAdjacentHTML('beforeend',(NYU()?'<button class="btn sm" data-d="risk" title="Flag this as an NYU special scene (Level 2 or 3)">Special scene…</button>':'<button class="btn sm" data-d="risk" title="Flag something the AD needs a safety plan for">Safety flag…</button>')+'<button class="btn sm" data-d="need" title="Add these words to what this location must have">Location need</button>');};}
 
 /* ---- cast numbers: most scenes first, then first appearance ---- */
 function castNumbers(){const m=new Map();SC.forEach((s,k)=>sceneCast(s).forEach(o=>{const key=keyOf(o.name);const v=m.get(key)||{name:o.name,n:0,first:k};v.n++;m.set(key,v);}));
@@ -1775,7 +1840,7 @@ function stripColor(ie,tod){const I=String(ie||'').toUpperCase(),T=String(tod||'
 /* what each scene's sheet says: built from tags, or the user's saved edits for that scene */
 function bdAuto(s,opt,CN){const blocks=CATS.map(([c,n])=>{let items=sceneEls(s,c).map(o=>o.name);if(c==='cast')items=sceneCast(s).map(o=>({n:CN.num.get(keyOf(o.name))||99,t:o.name+(isMinor(o.name)?' (minor)':'')})).sort((a,b)=>a.n-b.n).map(o=>`${o.n}  ${o.t}`);return {n,items,color:CAT[c].color,c};}).filter(b=>b.items.length||b.c==='cast'||(opt&&opt.empty));
   const N=needsOf(s);if(!opt||opt.needs!==false)if(N.length)blocks.push({n:'Location needs',items:N.map(n=>n.x),color:'#8a6d3b',c:'_needs'});
-  const R2=riskOf(s);const lv=sceneLevel(s);const risk=(!opt||opt.risk!==false)&&R2.length?R2.map(r=>{const it=riskItem(r);return `${it.lvl===23?'L2–3':'L'+it.lvl}  ${it.cat} — ${it.short}${r.note?'. Plan: '+r.note:''}`;}).concat(['Approval: '+apprTxt(lv)]):[];
+  const R2=riskOf(s);const lv=sceneLevel(s);const risk=(!opt||opt.risk!==false)&&R2.length?(NYU()?R2.map(r=>{const it=riskItem(r);return `${it.lvl===23?'L2–3':'L'+it.lvl}  ${it.cat} — ${it.short}${r.note?'. Plan: '+r.note:''}`;}).concat(['Approval: '+apprTxt(lv)]):R2.map(r=>`${SAFEM[r.cat]||r.cat}${r.note?' — '+r.note:''}`)):[];
   const gn=(S.gn||[]).filter(n=>n.scope==='scene'&&n.key===s.key&&n.x&&n.x.trim()).map(n=>n.x.trim());const tx=S.an.filter(a=>a.k==='tx'&&a.at==='scene'&&elSc[a.s[0]]===SC.indexOf(s)).map(a=>a.x.trim());
   return {syn:s.syn||'',blocks,risk,lv,notes:(!opt||opt.notes!==false)?gn.concat(tx):[]};}
 function bdData(s,opt,CN){const a=bdAuto(s,opt,CN);const e=(S.bdEdit||{})[s.key];if(!e)return a;return {syn:e.syn!=null?e.syn:a.syn,blocks:e.blocks||a.blocks,risk:e.risk||a.risk,lv:a.lv,notes:e.notes||a.notes,edited:true};}
@@ -1788,8 +1853,8 @@ function breakdownPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new j
   let first=true;const np=()=>{if(!first)doc.addPage();first=false;};const gray=v=>doc.setTextColor(0,0,0);
   const castIds=s=>sceneCast(s).map(o=>CN.num.get(keyOf(o.name))).filter(Boolean).sort((a,b)=>a-b);
   /* front: working stripboard */
-  if(opt.summary){np();pdfHead(doc,'','Stripboard',`${scenes.length} scenes · ${fmt8(scenes.reduce((t,s)=>t+s.e8,0))} pages · NYU Level ${projectLevel()}`,W);let y=70;
-    const C=[['STRIP',L],['I/E',L+38],['D/N',L+66],['SET',L+120],['PAGES',L+358],['CAST IDs',L+398],['BG',L+478],['LVL',L+512]];
+  if(opt.summary){np();pdfHead(doc,'','Stripboard',`${scenes.length} scenes · ${fmt8(scenes.reduce((t,s)=>t+s.e8,0))} pages${NYU()?' · NYU Level '+projectLevel():''}`,W);let y=70;
+    const C=[['STRIP',L],['I/E',L+38],['D/N',L+66],['SET',L+120],['PAGES',L+358],['CAST IDs',L+398],['BG',L+478],[NYU()?'LVL':'SAFETY',L+512]];
     const headRow=()=>{doc.setFont('helvetica','bold');doc.setFontSize(7);gray(120);C.forEach(([h,x])=>doc.text(h,x,y));gray(0);doc.setDrawColor(200);doc.setLineWidth(.5);doc.line(L,y+4,R,y+4);y+=16;};headRow();
     const need=h=>{if(y+h>H-44){pdfFoot(doc,W,H);doc.addPage();pdfHead(doc,'','Stripboard','continued',W);y=70;headRow();}};
     [{list:scenes}].forEach(g=>{
@@ -1808,7 +1873,7 @@ function breakdownPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new j
     doc.setFont('helvetica','bold');doc.setFontSize(10.5);const slug=pdfSafe([s.ie,s.set].filter(Boolean).join('. ')+(s.tod?' - '+s.tod:''));doc.text(doc.splitTextToSize(slug,R-x-120)[0]||'',x,y+19.5);
     doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(pdfSafe(`${fmt8(s.e8)} pgs  ·  p. ${s.pg||'—'}`),R-10,y+19.5,{align:'right'});y+=44;
     // horizontal facts row
-    const facts=[['I/E',s.ie||'—'],['Day / Night',s.tod||'—'],['Set',s.set||'—'],['Script day',sdayOf(s)||'—'],['Pages',fmt8(s.e8)],['Script page',String(s.pg||'—')],['NYU level',String(sceneLevel(s))]];const fw=[48,80,160,58,48,64,56];x=L;
+    const facts=[['I/E',s.ie||'—'],['Day / Night',s.tod||'—'],['Set',s.set||'—'],['Script day',sdayOf(s)||'—'],['Pages',fmt8(s.e8)],['Script page',String(s.pg||'—')],NYU()?['NYU level',String(sceneLevel(s))]:['Safety',riskOf(s).length?String(riskOf(s).length)+' flag'+(riskOf(s).length===1?'':'s'):'—']];const fw=[48,80,160,58,48,64,56];x=L;
     facts.forEach(([k,v],i)=>{doc.setFont('helvetica','bold');doc.setFontSize(6.8);gray(120);doc.text(k.toUpperCase(),x,y);gray(0);doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(pdfSafe(doc.splitTextToSize(v,fw[i]-6)[0]||''),x,y+12);x+=fw[i]+(i<facts.length-1?(R-L-fw.reduce((a,b)=>a+b,0))/(facts.length-1):0);});y+=26;
     if(D.syn){doc.setFont('helvetica','bold');doc.setFontSize(6.8);gray(120);doc.text('SYNOPSIS',L,y);gray(0);doc.setFont('helvetica','normal');doc.setFontSize(9.5);const ls=doc.splitTextToSize(pdfSafe(D.syn),R-L);doc.text(ls.slice(0,4),L,y+12);y+=12+ls.slice(0,4).length*12;}
     y+=4;doc.setDrawColor(210);doc.setLineWidth(.6);doc.line(L,y,R,y);y+=16;
@@ -1824,7 +1889,7 @@ function breakdownPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new j
     // full-width text items
     const para=(label,lines,alert)=>{if(!lines.length)return;doc.setFont('helvetica','normal');doc.setFontSize(9.5);const ls=lines.flatMap(t=>doc.splitTextToSize(pdfSafe(t),R-L));if(y+18+ls.length*12>H-44){pdfFoot(doc,W,H);doc.addPage();pdfHead(doc,'','Script breakdown','Scene '+s.num+', continued',W);y=74;}
       doc.setDrawColor(225);doc.setLineWidth(.5);doc.line(L,y-8,R,y-8);doc.setFont('helvetica','bold');doc.setFontSize(7.6);if(alert)doc.setTextColor(...alert);else gray(70);doc.text(pdfSafe(label.toUpperCase()),L,y+2);gray(0);doc.setFont('helvetica','normal');doc.setFontSize(9.5);ls.forEach((l,i)=>doc.text(l,L,y+15+i*12));y+=15+ls.length*12+12;};
-    if(D.risk.length)para('Special scene / hazardous activity · NYU Level '+D.lv,D.risk,D.lv===3?[201,42,42]:[214,90,0]);
+    if(D.risk.length)para(NYU()?'Special scene / hazardous activity · NYU Level '+D.lv:'Safety',D.risk,!NYU()?[189,81,3]:D.lv===3?[201,42,42]:[214,90,0]);
     if(opt.notes!==false)para('Scene notes',D.notes.length?D.notes:['—']);
     pdfFoot(doc,W,H);});
   return doc.output('blob');}
@@ -1871,7 +1936,7 @@ function openBreakdownPDF(){if(!SC.length){toast('Import a script with scenes fi
   openModal(`<h3>Breakdown sheets (PDF)</h3><div class="pSub">A stripboard first, then one sheet per scene: the scene heading, every element tagged in it under its category (including categories you’ve added), special scenes, location needs and scene notes. Cast IDs are numbered by how many scenes each person is in.</div>
     <div class="f"><label for="bdCredit">Director / Writer (printed at the top of every page)</label><input class="in" id="bdCredit" value="${esc(S.credit||'')}" placeholder="Directed by … · Written by …"></div>
     <div class="f"><label for="bdDraft">Script version</label><input class="in" id="bdDraft" value="${esc(S.draft||'')}" placeholder="Draft 9 · 10/10/2026"></div>
-    <label class="chk"><input type="checkbox" id="bdSum" checked> Stripboard first (strips in script order, cast IDs, BG, NYU level)</label><label class="chk"><input type="checkbox" id="bdEmpty"> Show empty categories as —</label><label class="chk"><input type="checkbox" id="bdRisk" checked> Special scenes</label><label class="chk"><input type="checkbox" id="bdNeeds" checked> Location needs</label><label class="chk"><input type="checkbox" id="bdClear" checked> Clearances</label><label class="chk"><input type="checkbox" id="bdNotes" checked> Notes box with scene notes</label>
+    <label class="chk"><input type="checkbox" id="bdSum" checked> Stripboard first (strips in script order, cast IDs, BG, ${NYU()?'NYU level':'safety'})</label><label class="chk"><input type="checkbox" id="bdEmpty"> Show empty categories as —</label><label class="chk"><input type="checkbox" id="bdRisk" checked> ${NYU()?'Special scenes':'Safety flags'}</label><label class="chk"><input type="checkbox" id="bdNeeds" checked> Location needs</label><label class="chk"><input type="checkbox" id="bdClear" checked> Clearances</label><label class="chk"><input type="checkbox" id="bdNotes" checked> Notes box with scene notes</label>
     <div class="f"><label>Scenes</label><div class="seg" id="bdScope"><button data-v="all" class="on">All ${SC.length}</button><button data-v="pick">Choose…</button></div><div id="bdPick" hidden class="pickList">${SC.map(s=>`<label class="chk"><input type="checkbox" data-bk="${esc(s.key)}" checked> ${esc(s.num)} · ${esc((s.ie?s.ie+'. ':'')+s.set)}</label>`).join('')}</div></div>
     <div class="mFoot"><button class="btn" data-close>Cancel</button><button class="btn pri" id="bdGo">Review sheets…</button></div>`);
   $('#modalBox').onclick=async e=>{const b=e.target.closest('#bdScope [data-v]');if(b){$('#bdScope').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#bdPick').hidden=b.dataset.v!=='pick';return;}
@@ -1924,7 +1989,7 @@ function openBdReview(opt){const CN=castNumbers();const scenes=SC.filter(s=>!opt
 // "Dropdown Label" column of the template's Special Scene Chart, in the same order as RISK
 const CHART_LABELS=["Aircraft: aircraft, airports, drones / UAS","Animals: household pets (immunized)","Animals: livestock, wild, exotic, or needs a wrangler","Stunts: faked slap / punch / kick / light fall, no contact","Stunts: needs stunt coordinator (most trips / falls)","Stunts: restraints or anything restricting breathing","Construction: stand-alone flats","Construction: small props / set-dressing builds","Construction: set or platform construction","Construction: power tools or sharp-blade tools","Fire: 1–5 candles, a lighter, or a stove used normally","Fire: 6+ candles, open flames, fire pits, fireplaces, sparklers","Fire: any outdoor fire","Fire: pyrotechnics or fireworks","Hazardous Location: abandoned or collapsed structures","Hazardous Location: factories, construction or work sites","Hazardous Location: remote wilderness (caves, cliffs, trails)","Hazardous Location: extreme weather or climate","Hazardous Tool: household tool used normally (knife under 6\", scissors)","Hazardous Tool: elevated-risk tool or equipment as a prop","International: State Dept. Advisory Level 1–2","International: Advisory Level 3–4 or listed country","International: special-coverage country","Misc: other elevated-risk activity","Misc: other elevated-risk element (PA or RM TBD)","Vehicles: stationary / prop vehicle","Vehicles: bicycle, normal riding with helmet","Vehicles: stunt bike / skating / camera on a moving bike or car","Vehicles: moving vehicle (anything with an engine)","Vehicles: road closure (anyone in an active roadway)","Intimacy: nudity","Intimacy: simulated sex","Intimacy: non-consensual acts","Railroad: more than 50 ft from tracks","Railroad: within 50 ft of tracks","Heights: below 30 ft (1st–2nd floor)","Heights: above 30 ft, 3rd floor+, rooftops","Substances: herbal cigarettes or vaping","Substances: simulated alcohol (non-alcoholic)","Substances: simulated drugs","SFX Makeup: simple SFX makeup","SFX Makeup: fake blood / bodily fluids / prop glass / taxidermy","SFX Makeup: full-face prosthetics, contacts, anything affecting breathing or eyes","Equipment: generator 7000W or less","Equipment: hazer / fog (water-based)","Equipment: ladder under 10 ft or small jib","Equipment: large equipment (crane, lift, car mount, gen over 7000W, light over 10K)","Equipment: ladder over 10 ft","Water: bathroom, available/battery light, normal water use","Water: bathroom with lighting or significant water use","Water: rain or rain machine","Water: within 10–20 ft of water, up to knee-high","Water: beyond knee-high, drop-offs or currents","Water: underwater photography","Water: actor swimming or submerged","Water: boats / watercraft","Weapons: prop or simulated weapons","Weapons: tool used as a weapon (menacing)","Weapons: simulated police activity in public view","Weapons: military / police / EMS uniforms in public view"];
 const CHART_OF={};{let i=0;RISK.forEach(([c,,,subs])=>subs.forEach(([k])=>{CHART_OF[c+':'+k]=CHART_LABELS[i++];}));}
-const chartLabel=r=>CHART_OF[r.cat+':'+r.sub]||'';
+const chartLabel=r=>NYU()?(CHART_OF[r.cat+':'+r.sub]||''):(SAFEM[r.cat]||'')+(r.note?': '+r.note:'');
 
 // one TSV line per row; cells with tabs, quotes or line breaks are quoted the way Sheets reads them
 const tsvCell=v=>{v=v==null?'':String(v);return /[\t"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
@@ -1941,7 +2006,7 @@ function dnBreakdown(s){const t=String(todFor(s)||'').toUpperCase();if(!t)return
   for(const [re,v] of [[/DREAM/,'DREAM'],[/LATE AFTERNOON/,'LATE AFTERNOON'],[/AFTERNOON/,'AFTERNOON'],[/MORNING/,'MORNING'],[/SUNRISE|DAWN/,'SUNRISE/DAWN'],[/SUNSET|DUSK|MAGIC/,'SUNSET/DUSK/MAGIC HOUR'],[/EVENING/,'EVENING'],[/NIGHT/,'NIGHT'],[/DAY/,'DAY']])if(re.test(t))return v;return t;}
 const minorsIn=s=>sceneCast(s).filter(o=>isMinor(o.name)).map(o=>o.name);
 const riskShort=(s,cats)=>riskOf(s).filter(r=>!cats||cats.includes(r.cat)).map(r=>{const it=riskItem(r);return it.cat+': '+it.short;});
-function levelTxt(s){const R2=riskOf(s);if(!R2.length)return '';const lv=sceneLevel(s);const tbd=R2.some(r=>riskItem(r).lvl===23);return `Level ${lv}${tbd&&lv<3?'–3 (TBD)':''} · ${lv===3?'RM':'PA'}: ${R2.map(r=>riskItem(r).cat).filter((v,i,a)=>a.indexOf(v)===i).join(', ')}`;}
+function levelTxt(s){const R2=riskOf(s);if(!R2.length)return '';if(!NYU())return 'Safety: '+R2.map(r=>SAFEM[r.cat]||r.cat).filter((v,i,a)=>a.indexOf(v)===i).join(', ');const lv=sceneLevel(s);const tbd=R2.some(r=>riskItem(r).lvl===23);return `Level ${lv}${tbd&&lv<3?'–3 (TBD)':''} · ${lv===3?'RM':'PA'}: ${R2.map(r=>riskItem(r).cat).filter((v,i,a)=>a.indexOf(v)===i).join(', ')}`;}
 const sceneNotes=s=>(S.gn||[]).filter(n=>n.scope==='scene'&&n.key===s.key&&n.x&&n.x.trim()).map(n=>n.x.trim().replace(/\s+/g,' '));
 
 /* each paste: tab, cell, what it covers, rows */
@@ -2168,7 +2233,7 @@ She lifts a hand without looking up.
 
 FADE OUT.
 `;
-function loadSample(){const r=parseText(SAMPLE);setScript({v:1,id:'sample',title:'Example: The Last Ferry',updated:0,R:54,els:r.els,sc:{},an:[],chunks:0,sample:true,example:true},false);exHidden=false;renderExBar();setSave('ok','Example script. Import your own to begin.');}
+function loadSample(){const r=parseText(SAMPLE);setScript({v:1,id:'sample',nyu:false,title:'Example: The Last Ferry',updated:0,R:54,els:r.els,sc:{},an:[],chunks:0,sample:true,example:true},false);exHidden=false;renderExBar();setSave('ok','Example script. Import your own to begin.');}
 let exHidden=false;
 function renderExBar(){const b=$('#exBar');if(!b)return;const on=!!(S&&S.example)&&!exHidden;b.hidden=!on;if(!on){b.innerHTML='';return;}
   b.innerHTML=`<div class="ex-t"><b>This is an example script.</b> <i>The Last Ferry</i> is a short sample for trying Script Desk: highlight, tag, mark camera setups and see the eighths. Anything you change here saves as its own copy, separate from your scripts.</div><div class="ex-b"><button class="btn pri" id="exImport">Import your script</button><button class="btn" id="exKeep" title="Stop marking this as an example">Keep as my own</button><button class="btn" id="exHide" title="Hide this note until you reopen the example">Hide</button></div>`;
