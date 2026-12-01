@@ -62,7 +62,7 @@ body.narrow #nav{left:0}body.narrow #side{right:0}
 #save i{width:7px;height:7px;border-radius:50%;background:var(--good)}
 #save.busy i{background:var(--warn)}#save.warn i{background:var(--bad)}#save.nb i{background:var(--warn)}#save.nb span{color:var(--ink)}
 #save{border:0;background:transparent;padding:4px 7px;border-radius:6px;cursor:pointer}#save:hover{background:var(--panel2);color:var(--ink)}
-.stoBox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--paper)}.stoBox h4{margin:0 0 4px;font-size:12.5px}.stoBox p{margin:0 0 8px;font-size:12.5px;line-height:1.45}.stoBox .btn{margin:0 6px 0 0}
+.stoBox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--paper)}.stoBox h4{margin:0 0 4px;font-size:12.5px}.stoBox p{margin:0 0 8px;font-size:12.5px;line-height:1.45}.stoBox .btn{margin:0 6px 6px 0}.acErr{margin:6px 0 0!important;color:var(--bad);font-weight:600;min-height:0}.acErr.ok{color:var(--good)}.acErr:empty{display:none}.btn.acLink{border-color:transparent;background:transparent;text-decoration:underline}
 .btn{border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:6px 11px;font-weight:500;white-space:nowrap}
 .btn:hover{border-color:var(--dim)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accentInk);font-weight:600}
@@ -391,6 +391,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 <div id="toast"></div>
 <input type="file" id="fileIn" accept=".pdf,.fdx,.fountain,.spmd,.txt,.json,application/pdf" hidden>
 <script src="pdf.min.js"></script>
+<script src="cf-account.js"></script>
 <script>
 /* ============================================================
    Parsing: text / Fountain, Final Draft (.fdx), PDF
@@ -830,7 +831,7 @@ $('#bMore').onclick=e=>{e.stopPropagation();$('#moreMenu').classList.toggle('ope
 document.addEventListener('click',e=>{if(!e.target.closest('.menuWrap'))$('#moreMenu').classList.remove('open');});
 $('#moreMenu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#moreMenu').classList.remove('open');menuAct(b.dataset.m);});
 function openHelp(){openModal(`<h3>How it works</h3><div style="line-height:1.6">
- <p><b>Saving.</b> Your work saves in this browser as you go. Click the save status at the top to link a folder on this computer, ideally one synced by Google Drive, Dropbox, OneDrive or iCloud Drive, so every change is also saved there, and to open your scripts on another computer. You can also download a backup. If the dot turns amber, this script has work that isn’t backed up anywhere else yet.</p>
+ <p><b>Saving.</b> Your work saves in this browser as you go. Sign in (click the save status at the top) to keep your scripts in your Clementine Films account and open them in any browser, on any device. Click the save status at the top to link a folder on this computer, ideally one synced by Google Drive, Dropbox, OneDrive or iCloud Drive, so every change is also saved there, and to open your scripts on another computer. You can also download a backup. If the dot turns amber, this script has work that isn’t backed up anywhere else yet.</p>
  <p><b>Eighths.</b> Each scene owns every line up to the next scene heading, and the scenes on a full page always add up to 8/8, so the script’s total matches its page count. Type a length on the Scene tab to override it.</p>
  <p><b>Clearances.</b> On the Scene tab, <b>Clearances</b> lists music, brands, artwork, screens and print spotted in the script and your tags. Click a suggestion to add it, × to dismiss it, or select words and choose <b>Clearance</b>. Each item gets a type, plan and status; <b>More → Clearances</b> shows them all with a PDF or CSV. It’s a checklist, not legal clearance, and it can’t see what’s on a location until you add it.</p>
  <p><b>Your sheets.</b> <b>More → Copy for your sheets</b> gives paste-ready rows for the Shoot Scheduling, Script Breakdown &amp; Stripboard and Call Sheets templates. Each copy names the tab and cell to paste into and skips formula columns. Mark a <b>script day</b> on each scene (Scene tab) and tick <b>Minor</b> on a cast member (tap their name on the Scene tab) so both carry through to the breakdowns and the sheets.</p>
@@ -903,7 +904,7 @@ const FOLDER={h:null,name:'',state:'none'};const fName=()=>FOLDER.name?'“'+FOL
 const FS_OK=typeof window.showDirectoryPicker==='function';
 const bkTimes=()=>LS.get('sdesk.bk')||{};
 function markBackup(id){const b=bkTimes();b[id]=Date.now();LS.set('sdesk.bk',b);}
-function needsBackup(){if(!S||S.sample||S.id==='sample')return false;const has=(S.an&&S.an.length)||(S.setups&&S.setups.length)||Object.keys(S.sc||{}).length;if(!has)return false;const b=bkTimes()[S.id]||0;return (S.updated||0)>b&&(!b||Date.now()-b>3*864e5);}
+function needsBackup(){if(COL||!S||S.sample||S.id==='sample')return false;const has=(S.an&&S.an.length)||(S.setups&&S.setups.length)||Object.keys(S.sc||{}).length;if(!has)return false;const b=bkTimes()[S.id]||0;return (S.updated||0)>b&&(!b||Date.now()-b>3*864e5);}
 async function askPersist(){if(persistTried)return;persistTried=true;try{if(navigator.storage&&navigator.storage.persisted){PERSIST=await navigator.storage.persisted();if(!PERSIST&&navigator.storage.persist)PERSIST=await navigator.storage.persist();}}catch(e){}}
 const backupJSON=()=>JSON.stringify({kind:'scriptdesk',state:stateOf(),body:pack(S.els)});
 async function folderInit(){if(!FS_OK||!window.indexedDB)return;const h=await IDB.get('folder');if(!h)return;FOLDER.h=h;FOLDER.name=h.name;
@@ -928,14 +929,17 @@ async function folderScan(){FF={};if(FOLDER.state!=='on')return [];const out=[];
 async function folderPull(){await folderScan();if(!S)return;const f=FF[S.id];if(f&&(f.updated||0)>(S.updated||0)&&!dirty){await openScript(S.id);toast('Opened the newer copy from '+fName(),5000);}}
 function openStorage(){const bk=bkTimes()[S&&S.id]||0;const when=t=>t?new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'never';const sample=!S||S.id==='sample';
   let fold;if(!FS_OK)fold=`<p>Linking a folder works in Chrome or Edge on a computer. In this browser, download a backup instead and keep it somewhere safe, such as Google Drive or iCloud Drive.</p>`;
+  else if(!FOLDER.h&&COL)fold=`<p>Optional. Your account already keeps your scripts safe. You can also keep a copy of each script as a file in a folder on this computer.</p><button class="btn" data-st="link">Link a folder…</button>`;
   else if(!FOLDER.h)fold=`<p>Link a folder on this computer and every change is also saved there as a <b>.scriptdesk.json</b> file. To reach it from other computers, pick a folder that syncs to the cloud: one inside Google Drive, Dropbox, OneDrive or iCloud Drive. Those need the service’s desktop app installed, because the folder has to exist on this computer. Link the same folder on another computer and your scripts appear under <b>My scripts</b>.</p><p>If the browser says a folder “contains system files”, it won’t let websites save there. Pick a different folder, or set the service to keep a full copy of your files on this computer (in Google Drive, that’s <b>Mirror files</b>).</p><button class="btn pri" data-st="link">Link a folder…</button>`;
   else fold=`<p>Linked to <b>${esc(FOLDER.name||'a folder')}</b>. ${FOLDER.state==='on'?'Every change saves there a few seconds after you make it.':FOLDER.state==='ask'?'The browser needs your permission again before it can save there.':'The folder could not be reached. Check that it still exists.'}</p>${FOLDER.state!=='on'?'<button class="btn pri" data-st="reconnect">Reconnect</button>':''}<button class="btn" data-st="link">Change folder…</button><button class="btn danger" data-st="unlink">Unlink</button>`;
-  openModal(`<h3>Saving and backups</h3>
-    <div class="stoBox"><h4>This browser</h4><p>${COL?'Saved to your account and in this browser.':'Everything saves in this browser as you work. It stays only on this computer, in this browser, and clearing your browsing data erases it.'} ${PERSIST?'This browser has agreed not to clear it on its own when space runs low.':''}</p></div>
+  openModal(`<h3 data-sto>Saving and backups</h3>${acctHTML()}
+    <div class="stoBox"><h4>This browser</h4><p>${COL?'This browser also keeps a working copy, so you can keep going offline.':'Everything saves in this browser as you work. It stays only on this computer, in this browser, and clearing your browsing data erases it.'} ${PERSIST?'This browser has agreed not to clear it on its own when space runs low.':''}</p></div>
     <div class="stoBox"><h4>Linked folder</h4>${fold}</div>
     <div class="stoBox"><h4>Backup of this script</h4><p>${sample?'The example script doesn’t need a backup.':`Last backup: <b>${when(bk)}</b>. A backup holds the script with every highlight, tag, note and camera setup. To restore one, choose <b>Import</b> and pick the .scriptdesk.json file.`}</p>${sample?'':'<button class="btn" data-st="backup">Download a backup</button>'}</div>
     <div class="mFoot"><button class="btn pri" data-close>Done</button></div>`);
-  $('#modalBox').onclick=async e=>{const b=e.target.closest('[data-st]');if(!b)return;const a=b.dataset.st;
+  if(ACCT_FB&&!acctStarted)startAccount().then(()=>{if(stoOpen())openStorage();}).catch(()=>{const e=$('#acErr');if(stoOpen()){openStorage();}toast(CFAccount.friendly({code:'load'}),5000);acctStarted=false;});
+  $('#modalBox').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='acPw'){e.preventDefault();acctAct('signin');}};
+  $('#modalBox').onclick=async e=>{const ac=e.target.closest('[data-ac]');if(ac){ac.disabled=true;await acctAct(ac.dataset.ac);ac.disabled=false;return;}const b=e.target.closest('[data-st]');if(!b)return;const a=b.dataset.st;
     if(a==='link')await folderLink();else if(a==='reconnect')await folderReconnect();else if(a==='unlink')await folderUnlink();else if(a==='backup'){await saveFile(`${slug(S.title)}.scriptdesk.json`,backupJSON());markBackup(S.id);refreshSave();}
     openStorage();};}
 $('#save').onclick=()=>openStorage();
@@ -944,12 +948,12 @@ function scheduleSave(){if(!S)return;S.sample=false;dirty=true;S.updated=Date.no
 async function doSave(){if(saving){clearTimeout(saveTimer);saveTimer=setTimeout(doSave,700);return;}saving=true;dirty=false;const id=S.id;let localOK=true,cloudMsg='';
   try{
     if(!bodySaved){const body=pack(S.els);localOK=LS.set('sdesk.b.'+id,body);
-      if(COL){setSave('busy','Saving the script to your account…');const str=JSON.stringify(body);const n=Math.ceil(str.length/180000);for(let k=0;k<n;k++)await COL.doc('b_'+id+'_'+k).set({kind:'b',i:k,json:str.slice(k*180000,(k+1)*180000)});S.chunks=n;}
+      if(COL){setSave('busy','Saving the script to your account…');const str=JSON.stringify(body);const n=Math.ceil(str.length/180000);const ps=[];for(let k=0;k<n;k++)ps.push(COL.doc('b_'+id+'_'+k).set({kind:'b',i:k,json:str.slice(k*180000,(k+1)*180000)}));S.chunks=n;await CW(Promise.all(ps));}
       bodySaved=true;}
     const st=stateOf();localOK=LS.set('sdesk.a.'+id,st)&&localOK;const idx=LS.get('sdesk.index')||{};idx[id]={title:listTitle(),updated:S.updated};LS.set('sdesk.index',idx);LS.set('sdesk.last',id);
-    if(COL){const json=JSON.stringify(st);if(json.length>230000)throw {code:'too_big'};await COL.doc('m_'+id).set({kind:'m',title:listTitle(),updated:S.updated,chunks:S.chunks||0,json});}
-  }catch(err){const c=err&&err.code;cloudMsg=c==='too_big'?'Too many notes for account saving. Download a backup from More.':c==='quota_exceeded'?'Account storage is full. Download a backup from More.':localOK?'Saved in this browser only':'Not saved. Download a backup from More.';if(c==='unavailable'){dirty=true;}}
-  if(cloudMsg)setSave('warn',cloudMsg);else setSave(localOK?'ok':'warn',COL?'Saved to your account':localOK?'Saved in this browser':'Browser storage is full. Download a backup from More.');
+    if(COL){const json=JSON.stringify(st);if(json.length>(ACCT_FB?900000:230000))throw {code:'too_big'};await CW(COL.doc('m_'+id).set({kind:'m',title:listTitle(),updated:S.updated,chunks:S.chunks||0,json}));if(ACCT_UID){const own=LS.get('sdesk.owner')||{};if(own[id]!==ACCT_UID){own[id]=ACCT_UID;LS.set('sdesk.owner',own);}}}
+  }catch(err){const c=err&&err.code;cloudMsg=c==='pending'?'PENDING':c==='permission-denied'?CFAccount.friendly(err):c==='too_big'?'Too many notes for account saving. Download a backup from More.':c==='quota_exceeded'?'Account storage is full. Download a backup from More.':localOK?'Saved in this browser only':'Not saved. Download a backup from More.';if(c==='unavailable'){dirty=true;}}
+  if(cloudMsg==='PENDING')setSave('nb','Saved on this device · syncs to your account when you’re online');else if(cloudMsg)setSave('warn',cloudMsg);else setSave(localOK?'ok':'warn',COL?'Saved to your account':localOK?'Saved in this browser':'Browser storage is full. Download a backup from More.');
   saving=false;if(localOK)askPersist();folderQueue();if(dirty){clearTimeout(saveTimer);saveTimer=setTimeout(doSave,dirty&&cloudMsg?4000:700);}}
 async function listScripts(){const out={};const idx=LS.get('sdesk.index')||{};Object.entries(idx).forEach(([id,v])=>out[id]={id,title:v.title,updated:v.updated,where:'this browser'});
   if(COL){try{const q=await Promise.race([COL.where('kind','==','m').get(),new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),10000))]);q.docs.forEach(d=>{const v=d.data();const id=d.id.replace(/^m_/,'');if(!out[id]||(v.updated||0)>=(out[id].updated||0))out[id]={id,title:v.title,updated:v.updated,chunks:v.chunks||0,where:'your account'};else out[id].chunks=v.chunks||0;});}catch(e){}}
@@ -973,15 +977,66 @@ async function openLibrary(){openModal(`<h3>My scripts</h3><div class="pSub">Loa
   draw();}
 async function boot(){const last=LS.get('sdesk.last');let ok=false;if(last){const st=LS.get('sdesk.a.'+last),body=LS.get('sdesk.b.'+last);if(st&&body){setScript(Object.assign({},st,{els:unpack(body)}),true);ok=true;}}if(!ok)loadSample();
   await folderInit();if(FOLDER.state==='on')await folderPull();
-  if(!(window.claude&&window.claude.use)){setSave('ok',S.sample?'Example script. Import your own to begin.':'Saved in this browser');return;}
+  if(!(window.claude&&window.claude.use)){setSave('ok',S.sample?'Example script. Import your own to begin.':'Saved in this browser');if(ACCT_FB&&LS.get('sdesk.acct'))startAccount().catch(()=>{});return;}
   try{const [u,d,dl]=await Promise.all([window.claude.use('user'),window.claude.use('db'),window.claude.use('downloads')]);DL=dl||null;
-    if(u&&d){const id=await u.id();if(id){COL=d.collection('data/users/'+id);setSave('busy','Syncing…');const list=await listScripts();const mine=list.find(x=>x.id===S.id);
-      if(S.sample&&!undoStack.length){const first=list.find(x=>x.where==='your account');if(first)await openScript(first.id);}
-      else if(mine&&mine.where==='your account'&&(mine.updated||0)>(S.updated||0)&&!undoStack.length)await openScript(S.id);
-      else if(!S.sample&&(!mine||mine.where!=='your account')){bodySaved=false;await doSave();}
-      setSave('ok','Saved to your account');return;}}
+    if(u&&d){const id=await u.id();if(id){COL=d.collection('data/users/'+id);await connectAccount(false);return;}}
     setSave('ok','Saved in this browser');
   }catch(e){setSave('ok','Saved in this browser');}}
+/* ---- Clementine Films account (Firebase): sign in from Saving and backups; scripts sync to users/{uid}/scriptdesk ---- */
+const ACCT_FB=!(window.claude&&window.claude.use)&&!!window.CFAccount;let ACCT_UID=null,acctStarted=false;
+function CW(p){p.catch(()=>{});return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'pending'}),10000))]);}
+async function startAccount(){if(!ACCT_FB||acctStarted)return;acctStarted=true;
+  try{await CFAccount.onChange(async u=>{
+      if(u){if(ACCT_UID!==u.uid){ACCT_UID=u.uid;LS.set('sdesk.acct',1);COL=CFAccount.collection('scriptdesk');await connectAccount(true);}}
+      else{ACCT_UID=null;COL=null;refreshSave();}
+      if(stoOpen())openStorage();});}
+  catch(e){acctStarted=false;throw e;}}
+async function pushLocal(id){const st=LS.get('sdesk.a.'+id),body=LS.get('sdesk.b.'+id);if(!st||!body||!COL)return false;const str=JSON.stringify(body);const n=Math.ceil(str.length/180000);const ps=[];
+  for(let k=0;k<n;k++)ps.push(COL.doc('b_'+id+'_'+k).set({kind:'b',i:k,json:str.slice(k*180000,(k+1)*180000)}));st.chunks=n;LS.set('sdesk.a.'+id,st);
+  ps.push(COL.doc('m_'+id).set({kind:'m',title:(st.title||'Untitled')+(st.draft?' · '+st.draft:''),updated:st.updated||0,chunks:n,json:JSON.stringify(st)}));await CW(Promise.all(ps));return true;}
+// on signing in: open the account's newer copy, upload the open script, and move this browser's other scripts into the account
+async function connectAccount(fb){setSave('busy','Syncing with your account…');
+  try{const list=await listScripts();const mine=list.find(x=>x.id===S.id);
+    if(S.sample&&!undoStack.length){const first=list.find(x=>x.where==='your account');if(first)await openScript(first.id);}
+    else if(mine&&mine.where==='your account'&&(mine.updated||0)>(S.updated||0)&&!undoStack.length&&!dirty)await openScript(S.id);
+    else if(!S.sample&&(!mine||mine.where!=='your account')){bodySaved=false;await doSave();}
+    if(fb){const own=LS.get('sdesk.owner')||{},idx=LS.get('sdesk.index')||{};let n=0;
+      for(const x of list){if(x.where==='your account'||x.id===S.id||x.id==='sample'||!idx[x.id])continue;if(own[x.id]&&own[x.id]!==ACCT_UID)continue;
+        try{if(await pushLocal(x.id)){own[x.id]=ACCT_UID;n++;}}catch(e){if(e&&e.code==='pending'){own[x.id]=ACCT_UID;n++;}}}
+      if(S&&S.id!=='sample')own[S.id]=ACCT_UID;LS.set('sdesk.owner',own);if(n)toast(`Moved ${n} script${n===1?'':'s'} from this browser into your account`,5000);}
+    if(!saving&&!dirty)setSave('ok','Saved to your account');}
+  catch(e){setSave('warn',e&&e.code==='permission-denied'?CFAccount.friendly(e):'Couldn’t reach your account. Saved in this browser.');}}
+const stoOpen=()=>$('#modal').classList.contains('open')&&!!$('#modalBox [data-sto]');
+function acctHTML(){
+  if(!ACCT_FB)return `<div class="stoBox"><h4>Your account</h4><p>${COL?'Your scripts save to your account.':'Saved in this browser.'}</p></div>`;
+  if(!acctStarted)return `<div class="stoBox"><h4>Your Clementine Films account</h4><p>Loading sign-in…</p></div>`;
+  const u=CFAccount.user();
+  if(u){const unverified=(u.providerData||[]).some(p=>p.providerId==='password')&&!u.emailVerified;
+    return `<div class="stoBox"><h4>Your Clementine Films account</h4><p>Signed in as <b>${esc(u.email||u.displayName||'you')}</b>. Your scripts save to your account and open in any browser where you sign in, on a computer, phone or iPad. The same account will work for Shot Plot.</p>
+      ${unverified?`<p style="color:var(--warn)">Check your inbox for the link to confirm your email address. <button class="btn sm" data-ac="resend">Send it again</button></p>`:''}
+      <button class="btn" data-ac="signout">Sign out</button><button class="btn danger" data-ac="signoutClear">Sign out and remove from this browser</button><p class="acErr" id="acErr"></p></div>`;}
+  return `<div class="stoBox"><h4>Your Clementine Films account</h4><p>Sign in to keep your scripts in your account and open them in any browser, on a computer, phone or iPad, including Safari. The same account will work for Shot Plot. Scripts already in this browser move into your account when you first sign in.</p>
+    <button class="btn pri" data-ac="google">Continue with Google</button>
+    <p style="margin:12px 0 6px"><b>Or use your email</b></p>
+    <input class="in" id="acEmail" type="email" autocomplete="email" placeholder="Email" style="margin-bottom:6px">
+    <input class="in" id="acPw" type="password" autocomplete="current-password" placeholder="Password, 8 characters or more" style="margin-bottom:8px">
+    <button class="btn" data-ac="signin">Sign in</button><button class="btn" data-ac="create">Create account</button><button class="btn acLink" data-ac="reset">Forgot password?</button>
+    <p class="acErr" id="acErr"></p></div>`;}
+async function acctAct(a){const err=t=>{const e=$('#acErr');if(e){e.textContent=t||'';e.classList.remove('ok');}};const ok=t=>{const e=$('#acErr');if(e){e.textContent=t;e.classList.add('ok');}};
+  const em=()=>($('#acEmail')||{}).value||'',pw=()=>($('#acPw')||{}).value||'';err('');
+  try{
+    if(a==='google'){await CFAccount.google();}
+    else if(a==='signin'){if(!em())return err('Enter your email.');await CFAccount.signIn(em(),pw());}
+    else if(a==='create'){if(!em())return err('Enter your email.');await CFAccount.create(em(),pw());toast('Account created. Check your inbox to confirm your email.',6000);}
+    else if(a==='reset'){if(!em())return err('Enter your email above, then choose Forgot password.');await CFAccount.reset(em());ok('If there’s an account for '+em().trim()+', a reset link is on its way. Check your inbox.');}
+    else if(a==='resend'){await CFAccount.resend();ok('Sent. Check your inbox.');}
+    else if(a==='signout'||a==='signoutClear'){
+      if(dirty)await doSave();
+      if(!(await CFAccount.synced(8000)))return err('Some changes haven’t reached your account yet. Connect to the internet, wait a moment, then sign out.');
+      if(a==='signoutClear'){const own=LS.get('sdesk.owner')||{},idx=LS.get('sdesk.index')||{};Object.keys(own).filter(id=>own[id]===ACCT_UID).forEach(id=>{LS.del('sdesk.a.'+id);LS.del('sdesk.b.'+id);delete idx[id];delete own[id];});
+        LS.set('sdesk.index',idx);LS.set('sdesk.owner',own);LS.del('sdesk.last');LS.del('sdesk.acct');await CFAccount.signOut();await CFAccount.clearDevice();location.reload();return;}
+      LS.del('sdesk.acct');await CFAccount.signOut();toast('Signed out. This script stays in this browser until you remove it.',5000);}
+  }catch(e){err(CFAccount.friendly(e));}}
 /* ============================================================
    Development tools: note types, layers, scene & script notes,
    story beats, characters, notes summary
