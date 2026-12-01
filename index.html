@@ -468,6 +468,9 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 #leads i.hot{border-style:solid;opacity:1}#leads i.hot[style*="height:0"]{border-top-width:2px}#leads i.hot[style*="width:0"]{border-left-width:2px}
 #leads b{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--nc)}
 #mnotes .mnote::before{display:none}
+.nt{border-bottom-color:var(--ntc,var(--note))}.nt.hot{background:color-mix(in srgb,var(--ntc,var(--note)) 20%,transparent)}
+.nend::after{background:var(--ntc,var(--note))}.nt.open.nend::after{display:none}
+.mnote .mnText:focus{outline:2px solid var(--nc);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -748,7 +751,7 @@ function segHTML(i){const e=S.els[i],list=(byEl[i]||[]).concat((RC.has(i)&&RW[i]
   for(let k=0;k<cuts.length-1;k++){const a=cuts[k],b=cuts[k+1];const txt=esc(e.x.slice(a,b));const act=rs.filter(r=>r.s<=a&&r.t>=b);if(!act.length){h+=txt;continue;}
     let cls='',st='';const hl=act.filter(r=>r.a.k==='hl').pop();if(hl)cls+=' hl hc'+hl.a.c;const tg=act.filter(r=>r.a.k==='tag').pop();if(tg){cls+=' tg';st=` style="--tc:${CAT[tg.a.cat]?CAT[tg.a.cat].color:'#888'}"`;}
     if(act.some(r=>r.a.k==='cut'))cls+=' dcut';if(act.some(r=>r.a.k==='rvw'))cls+=' rvw';const ids=act.filter(r=>r.a.id).map(r=>r.a.id);if(!ids.length&&cls.trim()==='rvw'){h+=`<span class="rvw">${txt}</span>`;continue;}
-    const nt=act.filter(r=>r.a.k==='note');if(nt.length){cls+=' nt';if(nt.some(r=>r.t===b&&r.a.t[0]===i))cls+=' nend';}
+    const nt=act.filter(r=>r.a.k==='note');if(nt.length){cls+=' nt';if(nt.some(r=>r.t===b&&r.a.t[0]===i))cls+=' nend';const nc=noteColor(nt[nt.length-1].a);st=st?st.replace(' style="',` style="--ntc:${nc};`):` style="--ntc:${nc}"`;}
     h+=`<span class="${cls.trim()}"${st} data-a="${ids.join(',')}">${txt}</span>`;}
   return h;}
 function elHTML(i){const e=S.els[i];let at='',pre='',cls='t-'+e.t;const k=elSc[i],s=k>=0&&SC[k].i===i?SC[k]:null;
@@ -2414,7 +2417,7 @@ syncNotesAll();
 /* Lead lines: each open note is joined to its words. The line runs under the
    rest of that text line (like an underline), then out to the card. In All notes,
    only the note you're hovering or typing in gets one, to keep the page clean. */
-function drawLeads(){const pg=$('#page');if(!pg)return;let h=document.getElementById('leads');if(!h){h=document.createElement('div');h.id='leads';pg.appendChild(h);}
+function drawLeads(){const pg=$('#page');if(!pg)return;const openIds=new Set([...document.querySelectorAll('#mnotes .mnote[data-mn]')].map(c=>c.dataset.mn));pg.querySelectorAll('.nt[data-a]').forEach(sp=>sp.classList.toggle('open',sp.dataset.a.split(',').some(id=>openIds.has(id))));let h=document.getElementById('leads');if(!h){h=document.createElement('div');h.id='leads';pg.appendChild(h);}
   const host=$('#mnotes');if(!host||!S){h.innerHTML='';return;}const pr=pg.getBoundingClientRect();let out='';const textRight=(()=>{let m=0;pg.querySelectorAll('.el.t-a').forEach((n,i)=>{if(i<40)m=Math.max(m,n.offsetLeft+n.offsetWidth);});return m||pg.clientWidth*.9;})();
   [...host.children].forEach(c=>{const id=c.dataset.mn;if(!id)return;const a=S.an.find(x=>x.id===id);if(!a)return;const hot=c.classList.contains('on')||c.matches(':hover');if(V.notesAll&&!hot)return;
     const i=a.t[0];const rs=textRects(i,i===a.s[0]?a.s[1]:0,a.t[1]);if(!rs.length)return;const r=rs[rs.length-1];const col=c.style.getPropertyValue('--nc')||'var(--note)';
