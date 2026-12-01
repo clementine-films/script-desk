@@ -1400,9 +1400,17 @@ function setupDialog(u,range){const isNew=!u;if(isNew){const k=elSc[range.e0];if
       if(ev.target.id==='suAddTake'){grab();takes.push({n:takes.length?takes[takes.length-1].n+1:1,c:false,x:''});shot=true;draw();const f=document.querySelector('#suTakes .tkRow:last-child [data-tx]');if(f)f.focus();return;}
       if(ev.target.id==='suTop'&&s){grab();e0=s.i;o0=0;draw();return;}if(ev.target.id==='suEnd'&&s){grab();e1=s.end;o1=null;draw();return;}
       if(ev.target.id==='suDel'){pushUndo();S.setups=S.setups.filter(x=>x!==u);if(V.shot===u.id)V.shot=null;closeModal();afterSetups();toast('Shot removed');return;}
-      if(ev.target.id==='suSave'){grab();const label=lab.trim();if(!label){toast('Give the shot a name, like 4A');return;}pushUndo();Object.assign(u,{label,desc:desc.trim(),e0,e1,o0,o1,shot,cont:cont.trim(),takes});u.off=(u.off||[]).filter(d=>d>=e0&&d<=e1);if(isNew)S.setups.push(u);S.linesHidden=false;closeModal();afterSetups();toast(isNew?`Shot ${label} added`:`Shot ${label} saved`);}};};
+      if(ev.target.id==='suSave'){grab();const label=lab.trim();if(!label){toast('Give the shot a name, like 4A');return;}pushUndo();if(label!==u.label)u.auto=false;Object.assign(u,{label,desc:desc.trim(),e0,e1,o0,o1,shot,cont:cont.trim(),takes});u.off=(u.off||[]).filter(d=>d>=e0&&d<=e1);if(isNew)S.setups.push(u);S.linesHidden=false;closeModal();afterSetups();toast(isNew?`Shot ${label} added`:`Shot ${label} saved`);}};};
   draw();if(isNew)setTimeout(()=>{const f=$('#suDesc');if(f)f.focus();},30);}
-function afterSetups(){renderLines();if(V.shot){const c=$(`#page [data-sc="${V.shot}"]`);if(!c||!c.contains(document.activeElement))renderMargin();}renderSide();renderReport();scheduleSave();}
+/* shot letters follow story order within a scene: whatever starts first is A.
+   A name you typed yourself, or a shot already filmed or with takes, keeps its name. */
+function shotLabelAt(s,j){return /[A-Za-z]$/.test(s.num)?s.num+'-'+(j+1):s.num+(j<26?String.fromCharCode(65+j):'Z'+(j-25));}
+function isAutoLabel(u,s){if(u.auto===false)return false;const n=s.num.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('^'+n+'(-\\d+|[A-Z]|Z\\d+)$').test(u.label);}
+function relabelShots(){SC.forEach((s,k)=>{const list=S.setups.filter(u=>elSc[u.e0]===k);if(!list.length)return;
+  const fixed=list.filter(u=>!isAutoLabel(u,s)||u.shot||(u.takes&&u.takes.length));const used=new Set(fixed.map(u=>u.label.toLowerCase()));
+  const move=list.filter(u=>!fixed.includes(u)).sort((a,b)=>a.e0-b.e0||(a.o0||0)-(b.o0||0)||b.e1-a.e1||((b.o1==null?1e9:b.o1)-(a.o1==null?1e9:a.o1))||S.setups.indexOf(a)-S.setups.indexOf(b));
+  let j=0;move.forEach(u=>{let l;while(used.has((l=shotLabelAt(s,j)).toLowerCase()))j++;u.label=l;used.add(l.toLowerCase());j++;});});}
+function afterSetups(){relabelShots();renderLines();if(V.shot){const c=$(`#page [data-sc="${V.shot}"]`);if(!c||!c.contains(document.activeElement))renderMargin();}renderSide();renderReport();scheduleSave();}
 
 /* ---- Scene tab + Breakdown additions ---- */
 function sceneProdHTML(s){const k=SC.indexOf(s);const list=setupsIn(k);const gap=uncovered(k);
@@ -2389,9 +2397,9 @@ pgEl.addEventListener('input',e=>{const c=e.target.closest('.shotCard');if(!c)re
 let shotTyping=null;
 pgEl.addEventListener('focusout',e=>{const c=e.target.closest('.shotCard');if(!c)return;const u=shotById(c.dataset.sc);if(!u)return;
   if(e.target.classList.contains('scDesc')){shotTyping=null;const before=JSON.stringify(u.off||[]);suggestOff(u);if(JSON.stringify(u.off)!==before)renderLines();renderSide();renderReport();}
-  if(e.target.classList.contains('scName')){const v=e.target.value.trim();if(v&&v!==u.label){pushUndo();u.label=v;afterSetups();}else e.target.value=u.label;}},true);
+  if(e.target.classList.contains('scName')){const v=e.target.value.trim();if(v&&v!==u.label){pushUndo();u.label=v;u.auto=false;afterSetups();}else e.target.value=u.label;}},true);
 pgEl.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.shotCard');if(!c)return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();e.target.blur();clearShot();}else if(e.key==='Enter'&&e.target.classList.contains('scName')){e.preventDefault();e.target.blur();}},true);
-pgEl.addEventListener('change',e=>{const c=e.target.closest('.shotCard');if(!c)return;e.stopPropagation();const u=shotById(c.dataset.sc);if(!u)return;pushUndo();
+pgEl.addEventListener('change',e=>{const c=e.target.closest('.shotCard');if(!c)return;if(e.target.classList.contains('scName')){const u0=shotById(c.dataset.sc);const v=e.target.value.trim();if(u0&&v&&v!==u0.label){pushUndo();u0.label=v;u0.auto=false;afterSetups();}return;}e.stopPropagation();const u=shotById(c.dataset.sc);if(!u)return;pushUndo();
   if(e.target.matches('[data-slens]'))u.lens=e.target.value.trim();
   if(e.target.matches('[data-sgrp]')){const v=e.target.value;if(v==='new'){const k=elSc[u.e0];u.grp=Math.max(0,...setupsIn(k).map(x=>x.grp||0))+1;}else u.grp=v?+v:0;}
   afterSetups();if(e.target.matches('[data-sgrp]'))renderMargin();},true);
