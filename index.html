@@ -60,7 +60,9 @@ body.narrow #nav{left:0}body.narrow #side{right:0}
 #stats{font:12px var(--mono);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0}
 #save{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--sub);white-space:nowrap}
 #save i{width:7px;height:7px;border-radius:50%;background:var(--good)}
-#save.busy i{background:var(--warn)}#save.warn i{background:var(--bad)}
+#save.busy i{background:var(--warn)}#save.warn i{background:var(--bad)}#save.nb i{background:var(--warn)}#save.nb span{color:var(--ink)}
+#save{border:0;background:transparent;padding:4px 7px;border-radius:6px;cursor:pointer}#save:hover{background:var(--panel2);color:var(--ink)}
+.stoBox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--paper)}.stoBox h4{margin:0 0 4px;font-size:12.5px}.stoBox p{margin:0 0 8px;font-size:12.5px;line-height:1.45}.stoBox .btn{margin:0 6px 0 0}
 .btn{border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:6px 11px;font-weight:500;white-space:nowrap}
 .btn:hover{border-color:var(--dim)}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accentInk);font-weight:600}
@@ -334,7 +336,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
     <div id="brand"><i class="cf cfF">Clementine Films</i><i class="cf cfS">CF</i><span>Script Desk</span></div>
     <input id="title" spellcheck="false" aria-label="Script title">
     <div id="stats"></div><span class="sp"></span>
-    <div id="save"><i></i><span>Starting…</span></div>
+    <button id="save" type="button" title="Saving and backups"><i></i><span>Starting…</span></button>
     <button class="btn" id="bUndo" title="Undo (Ctrl/⌘ Z)" disabled>Undo</button>
     <div class="seg" id="views"><button data-v="script" class="on">Script</button><button data-v="report">Breakdown</button></div>
     <button class="btn pri" id="bImport">Import</button>
@@ -538,10 +540,18 @@ function computeScenes(){const E=S.els,R=S.R||54;SC=[];elSc=new Array(E.length).
   for(let k=0;k<SC.length;k++){if(SC[k].split)continue;let n=1;while(SC[k+n]&&SC[k+n].split)n++;if(n>1){const dot=/[A-Za-z]$/.test(SC[k].base);for(let j=0;j<n;j++)SC[k+j].num=SC[k].base+(dot?'.'+(j+1):j<26?String.fromCharCode(65+j):'Z'+(j-25));}}
   SC.forEach(s=>{const st=S.sc[s.key];if(st&&st.num)s.num=st.num;});
   const abs=e=>(e.pg-1)*R+e.row;
-  SC.forEach((s,k)=>{const first=E[s.i],last=E[s.end];let end=abs(last)+last.n+1;if(SC[k+1])end=Math.min(end,abs(E[SC[k+1].i]));const rows=Math.max(1,end-abs(first));s.rows=rows;s.meas=Math.max(1,Math.round(rows*8/R));const st=S.sc[s.key]||{};s.syn=st.syn||'';
+  SC.forEach((s,k)=>{const first=E[s.i],last=E[s.end];let end=abs(last)+last.n+1;if(SC[k+1])end=abs(E[SC[k+1].i]);s.a0=abs(first);s.a1=Math.max(s.a0+1,end);s.rows=s.a1-s.a0;const st=S.sc[s.key]||{};s.syn=st.syn||'';
     const cast=new Map();for(let i=s.i;i<=s.end;i++)if(E[i].t==='c'){let n=cueName(E[i].x);if(n&&NOTCUE.test(n))n='';if(n)n=canon('cast',n);if(n&&!cast.has(keyOf(n))&&!(S.notCast&&S.notCast[keyOf(n)])&&!(st.noCast&&st.noCast[keyOf(n)]))cast.set(keyOf(n),n);}s.autoCast=cast;(st.els||[]).forEach(x=>addEl(s,x.cat,x.name,true));});
+  // Eighths, measured page by page: a scene owns every line up to the next heading (blank lines and the space left at the foot of a page included),
+  // and the scenes on a full page always add up to 8/8. Each scene that starts on a page gets at least 1/8 there.
+  {const byP={};SC.forEach((s,k)=>{s.meas=0;for(let p=Math.floor(s.a0/R);p*R<s.a1;p++){const lo=Math.max(s.a0,p*R),hi=Math.min(s.a1,(p+1)*R);if(hi>lo)(byP[p]||(byP[p]=[])).push({k,r:hi-lo,start:lo===s.a0});}});
+   Object.values(byP).forEach(F=>{const occ=F.reduce((t,f)=>t+f.r,0);const T=Math.min(8,Math.max(1,Math.round(occ*8/R)));const raw=F.map(f=>f.r*T/occ);const got=raw.map(Math.floor);let left=T-got.reduce((a,b)=>a+b,0);
+     F.forEach((f,j)=>{if(f.start&&!got[j]&&left>0){got[j]=1;left--;}});
+     const ord=F.map((f,j)=>j).sort((a,b)=>(raw[b]-got[b])-(raw[a]-got[a]));for(let j=0;left>0&&j<ord.length;j++,left--)got[ord[j]]++;
+     F.forEach((f,j)=>SC[f.k].meas+=got[j]);});
+   SC.forEach(s=>{s.meas=Math.max(1,s.meas);});}
   // parts of a split scene share the whole scene's eighths, so they add up to the unsplit length
-  for(let k=0;k<SC.length;k++){if(SC[k].split)continue;let n=1;while(SC[k+n]&&SC[k+n].split)n++;if(n<2)continue;const g=SC.slice(k,k+n);const tot=g.reduce((t,x)=>t+x.rows,0);const T=Math.max(n,Math.round(tot*8/R));const raw=g.map(x=>x.rows*T/tot);g.forEach((x,j)=>x.meas=Math.max(1,Math.floor(raw[j])));let left=T-g.reduce((t,x)=>t+x.meas,0);
+  for(let k=0;k<SC.length;k++){if(SC[k].split)continue;let n=1;while(SC[k+n]&&SC[k+n].split)n++;if(n<2)continue;const g=SC.slice(k,k+n);const tot=g.reduce((t,x)=>t+x.rows,0);const T=Math.max(n,g.reduce((t,x)=>t+x.meas,0));const raw=g.map(x=>x.rows*T/tot);g.forEach((x,j)=>x.meas=Math.max(1,Math.floor(raw[j])));let left=T-g.reduce((t,x)=>t+x.meas,0);
     const order=g.map((x,j)=>j).sort((a,b)=>(raw[b]-Math.floor(raw[b]))-(raw[a]-Math.floor(raw[a])));for(let j=0;left>0&&j<order.length;j++,left--)g[order[j]].meas++;}
   SC.forEach(s=>{const st=S.sc[s.key]||{};s.e8=st.ov||s.meas;});
   S.an.forEach(a=>{if(a.k!=='tag')return;const k=elSc[a.s[0]];if(k>=0)addEl(SC[k],a.cat,a.name);});
@@ -805,7 +815,7 @@ function menuAct(m){if(m==='scripts')openLibrary();else if(m==='csvScenes')saveF
   else if(m==='notes')openSummary();
   else if(m==='ntypes')openNoteTypes();
   else if(m==='layers')openLayers();
-  else if(m==='backup')saveFile(`${slug(S.title)}.scriptdesk.json`,JSON.stringify({kind:'scriptdesk',state:stateOf(),body:pack(S.els)}));
+  else if(m==='backup'){saveFile(`${slug(S.title)}.scriptdesk.json`,backupJSON());markBackup(S.id);refreshSave();}
   else if(m==='newDraft')openNewDraft();
   else if(m==='revReport')openRevReport(false);
   else if(m==='compare')openCompare();
@@ -820,6 +830,8 @@ $('#bMore').onclick=e=>{e.stopPropagation();$('#moreMenu').classList.toggle('ope
 document.addEventListener('click',e=>{if(!e.target.closest('.menuWrap'))$('#moreMenu').classList.remove('open');});
 $('#moreMenu').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;$('#moreMenu').classList.remove('open');menuAct(b.dataset.m);});
 function openHelp(){openModal(`<h3>How it works</h3><div style="line-height:1.6">
+ <p><b>Saving.</b> Your work saves in this browser as you go. Click the save status at the top to link a folder (your Google Drive folder works well) so every change is also saved there, and to open your scripts on another computer. You can also download a backup. If the dot turns amber, this script has work that isn’t backed up anywhere else yet.</p>
+ <p><b>Eighths.</b> Each scene owns every line up to the next scene heading, and the scenes on a full page always add up to 8/8, so the script’s total matches its page count. Type a length on the Scene tab to override it.</p>
  <p><b>Clearances.</b> On the Scene tab, <b>Clearances</b> lists music, brands, artwork, screens and print spotted in the script and your tags. Click a suggestion to add it, × to dismiss it, or select words and choose <b>Clearance</b>. Each item gets a type, plan and status; <b>More → Clearances</b> shows them all with a PDF or CSV. It’s a checklist, not legal clearance, and it can’t see what’s on a location until you add it.</p>
  <p><b>Your sheets.</b> <b>More → Copy for your sheets</b> gives paste-ready rows for the Shoot Scheduling, Script Breakdown &amp; Stripboard and Call Sheets templates. Each copy names the tab and cell to paste into and skips formula columns. Mark a <b>script day</b> on each scene (Scene tab) and tick <b>Minor</b> on a cast member (tap their name on the Scene tab) so both carry through to the breakdowns and the sheets.</p>
  <p><b>Shot Plot.</b> <b>More → Send to the Shot Plot</b> packs scenes, their sides and your camera setups into one file. Import it from the plot’s Shot list and each camera setup arrives as a shot linked to its lines, ready for you to place the camera and lights.</p>
@@ -856,7 +868,7 @@ async function handleFile(f){const name=f.name||'script';const ext=(name.split('
   try{let res;
     if(ext==='pdf'||f.type==='application/pdf')res=await parsePDF(await f.arrayBuffer(),(p,n)=>{if(p%10===0)toast(`Reading page ${p} of ${n}…`,20000);});
     else if(ext==='fdx')res=parseFDX(await f.text());
-    else if(ext==='json'){const o=JSON.parse(await f.text());if(o.kind!=='scriptdesk'||!o.state||!o.body)throw new Error('That JSON file is not a Script Desk backup.');const st=o.state;st.id='s'+uid();setScript(Object.assign(st,{els:unpack(o.body)}),false);closeModal();scheduleSave();toast('Backup restored as a new script');return;}
+    else if(ext==='json'){const o=JSON.parse(await f.text());if(o.kind!=='scriptdesk'||!o.state||!o.body)throw new Error('That JSON file is not a Script Desk backup.');const st=o.state;const here=st.id&&(LS.get('sdesk.index')||{})[st.id];if(!st.id||here)st.id='s'+uid();setScript(Object.assign(st,{els:unpack(o.body)}),false);if(!here)markBackup(st.id);closeModal();scheduleSave();toast(here?'Backup restored as a separate copy, so the version already here is untouched':'Backup restored',5000);return;}
     else res=parseText(await f.text());
     finishImport(res,base);}
   catch(err){toast(err&&err.message?err.message:'That file could not be read.',7000);}}
@@ -873,7 +885,61 @@ const pack=els=>els.map(e=>[e.t,e.x,e.pg,e.row,e.n,e.num||'']);
 const unpack=b=>b.map(a=>({t:a[0],x:a[1],pg:a[2],row:a[3],n:a[4],num:a[5]||''}));
 const stateOf=()=>({v:1,id:S.id,title:S.title,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
 let COL=null,bodySaved=true,saveTimer=0,saving=false,dirty=false;
-function setSave(cls,txt){const s=$('#save');s.className=cls;s.querySelector('span').textContent=txt;s.title=txt;}
+let LASTSAVE=['ok',''];
+function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
+  if(cls==='ok'&&!COL&&S&&S.id!=='sample'){
+    if(FOLDER.state==='on')t='Saved here and in '+fName();
+    else if(FOLDER.state==='ask'){c='nb';t='Saved in this browser · reconnect your folder';}
+    else if(FOLDER.state==='err'){c='nb';t='Saved in this browser · folder not reachable';}
+    else if(needsBackup()){c='nb';t='Saved in this browser only · back up';}}
+  const s=$('#save');s.className=c;s.querySelector('span').textContent=t;s.title=t+'. Click for saving and backups.';}
+const refreshSave=()=>setSave(LASTSAVE[0],LASTSAVE[1]);
+
+/* ---- Keeping work safe: protected browser storage, a linked folder, backups ---- */
+const IDB={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const r=indexedDB.open('sdesk',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));},
+  async get(k){try{const d=await this.open();return await new Promise(res=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null);});}catch(e){return null;}},
+  async set(k,v){try{const d=await this.open();return await new Promise(res=>{const t=d.transaction('kv','readwrite');const o=t.objectStore('kv');if(v===undefined)o.delete(k);else o.put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false);});}catch(e){return false;}}};
+const FOLDER={h:null,name:'',state:'none'};const fName=()=>FOLDER.name?'“'+FOLDER.name+'”':'your folder';let FF={},PERSIST=null,persistTried=false,folderTimer=0;
+const FS_OK=typeof window.showDirectoryPicker==='function';
+const bkTimes=()=>LS.get('sdesk.bk')||{};
+function markBackup(id){const b=bkTimes();b[id]=Date.now();LS.set('sdesk.bk',b);}
+function needsBackup(){if(!S||S.sample||S.id==='sample')return false;const has=(S.an&&S.an.length)||(S.setups&&S.setups.length)||Object.keys(S.sc||{}).length;if(!has)return false;const b=bkTimes()[S.id]||0;return (S.updated||0)>b&&(!b||Date.now()-b>3*864e5);}
+async function askPersist(){if(persistTried)return;persistTried=true;try{if(navigator.storage&&navigator.storage.persisted){PERSIST=await navigator.storage.persisted();if(!PERSIST&&navigator.storage.persist)PERSIST=await navigator.storage.persist();}}catch(e){}}
+const backupJSON=()=>JSON.stringify({kind:'scriptdesk',state:stateOf(),body:pack(S.els)});
+async function folderInit(){if(!FS_OK||!window.indexedDB)return;const h=await IDB.get('folder');if(!h)return;FOLDER.h=h;FOLDER.name=h.name;
+  try{FOLDER.state=(await h.queryPermission({mode:'readwrite'}))==='granted'?'on':'ask';}catch(e){FOLDER.state='ask';}}
+async function folderLink(){try{const h=await window.showDirectoryPicker({id:'scriptdesk',mode:'readwrite'});await IDB.set('folder',h);FOLDER.h=h;FOLDER.name=h.name;FOLDER.state='on';await folderWrite();await folderPull();toast('Linked to '+fName()+'. Every change now saves there too.',5000);}catch(e){if(e&&e.name!=='AbortError')toast('That folder could not be linked.',5000);}refreshSave();}
+async function folderReconnect(){if(!FOLDER.h)return;try{FOLDER.state=(await FOLDER.h.requestPermission({mode:'readwrite'}))==='granted'?'on':'ask';}catch(e){FOLDER.state='ask';}if(FOLDER.state==='on'){await folderPull();await folderWrite();toast('Reconnected to '+fName());}refreshSave();}
+async function folderUnlink(){await IDB.set('folder',undefined);FOLDER.h=null;FOLDER.name='';FOLDER.state='none';FF={};refreshSave();}
+function folderQueue(){if(FOLDER.state!=='on')return;clearTimeout(folderTimer);folderTimer=setTimeout(folderWrite,2500);}
+async function folderWrite(){if(FOLDER.state!=='on'||!S||S.id==='sample'||S.sample)return;const id=S.id;
+  try{const fn=LS.get('sdesk.fn')||{};let name=slug(listTitle())+'.scriptdesk.json';if(Object.entries(fn).some(([k,v])=>k!==id&&v===name))name=name.replace(/\.scriptdesk\.json$/,'-'+id.slice(-4)+'.scriptdesk.json');
+    const fh=await FOLDER.h.getFileHandle(name,{create:true});const w=await fh.createWritable();await w.write(backupJSON());await w.close();
+    const old=fn[id];if(old&&old!==name){try{await FOLDER.h.removeEntry(old);}catch(e){}}fn[id]=name;LS.set('sdesk.fn',fn);markBackup(id);FOLDER.state='on';}
+  catch(e){FOLDER.state=e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'ask':'err';}
+  refreshSave();}
+async function folderScan(){FF={};if(FOLDER.state!=='on')return [];const out=[];
+  try{for await(const [name,h] of FOLDER.h.entries()){if(h.kind!=='file'||!/\.scriptdesk\.json$/i.test(name))continue;
+      try{const o=JSON.parse(await (await h.getFile()).text());if(o.kind!=='scriptdesk'||!o.state||!o.body||!o.state.id)continue;const st=o.state;
+        const prev=FF[st.id];if(prev&&(prev.updated||0)>=(st.updated||0))continue;FF[st.id]={name,state:st,body:o.body,updated:st.updated||0,title:(st.title||'Untitled')+(st.draft?' · '+st.draft:'')};}catch(e){}}}
+  catch(e){FOLDER.state=e&&e.name==='NotAllowedError'?'ask':'err';refreshSave();}
+  Object.values(FF).forEach(f=>out.push(f));return out;}
+// after linking or reconnecting: if the folder holds a newer copy of the open script, open it
+async function folderPull(){await folderScan();if(!S)return;const f=FF[S.id];if(f&&(f.updated||0)>(S.updated||0)&&!dirty){await openScript(S.id);toast('Opened the newer copy from '+fName(),5000);}}
+function openStorage(){const bk=bkTimes()[S&&S.id]||0;const when=t=>t?new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'never';const sample=!S||S.id==='sample';
+  let fold;if(!FS_OK)fold=`<p>Linking a folder works in Chrome or Edge on a computer. In this browser, download a backup instead and keep it somewhere safe, such as your Google Drive.</p>`;
+  else if(!FOLDER.h)fold=`<p>Link a folder, for example your Google Drive folder, and every change is also saved there as a <b>.scriptdesk.json</b> file. Link the same folder on another computer and your scripts appear under <b>My scripts</b>.</p><button class="btn pri" data-st="link">Link a folder…</button>`;
+  else fold=`<p>Linked to <b>${esc(FOLDER.name||'a folder')}</b>. ${FOLDER.state==='on'?'Every change saves there a few seconds after you make it.':FOLDER.state==='ask'?'The browser needs your permission again before it can save there.':'The folder could not be reached. Check that it still exists.'}</p>${FOLDER.state!=='on'?'<button class="btn pri" data-st="reconnect">Reconnect</button>':''}<button class="btn" data-st="link">Change folder…</button><button class="btn danger" data-st="unlink">Unlink</button>`;
+  openModal(`<h3>Saving and backups</h3>
+    <div class="stoBox"><h4>This browser</h4><p>${COL?'Saved to your account and in this browser.':'Everything saves in this browser as you work. It stays only on this computer, in this browser, and clearing your browsing data erases it.'} ${PERSIST?'This browser has agreed not to clear it on its own when space runs low.':''}</p></div>
+    <div class="stoBox"><h4>Linked folder</h4>${fold}</div>
+    <div class="stoBox"><h4>Backup of this script</h4><p>${sample?'The example script doesn’t need a backup.':`Last backup: <b>${when(bk)}</b>. A backup holds the script with every highlight, tag, note and camera setup. To restore one, choose <b>Import</b> and pick the .scriptdesk.json file.`}</p>${sample?'':'<button class="btn" data-st="backup">Download a backup</button>'}</div>
+    <div class="mFoot"><button class="btn pri" data-close>Done</button></div>`);
+  $('#modalBox').onclick=async e=>{const b=e.target.closest('[data-st]');if(!b)return;const a=b.dataset.st;
+    if(a==='link')await folderLink();else if(a==='reconnect')await folderReconnect();else if(a==='unlink')await folderUnlink();else if(a==='backup'){await saveFile(`${slug(S.title)}.scriptdesk.json`,backupJSON());markBackup(S.id);refreshSave();}
+    openStorage();};}
+$('#save').onclick=()=>openStorage();
+window.addEventListener('pagehide',()=>{if(dirty&&S)doSave();});
 function scheduleSave(){if(!S)return;S.sample=false;dirty=true;S.updated=Date.now();setSave('busy','Unsaved changes…');clearTimeout(saveTimer);saveTimer=setTimeout(doSave,1000);}
 async function doSave(){if(saving){clearTimeout(saveTimer);saveTimer=setTimeout(doSave,700);return;}saving=true;dirty=false;const id=S.id;let localOK=true,cloudMsg='';
   try{
@@ -884,15 +950,18 @@ async function doSave(){if(saving){clearTimeout(saveTimer);saveTimer=setTimeout(
     if(COL){const json=JSON.stringify(st);if(json.length>230000)throw {code:'too_big'};await COL.doc('m_'+id).set({kind:'m',title:listTitle(),updated:S.updated,chunks:S.chunks||0,json});}
   }catch(err){const c=err&&err.code;cloudMsg=c==='too_big'?'Too many notes for account saving. Download a backup from More.':c==='quota_exceeded'?'Account storage is full. Download a backup from More.':localOK?'Saved in this browser only':'Not saved. Download a backup from More.';if(c==='unavailable'){dirty=true;}}
   if(cloudMsg)setSave('warn',cloudMsg);else setSave(localOK?'ok':'warn',COL?'Saved to your account':localOK?'Saved in this browser':'Browser storage is full. Download a backup from More.');
-  saving=false;if(dirty){clearTimeout(saveTimer);saveTimer=setTimeout(doSave,dirty&&cloudMsg?4000:700);}}
+  saving=false;if(localOK)askPersist();folderQueue();if(dirty){clearTimeout(saveTimer);saveTimer=setTimeout(doSave,dirty&&cloudMsg?4000:700);}}
 async function listScripts(){const out={};const idx=LS.get('sdesk.index')||{};Object.entries(idx).forEach(([id,v])=>out[id]={id,title:v.title,updated:v.updated,where:'this browser'});
   if(COL){try{const q=await Promise.race([COL.where('kind','==','m').get(),new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),10000))]);q.docs.forEach(d=>{const v=d.data();const id=d.id.replace(/^m_/,'');if(!out[id]||(v.updated||0)>=(out[id].updated||0))out[id]={id,title:v.title,updated:v.updated,chunks:v.chunks||0,where:'your account'};else out[id].chunks=v.chunks||0;});}catch(e){}}
+  if(FOLDER.state==='on'){(await folderScan()).forEach(f=>{const o=out[f.state.id];if(!o||(f.updated||0)>(o.updated||0))out[f.state.id]={id:f.state.id,title:f.title,updated:f.updated,chunks:o?o.chunks:0,where:FOLDER.name?'your folder “'+FOLDER.name+'”':'your folder'};});}
   return Object.values(out).sort((a,b)=>(b.updated||0)-(a.updated||0));}
-async function openScript(id){let st=LS.get('sdesk.a.'+id),body=LS.get('sdesk.b.'+id);
+async function openScript(id){const ff=FF[id];if(ff){const loc=LS.get('sdesk.a.'+id);if(!loc||(ff.updated||0)>(loc.updated||0)||!LS.get('sdesk.b.'+id)){LS.set('sdesk.a.'+id,ff.state);LS.set('sdesk.b.'+id,ff.body);}}
+  let st=LS.get('sdesk.a.'+id),body=LS.get('sdesk.b.'+id);
   if(COL){try{const m=await COL.doc('m_'+id).get();if(m.exists){const d=m.data();const cs=JSON.parse(d.json);if(!st||(cs.updated||0)>(st.updated||0))st=cs;
       if(!body){let str='';for(let k=0;k<(d.chunks||0);k++){const c=await COL.doc('b_'+id+'_'+k).get();if(!c.exists)throw 0;str+=c.data().json;}body=JSON.parse(str);LS.set('sdesk.b.'+id,body);}}}catch(e){}}
-  if(!st||!body)return false;setScript(Object.assign({},st,{els:unpack(body)}),true);LS.set('sdesk.a.'+id,st);const idx=LS.get('sdesk.index')||{};idx[id]={title:(st.title||'Untitled')+(st.draft?' · '+st.draft:''),updated:st.updated};LS.set('sdesk.index',idx);return true;}
-async function deleteScript(x){LS.del('sdesk.a.'+x.id);LS.del('sdesk.b.'+x.id);const idx=LS.get('sdesk.index')||{};delete idx[x.id];LS.set('sdesk.index',idx);
+  if(!st||!body)return false;setScript(Object.assign({},st,{els:unpack(body)}),true);setSave('ok',COL?'Saved to your account':'Saved in this browser');LS.set('sdesk.a.'+id,st);const idx=LS.get('sdesk.index')||{};idx[id]={title:(st.title||'Untitled')+(st.draft?' · '+st.draft:''),updated:st.updated};LS.set('sdesk.index',idx);return true;}
+async function deleteScript(x){if(FOLDER.state==='on'){const fn=LS.get('sdesk.fn')||{};const nm=(FF[x.id]&&FF[x.id].name)||fn[x.id];if(nm)try{await FOLDER.h.removeEntry(nm);}catch(e){}delete fn[x.id];LS.set('sdesk.fn',fn);delete FF[x.id];}
+  LS.del('sdesk.a.'+x.id);LS.del('sdesk.b.'+x.id);const idx=LS.get('sdesk.index')||{};delete idx[x.id];LS.set('sdesk.index',idx);
   if(COL){try{await COL.doc('m_'+x.id).delete();for(let k=0;k<(x.chunks||0);k++)await COL.doc('b_'+x.id+'_'+k).delete();}catch(e){}}}
 async function openLibrary(){openModal(`<h3>My scripts</h3><div class="pSub">Loading…</div>`);if(dirty)await doSave();const list=await listScripts();
   const draw=()=>{openModal(`<h3>My scripts</h3><div class="pSub">Each script keeps its own highlights, notes and tags.</div>${list.map(x=>`<div class="libRow ${x.id===S.id?'cur':''}"><div><b>${esc(x.title||'Untitled')}</b><small>${x.updated?new Date(x.updated).toLocaleString():''} · saved in ${x.where}</small></div>${x.id===S.id?'<span class="pSub" style="margin:0">open</span>':`<button class="btn sm" data-open="${x.id}">Open</button>`}<button class="btn sm danger" data-del="${x.id}">Delete</button></div>`).join('')||'<div class="pSub">No saved scripts yet. Import one to begin.</div>'}
@@ -903,7 +972,8 @@ async function openLibrary(){openModal(`<h3>My scripts</h3><div class="pSub">Loa
       if(d){const x=list.find(y=>y.id===d.dataset.del);if(!x)return;if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Delete for good?';return;}await deleteScript(x);list.splice(list.indexOf(x),1);if(x.id===S.id)loadSample();draw();}};};
   draw();}
 async function boot(){const last=LS.get('sdesk.last');let ok=false;if(last){const st=LS.get('sdesk.a.'+last),body=LS.get('sdesk.b.'+last);if(st&&body){setScript(Object.assign({},st,{els:unpack(body)}),true);ok=true;}}if(!ok)loadSample();
-  if(!(window.claude&&window.claude.use)){setSave('ok','Saved in this browser');return;}
+  await folderInit();if(FOLDER.state==='on')await folderPull();
+  if(!(window.claude&&window.claude.use)){setSave('ok',S.sample?'Example script. Import your own to begin.':'Saved in this browser');return;}
   try{const [u,d,dl]=await Promise.all([window.claude.use('user'),window.claude.use('db'),window.claude.use('downloads')]);DL=dl||null;
     if(u&&d){const id=await u.id();if(id){COL=d.collection('data/users/'+id);setSave('busy','Syncing…');const list=await listScripts();const mine=list.find(x=>x.id===S.id);
       if(S.sample&&!undoStack.length){const first=list.find(x=>x.where==='your account');if(first)await openScript(first.id);}
