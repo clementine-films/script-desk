@@ -22,7 +22,7 @@
 .wl-art{position:relative;overflow:hidden;background:#100e0c;color:#f3e9d7;padding:44px clamp(28px,5vw,72px);display:flex;flex-direction:column}
 .wl-mark{font:italic 400 22px/1 'EB Garamond',Garamond,Georgia,serif;color:#f3e9d7}
 .wl-page{position:relative;margin:auto 0;max-width:600px;background:#f6efe3;color:#16130f;padding:30px 34px 32px 86px;font:16px/1.4 'Courier Prime','Courier New',monospace;box-shadow:0 30px 60px rgba(0,0,0,.55);transform:rotate(-1.6deg)}
-.wl-pageSvg{padding:0!important;width:min(600px,100%)}.wl-svg{display:block;width:100%;height:auto}
+.wl-pageSvg{padding:0!important;width:min(470px,100%);background:transparent!important;box-shadow:none!important;transform:rotate(-2.6deg)!important;filter:drop-shadow(0 26px 40px rgba(0,0,0,.55))}.wl-pageSvg::before{content:'';position:absolute;inset:6px -4px -6px 8px;background:#e9dfcd;transform:rotate(4deg);z-index:-1;box-shadow:0 20px 40px rgba(0,0,0,.45)}.wl-svg{display:block;width:100%;height:auto}
 .wl-page .h{font-weight:700;display:flex;justify-content:space-between;gap:12px}
 .wl-page .n{position:absolute;left:30px;font-weight:400}
 .wl-page .e8{font:600 12px 'IBM Plex Mono',monospace;color:#bd5103;align-self:center}
@@ -590,9 +590,9 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
     <div class="wl-mark">Clementine Films</div>
     <div class="wl-page wl-pageSvg" aria-hidden="true"><svg class="wl-svg" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs><radialGradient id="wlRing" cx="50%" cy="50%" r="50%"><stop offset="78%" stop-color="#8a5a2b" stop-opacity="0"/><stop offset="88%" stop-color="#8a5a2b" stop-opacity=".16"/><stop offset="94%" stop-color="#8a5a2b" stop-opacity=".07"/><stop offset="100%" stop-color="#8a5a2b" stop-opacity="0"/></radialGradient></defs>
-<circle cx="452" cy="356" r="58" fill="url(#wlRing)"/>
+<path d="M0 0 H520 V380 L480 420 H0 Z" fill="#f6efe3"/><path d="M480 420 L520 380 H488 Q480 380 480 388 Z" fill="#e4d6bf"/><circle cx="440" cy="350" r="58" fill="url(#wlRing)"/>
 <path d="M262 0 V420" stroke="#16130f" stroke-opacity=".05" stroke-width="1"/>
-<text x="488" y="34" font-family="Courier Prime,Courier New,monospace" font-size="14" fill="#16130f" text-anchor="end">14.</text>
+<text x="488" y="34" font-family="Courier Prime,Courier New,monospace" font-size="14" fill="#16130f" text-anchor="end">18.</text>
 <g font-family="Courier Prime,Courier New,monospace" font-size="14" fill="#16130f"><text x="40" y="74">8</text><text x="490" y="74" text-anchor="end">8</text></g>
 <rect x="92" y="62" width="232" height="13" rx="2" fill="#16130f"/>
 <text x="398" y="73" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="600" fill="#bd5103">2 1/8</text>
@@ -623,14 +623,22 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
 <g stroke="#2b8a3e" stroke-width="2.6"><path d="M444 108 H458"/><path d="M451 108 V134"/><path d="M444 134 H458"/></g></g>
 <g fill="none" stroke="#1d3f94" stroke-linecap="round" stroke-linejoin="round">
 <path d="M196 89 C214 80 268 79 286 88 C296 94 292 110 270 113 C246 116 206 114 196 106 C188 99 190 92 202 87" stroke-width="1.8"/>
-<path d="M286 88 C312 70 352 58 380 64" stroke-width="1.6"/><path d="M372 58 L381 64 L372 70" stroke-width="1.6"/>
-<path d="M392 52 l5 6 l10 -14" stroke-width="2.2"/>
+<path d="M286 88 C312 72 352 62 388 65" stroke-width="1.6"/><path d="M381 58 L389 65 L380 71" stroke-width="1.6"/>
+<path d="M454 50 l5 6 l10 -14" stroke-width="2.2"/>
 <path d="M474 150 C480 146 486 146 490 152 C494 160 484 166 478 172 M478 180 v1" stroke-width="2.2"/>
-<path d="M470 200 q8 -2 8 8 v26 q0 8 -8 8" stroke-width="2"/>
+<path d="M482 252 q8 -2 8 8 v22 q0 8 -8 8" stroke-width="2"/>
 <path d="M26 194 l4 -9 l4 9 l-10 -6 h12 z" stroke-width="1.6"/>
 <path d="M248 157 q12 -6 24 0 t24 0 t24 0" stroke-width="1.6"/>
 <path d="M176 246 q30 6 60 0 t60 0" stroke-width="1.4"/></g>
 <path d="M88 340 C90 332 96 330 100 334" fill="none" stroke="#c92a2a" stroke-width="1.6" stroke-linecap="round"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 -2 v26 a7 7 0 0 0 14 0 v-30 a5 5 0 0 0 -10 0 v24" stroke="#8b8f96" stroke-width="2.6"/>
+<g stroke="#1d3f94" stroke-width="1.5"><path d="M462 210 c4 -6 7 4 11 -1 s6 -5 9 0 s5 4 8 -1"/><path d="M462 222 c4 -5 7 3 11 -1 s6 -5 9 0 s4 3 7 -1"/><path d="M462 234 c4 -6 6 4 10 0 s5 -4 8 0"/></g>
+<path d="M218 336 l8 14 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14" stroke="#c92a2a" stroke-width="1.8"/>
+<path d="M86 302 C78 312 80 326 92 330" stroke="#c92a2a" stroke-width="2"/>
+<ellipse cx="419" cy="68" rx="29" ry="12" stroke="#c92a2a" stroke-width="1.8" transform="rotate(-4 419 68)"/>
+<path d="M150 388 c40 -6 80 -6 120 -2" stroke="#1d3f94" stroke-width="1.4"/>
+</g>
 </svg></div>
     <h1 class="wl-head" id="wlTitle">Script <em>Desk</em></h1>
   </div>
