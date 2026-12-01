@@ -486,6 +486,14 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
 .swCustom{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--sans);color:var(--ink);cursor:pointer;margin-left:4px}.swCustom input{width:22px;height:22px;padding:0;border:0;background:none}
 .roleAdd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}.roleAdd>span{font:600 12px var(--sans);color:var(--ink);margin-right:2px}
 .ibMore{padding:4px 8px;font-size:12px;width:auto}
+.sug{border-bottom:1.6px dashed var(--tc);cursor:pointer}.sug:hover{background:color-mix(in srgb,var(--tc) 14%,transparent)}
+#sugPop{position:fixed;z-index:60;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:9px 10px}#sugPop[hidden]{display:none}
+.spQ{font:12.5px var(--mono);color:var(--ink);margin-bottom:7px}.spRow{display:flex;gap:6px;align-items:center}.spRow .in{flex:1;padding:4px 6px;font-size:12.5px}
+.spot{border:1.5px dashed var(--line);border-radius:10px;padding:9px 11px;margin:4px 0 14px}.spot h4{margin:0 0 7px;font:700 13px var(--sans);color:var(--ink)}.spot h4 span{display:block;font:500 11.5px var(--sans);color:var(--ink);margin-top:2px}
+.spGrp{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:7px}.spGrp>b{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--sans);color:var(--ink);margin-right:3px}.spGrp>b i{width:9px;height:9px;border-radius:2px;background:var(--tc)}
+.spChip{display:inline-flex;align-items:center;gap:2px;border:1.5px dashed var(--tc);border-radius:99px;padding:1px 3px 1px 9px;font:600 12px var(--sans);color:var(--ink)}
+.spChip button{border:0;background:none;font:700 12px var(--sans);color:var(--ink);cursor:pointer;padding:2px 4px;border-radius:50%}.spChip button:hover{background:var(--paper)}
+.spHaz{margin-top:8px;border-top:1px solid var(--line);padding-top:7px}.spHaz>b{font:600 12px var(--sans);color:var(--ink)}.spHz{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12.5px;color:var(--ink)}.spHz span{flex:1}.spHz em{font-style:normal;font-family:var(--mono);font-size:11.5px}
 </style>
 </head>
 <body>
@@ -990,10 +998,10 @@ $('#title').addEventListener('input',e=>{S.title=e.target.value;sizeTitle();sche
    ============================================================ */
 let undoStack=[];
 let redoStack=[];
-const snapState=()=>JSON.stringify({ink:S.ink||[],an:S.an,sc:S.sc,splits:S.splits,unhead:S.unhead,gn:S.gn,beats:S.beats,setups:S.setups,lost:S.lost,alias:S.alias,notCast:S.notCast,locNeeds:S.locNeeds,bdEdit:S.bdEdit,minors:S.minors,clear:S.clear,clearNo:S.clearNo,nyu:S.nyu});
+const snapState=()=>JSON.stringify({spotNo:S.spotNo||{},ink:S.ink||[],an:S.an,sc:S.sc,splits:S.splits,unhead:S.unhead,gn:S.gn,beats:S.beats,setups:S.setups,lost:S.lost,alias:S.alias,notCast:S.notCast,locNeeds:S.locNeeds,bdEdit:S.bdEdit,minors:S.minors,clear:S.clear,clearNo:S.clearNo,nyu:S.nyu});
 function undoBtns(){$('#bUndo').disabled=!undoStack.length;$('#bRedo').disabled=!redoStack.length;}
 function pushUndo(){undoStack.push(snapState());if(undoStack.length>60)undoStack.shift();redoStack=[];undoBtns();}
-function restoreState(j){const o=JSON.parse(j);S.an=o.an;S.ink=o.ink||[];S.sc=o.sc;S.splits=o.splits||{};S.unhead=o.unhead||{};S.gn=o.gn||[];S.beats=o.beats||[];S.setups=o.setups||[];S.lost=o.lost||[];S.alias=o.alias||{};S.notCast=o.notCast||{};S.minors=o.minors||S.minors||{};S.clear=o.clear||{};S.clearNo=o.clearNo||{};S.locNeeds=o.locNeeds||{};S.bdEdit=o.bdEdit||S.bdEdit||{};if('nyu' in o)S.nyu=o.nyu;hideDock();renderAll(true);scheduleSave();}
+function restoreState(j){const o=JSON.parse(j);S.an=o.an;S.ink=o.ink||[];S.spotNo=o.spotNo||{};SUGC=null;S.sc=o.sc;S.splits=o.splits||{};S.unhead=o.unhead||{};S.gn=o.gn||[];S.beats=o.beats||[];S.setups=o.setups||[];S.lost=o.lost||[];S.alias=o.alias||{};S.notCast=o.notCast||{};S.minors=o.minors||S.minors||{};S.clear=o.clear||{};S.clearNo=o.clearNo||{};S.locNeeds=o.locNeeds||{};S.bdEdit=o.bdEdit||S.bdEdit||{};if('nyu' in o)S.nyu=o.nyu;hideDock();renderAll(true);scheduleSave();}
 function undo(){if(!undoStack.length)return;redoStack.push(snapState());restoreState(undoStack.pop());undoBtns();}
 function redo(){if(!redoStack.length)return;undoStack.push(snapState());restoreState(redoStack.pop());undoBtns();}
 $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
@@ -1115,7 +1123,7 @@ function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const pack=els=>els.map(e=>[e.t,e.x,e.pg,e.row,e.n,e.num||'']);
 const unpack=b=>b.map(a=>({t:a[0],x:a[1],pg:a[2],row:a[3],n:a[4],num:a[5]||''}));
-const stateOf=()=>({v:1,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
+const stateOf=()=>({v:1,spotNo:S.spotNo||{},sugHidden:!!S.sugHidden,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
 let COL=null,bodySaved=true,saveTimer=0,saving=false,dirty=false;
 let LASTSAVE=['ok',''];
 function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
@@ -1306,12 +1314,13 @@ function openLayers(){listEditor({title:'Layers',intro:'A layer is one person’
 function renderLayers(){const p=$('#lyPop');if(p.hidden)return;const act=activeLy();
   p.innerHTML=`<div class="lab" style="margin-bottom:6px">Layers</div>${LY.map(([id,n,c])=>`<div class="lyRow"><label><input type="checkbox" data-lv="${id}" ${S.lyHidden[id]?'':'checked'} aria-label="Show ${esc(n)}"><i style="background:${c}"></i><span>${esc(n)}</span></label><button class="btn sm ${id===act?'pri':''}" data-la="${id}">${id===act?'Writing here':'Write here'}</button></div>`).join('')}
    <div class="lyRow"><label><input type="checkbox" data-lv="__tags" ${S.tagsHidden?'':'checked'}><i style="background:var(--dim)"></i><span>Breakdown tags</span></label></div>
+   <div class="lyRow"><label><input type="checkbox" data-lv="__sug" ${S.sugHidden?'':'checked'}><i style="background:transparent;border:1.5px dashed #7048e8"></i><span>Suggestions</span></label></div>
    <div class="lyRow"><label><input type="checkbox" data-lv="__lines" ${S.linesHidden?'':'checked'}><i style="background:#c2410c"></i><span>Coverage lines</span></label></div>${S.rev?`
    <div class="lyRow"><label><input type="checkbox" data-lv="__rev" ${S.revHidden?'':'checked'}><i style="background:#2f9e44"></i><span>Revision marks</span></label></div>${S.revHidden?'':`<div class="lyRow" style="padding-left:22px"><select class="in" data-rvs="1" style="width:100%" aria-label="How revisions show">${[['words','* in margin + changed words'],['stars','* in margin only'],['full','Whole paragraphs tinted']].map(([v,l])=>`<option value="${v}" ${revStyle()===v?'selected':''}>${l}</option>`).join('')}</select></div>`}`:''}
    <div class="pSub" style="margin:8px 0 6px">New notes and highlights go on the layer marked “Writing here”. Untick a layer to hide it.</div><button class="btn sm" data-le="1">Edit layers…</button>`;}
 $('#bLayers').onclick=e=>{e.stopPropagation();const p=$('#lyPop');p.hidden=!p.hidden;renderLayers();};
 document.addEventListener('click',e=>{if(!e.target.closest('#lyPop')&&!e.target.closest('#bLayers'))$('#lyPop').hidden=true;});
-$('#lyPop').addEventListener('change',e=>{if(e.target.dataset.rvs){S.revStyle=e.target.value;renderAll(true);renderLayers();scheduleSave();return;}const id=e.target.dataset.lv;if(!id)return;if(id==='__rev'){S.revHidden=!e.target.checked;renderAll(true);renderLayers();scheduleSave();return;}if(id==='__lines'){S.linesHidden=!e.target.checked;renderLines();scheduleSave();return;}if(id==='__tags')S.tagsHidden=!e.target.checked;else{if(e.target.checked)delete S.lyHidden[id];else S.lyHidden[id]=1;}hideDock();renderAll(true);renderLayers();scheduleSave();});
+$('#lyPop').addEventListener('change',e=>{if(e.target.dataset.rvs){S.revStyle=e.target.value;renderAll(true);renderLayers();scheduleSave();return;}const id=e.target.dataset.lv;if(!id)return;if(id==='__rev'){S.revHidden=!e.target.checked;renderAll(true);renderLayers();scheduleSave();return;}if(id==='__lines'){S.linesHidden=!e.target.checked;renderLines();scheduleSave();return;}if(id==='__sug'){S.sugHidden=!e.target.checked;SUGC=null;renderAll(true);renderLayers();scheduleSave();return;}if(id==='__tags')S.tagsHidden=!e.target.checked;else{if(e.target.checked)delete S.lyHidden[id];else S.lyHidden[id]=1;}hideDock();renderAll(true);renderLayers();scheduleSave();});
 $('#lyPop').addEventListener('click',e=>{const a=e.target.closest('[data-la]');if(a){S.lyActive=a.dataset.la;delete S.lyHidden[S.lyActive];renderAll(true);renderLayers();scheduleSave();return;}if(e.target.closest('[data-le]')){$('#lyPop').hidden=true;openLayers();}});
 
 /* ---- scene & script notes ---- */
@@ -1876,7 +1885,7 @@ const nyuDefault=()=>{try{return localStorage.getItem('sdesk.nyuDefault')==='1';
 // general safety checklist (no levels, no approval rules)
 const SAFE=[['stunts','Stunts, fights & falls'],['weapons','Weapons & prop firearms'],['vehicles','Moving vehicles & picture cars'],['heights','Heights, rooftops & ladders'],['water','Water'],['fire','Fire, smoke, haze & effects'],['animals','Animals'],['minors','Minors on set'],['intimacy','Intimacy & nudity'],['public','Public space, crowds & uniforms'],['night','Night exteriors & weather'],['rigging','Rigging, electrical & heavy gear'],['air','Drones & aircraft'],['other','Other']];
 const SAFEM=Object.fromEntries(SAFE);
-function safeDialog(s,r,q){const isNew=!r;let cat=r?r.cat:'stunts';
+function safeDialog(s,r,q,preset){const isNew=!r;let cat=r?r.cat:(preset&&SAFEM[preset]?preset:'stunts');
   openModal(`<h3>${isNew?'Safety flag':'Edit safety flag'} · Scene ${esc(s.num)}</h3><div class="pSub">A checklist for the AD and producer. Flag what needs a plan; nothing here is required.</div>
     ${q?`<div class="covBox" style="margin:6px 0">“${esc(q.length>140?q.slice(0,139)+'…':q)}”</div>`:''}
     <div class="f"><label>What it is</label><div class="sfGrid">${SAFE.map(([k,n])=>`<button class="chip sfChip ${k===cat?'on':''}" data-sf="${k}">${esc(n)}</button>`).join('')}</div></div>
@@ -2545,6 +2554,87 @@ $('#bDraw').addEventListener('click',()=>{setPen(!V.pen);if(V.pen)toast('Drawing
 document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const ae=document.activeElement;if(ae&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable))return;if($('#modal').classList.contains('open'))return;
   if(e.key==='p'||e.key==='P'){if(dockMode==='sel'&&curSel)return;e.preventDefault();setPen(!V.pen);}else if(e.key==='Escape'&&V.pen){setPen(false);}});
 setPen(false);
+
+/* ============================================================
+   Auto-spotting. Suggestions only: nothing is tagged or flagged until you
+   accept it. Suggested tags show with a dashed underline in their category
+   colour; the scene panel lists them with suggested safety flags.
+   S.spotNo = {key:1} for suggestions you dismissed (they stay dismissed).
+   ============================================================ */
+const SP_STOP=new Set('INT EXT INT. EXT. I/E DAY NIGHT CONTINUOUS LATER MORNING EVENING AFTERNOON DUSK DAWN SUNSET SUNRISE CUT TO FADE IN OUT V.O. O.S. O.C. CONT CONT\'D POV INSERT ANGLE CLOSE WIDE ON BACK SCENE FLASHBACK MONTAGE SUPER SUPERIMPOSE TITLE END THE A AN OF AND OR OK I ME WE US HE SHE IT IS NO YES SMASH MATCH DISSOLVE INTERCUT SERIES SHOTS SAME TIME BEAT PAUSE MORE OPEN CLOSED HRS'.split(' '));
+const SP_WORDS={sound:/^(BANG|BOOM|CRASH|THUD|SLAM|SLAMS|THUMP|KNOCK|KNOCKS|RING|RINGS|RINGING|BUZZ|BUZZES|BUZZING|BEEP|BEEPS|HONK|HONKS|SCREAM|SCREAMS|CLICK|CLICKS|CLATTER|CLATTERS|SHATTER|SHATTERS|SIREN|SIRENS|GUNSHOT|GUNSHOTS|THUNDER|WHISTLE|POP|SNAP|CREAK|CREAKS|HUM|HUMS|RUMBLE|SPLASH)$/,
+  vehicles:/\b(CAR|CARS|TRUCK|BUS|TAXI|CAB|VAN|MOTORCYCLE|BIKE|BICYCLE|SCOOTER|TRAIN|SUBWAY|FERRY|BOAT|AMBULANCE|COP CAR|POLICE CAR|SEDAN|PICKUP|JEEP|LIMO|HELICOPTER)$/,
+  animals:/\b(DOG|DOGS|CAT|CATS|HORSE|HORSES|BIRD|BIRDS|GULL|GULLS|PIGEON|PIGEONS|RAT|RATS|FISH|COW|CHICKEN|SNAKE|PUPPY)$/,
+  wardrobe:/\b(JACKET|COAT|DRESS|SUIT|HAT|CAP|SCARF|GLOVES|BOOTS|SHOES|SNEAKERS|UNIFORM|HOODIE|SWEATER|TIE|VEIL|APRON|RAINCOAT|SHIRT|JEANS|GOWN)$/,
+  makeup:/\b(BLOOD|BRUISE|SCAR|WOUND|TEARS|SWEAT|WIG|TATTOO)$/,
+  extras:/\b(MAN|MEN|WOMAN|WOMEN|BOY|GIRL|KID|KIDS|CHILD|CHILDREN|BABY|MOTHER|FATHER|GRANDMOTHER|GRANDFATHER|GRANDMA|GRANDPA|SISTER|BROTHER|AUNT|UNCLE|OFFICER|OFFICERS|COP|COPS|GUARD|GUARDS|WAITER|WAITRESS|BARTENDER|DRIVER|CLERK|NURSE|DOCTOR|PASSENGER|PASSENGERS|COMMUTERS|CROWD|TOURISTS|STRANGER|NEIGHBOR|DOCKHAND|DECKHAND|CAPTAIN|CREW|PATRONS|CUSTOMERS|STUDENTS|TEENS|VENDOR)$/};
+const SP_HAZ=[['weapons',/\b(gun|guns|pistol|revolver|rifle|shotgun|handgun|firearm|knife|knives|blade|sword|machete|switchblade|bullets?|holster)\b/i],
+  ['fire',/\b(fire|flames?|burn(s|ing)?|smoke|smoking|cigarettes?|cigars?|lighter|matches|candles?|haze|explo(des|sion)|fireworks?)\b/i],
+  ['water',/\b(pool|river|ocean|sea|lake|bathtub|underwater|swim(s|ming)?|drown(s|ing)?|waves?|surf)\b/i],
+  ['heights',/\b(roof|rooftop|ledge|ladder|cliff|balcony|fire escape|scaffold(ing)?|edge of the)\b/i],
+  ['stunts',/\b(fights?|punch(es)?|kicks?|tackles?|falls?|shoves?|struggle(s)?|chases?|slams? (him|her|them) |stunt|brawl|wrestle(s)?|jumps? (off|from|out))\b/i],
+  ['vehicles',/\b(drives?|driving|speeds?|swerves?|crash(es)?|car chase|behind the wheel|grips the wheel)\b/i],
+  ['animals',/\b(dog|cat|horse|bird|gulls?|pigeons?|rat|snake)s?\b/i],
+  ['minors',/\(\s*(1[0-7]|[1-9])\s*\)|\b(child|children|kid|kids|toddler|baby|teen(ager)?)\b/i],
+  ['intimacy',/\b(kiss(es|ing)?|undress(es)?|naked|nude|in bed together|sex)\b/i],
+  ['public',/\b(crowd|street|sidewalk|subway platform|police uniform|cop uniform|protest)\b/i]];
+let SUGC=null;
+{const _ri=reindex;reindex=function(){_ri.apply(this,arguments);SUGC=null;};}
+const spKey=(cat,x)=>'t|'+keyOf(x);
+function spCastWords(){const w=new Set();S.els.forEach(e=>{if(e.t==='c'){const n=cueName(e.x).toUpperCase();w.add(n);n.split(' ').forEach(p=>p.length>1&&w.add(p));}});return w;}
+function spGuess(x,known){const k=keyOf(x);for(const [c,m] of Object.entries(known))if(m.has(k))return c;const last=x.split(' ').pop();for(const [c,re] of Object.entries(SP_WORDS))if(re.test(x)||re.test(last))return c;return 'props';}
+function sugBuild(){SUGC={byEl:{},byScene:{}};if(!S)return SUGC;S.spotNo=S.spotNo||{};const cast=spCastWords();const known=allEls();delete known.cast;
+  const tagged=(i,a,b)=>S.an.some(x=>x.k==='tag'&&x.s[0]<=i&&x.t[0]>=i&&!(x.t[0]===i&&x.t[1]<=a)&&!(x.s[0]===i&&x.s[1]>=b));
+  SC.forEach((s,k)=>{const tags=[],seen=new Set();const haz=[];const hseen=new Set();
+    for(let i=s.i;i<=s.end;i++){const e=S.els[i];if(!e)continue;
+      if(e.t==='a'){const re=/\b[A-Z][A-Z0-9'’&.-]*[A-Z0-9](?:\s+[A-Z][A-Z0-9'’&.-]*[A-Z0-9])*\b/g;let m;
+        while((m=re.exec(e.x))){const words=m[0].split(/\s+/);const stop=w=>SP_STOP.has(w)||SP_STOP.has(w.replace(/[.']/g,''));
+          while(words.length&&stop(words[0]))words.shift();while(words.length&&stop(words[words.length-1]))words.pop();
+          const txt=words.join(' ');if(!txt||txt.length<2||/^\d+$/.test(txt))continue;const rel=m[0].indexOf(txt);if(rel<0)continue;const a=m.index+rel,b=a+txt.length;
+          if(cast.has(txt)||words.every(w=>cast.has(w)))continue; // a character's name
+          if(/^\s*\(\s*\d/.test(e.x.slice(b)))continue; // NAME (30s): a character introduced
+          const key=spKey('',txt);if(S.spotNo[key]||tagged(i,a,b))continue;
+          const cat=spGuess(txt,known);const o={i,s:a,t:b,text:txt,cat,key};(SUGC.byEl[i]||(SUGC.byEl[i]=[])).push(o);if(!seen.has(key)){seen.add(key);tags.push(o);}}}
+      if(e.t==='a'||e.t==='h'||e.t==='p'){SP_HAZ.forEach(([cat,re])=>{if(hseen.has(cat))return;const m=e.x.match(re);if(!m)return;const key='h|'+s.key+'|'+cat;if(S.spotNo[key])return;if(riskOf(s).some(r=>r.cat===cat))return;hseen.add(cat);haz.push({cat,word:m[0],q:e.x,key});});}}
+    if(/\bEXT\b/.test(s.slug)&&/\bNIGHT\b/.test(s.slug)&&!hseen.has('night')){const key='h|'+s.key+'|night';if(!S.spotNo[key]&&!riskOf(s).some(r=>r.cat==='night'))haz.push({cat:'night',word:'EXT. NIGHT',q:s.slug,key});}
+    if(/\bMOVING\b/.test(s.slug)&&!hseen.has('vehicles')){const key='h|'+s.key+'|vehicles';if(!S.spotNo[key]&&!riskOf(s).some(r=>r.cat==='vehicles'))haz.push({cat:'vehicles',word:'MOVING',q:s.slug,key});}
+    SUGC.byScene[k]={tags,haz};});
+  return SUGC;}
+function sugAt(i){if(!S||S.sugHidden)return [];if(!SUGC)sugBuild();return SUGC.byEl[i]||[];}
+function sugScene(k){if(!SUGC)sugBuild();return SUGC.byScene[k]||{tags:[],haz:[]};}
+// dashed underline on the page
+{const _seg=segHTML;segHTML=function(i){const sg=sugAt(i);if(!sg.length)return _seg(i);const e=S.els[i];const L=e.x.length;
+  // only where nothing else is marked, so suggestions never fight real markup
+  const base=_seg(i);if(/<span/.test(base)){const tmp=document.createElement('div');tmp.innerHTML=base;let off=0;const marked=[];[...tmp.childNodes].forEach(n=>{const l=n.textContent.length;if(n.nodeType===1)marked.push([off,off+l]);off+=l;});
+    const free=sg.filter(o=>!marked.some(([a,b])=>o.s<b&&o.t>a));if(!free.length)return base;return spliceSug(base,free,L,tmp);}
+  return spliceSug(null,sg,L);};}
+function spliceSug(base,list,L,tmp){if(!base){const e=S.els[list[0].i];let h='',at=0;list.slice().sort((a,b)=>a.s-b.s).forEach(o=>{if(o.s<at)return;h+=esc(e.x.slice(at,o.s))+`<span class="sug" data-sug="${o.i}:${o.s}:${o.t}" style="--tc:${CAT[o.cat]?CAT[o.cat].color:'#7048e8'}" title="Suggested: ${esc(CAT[o.cat]?CAT[o.cat].name:o.cat)}">${esc(e.x.slice(o.s,o.t))}</span>`;at=o.t;});return h+esc(e.x.slice(at));}
+  // weave into existing markup: walk text nodes of the unmarked runs
+  let off=0;const out=[];[...tmp.childNodes].forEach(n=>{const txt=n.textContent;const l=txt.length;if(n.nodeType===1){out.push(n.outerHTML);off+=l;return;}let h='',at=0;list.filter(o=>o.s>=off&&o.t<=off+l).sort((a,b)=>a.s-b.s).forEach(o=>{const a=o.s-off,b=o.t-off;if(a<at)return;h+=esc(txt.slice(at,a))+`<span class="sug" data-sug="${o.i}:${o.s}:${o.t}" style="--tc:${CAT[o.cat]?CAT[o.cat].color:'#7048e8'}">${esc(txt.slice(a,b))}</span>`;at=b;});out.push(h+esc(txt.slice(at)));off+=l;});return out.join('');}
+function sugFind(i,s,t){return (SUGC&&SUGC.byEl[i]||[]).find(o=>o.s===s&&o.t===t);}
+function acceptSug(list,catOver){if(!list.length)return;pushUndo();list.forEach(o=>{const cat=catOver||o.cat;const name=cleanName(o.text,cat)||o.text;S.an.push({id:'a'+uid(),k:'tag',cat,name,s:[o.i,o.s],t:[o.i,o.t],q:o.text});});S.tagsHidden=false;reindex();renderAll(true);scheduleSave();}
+function dismissSug(keys){pushUndo();S.spotNo=S.spotNo||{};keys.forEach(k=>S.spotNo[k]=1);SUGC=null;renderAll(true);scheduleSave();}
+// click a dashed word: accept, change the category, or dismiss
+function sugPop(o,x,y){let p=$('#sugPop');if(!p){p=document.createElement('div');p.id='sugPop';document.body.appendChild(p);}
+  p.innerHTML=`<div class="spQ">“${esc(o.text)}”</div><div class="spRow"><select class="in" id="spCat">${CATS.filter(([c])=>c!=='cast').map(([c,n])=>`<option value="${c}" ${c===o.cat?'selected':''}>${esc(n)}</option>`).join('')}</select><button class="btn sm pri" id="spOk">Tag it</button><button class="btn sm" id="spNo" title="Stop suggesting this word">Not this</button></div>`;
+  p.hidden=false;const w=300;p.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+'px';p.style.top=Math.min(innerHeight-110,y+14)+'px';
+  p.onclick=e=>{if(e.target.id==='spOk'){p.hidden=true;acceptSug([o],$('#spCat').value);toast(`Tagged “${o.text}”`);}if(e.target.id==='spNo'){p.hidden=true;dismissSug([o.key]);}};}
+document.addEventListener('click',e=>{const sp=e.target.closest&&e.target.closest('#page .sug');const p=$('#sugPop');if(!sp){if(p&&!p.hidden&&!e.target.closest('#sugPop'))p.hidden=true;return;}const sel=window.getSelection();if(sel&&!sel.isCollapsed)return;
+  const [i,s,t]=sp.dataset.sug.split(':').map(Number);const o=sugFind(i,s,t);if(!o)return;e.stopPropagation();hideDock();sugPop(o,e.clientX,e.clientY);},true);
+// scene panel section
+function spotPanelHTML(s){if(S.sugHidden)return '';const k=SC.indexOf(s);const {tags,haz}=sugScene(k);if(!tags.length&&!haz.length)return '';
+  const by={};tags.forEach(o=>(by[o.cat]||(by[o.cat]=[])).push(o));
+  return `<div class="spot"><h4>Suggested <span>dashed in the script · nothing is added until you accept</span></h4>
+   ${Object.entries(by).map(([c,arr])=>`<div class="spGrp"><b style="--tc:${CAT[c]?CAT[c].color:'#7048e8'}"><i></i>${esc(CAT[c]?CAT[c].name:c)}</b>${arr.map(o=>`<span class="spChip" style="--tc:${CAT[c]?CAT[c].color:'#7048e8'}">${esc(o.text)}<button data-act="spOk" data-sk="${esc(o.key)}" data-k="${k}" title="Tag it" aria-label="Tag ${esc(o.text)}">✓</button><button data-act="spNo" data-sk="${esc(o.key)}" title="Not this" aria-label="Dismiss ${esc(o.text)}">×</button></span>`).join('')}</div>`).join('')}
+   ${tags.length>1?`<button class="btn sm" data-act="spAll" data-k="${k}">Tag all ${tags.length}</button>`:''}
+   ${haz.length?`<div class="spHaz"><b>Possible safety flags</b>${haz.map(h=>`<div class="spHz"><span>${esc(SAFEM[h.cat]||h.cat)} <em>“${esc(h.word)}”</em></span><button class="btn sm" data-act="spFlag" data-sk="${esc(h.key)}" data-k="${k}">Flag…</button><button class="btn sm" data-act="spNo" data-sk="${esc(h.key)}">Not needed</button></div>`).join('')}</div>`:''}</div>`;}
+{const _sp=sceneProdHTML;sceneProdHTML=function(s){return spotPanelHTML(s)+_sp(s);};}
+{const _pa=prodAct;prodAct=function(act,b){
+  if(act==='spOk'){const k=+b.dataset.k;const o=sugScene(k).tags.find(x=>x.key===b.dataset.sk);if(o){const all=[];SC.forEach((s,kk)=>{if(kk===k)(SUGC.byEl&&Object.values(SUGC.byEl).flat().filter(x=>x.key===o.key&&elSc[x.i]===k)).forEach(x=>all.push(x));});acceptSug(all.length?all:[o]);toast(`Tagged “${o.text}” as ${CAT[o.cat]?CAT[o.cat].name:o.cat}`);}return true;}
+  if(act==='spNo'){dismissSug([b.dataset.sk]);return true;}
+  if(act==='spAll'){const k=+b.dataset.k;const all=Object.values(SUGC.byEl).flat().filter(x=>elSc[x.i]===k);acceptSug(all);toast(`Tagged ${sugScene(k).tags.length} suggestions`);return true;}
+  if(act==='spFlag'){const k=+b.dataset.k;const h=sugScene(k).haz.find(x=>x.key===b.dataset.sk);if(h){S.spotNo=S.spotNo||{};S.spotNo[h.key]=1;SUGC=null;scheduleSave();if(NYU())riskDialog(SC[k],null,h.q);else safeDialog(SC[k],null,h.q,h.cat);}return true;}
+  return _pa(act,b);};}
 
 /* ============================================================
    Sample + init
