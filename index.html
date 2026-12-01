@@ -899,7 +899,7 @@ function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
   const s=$('#save');s.className=c;s.querySelector('span').textContent=t;s.title=t+'. Click for saving and backups.';renderAcctBtn();}
 function renderAcctBtn(){const b=$('#bAcct');if(!b)return;if(typeof ACCT_FB==='undefined'||!ACCT_FB){b.hidden=true;return;}b.hidden=false;
   const u=ACCT_UID&&window.CFAccount&&CFAccount.user();
-  if(u){const nm=u.displayName||u.email||'Account';b.className='btn on';b.innerHTML=`<span class="av">${esc((nm.trim()[0]||'A').toUpperCase())}</span><span class="nm">${esc(u.email||nm)}</span>`;b.title='Signed in as '+(u.email||nm)+'. Account, folder and backups.';}
+  if(u){const nm=(u.displayName||'').trim()||u.email||'Account';b.className='btn on';b.innerHTML=`<span class="av">${esc((nm[0]||'A').toUpperCase())}</span><span class="nm">${esc(nm)}</span>`;b.title='Signed in as '+nm+(u.email&&nm!==u.email?' ('+u.email+')':'')+'. Account, folder and backups.';}
   else{b.className='btn out';b.textContent='Sign in';b.title='Sign in to sync your scripts, or link a folder';}}
 const refreshSave=()=>setSave(LASTSAVE[0],LASTSAVE[1]);
 
@@ -945,7 +945,7 @@ function openStorage(){const bk=bkTimes()[S&&S.id]||0;const when=t=>t?new Date(t
     <div class="stoBox"><h4>Backup of this script</h4><p>${sample?'The example script doesn’t need a backup.':`Last backup: <b>${when(bk)}</b>. A backup holds the script with every highlight, tag, note and camera setup. To restore one, choose <b>Import</b> and pick the .scriptdesk.json file.`}</p>${sample?'':'<button class="btn" data-st="backup">Download a backup</button>'}</div>
     <div class="mFoot"><button class="btn pri" data-close>Done</button></div>`);
   if(ACCT_FB&&!acctStarted)startAccount().then(()=>{if(stoOpen())openStorage();}).catch(()=>{const e=$('#acErr');if(stoOpen()){openStorage();}toast(CFAccount.friendly({code:'load'}),5000);acctStarted=false;});
-  $('#modalBox').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='acPw'){e.preventDefault();acctAct('signin');}};
+  $('#modalBox').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='acPw'){e.preventDefault();acctAct('signin');}if(e.key==='Enter'&&e.target.id==='acName'){e.preventDefault();acctAct('name');}};
   $('#modalBox').onclick=async e=>{const ac=e.target.closest('[data-ac]');if(ac){ac.disabled=true;await acctAct(ac.dataset.ac);ac.disabled=false;return;}const b=e.target.closest('[data-st]');if(!b)return;const a=b.dataset.st;
     if(a==='link')await folderLink();else if(a==='reconnect')await folderReconnect();else if(a==='unlink')await folderUnlink();else if(a==='backup'){await saveFile(`${slug(S.title)}.scriptdesk.json`,backupJSON());markBackup(S.id);refreshSave();}
     openStorage();};}
@@ -1019,12 +1019,14 @@ function acctHTML(){
   if(!acctStarted)return `<div class="stoBox"><h4>Your Clementine Films account</h4><p>Loading sign-in…</p></div>`;
   const u=CFAccount.user();
   if(u){const unverified=(u.providerData||[]).some(p=>p.providerId==='password')&&!u.emailVerified;
-    return `<div class="stoBox"><h4>Your Clementine Films account</h4><p>Signed in as <b>${esc(u.email||u.displayName||'you')}</b>. Your scripts save to your account and open in any browser where you sign in, on a computer, phone or iPad. The same account will work for Shot Plot.</p>
+    return `<div class="stoBox"><h4>Your Clementine Films account</h4><p>Signed in as <b>${esc((u.displayName||'').trim()||u.email||'you')}</b>${u.displayName&&u.email?' ('+esc(u.email)+')':''}. Your scripts save to your account and open in any browser where you sign in, on a computer, phone or iPad. The same account will work for Shot Plot.</p>
       ${unverified?`<p style="color:var(--warn)">Check your inbox for the link to confirm your email address. <button class="btn sm" data-ac="resend">Send it again</button></p>`:''}
+      <p style="margin:4px 0 6px"><b>Name on your account</b></p><div style="display:flex;gap:6px;margin-bottom:10px"><input class="in" id="acName" autocomplete="name" maxlength="60" placeholder="Your name" value="${esc(u.displayName||'')}"><button class="btn" data-ac="name">Save</button></div>
       <button class="btn" data-ac="signout">Sign out</button><button class="btn danger" data-ac="signoutClear">Sign out and remove from this browser</button><p class="acErr" id="acErr"></p></div>`;}
   return `<div class="stoBox"><h4>Your Clementine Films account</h4><p>Sign in to keep your scripts in your account and open them in any browser, on a computer, phone or iPad, including Safari. The same account will work for Shot Plot. Scripts already in this browser move into your account when you first sign in.</p>
     <button class="btn pri" data-ac="google">Continue with Google</button>
     <p style="margin:12px 0 6px"><b>Or use your email</b></p>
+    <input class="in" id="acNewName" autocomplete="name" maxlength="60" placeholder="Your name (when creating an account)" style="margin-bottom:6px">
     <input class="in" id="acEmail" type="email" autocomplete="email" placeholder="Email" style="margin-bottom:6px">
     <input class="in" id="acPw" type="password" autocomplete="current-password" placeholder="Password, 8 characters or more" style="margin-bottom:8px">
     <button class="btn" data-ac="signin">Sign in</button><button class="btn" data-ac="create">Create account</button><button class="btn acLink" data-ac="reset">Forgot password?</button>
@@ -1034,8 +1036,9 @@ async function acctAct(a){const err=t=>{const e=$('#acErr');if(e){e.textContent=
   try{
     if(a==='google'){await CFAccount.google();}
     else if(a==='signin'){if(!em())return err('Enter your email.');await CFAccount.signIn(em(),pw());}
-    else if(a==='create'){if(!em())return err('Enter your email.');await CFAccount.create(em(),pw());toast('Account created. Check your inbox to confirm your email.',6000);}
+    else if(a==='create'){if(!em())return err('Enter your email.');await CFAccount.create(em(),pw(),($('#acNewName')||{}).value||'');renderAcctBtn();if(stoOpen())openStorage();toast('Account created. Check your inbox to confirm your email.',6000);}
     else if(a==='reset'){if(!em())return err('Enter your email above, then choose Forgot password.');await CFAccount.reset(em());ok('If there’s an account for '+em().trim()+', a reset link is on its way. Check your inbox.');}
+    else if(a==='name'){await CFAccount.setName(($('#acName')||{}).value||'');renderAcctBtn();openStorage();toast('Name saved');}
     else if(a==='resend'){await CFAccount.resend();ok('Sent. Check your inbox.');}
     else if(a==='signout'||a==='signoutClear'){
       if(dirty)await doSave();

@@ -49,7 +49,9 @@
     user:()=>auth?auth.currentUser:null,
     async google(){await init();const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return auth.signInWithPopup(p);},
     async signIn(email,pw){await init();return auth.signInWithEmailAndPassword(String(email).trim(),pw);},
-    async create(email,pw){await init();if(String(pw||'').length<8)throw {code:'auth/weak-password'};const r=await auth.createUserWithEmailAndPassword(String(email).trim(),pw);try{await r.user.sendEmailVerification();}catch(e){}return r;},
+    async create(email,pw,name){await init();if(String(pw||'').length<8)throw {code:'auth/weak-password'};const r=await auth.createUserWithEmailAndPassword(String(email).trim(),pw);name=String(name||'').trim();if(name)try{await r.user.updateProfile({displayName:name.slice(0,60)});}catch(e){}try{await r.user.sendEmailVerification();}catch(e){}return r;},
+    // the name shown on the account (instead of the email)
+    async setName(name){await init();const u=auth.currentUser;if(!u)return;await u.updateProfile({displayName:String(name||'').trim().slice(0,60)||null});},
     async resend(){await init();if(auth.currentUser)await auth.currentUser.sendEmailVerification();},
     async reset(email){await init();return auth.sendPasswordResetEmail(String(email).trim());},
     async signOut(){await init();return auth.signOut();},
