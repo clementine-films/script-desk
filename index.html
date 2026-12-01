@@ -503,6 +503,7 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
 .tl{overflow:hidden}.tl u{position:absolute;top:0;bottom:0;text-decoration:none;border-right:1px solid rgba(255,255,255,.7)}.tl i{z-index:1;border-left:1.5px dashed var(--ink)}.tl b{z-index:2}
 .tlAx{font:600 11px var(--sans)!important;color:var(--ink)!important}.tlKey{font:11.5px var(--sans);color:var(--ink);margin:-6px 0 12px}
 .chT{table-layout:fixed;width:100%}.chT th,.chT td{padding-left:6px!important;padding-right:6px!important;white-space:nowrap}.chT td:first-child{white-space:normal;overflow-wrap:anywhere}
+.covOpt{display:none}
 </style>
 </head>
 <body>
@@ -1132,7 +1133,7 @@ function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const pack=els=>els.map(e=>[e.t,e.x,e.pg,e.row,e.n,e.num||'']);
 const unpack=b=>b.map(a=>({t:a[0],x:a[1],pg:a[2],row:a[3],n:a[4],num:a[5]||''}));
-const stateOf=()=>({v:1,spotNo:S.spotNo||{},sugHidden:!!S.sugHidden,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
+const stateOf=()=>({rep:S.rep||{},v:1,spotNo:S.spotNo||{},sugHidden:!!S.sugHidden,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},credit:S.credit||'',bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example});
 let COL=null,bodySaved=true,saveTimer=0,saving=false,dirty=false;
 let LASTSAVE=['ok',''];
 function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
@@ -1519,21 +1520,22 @@ function openSides(){if(!SC.length){toast('Import a script with scenes first');r
     openModal(`<h3>Make sides</h3><div class="sdTop"><select class="in" id="sdDay" aria-label="Shoot day">${S.days.map(d=>`<option value="${d.id}" ${d===day?'selected':''}>${esc(d.label||'Untitled day')}</option>`).join('')}<option value="__new">New day…</option></select><input class="in" id="sdLabel" value="${esc(day.label)}" placeholder="Day 3 · Thu Nov 14" aria-label="Day label">${S.days.length>1?'<button class="btn sm danger" id="sdDel">Delete day</button>':''}</div>
      <div class="sdGrid"><div><input class="in" id="sdQ" placeholder="Find a scene" value="${esc(q)}" aria-label="Find a scene" style="margin-bottom:6px"><div id="sdList">${SC.map((s,k)=>({s,k})).filter(({s})=>!q||(s.num+' '+s.slug).toLowerCase().includes(q.toLowerCase())).map(({s})=>`<label class="sdRow"><input type="checkbox" data-sk="${s.key}" ${keys.has(s.key)?'checked':''}><span class="n">${esc(s.num)}</span><span class="s">${esc(s.slug)}</span><span class="e">${fmt8(s.e8)}</span></label>`).join('')}</div>
        <div class="pSub" id="sdCount" style="margin:6px 0">${picked.length} scene${picked.length===1?'':'s'} · ${fmt8(picked.reduce((t,s)=>t+s.e8,0))} pages</div>
-       <label class="chk"><input type="checkbox" data-so="cover" ${day.cover!==false?'checked':''}> Cover sheet listing the scenes</label><label class="chk"><input type="checkbox" data-so="cross" ${day.cross!==false?'checked':''}> Show other scenes on the page, crossed out</label><label class="chk"><input type="checkbox" data-so="half" ${day.half?'checked':''}> Half size, two pages per sheet</label></div>
+       <label class="chk"><input type="checkbox" data-so="cover" ${day.cover!==false?'checked':''}> Cover sheet listing the scenes</label><label class="chk"><input type="checkbox" data-so="cross" ${day.cross!==false?'checked':''}> Show other scenes on the page, crossed out</label><label class="chk"><input type="checkbox" data-so="half" ${day.half?'checked':''} ${day.cov?'disabled':''}> Half size, two pages per sheet</label>
+       <div class="covOpt"><label class="chk"><input type="checkbox" data-so="cov" ${day.cov?'checked':''}> <b>Add coverage</b> for the AD and script supervisor</label><div class="pSub" style="margin:2px 0 4px 24px">Shot lines drawn on the pages, a coverage plan on the cover in setup order, and a blank take log facing each page.</div>${day.cov?`<label class="chk" style="margin-left:24px"><input type="checkbox" data-so="logs" ${day.logs!==false?'checked':''}> Take log facing each page</label>`:''}</div></div>
       <div class="sdPrev"><canvas id="sdCv" aria-label="Preview of the sides"></canvas><div class="sdNav"><button class="btn sm" id="sdPrevB">‹</button><span id="sdPg" class="pSub" style="margin:0">Preview</span><button class="btn sm" id="sdNextB">›</button></div></div></div>
      <div class="mFoot"><button class="btn" data-close>Close</button><button class="btn pri" id="sdGo" ${picked.length?'':'disabled'}>Download sides PDF</button></div>`,true);
     const mb=$('#modalBox');
     mb.oninput=e=>{if(e.target.id==='sdLabel'){day.label=e.target.value;const o=$('#sdDay').selectedOptions[0];if(o)o.textContent=day.label||'Untitled day';scheduleSave();}if(e.target.id==='sdQ'){q=e.target.value;const ql=q.toLowerCase();document.querySelectorAll('#sdList .sdRow').forEach(r=>{r.hidden=!!ql&&!r.textContent.toLowerCase().includes(ql);});}};
     mb.onchange=e=>{const t=e.target;if(t.id==='sdDay'){if(t.value==='__new'){day={id:'d'+uid(),label:'Day '+(S.days.length+1),keys:[],cover:true,cross:true,half:false};S.days.push(day);}else day=S.days.find(d=>d.id===t.value)||day;pvPage=1;scheduleSave();draw();return;}
       if(t.dataset.sk){if(t.checked){if(!day.keys.includes(t.dataset.sk))day.keys.push(t.dataset.sk);}else day.keys=day.keys.filter(x=>x!==t.dataset.sk);scheduleSave();const pk=SC.filter(s=>day.keys.includes(s.key));$('#sdCount').textContent=`${pk.length} scene${pk.length===1?'':'s'} · ${fmt8(pk.reduce((a,s)=>a+s.e8,0))} pages`;$('#sdGo').disabled=!pk.length;preview();return;}
-      if(t.dataset.so){day[t.dataset.so]=t.checked;scheduleSave();pvPage=1;preview();}};
+      if(t.dataset.so){day[t.dataset.so]=t.checked;scheduleSave();pvPage=1;if(t.dataset.so==='cov'){draw();return;}preview();}};
     mb.onclick=async e=>{const id=e.target.id;if(id==='sdDel'){S.days=S.days.filter(d=>d!==day);day=S.days[S.days.length-1];scheduleSave();draw();return;}
       if(id==='sdPrevB'&&pdfDoc&&pvPage>1){pvPage--;showPage();}if(id==='sdNextB'&&pdfDoc&&pvPage<pdfDoc.numPages){pvPage++;showPage();}
-      if(id==='sdGo'){if(!(await ensureJsPDF())){toast('The PDF maker did not load. Check your connection and try again.',5000);return;}const r=sidesPDF(day);saveFile(`${slug(S.title)}-sides-${slug(day.label||'day')}.pdf`,r.blob);}};
+      if(id==='sdGo'){if(!(await ensureJsPDF())){toast('The PDF maker did not load. Check your connection and try again.',5000);return;}const r=sidesOrPack(day);saveFile(`${slug(S.title)}-${day.cov?'coverage-sides':'sides'}-${slug(day.label||'day')}.pdf`,r.blob);}};
     preview();};
   const showPage=async()=>{const cv=$('#sdCv');if(!cv||!pdfDoc)return;const mine=token;const p=await pdfDoc.getPage(pvPage);if(mine!==token||!$('#sdCv'))return;const base=p.getViewport({scale:1});const w=Math.min(520,(cv.parentElement.clientWidth||360));const vp=p.getViewport({scale:w/base.width*1.5});cv.width=vp.width;cv.height=vp.height;cv.style.width=w+'px';await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;const pg=$('#sdPg');if(pg)pg.textContent=`Sheet ${pvPage} of ${pdfDoc.numPages}`;};
   const preview=async()=>{const mine=++token;const pg=$('#sdPg');if(!day.keys.length){pdfDoc=null;const cv=$('#sdCv');if(cv){cv.width=cv.width;}if(pg)pg.textContent='Tick the scenes shooting that day';return;}if(pg)pg.textContent='Building preview…';
-    if(!(await ensureJsPDF())||!window.pdfjsLib){if(pg)pg.textContent='Preview unavailable';return;}try{const r=sidesPDF(day);const buf=await r.blob.arrayBuffer();if(mine!==token)return;pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;if(mine!==token)return;pvPage=Math.min(pvPage,pdfDoc.numPages);showPage();}catch(err){if(pg)pg.textContent='Preview unavailable';}};
+    if(!(await ensureJsPDF())||!window.pdfjsLib){if(pg)pg.textContent='Preview unavailable';return;}try{const r=sidesOrPack(day);const buf=await r.blob.arrayBuffer();if(mine!==token)return;pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;if(mine!==token)return;pvPage=Math.min(pvPage,pdfDoc.numPages);showPage();}catch(err){if(pg)pg.textContent='Preview unavailable';}};
   draw();}
 /* ============================================================
    Revisions: compare a new draft with the open one and carry the markup forward.
@@ -1662,37 +1664,71 @@ function takesCSV(){const rows=[['Scene','Shot','Description','Pages','Take','Ci
 function changesText(){const cuts=S.an.filter(a=>a.k==='cut').sort((a,b)=>a.s[0]-b.s[0]||a.s[1]-b.s[1]);const out=[];SC.forEach((s,k)=>{const dn=(S.sc[s.key]||{}).dayNote;const cs=cuts.filter(a=>elSc[a.s[0]]===k);if(!dn&&!cs.length)return;const st=(STATUS.find(x=>x[0]===stOf(s))||STATUS[0])[1];out.push(`Sc ${s.num}  ${s.slug}  (${st})`);if(dn)out.push('  Changed on the day: '+dn.replace(/\n/g,'\n    '));cs.forEach(a=>out.push(`  Cut, p.${S.els[a.s[0]].pg}: “${a.q}”${a.x?'\n    '+a.x.replace(/\n/g,'\n    '):''}`));out.push('');});
   if(!out.length)return '';const t=`${S.title}${S.draft?' · '+S.draft:''}: shoot-day changes`;return t+'\n'+'='.repeat(Math.min(70,t.length))+'\n'+new Date().toLocaleDateString()+'\n\n'+out.join('\n');}
 function linedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF({unit:'pt',format:'letter'}));const E=S.els;const byPg={};E.forEach((e,i)=>(byPg[e.pg]||(byPg[e.pg]=[])).push(i));
-  const keep=k=>k>=0&&(!opt.only||S.setups.some(u=>elSc[u.e0]===k)||stOf(SC[k])==='shot'||stOf(SC[k])==='part');const inSel=i=>keep(elSc[i]);
-  const pages=Object.keys(byPg).map(Number).sort((a,b)=>a-b).filter(pg=>byPg[pg].some(inSel));
-  const lanes={},laneOf={};S.setups.slice().sort((a,b)=>a.e0-b.e0||a.e1-b.e1).forEach(u=>{const k=elSc[u.e0];laneOf[u.id]=(lanes[k]=(lanes[k]||0)+1)-1;});
-  const cuts=S.an.filter(a=>a.k==='cut');const label=pdfSafe(`${S.title}${S.draft?' · '+S.draft:''} · lined script`);let first=true;const newPage=()=>{if(!first)doc.addPage();first=false;};
-  pages.forEach(pg=>{const list=byPg[pg];const here=S.setups.filter(u=>list.some(i=>i>=u.e0&&i<=u.e1)).sort((a,b)=>a.e0-b.e0||a.e1-b.e1);
-    if(opt.facing){newPage();let y=72;const W=468;doc.setTextColor(0);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(label,72,40);doc.text('facing page '+pg,540,40,{align:'right'});cfDraw(doc,26,767,8);
-      doc.setTextColor(0);doc.setFont('garamond','bold');doc.setFontSize(17);doc.text(`Script page ${pg}: shots and notes`,72,y);y+=24;
-      const para=(txt,x,size,style,color,fam)=>{doc.setFont(fam||'helvetica',style||'normal');doc.setFontSize(size);doc.setTextColor(color||0);const ls=doc.splitTextToSize(pdfSafe(txt),72+W-x);for(const l of ls){if(y>740)return false;doc.text(l,x,y);y+=size+3;}return true;};
-      let full=false;if(!here.length){para('No shots cover this page.',72,10,'normal',40);y+=6;}
-      here.forEach(u=>{if(full)return;const starts=E[u.e0].pg===pg;const col=rgbOf(LINE_COLS[laneOf[u.id]%LINE_COLS.length]);doc.setFillColor(col[0],col[1],col[2]);doc.rect(72,y-9,4,11,'F');
-        if(!para(`${u.label}   ${u.desc||''}`,82,11,'bold')){full=true;return;}
-        if(!starts){para(`continues from script page ${E[u.e0].pg}`,82,9,'normal',40);y+=6;return;}
-        para(`covers ${fmt8(setupE8(u))} of a page${u.shot?' · filmed':' · not filmed yet'}`,82,9,'normal',40);
-        (u.takes||[]).forEach(t=>{if(full)return;if(y>735){full=true;return;}doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(0);doc.text('T'+t.n,96,y,{align:'center'});if(t.c){doc.setDrawColor(0);doc.setLineWidth(.9);doc.circle(96,y-3.4,9);}
-          const y0=y;if(t.x){doc.setFont('helvetica','normal');const ls=doc.splitTextToSize(pdfSafe(t.x),W-50);ls.forEach(l=>{doc.text(l,114,y);y+=13;});}y=Math.max(y,y0+13)+6;});
-        if(u.cont){para('Continuity: '+u.cont,82,10,'italic');}y+=8;});
-      const scHere=SC.filter(s=>E[s.i].pg===pg&&(S.sc[s.key]||{}).dayNote);const cutHere=cuts.filter(a=>E[a.s[0]].pg===pg);
-      if(!full&&(scHere.length||cutHere.length)){y+=4;para('Changed on the day',72,14,'bold',0,'garamond');scHere.forEach(s=>para(`Sc ${s.num}: ${S.sc[s.key].dayNote}`,82,10));cutHere.forEach(a=>{para('Cut:',82,10,'bold');para(a.q,92,9.5,'normal',0,'courier');if(a.x)para(a.x,92,10);y+=3;});}
-      if(full){doc.setFont('helvetica','italic');doc.setFontSize(9);doc.setTextColor(0);doc.text('More on this page than fits. See the takes log for the rest.',72,756);}}
+  // the full script, in black; optionally only the pages that have shots
+  const inSel=i=>!opt.keys||(elSc[i]>=0&&opt.keys.has(SC[elSc[i]].key));const shotIn=u=>!opt.keys||inSel(u.e0);
+  const hasShot=pg=>S.setups.some(u=>shotIn(u)&&E[u.e0].pg<=pg&&E[u.e1].pg>=pg);
+  const pages=Object.keys(byPg).map(Number).sort((a,b)=>a-b).filter(pg=>opt.keys?byPg[pg].some(inSel):(!opt.only||hasShot(pg)));
+  // lanes: within each scene, shots go left to right in shot order (setup, then story order)
+  const laneOf={},nLanes={};SC.forEach((s,k)=>{const l=covShots(k);nLanes[k]=l.length;l.forEach((u,j)=>laneOf[u.id]=j);});
+  const colOf=u=>rgbOf(SHOTCOL[u.id]||LINE_COLS[Math.max(0,S.setups.indexOf(u))%LINE_COLS.length]);
+  const cuts=S.an.filter(a=>a.k==='cut');const label=pdfSafe(`${S.title}${S.draft?' · '+S.draft:''}${opt.dayLabel?' · '+opt.dayLabel:''}`);let first=true;const newPage=()=>{if(!first)doc.addPage();first=false;};
+  const TOP=70,BOT=750;if(opt.cover&&opt.keys)packCover(doc,opt,newPage);
+  pages.forEach(pg=>{const list=byPg[pg];const here=S.setups.filter(u=>shotIn(u)&&E[u.e0].pg<=pg&&E[u.e1].pg>=pg).sort((a,b)=>a.e0-b.e0||(laneOf[a.id]-laneOf[b.id]));
+    if(opt.facing){if(opt.log)logPage(doc,pg,here,label,newPage);else facingPage(doc,pg,here,label,newPage,cuts);}
     newPage();let curRow=0;const lay=list.map(i=>{const e=E[i];const lines=wrapTok(e.x,WRAP[e.t]||60);const row=Math.max(e.row,curRow);curRow=row+lines.length;return {i,e,lines,row};});const lh=Math.min(12,(792-72-40)/Math.max(1,curRow));const Y=r=>72+r*lh+9;const CW=7.2;
-    doc.setFont('courier','normal');doc.setFontSize(9);doc.setTextColor(0);doc.text(label,108,40);doc.text(pg+'.',540,40,{align:'right'});
-    lay.forEach(o=>{const sel=inSel(o.i);const k=elSc[o.i];const start=k>=0&&SC[k].i===o.i?SC[k]:null;doc.setFontSize(12);doc.setTextColor(sel?0:170);doc.setFont('courier',o.e.t==='h'&&sel?'bold':'normal');const bx=PX[o.e.t]||108;
+    doc.setFont('courier','normal');doc.setFontSize(9);doc.setTextColor(0);doc.text(label,108,32);doc.text(pg+'.',540,32,{align:'right'});cfDraw(doc,26,767,8);
+    lay.forEach(o=>{const k=elSc[o.i];const start=k>=0&&SC[k].i===o.i?SC[k]:null;doc.setFontSize(12);doc.setTextColor(0);doc.setFont('courier',o.e.t==='h'?'bold':'normal');const bx=PX[o.e.t]||108;
       o.lines.forEach((ln,j)=>{if(o.e.t==='tr')doc.text(ln.text,PX.tr,Y(o.row+j),{align:'right'});else doc.text(ln.text,bx,Y(o.row+j));});
       if(start){doc.setFont('courier','normal');doc.setFontSize(o.e.t==='h'?12:9);doc.text(pdfSafe(start.num),96,Y(o.row),{align:'right'});if(o.e.t==='h')doc.text(pdfSafe(start.num),552,Y(o.row));}
       cuts.forEach(a=>{if(a.s[0]>o.i||a.t[0]<o.i)return;const c0=a.s[0]<o.i?0:a.s[1],c1=a.t[0]>o.i?1e9:a.t[1];doc.setDrawColor(200,40,40);doc.setLineWidth(1);
         o.lines.forEach((ln,j)=>{const hit=ln.toks.filter(t=>t.o<c1&&t.o+t.l>c0);if(!hit.length)return;const yy=Y(o.row+j)-3.2;if(o.e.t==='tr'){doc.line(PX.tr-ln.len*CW,yy,PX.tr,yy);return;}const a0=hit[0],a1=hit[hit.length-1];doc.line(bx+a0.col*CW-1,yy,bx+(a1.col+pdfSafe(o.e.x.substr(a1.o,a1.l)).length)*CW+1,yy);});});});
-    here.forEach(u=>{const rows=lay.filter(o=>o.i>=u.e0&&o.i<=u.e1);if(!rows.length)return;const fr=rows[0],lr=rows[rows.length-1];let r0=fr.row,r1=lr.row+lr.lines.length;if(fr.i===u.e0&&suO0(u)>0){const o=suO0(u);const j=fr.lines.findIndex(ln=>ln.toks.length&&ln.toks[ln.toks.length-1].o+ln.toks[ln.toks.length-1].l>o);if(j>0)r0=fr.row+j;}if(lr.i===u.e1&&u.o1!=null){const o=suO1(u);let j=-1;lr.lines.forEach((ln,q)=>{if(ln.toks.length&&ln.toks[0].o<o)j=q;});if(j>=0)r1=lr.row+j+1;}if(r1<=r0)r1=r0+1;const lane=laneOf[u.id];const x=150+lane*17;const col=rgbOf(LINE_COLS[lane%LINE_COLS.length]);const y0=72+r0*lh-1,y1=72+r1*lh+1;const starts=E[u.e0].pg===pg,ends=E[u.e1].pg===pg;
-      doc.setDrawColor(col[0],col[1],col[2]);doc.setLineWidth(1.3);rows.forEach((o,q)=>{let a=q?72+o.row*lh-1:y0,b=q<rows.length-1?72+rows[q+1].row*lh-1:y1;a=Math.max(a,y0);b=Math.min(b,y1);if(b<=a)return;if(isOff(u,o.i)){let yy=a,d=1;while(yy<b){const n2=Math.min(b,yy+3);doc.line(x+d*2.2,yy,x-d*2.2,n2);yy=n2;d=-d;}}else doc.line(x,a,x,b);});if(ends)doc.line(x-5,y1,x+5,y1);
-      doc.setFont('helvetica','bold');doc.setFontSize(7.5);const tag=pdfSafe(u.label)+(starts?'':' cont.');const tw=doc.getTextWidth(tag)+6;doc.setFillColor(col[0],col[1],col[2]);doc.rect(x-tw/2,y0-10,tw,10,'F');doc.setTextColor(255);doc.text(tag,x,y0-2.6,{align:'center'});});});
-  if(first){doc.setFont('helvetica','normal');doc.setFontSize(12);doc.text('No scenes to include yet.',72,96);}
+    if(opt.keys&&opt.cross!==false){let run=null;const runs=[];lay.forEach(o=>{if(!inSel(o.i)){if(!run){run={r0:o.row,r1:o.row+o.lines.length};runs.push(run);}else run.r1=o.row+o.lines.length;}else run=null;});
+      doc.setDrawColor(120);doc.setLineWidth(.8);runs.forEach(r=>{if(r.r1-r.r0<1)return;const y0=72+r.r0*lh-2,y1=72+r.r1*lh+1;doc.line(104,y0,544,y1);doc.line(104,y1,544,y0);});}
+    // shot lines through the text: straight on camera, wavy off camera, a bar where the shot ends,
+    // an arrow where it carries on to the next page; the shot's name sits on top of its line
+    const tags=[];
+    here.forEach(u=>{const rows=lay.filter(o=>o.i>=u.e0&&o.i<=u.e1);const starts=E[u.e0].pg===pg,ends=E[u.e1].pg===pg;if(!rows.length)return;
+      const fr=rows[0],lr=rows[rows.length-1];let r0=fr.row,r1=lr.row+lr.lines.length;
+      if(starts&&fr.i===u.e0&&suO0(u)>0){const o=suO0(u);const j=fr.lines.findIndex(ln=>ln.toks.length&&ln.toks[ln.toks.length-1].o+ln.toks[ln.toks.length-1].l>o);if(j>0)r0=fr.row+j;}
+      if(ends&&lr.i===u.e1&&u.o1!=null){const o=suO1(u);let j=-1;lr.lines.forEach((ln,q)=>{if(ln.toks.length&&ln.toks[0].o<o)j=q;});if(j>=0)r1=lr.row+j+1;}if(r1<=r0)r1=r0+1;
+      const k=elSc[u.e0];const n=Math.max(1,nLanes[k]||1);const sp=Math.min(20,300/n);const x=124+(laneOf[u.id]||0)*sp;const col=colOf(u);
+      const y0=starts?72+r0*lh-2:TOP+4,y1=ends?72+r1*lh+2:BOT;
+      doc.setDrawColor(col[0],col[1],col[2]);doc.setLineWidth(1.4);
+      rows.forEach((o,q)=>{let a=q?72+o.row*lh-1:y0,b=q<rows.length-1?72+rows[q+1].row*lh-1:y1;if(q===0)a=y0;if(q===rows.length-1)b=y1;a=Math.max(a,y0);b=Math.min(b,y1);if(b<=a)return;
+        if(isOff(u,o.i)){let yy=a,d=1;while(yy<b){const n2=Math.min(b,yy+3);doc.line(x+d*2.4,yy,x-d*2.4,n2);yy=n2;d=-d;}}else doc.line(x,a,x,b);});
+      if(ends)doc.line(x-6,y1,x+6,y1);else{doc.line(x-4,y1-6,x,y1);doc.line(x+4,y1-6,x,y1);}
+      if(starts)doc.line(x-6,y0,x+6,y0);
+      // name: on top of the line, nudged up if another name is in the way
+      doc.setFont('helvetica','bold');doc.setFontSize(8);const tag=pdfSafe(u.label)+(starts?'':' cont.');const tw=doc.getTextWidth(tag)+7;let ty=y0-11;
+      for(let g=0;g<6;g++){const hit=tags.find(t=>Math.abs(t.x-x)<(t.w+tw)/2+1&&Math.abs(t.y-ty)<11);if(!hit)break;ty=hit.y-12;}tags.push({x,y:ty,w:tw});
+      doc.setFillColor(col[0],col[1],col[2]);doc.roundedRect(x-tw/2,ty,tw,10.5,2,2,'F');doc.setTextColor(255);doc.text(tag,x,ty+7.6,{align:'center'});doc.setTextColor(0);});
+    if(here.length&&!opt.facing){doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(0);doc.text('Straight line: on camera.  Wavy: off camera.  Bar: shot ends.  Arrow: continues on the next page.',108,BOT+18);}});
+  if(first){doc.setFont('helvetica','normal');doc.setFontSize(12);doc.text('No pages to include yet.',72,96);}
   return {blob:doc.output('blob'),sheets:doc.getNumberOfPages()};}
+// the facing page: the script supervisor's notes for every shot on the script page beside it
+function facingPage(doc,pg,here,label,newPage,cuts){const E=S.els;newPage();const L=40,R=572;let y=40;doc.setTextColor(0);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(label,L,y);doc.text(`facing page ${pg}`,R,y,{align:'right'});cfDraw(doc,26,767,8);
+  y=66;doc.setFont('garamond','bold');doc.setFontSize(16);doc.text(`Script page ${pg}`,L,y);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(`${here.length} shot${here.length===1?'':'s'} on this page`,R,y,{align:'right'});y+=16;
+  const C=[['SC',L,28],['SHOT',L+30,44],['SIZE · LENS',L+76,74],['DESCRIPTION',L+152,150],['TAKES',L+304,92],['NOTES',L+398,R-(L+398)]];
+  const head=()=>{doc.setFillColor(238,238,238);doc.rect(L,y,R-L,16,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(0);C.forEach(([t,x])=>doc.text(t,x+3,y+11));y+=16;};head();
+  if(!here.length){doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('No shots on this page.',L+3,y+16);y+=26;}
+  here.forEach(u=>{const s=SC[elSc[u.e0]];const starts=E[u.e0].pg===pg;const col=rgbOf(SHOTCOL[u.id]||LINE_COLS[Math.max(0,S.setups.indexOf(u))%LINE_COLS.length]);
+    doc.setFont('helvetica','normal');doc.setFontSize(9);const wrap=(t,w)=>String(t||'').split('\n').flatMap(l=>l?doc.splitTextToSize(pdfSafe(l),w-6):[]);
+    const spec=[u.sz,u.ang,u.mv,u.lens].filter(Boolean).join(' · ')||(starts?'':'');const desc=(starts?'':'Continued from p.'+E[u.e0].pg+'. ')+(u.desc||'');
+    const notes=[u.cont?'Continuity: '+u.cont:'',...(u.takes||[]).filter(t=>t.x).map(t=>`T${t.n}: ${t.x}`),u.grp?'Setup '+u.grp:''].filter(Boolean).join('\n');
+    const a=wrap(spec,C[2][2]),b=wrap(desc,C[3][2]),c=wrap(notes,C[5][2]);const tk=u.takes||[];const tkRows=Math.max(1,Math.ceil(tk.length/4));
+    const h=Math.max(a.length,b.length,c.length,tkRows*1.6,1)*11.5+10;if(y+h>748){newPage();y=58;head();}
+    doc.setFillColor(col[0],col[1],col[2]);doc.rect(L,y+2,3,h-4,'F');
+    doc.setTextColor(0);doc.setFont('helvetica','bold');doc.text(pdfSafe(s?s.num:''),C[0][1]+6,y+13);doc.text(pdfSafe(u.label),C[1][1]+3,y+13);doc.setFont('helvetica','normal');
+    doc.text(a,C[2][1]+3,y+13);doc.text(b,C[3][1]+3,y+13);doc.text(c,C[5][1]+3,y+13);
+    // takes: circled ones are the takes to print
+    tk.forEach((t,j)=>{const tx=C[4][1]+12+(j%4)*22,ty=y+13+Math.floor(j/4)*18;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(String(t.n),tx,ty,{align:'center'});if(t.c){doc.setDrawColor(0);doc.setLineWidth(.9);doc.circle(tx,ty-3.2,7.2);}});
+    if(!tk.length){doc.setFont('helvetica','normal');doc.text(u.shot?'Filmed':'-',C[4][1]+3,y+13);}
+    y+=h;doc.setDrawColor(200);doc.setLineWidth(.5);doc.line(L,y,R,y);});
+  const scHere=SC.filter(s=>E[s.i].pg===pg&&(S.sc[s.key]||{}).dayNote);const cutHere=cuts.filter(a=>E[a.s[0]].pg===pg);
+  if(scHere.length||cutHere.length){y+=18;if(y>700){newPage();y=58;}doc.setFont('garamond','bold');doc.setFontSize(13);doc.setTextColor(0);doc.text('Changed on the day',L,y);y+=14;doc.setFont('helvetica','normal');doc.setFontSize(9.5);
+    scHere.forEach(s=>{doc.splitTextToSize(pdfSafe(`Sc ${s.num}: ${S.sc[s.key].dayNote}`),R-L).forEach(l=>{if(y<748){doc.text(l,L,y);y+=12;}});});
+    cutHere.forEach(a=>{doc.splitTextToSize(pdfSafe(`Cut: “${a.q}”${a.x?' · '+a.x:''}`),R-L).forEach(l=>{if(y<748){doc.text(l,L,y);y+=12;}});});}
+  doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.text('Circled takes are the ones to print.  Lines on the script page: straight on camera, wavy off camera, a bar where a shot ends, an arrow where it continues.',L,762);}
 function openEditorPack(){if(!SC.length){toast('Import a script with scenes first');return;}const opt={facing:V.epFacing!==false,only:!!V.epOnly};let pdfDoc=null,pv=1,token=0;const st=postStats();
   const tile=(l,v,sub)=>`<div class="tile"><small>${l}</small><b>${v}</b><span>${sub||''}</span></div>`;
   openModal(`<h3>Editor’s package</h3><div class="pSub">Three files for the cutting room, built from your shots, takes and shoot-day changes.</div>
@@ -1763,6 +1799,7 @@ function openLink(){if(!SC.length){toast('Import a script with scenes first');re
    Annotated script: the pages with highlights, tags and notes in the margin
    ============================================================ */
 const HLRGB=[[255,232,110],[178,236,190],[255,192,214],[186,216,255]];
+function anNoteHex(a){const l=LY.find(x=>x[0]===lyOf(a));const c=l?l[2]:'#c2410c';return /^#[0-9a-f]{6}$/i.test(c)?c:'#c2410c';}
 function annotatedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF({unit:'pt',format:'letter'}));const E=S.els;const byPg={};E.forEach((e,i)=>(byPg[e.pg]||(byPg[e.pg]=[])).push(i));
   const SCL=.8,X=x=>28+(x-72)*SCL,CW=7.2*SCL,NX=418,NW=166;const lyOn=a=>a.ly==='*'||opt.layers[lyOf(a)]!==false;
   const marks=S.an.filter(a=>((a.k==='hl'&&opt.hl!==false)||(a.k==='note'&&opt.notes!==false)||(a.k==='tx'&&opt.tx!==false))&&lyOn(a)).sort((a,b)=>a.s[0]-b.s[0]||a.s[1]-b.s[1]);const tags=opt.tags?S.an.filter(a=>a.k==='tag'):[];const cuts=opt.cuts===false?[]:S.an.filter(a=>a.k==='cut');const RVS=new Set(opt.rev&&S.rev?[...S.rev.add,...S.rev.chg]:[]);
@@ -1792,26 +1829,28 @@ function annotatedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new j
       tags.forEach(a=>{if(a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);const c=rgbOf((CAT[a.cat]||{}).color||'#868e96');doc.setDrawColor(c[0],c[1],c[2]);doc.setLineWidth(1.1);o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(sp)doc.line(sp[0],Y(o.row+j)+2.2,sp[1],Y(o.row+j)+2.2);});});
       cuts.forEach(a=>{if(a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);doc.setDrawColor(200,40,40);doc.setLineWidth(.9);o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(sp)doc.line(sp[0]-1,Y(o.row+j)-2.6,sp[1]+1,Y(o.row+j)-2.6);});});
       scNotes(o.i).forEach(n=>boxes.push({y:Y(o.row),ty:tyOf(n),x:n.x.trim(),sc:start?start.num:''}));
-      marks.forEach(a=>{if(a.k!=='note'||a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);doc.setDrawColor(194,65,12);doc.setLineWidth(.8);doc.setLineDashPattern([1.4,1.4],0);let lastSp=null,lastJ=0;o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(sp){doc.line(sp[0],Y(o.row+j)+2.2,sp[1],Y(o.row+j)+2.2);lastSp=sp;lastJ=j;}});doc.setLineDashPattern([],0);
+      marks.forEach(a=>{if(a.k!=='note'||a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);const nc=rgbOf(anNoteHex(a));doc.setDrawColor(nc[0],nc[1],nc[2]);doc.setLineWidth(.8);doc.setLineDashPattern([1.4,1.4],0);let lastSp=null,lastJ=0;o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(sp){doc.line(sp[0],Y(o.row+j)+2.2,sp[1],Y(o.row+j)+2.2);lastSp=sp;lastJ=j;}});doc.setLineDashPattern([],0);
         if(a.t[0]===o.i||(a.t[0]>o.i&&o===lay[lay.length-1])){if(a.t[0]===o.i&&lastSp){boxes.push({y:Y(o.row+lastJ),ty:tyOf(a),x:(a.x||'').trim(),ax:lastSp[1],a});}else if(lastSp)boxes.push({y:Y(o.row+lastJ),ty:tyOf(a),x:(a.x||'').trim(),ax:lastSp[1],a,cont:true});}});});
     drawInk(false);
     if(opt.lines&&S.setups.length){const first=lay[0].i,last=lay[lay.length-1].i;const rowOf=(i,end)=>{const o=lay.find(q=>q.i===i);return o?(end?o.row+o.lines.length-1:o.row):null;};
       const L=S.setups.filter(u=>u.e0<=last&&u.e1>=first).map(u=>({u,r0:u.e0>=first?rowOf(u.e0):-0.6,r1:u.e1<=last?rowOf(u.e1,true):curRow-.4,c0:u.e0>=first,c1:u.e1<=last})).sort((a,b)=>a.r0-b.r0);const ends=[];let tagY=0;
       L.forEach((o,n)=>{let lane=ends.findIndex(e=>e<o.r0-.2);if(lane<0){lane=ends.length;ends.push(0);}ends[lane]=o.r1;const col=rgbOf(LINE_COLS[n%LINE_COLS.length]);const x=X(150)+lane*7;const y0=Y(o.r0)-lh*.8,y1=Y(o.r1)+lh*.25;
         doc.setDrawColor(col[0],col[1],col[2]);doc.setLineWidth(1.1);doc.line(x,y0,x,y1);if(o.c0)doc.line(x-3,y0,x+3,y0);if(o.c1)doc.line(x-3,y1,x+3,y1);
-        if(o.c0){const ty=Math.max(y0+6,tagY+8);tagY=ty;doc.setFont('courier','bold');doc.setFontSize(7);doc.setTextColor(col[0],col[1],col[2]);doc.text(pdfSafe(o.u.label+(o.u.shot?' ok':'')),4,ty);doc.setTextColor(0);}});}
+        if(o.c0){doc.setFont('helvetica','bold');doc.setFontSize(6.5);const tw=doc.getTextWidth(pdfSafe(o.u.label))+5;const ty=Math.max(y0-8,tagY+9);tagY=ty;doc.setFillColor(col[0],col[1],col[2]);doc.roundedRect(x-tw/2,ty,tw,8,1.5,1.5,'F');doc.setTextColor(255);doc.text(pdfSafe(o.u.label),x,ty+5.9,{align:'center'});doc.setTextColor(0);}});}
     /* notes that began on an earlier page and end here are listed once, where they end */
     const seen=new Set();const mine=boxes.filter(b=>{if(b.cont)return false;if(b.a){if(seen.has(b.a))return false;seen.add(b.a);}return true;}).sort((a,b)=>a.y-b.y);
-    let y=64,over=[];mine.forEach(b=>{nNotes++;b.n=nNotes;const [tl,tc]=b.txt?['Text',[60,60,60]]:tyLab(b.ty);doc.setFont('helvetica','normal');doc.setFontSize(7.6);const ls=doc.splitTextToSize(pdfSafe(b.x||'(no text)'),NW-4);const h=11+ls.length*9.2+5;
-      if(b.ax!=null){doc.setFont('helvetica','bold');doc.setFontSize(6.4);doc.setTextColor(194,65,12);doc.text(String(b.n),b.ax+1.5,b.y-4);}
-      const top=Math.max(y,b.y-9);if(top+h>756){over.push({b,ls,tl,tc});return;}
-      doc.setFillColor(tc[0],tc[1],tc[2]);doc.rect(NX-3,top,1.6,h-4,'F');doc.setFont('helvetica','bold');doc.setFontSize(6.8);doc.setTextColor(194,65,12);doc.text(String(b.n),NX+2,top+7.5);doc.setTextColor(tc[0],tc[1],tc[2]);doc.text(pdfSafe((b.sc?'SCENE '+b.sc+' · ':'')+tl).toUpperCase(),NX+4+doc.getTextWidth(String(b.n)+' '),top+7.5);
-      doc.setFont('helvetica','normal');doc.setFontSize(7.6);doc.setTextColor(0);ls.forEach((l,q)=>doc.text(l,NX+2,top+18+q*9.2));
-      if(b.ax!=null&&top>b.y+4){doc.setDrawColor(200);doc.setLineWidth(.4);doc.line(NX-8,b.y-2,NX-3,top+4);}
+    let y=60,over=[];mine.forEach(b=>{nNotes++;b.n=nNotes;const [tl0]=b.txt?['Text on the page']:tyLab(b.ty);const tl=b.txt||b.ty!==(NTM.gen?'gen':NT[0][0])?tl0:'';const nc=rgbOf(b.a?anNoteHex(b.a):'#1f2328');
+      doc.setFont('helvetica','normal');doc.setFontSize(8.8);const ls=doc.splitTextToSize(pdfSafe(b.x||'(no text)'),NW-14);const lab=[b.sc?'Scene '+b.sc:'',tl].filter(Boolean).join(' · ');const h=(lab?11:0)+ls.length*10.6+9;
+      const badge=(cx,cy)=>{doc.setFillColor(nc[0],nc[1],nc[2]);doc.circle(cx,cy,4.6,'F');doc.setFont('helvetica','bold');doc.setFontSize(6.4);doc.setTextColor(255);doc.text(String(b.n),cx,cy+2.2,{align:'center'});doc.setTextColor(0);};
+      const top=Math.max(y,b.y-11);if(top+h>756){if(b.ax!=null)badge(b.ax+3,b.y-8.5);over.push({b,ls,tl:lab,nc});return;}
+      doc.setFillColor(nc[0],nc[1],nc[2]);doc.rect(NX-4,top,2.2,h-5,'F');badge(NX+5,top+5.5);let ty=top+8.5;
+      if(lab){doc.setFont('helvetica','bold');doc.setFontSize(7.6);doc.setTextColor(0);doc.text(pdfSafe(lab),NX+13,ty);ty+=3;}
+      doc.setFont('helvetica','normal');doc.setFontSize(8.8);doc.setTextColor(0);ls.forEach((l,q)=>doc.text(l,lab?NX+2:NX+13,ty+(lab?9:0)+q*10.6-(lab?0:0)+(lab?0:0)));
+      if(b.ax!=null){doc.setDrawColor(nc[0],nc[1],nc[2]);doc.setLineWidth(.5);doc.setLineDashPattern([1,1.6],0);doc.line(b.ax+1.5,b.y+1.5,b.ax+1.5,b.y-8.5);doc.line(b.ax+1.5,b.y-8.5,NX-6,top+5.5);doc.setLineDashPattern([],0);}
       y=top+h;});
     if(over.length){doc.addPage();head(label,`notes for page ${pg}, continued`);let yy=72;doc.setFont('garamond','bold');doc.setFontSize(16);doc.setTextColor(0);doc.text(`Notes for script page ${pg}, continued`,56,yy);yy+=22;
-      over.forEach(({b,tl,tc})=>{doc.setFont('helvetica','normal');doc.setFontSize(10);const ls=doc.splitTextToSize(pdfSafe(b.x||'(no text)'),500);if(yy+14+ls.length*13>750){doc.addPage();head(label,`notes for page ${pg}, continued`);yy=72;}
-        doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(194,65,12);doc.text(String(b.n),56,yy);doc.setTextColor(tc[0],tc[1],tc[2]);doc.text(pdfSafe((b.sc?'SCENE '+b.sc+' · ':'')+tl).toUpperCase(),60+doc.getTextWidth(String(b.n)),yy);yy+=13;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(0);ls.forEach(l=>{doc.text(l,56,yy);yy+=13;});yy+=8;});}});
+      over.forEach(({b,tl,nc})=>{doc.setFont('helvetica','normal');doc.setFontSize(10);const ls=doc.splitTextToSize(pdfSafe(b.x||'(no text)'),500);if(yy+14+ls.length*13>750){doc.addPage();head(label,`notes for page ${pg}, continued`);yy=72;}
+        doc.setFillColor(nc[0],nc[1],nc[2]);doc.circle(60,yy-3,5,'F');doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(255);doc.text(String(b.n),60,yy-0.6,{align:'center'});doc.setTextColor(0);doc.setFontSize(8.5);if(tl)doc.text(pdfSafe(tl),70,yy);yy+=13;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(0);ls.forEach(l=>{doc.text(l,56,yy);yy+=13;});yy+=8;});}});
   if(first){doc.setFont('helvetica','normal');doc.setFontSize(12);doc.text(opt.only?'No pages have highlights or notes on the chosen layers.':'Nothing to print yet.',72,96);}
   return {blob:doc.output('blob'),sheets:doc.getNumberOfPages(),notes:nNotes};}
 function openAnnotated(){if(!S||!S.els.length){toast('Import a script first');return;}const opt={layers:{},tags:false,scene:true,only:false};LY.forEach(l=>opt.layers[l[0]]=!S.lyHidden[l[0]]);
@@ -2685,7 +2724,7 @@ function snapshotPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF
   pdfFoot(doc,W,H);return {blob:doc.output('blob')};}
 async function downloadSnapshot(){if(!SC.length){toast('Import a script with scenes first');return;}if(!(await needPDF()))return;saveFile(`${slug(S.title)}-snapshot.pdf`,snapshotPDF().blob);}
 {const _ma=menuAct;menuAct=function(m){if(m==='snapshot')return downloadSnapshot();return _ma(m);};}
-{const _hub=openExportHub;openExportHub=function(){_hub();const col=document.querySelector('#modalBox .hub > div');if(col){const h=col.querySelector('h4');h.insertAdjacentHTML('afterend','<button class="hubItem" data-m="snapshot">Production snapshot<small>One page: pages, cast, sets, day and night, flags</small></button>');}};$('#bExport').onclick=openExportHub;}
+{const _hub=openExportHub;openExportHub=function(){_hub();const col=document.querySelector('#modalBox .hub > div');if(col){const h=col.querySelector('h4');h.insertAdjacentHTML('afterend','<button class="hubItem" data-m="report">Production report<small>Scale, difficulty and how long it might take</small></button>');}};$('#bExport').onclick=openExportHub;}
 
 /* ---- notes summary for one layer, e.g. just the development notes for the writer ---- */
 {const _sb=summaryBlocks;summaryBlocks=function(o){if(!o.ly)return _sb(o);const save=S.lyHidden;S.lyHidden=Object.fromEntries(LY.filter(l=>l[0]!==o.ly).map(l=>[l[0],1]));try{const B=_sb(o);const l=LY.find(x=>x[0]===o.ly);if(B[0]&&l)B[0].x=`${S.title}: ${l[1]} notes`;return B;}finally{S.lyHidden=save;}};}
@@ -2710,6 +2749,197 @@ pgEl.addEventListener('click',e=>{const c=e.target.closest('.shotCard');if(!c)re
 let linkT=0;const linkLast={};
 function linkPush(id){if(!COL||!S||S.sample||S.example||!SC.length)return;clearTimeout(linkT);linkT=setTimeout(async()=>{if(!COL||!S||S.id!==id)return;try{const d=linkData('all',true);delete d.exported;d.title=S.title||'Untitled';d.draft=S.draft||'';const str=JSON.stringify(d);if(linkLast[id]===str)return;
   const n=Math.ceil(str.length/180000);const ps=[];for(let k=0;k<n;k++)ps.push(COL.doc('l_'+id+'_'+k).set({kind:'l',i:k,json:str.slice(k*180000,(k+1)*180000)}));await CW(Promise.all(ps));await CW(COL.doc('l_'+id).set({kind:'lm',title:listTitle(),updated:S.updated||Date.now(),n,scenes:d.scenes.length,shots:S.setups.length}));linkLast[id]=str;}catch(e){}},2500);}
+
+/* ============================================================
+   Shoot-day coverage pack, for the AD and script supervisor: the day's sides with the
+   planned coverage drawn on, a coverage plan in setup order, and a blank take log
+   facing each page to fill in by hand. (The editor's lined script is the other one:
+   the whole script, with the takes that were actually recorded.)
+   ============================================================ */
+function sidesOrPack(day){return sidesPDF(day);} // the shoot-day pack is being reworked
+function shootPackPDF(day){return linedPDF({keys:new Set(day.keys),log:true,facing:day.logs!==false,cover:day.cover!==false,cross:day.cross!==false,dayLabel:day.label||'Shoot day'});}
+function packCover(doc,opt,newPage){const keys=opt.keys;const scs=SC.filter(s=>keys.has(s.key));const W=612,L=40,R=572;newPage();
+  doc.setTextColor(0);cfDraw(doc,26,767,8);doc.setFont('garamond','bold');doc.setFontSize(22);doc.text(pdfSafe(S.title||'Untitled'),L,62);doc.setFont('garamond','normal');doc.setFontSize(14);doc.text(pdfSafe(`${opt.dayLabel} · sides and coverage`),L,82);
+  doc.setFont('helvetica','normal');doc.setFontSize(9);const shots=S.setups.filter(u=>keys.has((SC[elSc[u.e0]]||{}).key));doc.text(pdfSafe(`${scs.length} scene${scs.length===1?'':'s'} · ${fmt8(scs.reduce((t,s)=>t+s.e8,0))} pages · ${shots.length} shot${shots.length===1?'':'s'} in ${setupCount(shots)||'no'} setup${setupCount(shots)===1?'':'s'}${shots.some(u=>!u.grp)&&setupCount(shots)?' plus '+shots.filter(u=>!u.grp).length+' not in a setup':''}`),L,98);
+  let y=122;const th=(cols)=>{doc.setFillColor(238,238,238);doc.rect(L,y,R-L,15,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.5);cols.forEach(([t,x])=>doc.text(t,x+3,y+10.5));y+=15;};
+  doc.setFont('garamond','bold');doc.setFontSize(13);doc.text('Scenes',L,y);y+=8;th([['SC',L],['SCENE',L+34],['TIME',L+262],['PGS',L+340],['CAST',L+380]]);
+  doc.setFont('helvetica','normal');doc.setFontSize(9);scs.forEach(s=>{const cast=doc.splitTextToSize(pdfSafe(sceneCast(s).map(o=>o.name).join(', ')||'-'),R-L-386);const sl=doc.splitTextToSize(pdfSafe((s.ie?s.ie+'. ':'')+s.set),222);const h=Math.max(cast.length,sl.length)*11+5;if(y+h>740){newPage();y=58;}
+    doc.setFont('helvetica','bold');doc.text(pdfSafe(s.num),L+3,y+10);doc.setFont('helvetica','normal');doc.text(sl,L+37,y+10);doc.text(doc.splitTextToSize(pdfSafe(s.tod||''),72)[0]||'',L+265,y+10);doc.text(fmt8(s.e8),L+343,y+10);doc.text(cast,L+383,y+10);y+=h;doc.setDrawColor(210);doc.line(L,y,R,y);
+    if(s.syn){doc.setFont('helvetica','italic');doc.setFontSize(8.5);const sy=doc.splitTextToSize(pdfSafe(s.syn),R-L-40);if(y+sy.length*10>740){newPage();y=58;}doc.text(sy,L+37,y+9);y+=sy.length*10+3;doc.setFont('helvetica','normal');doc.setFontSize(9);}});
+  // coverage plan: each scene's shots grouped by setup, in the order you'd shoot them
+  y+=20;if(y>680){newPage();y=58;}doc.setFont('garamond','bold');doc.setFontSize(13);doc.text('Coverage plan',L,y);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text('Grouped by setup: everything in a setup shoots before the next relight.',L+100,y);y+=8;
+  const C=[['SC',L],['SETUP',L+28],['SHOT',L+76],['SIZE · ANGLE · MOVE · LENS',L+114],['DESCRIPTION',L+262],['COVERS',L+410]];th(C);
+  if(!shots.length){doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text('No shots lined in these scenes yet. Line them in Script Desk (select lines, press L).',L+3,y+12);y+=18;}
+  scs.forEach(s=>{const k=SC.indexOf(s);covShots(k).forEach((u,j,arr)=>{const spec=[u.sz,u.ang,u.mv,u.lens].filter(Boolean).join(' · ');const sp=doc.splitTextToSize(pdfSafe(spec||'-'),144),ds=doc.splitTextToSize(pdfSafe(u.desc||''),144);
+      const cov=`${snipAt(u.e0,suO0(u),false).slice(0,26)} … ${fmt8(setupE8(u))}`;const cv=doc.splitTextToSize(pdfSafe(cov),R-L-414);const h=Math.max(sp.length,ds.length,cv.length,1)*10.5+6;if(y+h>745){newPage();y=58;th(C);}
+      const newGrp=j===0||(arr[j-1].grp||0)!==(u.grp||0)||!u.grp;if(newGrp&&j){doc.setDrawColor(120);doc.setLineWidth(.8);doc.line(L+28,y,R,y);doc.setLineWidth(.5);}
+      const col=rgbOf(SHOTCOL[u.id]||LINE_COLS[Math.max(0,S.setups.indexOf(u))%LINE_COLS.length]);doc.setFillColor(col[0],col[1],col[2]);doc.rect(L+74,y+3,2.5,h-6,'F');
+      doc.setFontSize(9);doc.setFont('helvetica','bold');if(j===0)doc.text(pdfSafe(s.num),L+3,y+11);if(newGrp)doc.text(u.grp?'Setup '+u.grp:'-',L+31,y+11);doc.text(pdfSafe(u.label),L+80,y+11);doc.setFont('helvetica','normal');doc.text(sp,L+117,y+11);doc.text(ds,L+265,y+11);doc.setFontSize(8);doc.text(cv,L+413,y+11);y+=h;});
+    doc.setDrawColor(0);doc.setLineWidth(.6);doc.line(L,y,R,y);doc.setLineWidth(.5);});}
+// a blank take log for the script supervisor, one block per shot on the facing page
+function logPage(doc,pg,here,label,newPage){const L=40,R=572;newPage();doc.setTextColor(0);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(label,L,32);doc.text(`take log · page ${pg}`,R,32,{align:'right'});cfDraw(doc,26,767,8);
+  let y=56;doc.setFont('garamond','bold');doc.setFontSize(15);doc.text(`Script page ${pg} · take log`,L,y);y+=14;
+  const C=[['TAKE',L,40],['PRINT',L+40,40],['TIME',L+80,52],['SOUND',L+132,52],['NOTES',L+184,R-L-184]];
+  if(!here.length){doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('No shots planned on this page.',L,y+14);}
+  here.forEach(u=>{if(y+40+4*18>748){newPage();doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(label,L,32);doc.text(`take log · page ${pg}, continued`,R,32,{align:'right'});y=50;}const rows=Math.max(4,Math.min(6,Math.floor((748-y-40)/18)));
+    const spec=[u.sz,u.ang,u.mv,u.lens].filter(Boolean).join(' · ');const col=rgbOf(SHOTCOL[u.id]||LINE_COLS[Math.max(0,S.setups.indexOf(u))%LINE_COLS.length]);
+    y+=10;doc.setFillColor(col[0],col[1],col[2]);doc.rect(L,y,4,14,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(pdfSafe(u.label),L+9,y+11);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pdfSafe([u.grp?'Setup '+u.grp:'',spec,u.desc].filter(Boolean).join(' · ')).slice(0,95),L+46,y+11);y+=18;
+    doc.setFillColor(242,242,242);doc.rect(L,y,R-L,13,'F');doc.setFont('helvetica','bold');doc.setFontSize(7);C.forEach(([t,x])=>doc.text(t,x+3,y+9));y+=13;doc.setDrawColor(150);doc.setLineWidth(.5);
+    for(let r=0;r<rows;r++){y+=18;doc.line(L,y,R,y);}C.slice(1).forEach(([t,x])=>doc.line(x,y-rows*18-13,x,y));doc.rect(L,y-rows*18-13,R-L,rows*18+13);});
+  doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.text('Circle the takes to print. Log them in Script Desk afterwards (+ Take on the shot card) for the editor’s lined script.',L,762);}
+
+/* ============================================================
+   Production report: the scale, difficulty and likely length of this shoot, so a
+   producer can judge whether it's feasible with the days and people they have.
+   Estimates are rough and say how they were made. No dollar figures.
+   ============================================================ */
+const RP_DRV={ // what pushes complexity up; per = days added per confirmed scene, pp = days added per page-day
+ stunts:{name:'Stunts and fights',per:.25},weapons:{name:'Weapons, police and uniforms'},vehicles:{name:'Vehicles',pp:.6},
+ fire:{name:'Fire, smoke and haze',per:.15},water:{name:'Water and rain',per:.25},heights:{name:'Heights and rooftops'},
+ animals:{name:'Animals',per:.15},minors:{name:'Minors',pp:.2},intimacy:{name:'Intimacy',per:.25},night:{name:'Night exteriors',pp:.1},
+ crowds:{name:'Background'},public:{name:'Public spaces and streets'},sfx:{name:'Special effects and makeup'},vfx:{name:'Visual effects'},music:{name:'Music and clearances'}};
+function rpData(o){const ppd=Math.max(.5,+o.ppd||3);const cap=ppd*8;const tot=sceneTotal();
+  const isNight=t=>/NIGHT|EVENING|DUSK|SUNSET|MIDNIGHT|MAGIC/i.test(t||'');const isExt=ie=>/^EXT/i.test(ie||'')||/I\/E|INT.*EXT|EXT.*INT/i.test(ie||'');
+  // confirmed drivers only: tags, safety flags, headings, cast marked as minors, clearances
+  const D={};const add=(id,s,why)=>{const d=D[id]||(D[id]={id,scenes:new Map()});if(!d.scenes.has(s.key))d.scenes.set(s.key,{s,why:new Set()});if(why)d.scenes.get(s.key).why.add(why);};
+  const tagMap={stunts:'stunts',vehicles:'vehicles',animals:'animals',sfx:'sfx',vfx:'vfx',extras:'crowds',makeup:'sfx'};
+  SC.forEach(s=>{Object.entries(tagMap).forEach(([c,id])=>sceneEls(s,c).forEach(x=>add(id,s,x.name)));
+    riskOf(s).forEach(r=>{const it=riskItem(r);const m={air:'vehicles',animals:'animals',stunts:'stunts',fire:'fire',water:'water',weapons:'weapons',vehicles:'vehicles',heights:'heights',intimacy:'intimacy',sfxmu:'sfx',minors:'minors',public:'public',night:'night',haz:'heights',equip:'night',tools:'weapons'}[r.cat]||null;if(m)add(m,s,it.short||it.cat);});
+    if(isNight(s.tod)&&isExt(s.ie))add('night',s,'');if(/\bMOVING\b/i.test(s.slug))add('vehicles',s,'moving');
+    sceneCast(s).forEach(c=>{if(isMinor(c.name))add('minors',s,c.name);});
+    clList(s).forEach(c=>{if(/Music|Artwork|Brand|Screen/.test(c.type||''))add('music',s,c.x);});});
+  const extra=new Map();
+  const drivers=Object.values(D).map(d=>{const k=RP_DRV[d.id];let days=0,pg=0;const why=new Set();d.scenes.forEach(z=>{const x=(k.per||0)+(k.pp||0)*z.s.e8/8/ppd;days+=x;pg+=z.s.e8;z.why.forEach(w=>why.add(w));extra.set(z.s.key,(extra.get(z.s.key)||0)+x);});
+    return {id:d.id,name:k.name,scenes:[...d.scenes.values()].map(z=>z.s),n:d.scenes.size,pg,days,why:[...why]};});
+  // locations
+  const locs=new Map();SC.forEach(s=>{const nm=locOf(s.set)||'(no location)';const k=keyOf(nm);const x=locs.get(k)||{name:nm,sets:new Set(),scenes:[],e8:0,night8:0,ext8:0,days:0};x.sets.add(s.set);x.scenes.push(s);x.e8+=s.e8;if(isNight(s.tod))x.night8+=s.e8;if(isExt(s.ie))x.ext8+=s.e8;locs.set(k,x);});
+  const LS=[...locs.values()].sort((a,b)=>b.e8-a.e8);
+  // potential schedule: day work first, then nights; each location's scenes together, in script order;
+  // a day is filled to pages-per-day (complex scenes weigh more); a new location starts a new day unless a third of a day is left
+  const blocks=[];[false,true].forEach(n=>LS.forEach(l=>{const sc=l.scenes.filter(s=>!!isNight(s.tod)===n);if(sc.length)blocks.push({l,n,scenes:sc});}));
+  const days=[];let cur=null;const newDay=(b)=>{cur={items:[],load:0,locs:[b.l],n:b.n};days.push(cur);};
+  blocks.forEach(b=>{if(!cur||cur.n!==b.n||cap-cur.load<cap/3)newDay(b);else if(!cur.locs.includes(b.l))cur.locs.push(b.l);
+    b.scenes.forEach(s=>{let load=Math.max(1,s.e8)+(extra.get(s.key)||0)*cap;if(cur.load>0&&cur.load+load>cap+1)newDay(b);
+      while(load>cap+1){cur.items.push({s,part:true});cur.load=cap;load-=cap;newDay(b);}cur.items.push({s});cur.load+=load;});});
+  days.forEach((dd,i)=>{dd.no=i+1;const seen=new Set();dd.e8=dd.items.filter(x=>!x.part).reduce((t,x)=>t+x.s.e8,0);dd.ie=[...new Set(dd.items.map(x=>isExt(x.s.ie)?'EXT':'INT'))].join('/');
+    dd.cast=new Set();dd.items.forEach(x=>{if(!seen.has(x.s.key)){seen.add(x.s.key);sceneCast(x.s).forEach(c=>dd.cast.add(keyOf(c.name)));}});dd.locs.forEach(l=>l.days++);});
+  const base=tot/8/ppd;const allow=drivers.reduce((t,d)=>t+d.days,0);const N=days.length;const rest=N-base-allow;
+  // cast: days in the potential schedule
+  const cast=new Map();SC.forEach(s=>sceneCast(s).forEach(c=>{const k=keyOf(c.name);const x=cast.get(k)||{key:k,name:c.name,n:0,e8:0};x.n++;x.e8+=s.e8;cast.set(k,x);}));
+  const C=[...cast.values()].map(c=>Object.assign(c,{days:days.filter(dd=>dd.cast.has(c.key)).length})).sort((a,b)=>b.e8-a.e8);
+  drivers.sort((a,b)=>b.days-a.days||b.pg-a.pg);
+  return {ppd,cap,tot,base,allow,rest,N,days,LS,drivers,C,isNight,isExt,els:allEls(),
+    night8:SC.filter(s=>isNight(s.tod)).reduce((t,s)=>t+s.e8,0),
+    mix:[['INT day',SC.filter(s=>!isExt(s.ie)&&!isNight(s.tod))],['EXT day',SC.filter(s=>isExt(s.ie)&&!isNight(s.tod))],['INT night',SC.filter(s=>!isExt(s.ie)&&isNight(s.tod))],['EXT night',SC.filter(s=>isExt(s.ie)&&isNight(s.tod))]].map(([n,a])=>[n,a.reduce((t,s)=>t+s.e8,0)])};}
+function reportPDF(o){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF({unit:'pt',format:'letter'}));const L=50,R=562,BOT=744;const d=rpData(o);const nyu=NYU();const avail=+o.avail||0;
+  const RED=[163,45,45],MIX=[[242,201,76],[201,162,39],[74,111,165],[31,58,96]];const catCol=c=>{const x=CATS.find(z=>z[0]===c);const h=(x?x[2]:'#000').slice(1);return [0,2,4].map(i=>parseInt(h.substr(i,2),16));};
+  const days=n=>`${Math.round(n*10)/10} day${Math.round(n*10)/10===1?'':'s'}`;
+  let y=0,pageN=0;
+  const head=(title,sub)=>{pageN++;if(pageN>1)doc.addPage();doc.setTextColor(0);doc.setFont('garamond','bold');doc.setFontSize(11);doc.text(pdfSafe(S.title||'Untitled'),L,36);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(pdfSafe(`Production report${S.draft?' · '+S.draft:''} · ${new Date().toLocaleDateString()}`),R,36,{align:'right'});doc.setDrawColor(0);doc.setLineWidth(.8);doc.line(L,43,R,43);cfDraw(doc,L-20,764,8);doc.text(String(pageN),R,770,{align:'right'});y=78;
+    if(title){doc.setFont('garamond','bold');doc.setFontSize(21);doc.text(pdfSafe(title),L,y);y+=16;}if(sub){doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pdfSafe(sub),L,y);y+=10;}y+=14;};
+  const need=h=>{if(y+h>BOT){head();return true;}return false;};
+  const sec=(t,sub)=>{need(sub?60:46);y+=6;doc.setTextColor(0);doc.setFont('garamond','bold');doc.setFontSize(14);doc.text(pdfSafe(t),L,y);y+=sub?13:12;if(sub){doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.splitTextToSize(pdfSafe(sub),R-L).forEach(l=>{doc.text(l,L,y);y+=11;});}y+=4;};
+  const text=(t,sz,st)=>{doc.setFont('helvetica',st||'normal');doc.setFontSize(sz||9);doc.setTextColor(0);doc.splitTextToSize(pdfSafe(t),R-L).forEach(l=>{need(13);doc.text(l,L,y);y+=(sz||9)+3.5;});};
+  // table: cols [{t,w,r,wrap}], x positions from widths; rowFn(i) can return {fill} to shade
+  const table=(cols,rows,opt)=>{opt=opt||{};let x=L;cols.forEach(c=>{c.x=x;x+=c.w;});const th=()=>{need(34);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(0);cols.forEach(c=>doc.text(c.t,c.r?c.x+c.w-4:c.x,y,c.r?{align:'right'}:undefined));y+=5;doc.setDrawColor(0);doc.setLineWidth(.8);doc.line(L,y,R,y);y+=11;};th();
+    rows.forEach((r,i)=>{doc.setFont('helvetica','normal');doc.setFontSize(opt.fs||9);const cells=cols.map((c,j)=>c.wrap?doc.splitTextToSize(pdfSafe(String(r[j]??'')),c.w-8):[pdfSafe(String(r[j]??''))]);const lh=(opt.fs||9)+2.6;const h=Math.max(...cells.map(z=>z.length))*lh+5;if(y+h>BOT){head();th();}
+      const ex=opt.row&&opt.row(i,y,h);if(ex&&ex.fill){doc.setFillColor(...ex.fill);doc.rect(L,y-lh+1.5,R-L,h,'F');}
+      cols.forEach((c,j)=>{doc.setFont('helvetica',c.b?'bold':'normal');doc.setTextColor(0);cells[j].forEach((l,q)=>doc.text(l,c.r?c.x+c.w-4:c.x,y+q*lh,c.r?{align:'right'}:undefined));});y+=h;doc.setDrawColor(205);doc.setLineWidth(.4);doc.line(L,y-lh+1,R,y-lh+1);
+      if(opt.after)opt.after(i);});y+=6;};
+  const hbar=(x,yy,w,h,col)=>{doc.setFillColor(...col);doc.rect(x,yy,Math.max(w,.8),h,'F');};
+  // ================= 1. Top sheet
+  head(S.title||'Untitled',`Top sheet · ${d.ppd} page${d.ppd===1?'':'s'} a day${avail?` · ${avail} shoot day${avail===1?'':'s'} available`:''}${nyu?' · NYU Tisch production':''}`);
+  const bgN=d.els.extras?[...d.els.extras.values()].length:0;
+  const fig=[[fmt8(d.tot),'pages'],[String(SC.length),'scenes'],[String(d.LS.length),'locations'],[String(d.C.length),'speaking roles'],[String(bgN),'background groups'],[String(d.N),avail?`days scheduled · you have ${avail}`:'days scheduled']];
+  doc.setDrawColor(0);doc.setLineWidth(.8);doc.line(L,y-6,R,y-6);const fw=(R-L)/6;fig.forEach(([v,l],i)=>{const x=L+i*fw;doc.setFont('garamond','bold');doc.setFontSize(21);if(i===5&&avail&&d.N>avail)doc.setTextColor(...RED);doc.text(pdfSafe(v),x,y+16);doc.setTextColor(0);doc.setFont('helvetica','normal');doc.setFontSize(7.8);doc.text(doc.splitTextToSize(pdfSafe(l),fw-8),x,y+29);});y+=44;doc.line(L,y-6,R,y-6);y+=14;
+  if(nyu){const fl=[];SC.forEach(s=>riskOf(s).forEach(r=>fl.push({s,lvl:riskItem(r).lvl})));const sc3=[...new Set(fl.filter(f=>f.lvl===3).map(f=>f.s.num))],sc2=[...new Set(fl.filter(f=>f.lvl===2).map(f=>f.s.num))];const lvl=projectLevel();
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('NYU',L,y);doc.setFont('helvetica','normal');doc.text(doc.splitTextToSize(pdfSafe(fl.length?`Highest level ${lvl}: ${apprTxt(lvl)}. Level 3: ${sc3.length?'sc '+sc3.join(', '):'none'}. Level 2: ${sc2.length?'sc '+sc2.join(', '):'none'}.`:'No special scenes flagged.'),R-L-34),L+34,y);y+=26;}
+  sec('How the shoot breaks down');const cw=(R-L-30)/2,X2=L+cw+30;let yl=y,yr=y;
+  // left: setting and time
+  doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text('Pages by setting and time',L,yl);yl+=8;let xx=L;d.mix.forEach(([n,e],i)=>{const w=d.tot?cw*e/d.tot:0;if(w>0){hbar(xx,yl,w,16,MIX[i]);xx+=w;}});yl+=28;
+  doc.setFont('helvetica','normal');doc.setFontSize(8);d.mix.forEach(([n,e],i)=>{const x=L+(i%2)*(cw/2),yy=yl+Math.floor(i/2)*13;hbar(x,yy-7,8,8,MIX[i]);doc.text(pdfSafe(`${n}  ${fmt8(e)}`),x+12,yy);});yl+=34;
+  doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text('Pages by location',L,yl);yl+=12;const maxL=Math.max(1,...d.LS.map(l=>l.e8));const topL=d.LS.slice(0,7);const restL=d.LS.slice(7);
+  doc.setFont('helvetica','normal');doc.setFontSize(8);const rowsL=topL.map(l=>[l.name,l.e8]);if(restL.length)rowsL.push([`${restL.length} more`,restL.reduce((t,l)=>t+l.e8,0)]);
+  rowsL.forEach(([n,e])=>{const nm=doc.splitTextToSize(pdfSafe(n),84)[0];doc.text(nm,L,yl);hbar(L+90,yl-7,(cw-130)*e/Math.max(maxL,e),8,[17,17,17]);doc.text(fmt8(e),L+cw,yl,{align:'right'});yl+=13;});
+  // right: elements by department
+  doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text('Elements by department',X2,yr);yr+=12;const dep=CATS.filter(([c])=>c!=='cast'&&c!=='misc').map(([c,n])=>[c,n,d.els[c]?d.els[c].size:0]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]);const maxE=Math.max(1,...dep.map(x=>x[2]));
+  doc.setFont('helvetica','normal');doc.setFontSize(8);if(!dep.length){doc.text('Nothing tagged yet.',X2,yr);yr+=13;}
+  dep.forEach(([c,n,v])=>{doc.text(pdfSafe(n),X2,yr);hbar(X2+88,yr-7,(cw-120)*v/maxE,8,catCol(c));doc.text(String(v),R,yr,{align:'right'});yr+=13;});
+  y=Math.max(yl,yr)+8;
+  // complexity
+  const mv=d.LS.length>1&&d.rest>0.05;const drv=d.drivers.slice();
+  sec('What drives complexity',`From what's confirmed in your breakdown and safety flags. The bar is pages affected, out of ${fmt8(d.tot)}. The right column is the time it adds to the potential schedule.`);
+  if(!drv.length&&!mv)text('Nothing confirmed yet. This fills in as you tag elements and add safety flags.');
+  const BX=L+200,BW=R-70-BX;const drow=(name,sub,frac,add,label)=>{need(30);doc.setFont('helvetica','bold');doc.setFontSize(9.2);doc.setTextColor(0);doc.text(pdfSafe(name),L,y);doc.setFont('helvetica','normal');doc.setFontSize(7.8);doc.text((doc.splitTextToSize(pdfSafe(sub),190)[0]||'').replace(/[\s·,]+$/,''),L,y+10);
+    doc.setFillColor(236,236,236);doc.rect(BX,y-7,BW,9,'F');if(frac!=null)hbar(BX,y-7,BW*Math.min(1,frac),9,RED);else{doc.setFontSize(8);doc.text(pdfSafe(label||''),BX+4,y);}
+    doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(add>0.01?'+'+days(add):'no time added',R,y,{align:'right'});if(add<=0.01){doc.setFont('helvetica','normal');}y+=22;doc.setDrawColor(215);doc.setLineWidth(.4);doc.line(L,y-9,R,y-9);};
+  const subOf=x=>{const ns=x.scenes.map(s=>s.num);const w=x.why.filter(Boolean).slice(0,3).join(', ');return `${x.n} scene${x.n===1?'':'s'} (sc ${ns.slice(0,8).join(', ')}${ns.length>8?' and more':''})${w?' · '+w:''}`;};
+  const rowsD=drv.map(x=>({name:x.name,sub:subOf(x),frac:d.tot?x.pg/d.tot:0,add:x.days}));if(mv)rowsD.push({name:'Locations and company moves',sub:`${d.LS.length} locations · ${d.days.reduce((t,x)=>t+x.locs.length-1,0)} mid-day moves in the schedule`,frac:null,label:`${d.LS.length} locations`,add:d.rest});
+  rowsD.sort((a,b)=>b.add-a.add||(b.frac||0)-(a.frac||0)).forEach(r=>drow(r.name,r.sub,r.frac,r.add,r.label));
+  // ================= 2. Schedule
+  head('Schedule',`At ${d.ppd} page${d.ppd===1?'':'s'} a day, with time added for the complexity confirmed in your breakdown.`);
+  sec('How many days');const bu=[['Pages alone',`${fmt8(d.tot)} pages at ${d.ppd} a day`,(Math.round(d.base*10)/10).toFixed(1)]];
+  d.drivers.filter(x=>x.days>0.01).forEach(x=>bu.push([x.name,`${x.n} scene${x.n===1?'':'s'}${x.id==='minors'||x.id==='night'?', '+fmt8(x.pg)+' pages':''}`,'+'+(Math.round(x.days*10)/10).toFixed(1)]));
+  if(Math.abs(d.rest)>0.05)bu.push([d.rest>0?'Location changes and part days':'Rounding to whole days',d.rest>0?'a new location starts a new day unless a third of a day is left':'',(d.rest>0?'+':'')+(Math.round(d.rest*10)/10).toFixed(1)]);
+  table([{t:'',w:200,b:1},{t:'',w:240,wrap:1},{t:'Days',w:R-L-440,r:1}],bu);
+  doc.setFont('helvetica','bold');doc.setFontSize(10);doc.text('Potential schedule',L,y);doc.text(`${d.N} day${d.N===1?'':'s'}`,R-4,y,{align:'right'});y+=6;doc.setDrawColor(0);doc.setLineWidth(.8);doc.line(L,y,R,y);y+=10;
+  if(avail){doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pdfSafe(`You have ${avail} shoot day${avail===1?'':'s'}.`),L,y+2);y+=14;}
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text('Not included: prep, travel, weather and pickup days.',L,y+2);y+=14;
+  sec('Potential schedule','Day work first, then nights, with each location’s scenes together. A rough strip board from the script, before cast and location availability.');
+  const sRows=d.days.map(dd=>[String(dd.no),dd.locs.map(l=>l.name).join(' / '),dd.items.map(x=>x.s.num+(x.part?' (part)':'')).join(', '),dd.ie,dd.n?'N':'D',String(dd.cast.size),fmt8(dd.e8)||'-']);
+  table([{t:'Day',w:34,b:1},{t:'Location',w:150,wrap:1},{t:'Scenes',w:158,wrap:1},{t:'I/E',w:52},{t:'D/N',w:32},{t:'Cast',w:42,r:1},{t:'Pages',w:R-L-468,r:1}],sRows,{fs:8.8,
+    row:i=>avail&&i>=avail?{fill:[252,235,235]}:null,
+    after:i=>{if(avail&&i===avail-1&&d.N>avail){doc.setDrawColor(...RED);doc.setLineWidth(1.6);doc.line(L,y-10,R,y-10);doc.setTextColor(...RED);doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text(pdfSafe(`Your ${avail} day${avail===1?'':'s'} end here. ${d.N-avail} more scheduled below.`),L,y+1);doc.setTextColor(0);y+=16;}}});
+  sec('By location');table([{t:'Location',w:150,b:1,wrap:1},{t:'Sets',w:150,wrap:1},{t:'Scenes',w:44,r:1},{t:'Pages',w:44,r:1},{t:'Night',w:40,r:1},{t:'EXT',w:40,r:1},{t:'Days',w:R-L-468,r:1}],d.LS.map(l=>[l.name,[...l.sets].join(', '),l.scenes.length,fmt8(l.e8),l.night8?fmt8(l.night8):'-',l.ext8?fmt8(l.ext8):'-',l.days]));
+  sec('Cast','Days are the days each role works in the potential schedule above.');
+  table([{t:'Role',w:200,b:1,wrap:1},{t:'Scenes',w:60,r:1},{t:'Pages',w:60,r:1},{t:'Days',w:60,r:1},{t:'',w:R-L-380}],d.C.map(c=>[c.name,c.n,fmt8(c.e8),c.days,isMinor(c.name)?'Minor':c.days===1?'Day player':'']));
+  // ================= 3. Element summary
+  head('Element summary','Every element in your breakdown, by department, with the scenes it appears in.');
+  const cats=CATS.filter(([c])=>c!=='cast'&&c!=='misc'&&d.els[c]&&d.els[c].size);if(!cats.length)text('Nothing tagged yet.');
+  cats.forEach(([c,n])=>{need(60);y+=4;hbar(L,y-8,9,9,catCol(c));doc.setFont('garamond','bold');doc.setFontSize(13);doc.setTextColor(0);doc.text(pdfSafe(`${n}`),L+15,y);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(`${d.els[c].size} item${d.els[c].size===1?'':'s'}`,R,y,{align:'right'});y+=14;
+    table([{t:'Element',w:220,b:1,wrap:1},{t:'Scenes',w:50,r:1},{t:'Scene numbers',w:R-L-270,wrap:1}],[...d.els[c].values()].sort((a,b)=>b.scenes.length-a.scenes.length||a.name.localeCompare(b.name)).map(e=>[e.name,new Set(e.scenes).size,[...new Set(e.scenes)].join(', ')]),{fs:8.8});});
+  // ================= 4. NYU
+  if(nyu){head('NYU special scenes',`From the ${RISK_REV}.`);const flags=[];SC.forEach(s=>riskOf(s).forEach(r=>flags.push({s,it:riskItem(r)})));
+    if(!flags.length)text('No special scenes flagged.');else{const lvl=projectLevel();text(`Highest level: ${lvlTxt(lvl)}. Approval: ${apprTxt(lvl)}.`,10,'bold');y+=6;
+      table([{t:'Sc',w:34,b:1},{t:'Category',w:120,wrap:1},{t:'What',w:170,wrap:1},{t:'Level',w:56},{t:'Approval',w:R-L-380,wrap:1}],flags.sort((a,b)=>b.it.lvl-a.it.lvl||SC.indexOf(a.s)-SC.indexOf(b.s)).map(f=>[f.s.num,f.it.cat,f.it.short,lvlTxt(f.it.lvl),apprTxt(f.it.lvl)]));}
+    const mn=d.C.filter(c=>isMinor(c.name));if(mn.length){sec('Minors');table([{t:'Role',w:200,b:1},{t:'Scenes',w:60,r:1},{t:'Days',w:60,r:1},{t:'',w:R-L-320}],mn.map(c=>[c.name,c.n,c.days,'']));}}
+  // ================= 5. Open items (optional, you choose what's on it)
+  const op=o.open||{};if(op.on){const groups=[];
+    if(op.cl!==false){const cl=clAll().filter(({c})=>!/Cleared|Replaced|Not needed/.test(c.status||'Open'));if(cl.length)groups.push(['Clearances not confirmed',cl.map(({s,c})=>[s.num,`${c.x}${c.type?' ('+c.type+')':''}`,c.status||'Open'])]);}
+    if(op.bare!==false){const bare=SC.filter(s=>!['props','wardrobe','setdress','stunts','vehicles','extras','sfx','makeup','animals','vfx','sound','equip'].some(c=>sceneEls(s,c).length));if(bare.length)groups.push(['Scenes with no breakdown beyond cast',bare]);}
+    if(op.tod!==false){const nt=SC.filter(s=>!s.tod);if(nt.length)groups.push(['Scenes missing a time of day',nt]);}
+    if(op.shots){const ns=SC.filter((s,k)=>!covShots(k).length);if(ns.length)groups.push(['Scenes with no shots lined',ns]);}
+    const own=String(op.custom||'').split('\n').map(t=>t.trim()).filter(Boolean);
+    head('Open items');if(own.length){sec('Your items');table([{t:'',w:24},{t:'Item',w:R-L-24,wrap:1}],own.map((t,i)=>[String(i+1),t]));}
+    groups.forEach(([t,rows])=>{if(rows[0]&&rows[0].key){sec(`${t} (${rows.length})`);text('Sc '+rows.map(s=>s.num).join(', '));y+=6;}else{sec(t);table([{t:'Sc',w:40,b:1},{t:'Item',w:330,wrap:1},{t:'Status',w:R-L-370,wrap:1}],rows,{fs:8.8});}});
+    if(!own.length&&!groups.length)text('Nothing open.');}
+  return {blob:doc.output('blob'),pages:doc.getNumberOfPages()};}
+/* the dialog: your limits and what goes in on the left, the report previewed on the right */
+function openReport(){if(!SC.length){toast('Import a script with scenes first');return;}S.rep=S.rep||{};const o={ppd:S.rep.ppd||3,avail:S.rep.avail||'',open:Object.assign({on:false,cl:true,bare:true,tod:true,shots:false,custom:''},S.rep.open||{})};let pdfDoc=null,pv=1,token=0,t0=0;const op=o.open;
+  openModal(`<h3>Production report</h3><div class="pSub">The scale and complexity of this shoot, and a potential schedule to judge against the days you have.</div>
+   <div class="sdGrid"><div>
+     <div class="f"><label for="rpPpd">Pages per day</label><input class="in" id="rpPpd" type="number" min="0.5" max="12" step="0.25" value="${o.ppd}" style="width:110px"></div>
+     <div class="f"><label for="rpAvail">Shoot days you have</label><input class="in" id="rpAvail" type="number" min="0" max="200" step="1" value="${o.avail}" placeholder="7" style="width:110px"></div>
+     <div class="pSub" style="margin-top:4px">${NYU()?'NYU Tisch production: on. Change it in Settings.':'Not marked as an NYU production. Switch it on in Settings to add the NYU page.'}</div>
+     <label class="chk" style="margin-top:12px"><input type="checkbox" id="rpOpen" ${op.on?'checked':''}> Open items page</label>
+     <div id="rpOpenBox" style="margin:4px 0 0 22px;${op.on?'':'display:none'}">
+       <label class="chk"><input type="checkbox" id="rpOcl" ${op.cl?'checked':''}> Clearances not confirmed</label>
+       <label class="chk"><input type="checkbox" id="rpObare" ${op.bare?'checked':''}> Scenes with no breakdown</label>
+       <label class="chk"><input type="checkbox" id="rpOtod" ${op.tod?'checked':''}> Scenes missing a time of day</label>
+       <label class="chk"><input type="checkbox" id="rpOshots" ${op.shots?'checked':''}> Scenes with no shots lined</label>
+       <div class="f" style="margin-top:6px"><label for="rpOcustom">Your own items, one per line</label><textarea class="in" id="rpOcustom" rows="4" placeholder="Confirm rooftop access with building manager">${esc(op.custom||'')}</textarea></div></div>
+     <div style="margin-top:12px"><button class="btn pri" id="rpGo">Download report</button></div></div>
+    <div class="sdPrev"><canvas id="sdCv" aria-label="Preview of the report"></canvas><div class="sdNav"><button class="btn sm" id="sdPrevB">‹</button><span id="sdPg" class="pSub" style="margin:0">Preview</span><button class="btn sm" id="sdNextB">›</button></div></div></div>
+   <div class="mFoot"><button class="btn" data-close>Close</button></div>`,true);
+  const show=async()=>{const cv=$('#sdCv');if(!cv||!pdfDoc)return;const mine=token;const p=await pdfDoc.getPage(pv);if(mine!==token||!$('#sdCv'))return;const base=p.getViewport({scale:1});const w=Math.min(520,cv.parentElement.clientWidth||360);const vp=p.getViewport({scale:w/base.width*1.5});cv.width=vp.width;cv.height=vp.height;cv.style.width=w+'px';await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;const g=$('#sdPg');if(g)g.textContent=`Page ${pv} of ${pdfDoc.numPages}`;};
+  const preview=async()=>{const mine=++token;const g=$('#sdPg');if(g)g.textContent='Building preview…';if(!(await ensureJsPDF())||!window.pdfjsLib){if(g)g.textContent='Preview unavailable';return;}try{const r=reportPDF(o);const buf=await r.blob.arrayBuffer();if(mine!==token)return;pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;if(mine!==token)return;pv=Math.min(pv,pdfDoc.numPages);show();}catch(err){console.error(err);if(g)g.textContent='Preview unavailable';}};
+  const read=()=>{o.ppd=Math.max(.5,+$('#rpPpd').value||3);o.avail=+$('#rpAvail').value||'';Object.assign(op,{on:$('#rpOpen').checked,cl:$('#rpOcl').checked,bare:$('#rpObare').checked,tod:$('#rpOtod').checked,shots:$('#rpOshots').checked,custom:$('#rpOcustom').value});
+    $('#rpOpenBox').style.display=op.on?'':'none';S.rep={ppd:o.ppd,avail:o.avail,open:Object.assign({},op)};scheduleSave();clearTimeout(t0);t0=setTimeout(preview,400);};
+  const mb=$('#modalBox');mb.oninput=read;mb.onchange=read;
+  mb.onclick=async e=>{const id=e.target.id;if(id==='sdPrevB'&&pdfDoc&&pv>1){pv--;show();}if(id==='sdNextB'&&pdfDoc&&pv<pdfDoc.numPages){pv++;show();}
+    if(id==='rpGo'){if(!(await ensureJsPDF())){toast('The PDF maker did not load. Check your connection and try again.',5000);return;}saveFile(`${slug(S.title)}-production-report.pdf`,reportPDF(o).blob);}};
+  preview();}
+{const _ma=menuAct;menuAct=function(m){if(m==='report')return openReport();return _ma(m);};}
 
 /* ============================================================
    Sample + init
