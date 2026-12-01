@@ -383,6 +383,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 .csvPv{max-height:58vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}.csvPv .t{font-size:12px;white-space:nowrap}
 @media (max-width:760px){#modal.studio{flex-direction:column;align-items:stretch}#modal.studio #stRail{width:auto;height:auto;display:flex;overflow-x:auto;white-space:nowrap;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:6px}.stH,.stTitle{display:none}.stI{width:auto;border-left:0;border-bottom:3px solid transparent;padding:6px 10px}.stI.on{border-bottom-color:var(--accent)}#modal.studio #modalBox{width:auto!important;height:auto;max-height:80vh;border-radius:0 0 12px 12px}}
 #kbHint{position:fixed;left:50%;transform:translateX(-50%);top:72px;z-index:90;background:var(--panel);color:var(--ink);border:1.5px solid var(--accent);border-radius:10px;padding:7px 12px;font-size:12.5px;box-shadow:var(--shadow);max-width:min(860px,94vw);line-height:1.6}body.kbOn #page ::selection{background:#9ec5fe}#kbHint kbd{font:600 11px/1 var(--sans,inherit);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 4px;background:var(--bg)}
+::highlight(sdPending){background-color:#9ec5fe;color:inherit}.pendFb{position:absolute;background:#9ec5fe;opacity:.55;pointer-events:none;z-index:1;border-radius:2px}
 .sdGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 #sdList{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
 .sdRow{display:grid;grid-template-columns:auto 38px 1fr auto;gap:8px;align-items:baseline;padding:6px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px}
@@ -3054,6 +3055,17 @@ document.addEventListener('keydown',e=>{const ae=document.activeElement;const ty
   if(!p)return;e.preventDefault();e.stopPropagation();KB.h=p;if(!e.shiftKey)KB.a=p;kbApply();},true);
 // a click or a switch away from the script ends keyboard selection
 document.addEventListener('pointerdown',e=>{if(KB.on&&!e.target.closest('#dock,#kbHint'))kbStop();},true);
+
+/* keep the words you selected marked while you type in the selection bar (tag search, etc.) */
+function selRange(cs){if(!cs)return null;const at=(i,off)=>{const n0=elNode[i];if(!n0)return null;const w=document.createTreeWalker(n0,NodeFilter.SHOW_TEXT);let n,acc=0,last=null;while((n=w.nextNode())){last=n;if(off<=acc+n.nodeValue.length)return [n,off-acc];acc+=n.nodeValue.length;}return last?[last,last.nodeValue.length]:null;};
+  const a=at(cs.s[0],cs.s[1]),b=at(cs.t[0],cs.t[1]);if(!a||!b)return null;const r=document.createRange();try{r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]);}catch(e){return null;}return r;}
+function pendShow(){pendClear();if(dockMode!=='sel'||!curSel)return;const r=selRange(curSel);if(!r)return;
+  if(window.CSS&&CSS.highlights&&window.Highlight){CSS.highlights.set('sdPending',new Highlight(r));return;}
+  const pg=$('#page');const pr=pg.getBoundingClientRect();for(const q of r.getClientRects()){if(q.width<1)continue;const d=document.createElement('div');d.className='pendFb';d.style.cssText=`left:${q.left-pr.left}px;top:${q.top-pr.top}px;width:${q.width}px;height:${q.height}px`;pg.appendChild(d);}}
+function pendClear(){if(window.CSS&&CSS.highlights)CSS.highlights.delete('sdPending');document.querySelectorAll('.pendFb').forEach(x=>x.remove());}
+{const _s=showSelDock;showSelDock=function(){_s.apply(this,arguments);pendShow();};const _h=hideDock;hideDock=function(){_h.apply(this,arguments);pendClear();};}
+{const _r=renderAll;renderAll=function(){const out=_r.apply(this,arguments);if(dockMode==='sel'&&curSel)pendShow();else pendClear();return out;};}
+new MutationObserver(()=>{if(dockMode!=='sel'||$('#dock').hidden)pendClear();}).observe($('#dock'),{attributes:true,childList:true});
 
 /* ============================================================
    Sample + init
