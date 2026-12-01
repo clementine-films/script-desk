@@ -417,7 +417,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 @container (max-width:640px){#lines{--lx:5em;--tagR:4.6em}#page{font-size:calc(clamp(8px,(100cqw - 2px)/38,16.5px)*var(--z,1));width:37.8em;padding:1.6em .9em 4em .9em}
   .el.t-h::before{position:static;display:inline;width:auto;margin-right:.6em}
   .el.t-h::after{position:static;display:inline;transform:none;margin-left:.8em}}
-#top>*{flex-shrink:0}#top{overflow:hidden}#top .sp{flex:1 1 0;min-width:0}
+#top>*{flex-shrink:0}#top .sp{flex:1 1 0;min-width:0}
 #titleWrap{flex:0 0 auto;max-width:none;min-width:0}#title{max-width:300px;text-overflow:ellipsis}#stats{flex:0 0 auto}.nyuChip{flex:none}
 #top.f1 #stats,#top.f2 #save span,#top.f3 #bAcct .nm,#top.f4 #brand span,#top.f6 #bExport .lbl,#top.f7 #bLib .lbl,#top.f8 #bRedo,#top.f10 #title,#top.f11 #nyuChip,#top.f12 #bUndo,#top.f13 #save,#top.f14 #gearWrap{display:none!important}body:has(#top.f14) .menu .phoneOnly,body:has(#top.f14) .phoneOnly{display:block!important}
 #top.f3 #bAcct.on{padding:4px}#top.f5 #title{max-width:150px}#top.f6 #bExport,#top.f7 #bLib{padding-left:8px;padding-right:8px}#top.f9 .cf.cfF{display:none}#top.f9 .cf.cfS{display:inline}
@@ -2302,7 +2302,8 @@ document.addEventListener('keydown',e=>{if(e.target.id!=='dkTag')return;if(e.key
 
 /* Top bar: collapse pieces in order until everything fits */
 const FITN=14;let fitQ=0;
-function fitTop(){const t=$('#top');if(!t)return;for(let k=1;k<=FITN;k++)t.classList.remove('f'+k);for(let k=1;k<=FITN;k++){if(t.scrollWidth<=t.clientWidth+1)break;t.classList.add('f'+k);}}
+function topOver(t){const r=t.getBoundingClientRect().right-(parseFloat(getComputedStyle(t).paddingRight)||0);let m=0;for(const c of t.children){if(c.offsetParent===null&&getComputedStyle(c).position!=='fixed')continue;m=Math.max(m,c.getBoundingClientRect().right);}return m>r+1;}
+function fitTop(){const t=$('#top');if(!t)return;for(let k=1;k<=FITN;k++)t.classList.remove('f'+k);for(let k=1;k<=FITN;k++){if(!topOver(t))break;t.classList.add('f'+k);}}
 function fitSoon(){if(fitQ)return;fitQ=requestAnimationFrame(()=>{fitQ=0;fitTop();});}
 (function(){const t=$('#top');if(!t)return;new ResizeObserver(fitSoon).observe(t);new MutationObserver(fitSoon).observe(t,{childList:true,characterData:true,subtree:true,attributeFilter:['hidden']});$('#title')&&$('#title').addEventListener('input',fitSoon);if(document.fonts)document.fonts.ready.then(fitSoon);fitSoon();})();
 /* ============================================================
