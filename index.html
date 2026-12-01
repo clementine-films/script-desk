@@ -1053,7 +1053,7 @@ async function openLibrary(){openModal(`<h3>My scripts</h3><div class="pSub">Loa
   draw();}
 async function boot(){const last=LS.get('sdesk.last');let ok=false;if(last){const st=LS.get('sdesk.a.'+last),body=LS.get('sdesk.b.'+last);if(st&&body){setScript(Object.assign({},st,{els:unpack(body)}),true);ok=true;}}if(!ok)loadSample();
   await folderInit();if(FOLDER.state==='on')await folderPull();
-  if(!(window.claude&&window.claude.use)){setSave('ok',S.sample?'Example script. Import your own to begin.':'Saved in this browser');if(ACCT_FB&&LS.get('sdesk.acct'))startAccount().catch(()=>{});else if(ACCT_FB&&!LS.get('sdesk.welcomed'))showWelcome();return;}
+  if(!(window.claude&&window.claude.use)){setSave('ok',S.sample?'Example script. Import your own to begin.':'Saved in this browser');if(ACCT_FB&&(LS.get('sdesk.acct')||LS.get('cf.acct')))startAccount().catch(()=>{});else if(ACCT_FB&&!LS.get('sdesk.welcomed'))showWelcome();return;}
   try{const [u,d,dl]=await Promise.all([window.claude.use('user'),window.claude.use('db'),window.claude.use('downloads')]);DL=dl||null;
     if(u&&d){const id=await u.id();if(id){COL=d.collection('data/users/'+id);await connectAccount(false);return;}}
     setSave('ok','Saved in this browser');
@@ -1063,7 +1063,7 @@ const ACCT_FB=!(window.claude&&window.claude.use)&&!!window.CFAccount;let ACCT_U
 function CW(p){p.catch(()=>{});return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'pending'}),10000))]);}
 async function startAccount(){if(!ACCT_FB||acctStarted)return;acctStarted=true;
   try{await CFAccount.onChange(async u=>{
-      if(u){hideWelcome();if(ACCT_UID!==u.uid){ACCT_UID=u.uid;LS.set('sdesk.acct',1);COL=CFAccount.collection('scriptdesk');await connectAccount(true);}}
+      if(u){hideWelcome();if(ACCT_UID!==u.uid){ACCT_UID=u.uid;LS.set('sdesk.acct',1);LS.set('cf.acct',1);COL=CFAccount.collection('scriptdesk');await connectAccount(true);}}
       else{ACCT_UID=null;COL=null;refreshSave();}
       if(stoOpen())openStorage();});}
   catch(e){acctStarted=false;throw e;}}
@@ -1079,7 +1079,7 @@ async function connectAccount(fb){setSave('busy','Syncing with your account…')
     if(fb){const own=LS.get('sdesk.owner')||{},idx=LS.get('sdesk.index')||{};let n=0;
       for(const x of list){if(x.where==='your account'||x.id===S.id||x.id==='sample'||!idx[x.id])continue;if(own[x.id]&&own[x.id]!==ACCT_UID)continue;
         try{if(await pushLocal(x.id)){own[x.id]=ACCT_UID;n++;}}catch(e){if(e&&e.code==='pending'){own[x.id]=ACCT_UID;n++;}}}
-      if(S&&S.id!=='sample')own[S.id]=ACCT_UID;LS.set('sdesk.owner',own);if(n)toast(`Moved ${n} script${n===1?'':'s'} from this browser into your account`,5000);}
+      if(S&&S.id!=='sample')own[S.id]=ACCT_UID;LS.set('sdesk.owner',own);if(n)setTimeout(()=>toast(`Moved ${n} script${n===1?'':'s'} from this browser into your account`,5000),2600);}
     if(!saving&&!dirty)setSave('ok','Saved to your account');}
   catch(e){setSave('warn',e&&e.code==='permission-denied'?CFAccount.friendly(e):'Couldn’t reach your account. Saved in this browser.');}}
 function showWelcome(){if(!ACCT_FB)return;const w=$('#welcome');w.hidden=false;w.classList.remove('up');startAccount().catch(()=>{const e=w.querySelector('#acErr');if(e)e.textContent=CFAccount.friendly({code:'load'});acctStarted=false;});}
@@ -1119,8 +1119,8 @@ async function acctAct(a,root){root=root||$('#modalBox');const $r=q=>root.queryS
       if(dirty)await doSave();
       if(!(await CFAccount.synced(8000)))return err('Some changes haven’t reached your account yet. Connect to the internet, wait a moment, then sign out.');
       if(a==='signoutClear'){const own=LS.get('sdesk.owner')||{},idx=LS.get('sdesk.index')||{};Object.keys(own).filter(id=>own[id]===ACCT_UID).forEach(id=>{LS.del('sdesk.a.'+id);LS.del('sdesk.b.'+id);delete idx[id];delete own[id];});
-        LS.set('sdesk.index',idx);LS.set('sdesk.owner',own);LS.del('sdesk.last');LS.del('sdesk.acct');await CFAccount.signOut();await CFAccount.clearDevice();location.reload();return;}
-      LS.del('sdesk.acct');await CFAccount.signOut();toast('Signed out. This script stays in this browser until you remove it.',5000);}
+        LS.set('sdesk.index',idx);LS.set('sdesk.owner',own);LS.del('sdesk.last');LS.del('sdesk.acct');LS.del('cf.acct');await CFAccount.signOut();await CFAccount.clearDevice();location.reload();return;}
+      LS.del('sdesk.acct');LS.del('cf.acct');await CFAccount.signOut();toast('Signed out. This script stays in this browser until you remove it.',5000);}
   }catch(e){err(CFAccount.friendly(e));}}
 /* ============================================================
    Development tools: note types, layers, scene & script notes,
