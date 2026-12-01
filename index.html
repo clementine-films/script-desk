@@ -382,6 +382,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 #modal.studio #modalBox .mFoot{position:sticky;bottom:-18px;background:var(--panel);margin:12px -20px -18px;padding:12px 20px;border-top:1px solid var(--line);z-index:2}
 .csvPv{max-height:58vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}.csvPv .t{font-size:12px;white-space:nowrap}
 @media (max-width:760px){#modal.studio{flex-direction:column;align-items:stretch}#modal.studio #stRail{width:auto;height:auto;display:flex;overflow-x:auto;white-space:nowrap;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:6px}.stH,.stTitle{display:none}.stI{width:auto;border-left:0;border-bottom:3px solid transparent;padding:6px 10px}.stI.on{border-bottom-color:var(--accent)}#modal.studio #modalBox{width:auto!important;height:auto;max-height:80vh;border-radius:0 0 12px 12px}}
+#kbHint{position:fixed;left:50%;transform:translateX(-50%);top:72px;z-index:90;background:var(--panel);color:var(--ink);border:1.5px solid var(--accent);border-radius:10px;padding:7px 12px;font-size:12.5px;box-shadow:var(--shadow);max-width:min(860px,94vw);line-height:1.6}body.kbOn #page ::selection{background:#9ec5fe}#kbHint kbd{font:600 11px/1 var(--sans,inherit);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 4px;background:var(--bg)}
 .sdGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 #sdList{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
 .sdRow{display:grid;grid-template-columns:auto 38px 1fr auto;gap:8px;align-items:baseline;padding:6px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px}
@@ -1097,6 +1098,7 @@ function openHelp(){openModal(`<h3>How it works</h3><div style="line-height:1.6"
  <p><b>Line the script.</b> Highlight exactly what one shot covers and choose <b>Line as a shot</b>. A labeled line runs down the script from the first word you highlighted to the last. The Scene tab lists each scene’s shots and tells you what has no coverage yet.</p>
  <p><b>Shoot day.</b> <b>More → Make sides</b> lets you tick the scenes for a shoot day and download the sides (no shot lines, optionally as a half-size booklet) and, separately, a lined script with a ruled notes column. Each has its own cover you can switch off. The sides are a PDF of just those pages, with the other scenes crossed out. Days are saved so you can come back to them.</p>
  <p><b>Import.</b> Bring in a PDF, a Final Draft file (.fdx), a Fountain file, or pasted text. Scenes are found from their INT./EXT. headings and each one is measured in eighths of a page.</p>
+ <p><b>Keyboard selection.</b> Press <b>Option+K</b> (Alt+K on Windows) to put a word cursor in the script. Arrows move by word and line, <b>Option+↑↓</b> by block, <b>Cmd+←→</b> to the start or end of the line, <b>Cmd+↑↓</b> to the start or end of the scene. Hold <b>Shift</b> to extend, press <b>A</b> for the whole block, then <b>1</b>–<b>4</b> to highlight, <b>T</b> to tag, <b>N</b> for a note or <b>L</b> for a shot. <b>Esc</b> or a click ends it.</p>
  <p><b>Mark up.</b> Select any words in the script. A bar appears with highlight colors, <b>Add note</b>, and the breakdown categories. Click a marked passage to edit or remove it.</p>
  <p><b>Tag elements.</b> Tagging a word adds that element to the scene’s breakdown sheet. After the first tag you can review every other place the same word appears and tick only the ones that mean the same thing. Each tag can also be renamed, moved to another category or removed on its own. Characters who speak are listed as cast automatically.</p>
  <p><b>Break down.</b> The <b>Scene</b> tab is the breakdown sheet for the scene you are reading: length, synopsis and elements. The <b>Breakdown</b> view lists every scene, location and element, and exports to CSV.</p>
@@ -3009,6 +3011,49 @@ function openCSV(kind){const make={csvSetups:()=>setupsCSV(),csvScenes:()=>scene
 // every way in opens here: the Print & Export button, the More menu's export items, and Make sides
 openExportHub=function(){openStudio(V.stLast||'annotated');};$('#bExport').onclick=openExportHub;
 {const _ma=menuAct;const route={locPDF:'locs',dayLined:'dayLined'};menuAct=function(m){const id=route[m]||m;if(ST_OPEN[id]&&!stOpening)return openStudio(id);return _ma(m);};}
+
+/* ============================================================
+   Keyboard selection (Option+K): a word cursor in the script, moved with Mac text keys.
+   Arrows move by word and line, Option+Up/Down by block, Cmd+Left/Right to the line's
+   ends, Cmd+Up/Down to the scene's ends; Shift extends; A takes the whole block.
+   The selection is a real one, so 1-4, T, N and L act on it as usual.
+   ============================================================ */
+const KB={on:false,a:null,h:null};
+const kbWords=i=>{const e=S.els[i];if(!e||!elNode[i])return [];const out=[];const re=/\S*[\p{L}\p{N}]\S*/gu;let m;while((m=re.exec(e.x)))out.push([m.index,m.index+m[0].length]);return out;};
+const kbCmp=(p,q)=>p[0]-q[0]||p[1]-q[1];
+function kbNextEl(i,d){for(let j=i+d;j>=0&&j<S.els.length;j+=d)if(kbWords(j).length)return j;return -1;}
+function kbRect(p){const w=kbWords(p[0])[p[1]];if(!w)return null;const r=textRects(p[0],w[0],w[1]);return r[0]||null;}
+function kbStep(p,d){const ws=kbWords(p[0]);const w=p[1]+d;if(w>=0&&w<ws.length)return [p[0],w];const j=kbNextEl(p[0],d);if(j<0)return p;return [j,d>0?0:kbWords(j).length-1];}
+// the words on the same screen line as p, in order
+function kbLine(p){const r0=kbRect(p);if(!r0)return [p];const same=q=>{const r=kbRect(q);return r&&Math.abs(r.top-r0.top)<r0.height*.5;};const out=[p];
+  let q=p;for(let n=0;n<200;n++){const x=kbStep(q,-1);if(!kbCmp(x,q)||!same(x))break;out.unshift(x);q=x;}q=p;for(let n=0;n<200;n++){const x=kbStep(q,1);if(!kbCmp(x,q)||!same(x))break;out.push(x);q=x;}return out;}
+function kbVert(p,d){const r0=kbRect(p);if(!r0)return p;const cx=r0.left+r0.width/2;const line=kbLine(p);let q=d>0?line[line.length-1]:line[0];const nx=kbStep(q,d);if(!kbCmp(nx,q))return p;
+  const next=kbLine(nx);let best=next[0],bd=1e9;next.forEach(w=>{const r=kbRect(w);if(!r)return;const dd=Math.abs(r.left+r.width/2-cx);if(dd<bd){bd=dd;best=w;}});return best;}
+function kbBlock(p,d){const ws=kbWords(p[0]);if(d<0){if(p[1]>0)return [p[0],0];const j=kbNextEl(p[0],-1);return j<0?p:[j,0];}if(p[1]<ws.length-1)return [p[0],ws.length-1];const j=kbNextEl(p[0],1);return j<0?p:[j,kbWords(j).length-1];}
+function kbScene(p,d){const k=elSc[p[0]];if(k==null||k<0)return p;const s=SC[k];if(d<0){const j=kbWords(s.i).length?s.i:kbNextEl(s.i,1);return j<0?p:[j,0];}const j=kbWords(s.end).length?s.end:kbNextEl(s.end+1,-1);return j<0?p:[j,kbWords(j).length-1];}
+function kbApply(){const [A,B]=kbCmp(KB.a,KB.h)<=0?[KB.a,KB.h]:[KB.h,KB.a];const wa=kbWords(A[0])[A[1]],wb=kbWords(B[0])[B[1]];if(!wa||!wb)return;
+  const at=(i,off)=>{const w=document.createTreeWalker(elNode[i],NodeFilter.SHOW_TEXT);let n,acc=0;while((n=w.nextNode())){if(off<=acc+n.nodeValue.length)return [n,off-acc];acc+=n.nodeValue.length;}return null;};
+  const s=at(A[0],wa[0]),e=at(B[0],wb[1]);if(!s||!e)return;const r=document.createRange();r.setStart(s[0],s[1]);r.setEnd(e[0],e[1]);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+  const hr=kbRect(KB.h);if(hr){const top=hr.top,bot=hr.bottom,vh=innerHeight;if(top<170||bot>vh-150){let sc=elNode[KB.h[0]].parentElement;while(sc&&sc!==document.body&&!(sc.scrollHeight>sc.clientHeight+2&&/auto|scroll/.test(getComputedStyle(sc).overflowY)))sc=sc.parentElement;const dy=top<170?top-220:bot-(vh-220);if(sc&&sc!==document.body)sc.scrollBy(0,dy);else scrollBy(0,dy);}}
+  const rd=readSel();if(rd){curSel=rd;dockTouch=Date.now();showSelDock();}}
+function kbStart(){if(!S||V.view!=='script'||!S.els.length)return;let p=null;const cs=curSel||readSel();
+  if(cs){const i=cs.t[0];const ws=kbWords(i);let w=ws.findIndex(x=>x[1]>=cs.t[1]);if(w<0)w=ws.length-1;const i0=cs.s[0];const ws0=kbWords(i0);let w0=ws0.findIndex(x=>x[1]>cs.s[1]);if(ws.length&&ws0.length){KB.a=[i0,Math.max(0,w0)];p=[i,Math.max(0,w)];}}
+  if(!p){for(let i=0;i<S.els.length;i++){const n=elNode[i];if(!n||!kbWords(i).length)continue;const r=n.getBoundingClientRect();if(r.bottom>100){p=[i,0];break;}}KB.a=p;}
+  if(!p)return;KB.on=true;KB.h=p;document.body.classList.add('kbOn');kbHint(true);kbApply();}
+function kbStop(){KB.on=false;document.body.classList.remove('kbOn');kbHint(false);}
+function kbHint(on){let h=$('#kbHint');if(!on){if(h)h.remove();return;}if(!h){h=document.createElement('div');h.id='kbHint';h.setAttribute('role','status');document.body.appendChild(h);}
+  h.innerHTML=`<b>Keyboard selection</b> · arrows move · <kbd>⇧</kbd> extends · <kbd>⌥</kbd>↑↓ block · <kbd>⌘</kbd>←→ line · <kbd>⌘</kbd>↑↓ scene · <kbd>A</kbd> whole block · <kbd>1</kbd>–<kbd>4</kbd> <kbd>T</kbd> <kbd>N</kbd> <kbd>L</kbd> act · <kbd>esc</kbd> done`;}
+document.addEventListener('keydown',e=>{const ae=document.activeElement;const typing=ae&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);
+  if(e.altKey&&!e.metaKey&&!e.ctrlKey&&e.code==='KeyK'&&!typing){if($('#modal').classList.contains('open'))return;e.preventDefault();e.stopPropagation();if(KB.on)kbStop();else kbStart();return;}
+  if(!KB.on||typing||$('#modal').classList.contains('open'))return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();kbStop();window.getSelection().removeAllRanges();hideDock();return;}
+  const cmd=e.metaKey||e.ctrlKey;let p=null;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const d=e.key==='ArrowRight'?1:-1;if(cmd){const l=kbLine(KB.h);p=d>0?l[l.length-1]:l[0];}else p=kbStep(KB.h,d);}
+  else if(e.key==='ArrowUp'||e.key==='ArrowDown'){const d=e.key==='ArrowDown'?1:-1;p=cmd?kbScene(KB.h,d):e.altKey?kbBlock(KB.h,d):kbVert(KB.h,d);}
+  else if((e.key==='a'||e.key==='A')&&!cmd&&!e.altKey){e.preventDefault();e.stopPropagation();const i=KB.h[0];KB.a=[i,0];KB.h=[i,kbWords(i).length-1];kbApply();return;}
+  if(!p)return;e.preventDefault();e.stopPropagation();KB.h=p;if(!e.shiftKey)KB.a=p;kbApply();},true);
+// a click or a switch away from the script ends keyboard selection
+document.addEventListener('pointerdown',e=>{if(KB.on&&!e.target.closest('#dock,#kbHint'))kbStop();},true);
 
 /* ============================================================
    Sample + init
