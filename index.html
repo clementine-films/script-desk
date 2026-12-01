@@ -503,7 +503,7 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
 .tl{overflow:hidden}.tl u{position:absolute;top:0;bottom:0;text-decoration:none;border-right:1px solid rgba(255,255,255,.7)}.tl i{z-index:1;border-left:1.5px dashed var(--ink)}.tl b{z-index:2}
 .tlAx{font:600 11px var(--sans)!important;color:var(--ink)!important}.tlKey{font:11.5px var(--sans);color:var(--ink);margin:-6px 0 12px}
 .chT{table-layout:fixed;width:100%}.chT th,.chT td{padding-left:6px!important;padding-right:6px!important;white-space:nowrap}.chT td:first-child{white-space:normal;overflow-wrap:anywhere}
-.covOpt{display:none}
+.sdPart{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:10px}.sdPh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.sdPart>.btn.pri{margin-top:8px}.lySw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 </style>
 </head>
 <body>
@@ -1085,7 +1085,7 @@ function openHelp(){openModal(`<h3>How it works</h3><div style="line-height:1.6"
  <p><b>For the editor.</b> Open a setup to log its takes, circle the ones to print and add continuity notes. Select words and choose <b>Cut on the day</b> to strike lines that were dropped. <b>More → Editor’s package</b> then downloads the lined script with facing pages, a takes log and a list of shoot-day changes.</p>
  <p><b>New drafts.</b> <b>More → Import a new draft</b> compares a revised script with the one that is open and moves your highlights, notes, tags, shots and scene details onto the matching lines. Notes on rewritten lines are flagged for review, notes on cut lines are kept in a list, and the earlier draft stays in My scripts.</p>
  <p><b>Line the script.</b> Highlight exactly what one shot covers and choose <b>Line as a shot</b>. A labeled line runs down the script from the first word you highlighted to the last. The Scene tab lists each scene’s shots and tells you what has no coverage yet.</p>
- <p><b>Make sides.</b> <b>More → Make sides</b> lets you tick the scenes for a shoot day and download a PDF of just those pages, with the other scenes crossed out. Days are saved so you can come back to them.</p>
+ <p><b>Shoot day.</b> <b>More → Make sides</b> lets you tick the scenes for a shoot day and download the sides (no shot lines, optionally as a half-size booklet) and, separately, a lined script with a ruled notes column. Each has its own cover you can switch off. The sides are a PDF of just those pages, with the other scenes crossed out. Days are saved so you can come back to them.</p>
  <p><b>Import.</b> Bring in a PDF, a Final Draft file (.fdx), a Fountain file, or pasted text. Scenes are found from their INT./EXT. headings and each one is measured in eighths of a page.</p>
  <p><b>Mark up.</b> Select any words in the script. A bar appears with highlight colors, <b>Add note</b>, and the breakdown categories. Click a marked passage to edit or remove it.</p>
  <p><b>Tag elements.</b> Tagging a word adds that element to the scene’s breakdown sheet. After the first tag you can review every other place the same word appears and tick only the ones that mean the same thing. Each tag can also be renamed, moved to another category or removed on its own. Characters who speak are listed as cast automatically.</p>
@@ -1496,7 +1496,7 @@ function sidesPDF(day){const {jsPDF}=window.jspdf;const half=!!day.half;const do
   const place=()=>{if(half){if(slot>0&&slot%2===0)doc.addPage();const o={ox:slot%2?396:0,sc:396/612};slot++;return o;}if(slot>0)doc.addPage();slot++;return {ox:0,sc:1};};
   const label=pdfSafe(`${S.title} · ${day.label||'Sides'}`);const scs=SC.filter(s=>keys.has(s.key));
   if(day.cover!==false){const {ox,sc}=place();const X=x=>ox+x*sc,Y=y=>y*sc;cfDraw(doc,X(26),Y(767),8*sc);doc.setTextColor(0);doc.setFont('garamond','bold');doc.setFontSize(23*sc);doc.text(pdfSafe(S.title),X(72),Y(96));doc.setFontSize(15*sc);doc.setFont('garamond','normal');doc.text(pdfSafe(`Sides · ${day.label||''}`),X(72),Y(120));doc.setFont('helvetica','normal');
-    doc.setFontSize(9*sc);doc.setTextColor(0);doc.text(`${scs.length} scene${scs.length===1?'':'s'} · ${fmt8(scs.reduce((t,s)=>t+s.e8,0))} pages · script pages ${pages.join(', ')}`,X(72),Y(140));doc.setTextColor(0);
+    doc.setFontSize(9*sc);doc.setTextColor(0);const e8=scs.reduce((t,s)=>t+s.e8,0);doc.text(`${scs.length} scene${scs.length===1?'':'s'} · ${fmt8(e8)} page${e8>8?'s':''} · script page${pages.length===1?'':'s'} ${pages.join(', ')}`,X(72),Y(140));doc.setTextColor(0);
     let y=176;doc.setFont('helvetica','bold');doc.setFontSize(9*sc);doc.text('SC',X(72),Y(y));doc.text('SCENE',X(110),Y(y));doc.text('PGS',X(380),Y(y));doc.text('CAST',X(420),Y(y));doc.setLineWidth(.6*sc);doc.line(X(72),Y(y+5),X(540),Y(y+5));y+=22;doc.setFont('helvetica','normal');
     scs.forEach(s=>{if(y>730)return;doc.setFontSize(10*sc);doc.setFont('helvetica','bold');doc.text(pdfSafe(s.num),X(72),Y(y));doc.setFont('courier','normal');doc.setFontSize(9.5*sc);const hl=doc.splitTextToSize(pdfSafe(s.slug),260*sc);doc.text(hl,X(110),Y(y));doc.setFont('helvetica','normal');doc.setFontSize(10*sc);const cl=doc.splitTextToSize(pdfSafe(sceneCast(s).map(o=>o.name).join(', ')||'-'),120*sc);doc.text(fmt8(s.e8),X(380),Y(y));doc.text(cl,X(420),Y(y));let n=Math.max(hl.length,cl.length);
       if(s.syn){doc.setFontSize(8.5*sc);doc.setTextColor(0);const sl=doc.splitTextToSize(pdfSafe(s.syn),260*sc);doc.text(sl,X(110),Y(y+n*12));doc.setTextColor(0);n+=sl.length;}y+=n*12+8;});}
@@ -1508,34 +1508,43 @@ function sidesPDF(day){const {jsPDF}=window.jspdf;const half=!!day.half;const do
     let run=null;const runs=[];
     lay.forEach(o=>{const sel=inSel(o.i);const k=elSc[o.i];const start=k>=0&&SC[k].i===o.i?SC[k]:null;
       if(!sel){if(day.cross===false)return;if(!run){run={r0:o.row,r1:o.row+o.lines.length};runs.push(run);}else run.r1=o.row+o.lines.length;}else run=null;
-      doc.setFontSize(12*sc);doc.setTextColor(sel?0:165);doc.setFont('courier',o.e.t==='h'&&sel?'bold':'normal');
+      doc.setFontSize(12*sc);doc.setTextColor(0);doc.setFont('courier',o.e.t==='h'&&sel?'bold':'normal');
       o.lines.forEach((ln,j)=>{if(o.e.t==='tr')doc.text(ln,X(PX.tr),Y(o.row+j),{align:'right'});else doc.text(ln,X(PX[o.e.t]||108),Y(o.row+j));});
       if(start){doc.setFont('courier','normal');doc.setFontSize((o.e.t==='h'?12:9)*sc);doc.text(pdfSafe(start.num),X(96),Y(o.row),{align:'right'});if(o.e.t==='h')doc.text(pdfSafe(start.num),X(552),Y(o.row));}});
     doc.setDrawColor(150);doc.setLineWidth(.8*sc);runs.forEach(r=>{const y0=(72+r.r0*lh-2)*sc,y1=(72+r.r1*lh+1)*sc;if(r.r1-r.r0<1)return;doc.line(X(104),y0,X(544),y1);doc.line(X(104),y1,X(544),y0);});});
   return {blob:doc.output('blob'),pages:slot,sheets:doc.getNumberOfPages()};}
 function openSides(){if(!SC.length){toast('Import a script with scenes first');return;}
   if(!S.days.length)S.days.push({id:'d'+uid(),label:'Day 1',keys:[SC[cur].key],cover:true,cross:true,half:false});
-  let day=S.days.find(d=>d.id===V.dayId)||S.days[S.days.length-1];let pdfDoc=null,pvPage=1,q='',token=0;
+  let day=S.days.find(d=>d.id===V.dayId)||S.days[S.days.length-1];let pdfDoc=null,pvPage=1,q='',token=0,pv='sides';
   const draw=()=>{V.dayId=day.id;const keys=new Set(day.keys);const picked=SC.filter(s=>keys.has(s.key));
-    openModal(`<h3>Make sides</h3><div class="sdTop"><select class="in" id="sdDay" aria-label="Shoot day">${S.days.map(d=>`<option value="${d.id}" ${d===day?'selected':''}>${esc(d.label||'Untitled day')}</option>`).join('')}<option value="__new">New day…</option></select><input class="in" id="sdLabel" value="${esc(day.label)}" placeholder="Day 3 · Thu Nov 14" aria-label="Day label">${S.days.length>1?'<button class="btn sm danger" id="sdDel">Delete day</button>':''}</div>
+    openModal(`<h3>Shoot day</h3><div class="pSub">Sides for everyone, and a lined script with room for notes for the AD and script supervisor. Two separate PDFs.</div><div class="sdTop"><select class="in" id="sdDay" aria-label="Shoot day">${S.days.map(d=>`<option value="${d.id}" ${d===day?'selected':''}>${esc(d.label||'Untitled day')}</option>`).join('')}<option value="__new">New day…</option></select><input class="in" id="sdLabel" value="${esc(day.label)}" placeholder="Day 3 · Thu Nov 14" aria-label="Day label">${S.days.length>1?'<button class="btn sm danger" id="sdDel">Delete day</button>':''}</div>
      <div class="sdGrid"><div><input class="in" id="sdQ" placeholder="Find a scene" value="${esc(q)}" aria-label="Find a scene" style="margin-bottom:6px"><div id="sdList">${SC.map((s,k)=>({s,k})).filter(({s})=>!q||(s.num+' '+s.slug).toLowerCase().includes(q.toLowerCase())).map(({s})=>`<label class="sdRow"><input type="checkbox" data-sk="${s.key}" ${keys.has(s.key)?'checked':''}><span class="n">${esc(s.num)}</span><span class="s">${esc(s.slug)}</span><span class="e">${fmt8(s.e8)}</span></label>`).join('')}</div>
        <div class="pSub" id="sdCount" style="margin:6px 0">${picked.length} scene${picked.length===1?'':'s'} · ${fmt8(picked.reduce((t,s)=>t+s.e8,0))} pages</div>
-       <label class="chk"><input type="checkbox" data-so="cover" ${day.cover!==false?'checked':''}> Cover sheet listing the scenes</label><label class="chk"><input type="checkbox" data-so="cross" ${day.cross!==false?'checked':''}> Show other scenes on the page, crossed out</label><label class="chk"><input type="checkbox" data-so="half" ${day.half?'checked':''} ${day.cov?'disabled':''}> Half size, two pages per sheet</label>
-       <div class="covOpt"><label class="chk"><input type="checkbox" data-so="cov" ${day.cov?'checked':''}> <b>Add coverage</b> for the AD and script supervisor</label><div class="pSub" style="margin:2px 0 4px 24px">Shot lines drawn on the pages, a coverage plan on the cover in setup order, and a blank take log facing each page.</div>${day.cov?`<label class="chk" style="margin-left:24px"><input type="checkbox" data-so="logs" ${day.logs!==false?'checked':''}> Take log facing each page</label>`:''}</div></div>
+       <label class="chk"><input type="checkbox" data-so="cross" ${day.cross!==false?'checked':''}> Show other scenes on the page, crossed out</label>
+       <div class="sdPart"><div class="sdPh"><b>Sides</b><button class="btn sm ${pv==='sides'?'pri':''}" data-pv="sides">Preview</button></div>
+         <label class="chk"><input type="checkbox" data-so="cover" ${day.cover!==false?'checked':''}> Cover</label><label class="chk"><input type="checkbox" data-so="half" ${day.half?'checked':''}> Half-size booklet, two pages per sheet</label>
+         <button class="btn pri" id="sdGo" ${picked.length?'':'disabled'}>Download sides</button></div>
+       <div class="sdPart"><div class="sdPh"><b>Lined script</b><button class="btn sm ${pv==='lined'?'pri':''}" data-pv="lined">Preview</button></div>
+         <label class="chk"><input type="checkbox" data-so="lcover" ${day.lcover!==false?'checked':''}> Cover</label>
+         <div class="pSub" style="margin:4px 0 2px">Your notes and highlights, by layer</div>${LY.map(([id,n,c])=>`<label class="chk"><input type="checkbox" data-sly="${id}" ${(day.ly||[]).includes(id)?'checked':''}> <i class="lySw" style="background:${c}"></i>${esc(n)}</label>`).join('')}
+         <button class="btn pri" id="sdGoL" ${picked.length?'':'disabled'}>Download lined script</button></div>
+       </div>
       <div class="sdPrev"><canvas id="sdCv" aria-label="Preview of the sides"></canvas><div class="sdNav"><button class="btn sm" id="sdPrevB">‹</button><span id="sdPg" class="pSub" style="margin:0">Preview</span><button class="btn sm" id="sdNextB">›</button></div></div></div>
-     <div class="mFoot"><button class="btn" data-close>Close</button><button class="btn pri" id="sdGo" ${picked.length?'':'disabled'}>Download sides PDF</button></div>`,true);
+     <div class="mFoot"><button class="btn" data-close>Close</button></div>`,true);
     const mb=$('#modalBox');
     mb.oninput=e=>{if(e.target.id==='sdLabel'){day.label=e.target.value;const o=$('#sdDay').selectedOptions[0];if(o)o.textContent=day.label||'Untitled day';scheduleSave();}if(e.target.id==='sdQ'){q=e.target.value;const ql=q.toLowerCase();document.querySelectorAll('#sdList .sdRow').forEach(r=>{r.hidden=!!ql&&!r.textContent.toLowerCase().includes(ql);});}};
     mb.onchange=e=>{const t=e.target;if(t.id==='sdDay'){if(t.value==='__new'){day={id:'d'+uid(),label:'Day '+(S.days.length+1),keys:[],cover:true,cross:true,half:false};S.days.push(day);}else day=S.days.find(d=>d.id===t.value)||day;pvPage=1;scheduleSave();draw();return;}
-      if(t.dataset.sk){if(t.checked){if(!day.keys.includes(t.dataset.sk))day.keys.push(t.dataset.sk);}else day.keys=day.keys.filter(x=>x!==t.dataset.sk);scheduleSave();const pk=SC.filter(s=>day.keys.includes(s.key));$('#sdCount').textContent=`${pk.length} scene${pk.length===1?'':'s'} · ${fmt8(pk.reduce((a,s)=>a+s.e8,0))} pages`;$('#sdGo').disabled=!pk.length;preview();return;}
-      if(t.dataset.so){day[t.dataset.so]=t.checked;scheduleSave();pvPage=1;if(t.dataset.so==='cov'){draw();return;}preview();}};
+      if(t.dataset.sk){if(t.checked){if(!day.keys.includes(t.dataset.sk))day.keys.push(t.dataset.sk);}else day.keys=day.keys.filter(x=>x!==t.dataset.sk);scheduleSave();const pk=SC.filter(s=>day.keys.includes(s.key));$('#sdCount').textContent=`${pk.length} scene${pk.length===1?'':'s'} · ${fmt8(pk.reduce((a,s)=>a+s.e8,0))} pages`;$('#sdGo').disabled=!pk.length;$('#sdGoL').disabled=!pk.length;preview();return;}
+      if(t.dataset.sly){const s=new Set(day.ly||[]);if(t.checked)s.add(t.dataset.sly);else s.delete(t.dataset.sly);day.ly=[...s];scheduleSave();if(pv!=='lined'){pv='lined';draw();return;}pvPage=1;preview();return;}
+      if(t.dataset.so){day[t.dataset.so]=t.checked;scheduleSave();pvPage=1;const want=t.dataset.so==='lcover'?'lined':t.dataset.so==='cross'?pv:'sides';if(want!==pv){pv=want;draw();return;}preview();}};
     mb.onclick=async e=>{const id=e.target.id;if(id==='sdDel'){S.days=S.days.filter(d=>d!==day);day=S.days[S.days.length-1];scheduleSave();draw();return;}
       if(id==='sdPrevB'&&pdfDoc&&pvPage>1){pvPage--;showPage();}if(id==='sdNextB'&&pdfDoc&&pvPage<pdfDoc.numPages){pvPage++;showPage();}
-      if(id==='sdGo'){if(!(await ensureJsPDF())){toast('The PDF maker did not load. Check your connection and try again.',5000);return;}const r=sidesOrPack(day);saveFile(`${slug(S.title)}-${day.cov?'coverage-sides':'sides'}-${slug(day.label||'day')}.pdf`,r.blob);}};
+      const pb=e.target.closest('[data-pv]');if(pb){pv=pb.dataset.pv;pvPage=1;draw();return;}
+      if(id==='sdGo'||id==='sdGoL'){if(!(await ensureJsPDF())){toast('The PDF maker did not load. Check your connection and try again.',5000);return;}const r=id==='sdGo'?sidesPDF(day):dayLinedPDF(day);saveFile(`${slug(S.title)}-${id==='sdGo'?'sides':'lined-script'}-${slug(day.label||'day')}.pdf`,r.blob);}};
     preview();};
   const showPage=async()=>{const cv=$('#sdCv');if(!cv||!pdfDoc)return;const mine=token;const p=await pdfDoc.getPage(pvPage);if(mine!==token||!$('#sdCv'))return;const base=p.getViewport({scale:1});const w=Math.min(520,(cv.parentElement.clientWidth||360));const vp=p.getViewport({scale:w/base.width*1.5});cv.width=vp.width;cv.height=vp.height;cv.style.width=w+'px';await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;const pg=$('#sdPg');if(pg)pg.textContent=`Sheet ${pvPage} of ${pdfDoc.numPages}`;};
   const preview=async()=>{const mine=++token;const pg=$('#sdPg');if(!day.keys.length){pdfDoc=null;const cv=$('#sdCv');if(cv){cv.width=cv.width;}if(pg)pg.textContent='Tick the scenes shooting that day';return;}if(pg)pg.textContent='Building preview…';
-    if(!(await ensureJsPDF())||!window.pdfjsLib){if(pg)pg.textContent='Preview unavailable';return;}try{const r=sidesOrPack(day);const buf=await r.blob.arrayBuffer();if(mine!==token)return;pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;if(mine!==token)return;pvPage=Math.min(pvPage,pdfDoc.numPages);showPage();}catch(err){if(pg)pg.textContent='Preview unavailable';}};
+    if(!(await ensureJsPDF())||!window.pdfjsLib){if(pg)pg.textContent='Preview unavailable';return;}try{const r=pv==='lined'?dayLinedPDF(day):sidesPDF(day);const buf=await r.blob.arrayBuffer();if(mine!==token)return;pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;if(mine!==token)return;pvPage=Math.min(pvPage,pdfDoc.numPages);showPage();}catch(err){if(pg)pg.textContent='Preview unavailable';}};
   draw();}
 /* ============================================================
    Revisions: compare a new draft with the open one and carry the markup forward.
@@ -1672,13 +1681,19 @@ function linedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF
   const laneOf={},nLanes={};SC.forEach((s,k)=>{const l=covShots(k);nLanes[k]=l.length;l.forEach((u,j)=>laneOf[u.id]=j);});
   const colOf=u=>rgbOf(SHOTCOL[u.id]||LINE_COLS[Math.max(0,S.setups.indexOf(u))%LINE_COLS.length]);
   const cuts=S.an.filter(a=>a.k==='cut');const label=pdfSafe(`${S.title}${S.draft?' · '+S.draft:''}${opt.dayLabel?' · '+opt.dayLabel:''}`);let first=true;const newPage=()=>{if(!first)doc.addPage();first=false;};
-  const TOP=70,BOT=750;if(opt.cover&&opt.keys)packCover(doc,opt,newPage);
+  const TOP=70,BOT=750;if(opt.coverDay){newPage();dayCover(doc,opt.coverDay,'Lined script');}
+  const MS=.78,MX=20+572*MS+10,MY=50,f3=n=>n.toFixed(3);const lyA=opt.ly&&opt.ly.size?S.an.filter(a=>(a.k==='hl'||a.k==='note')&&opt.ly.has(lyOf(a))):[];
   pages.forEach(pg=>{const list=byPg[pg];const here=S.setups.filter(u=>shotIn(u)&&E[u.e0].pg<=pg&&E[u.e1].pg>=pg).sort((a,b)=>a.e0-b.e0||(laneOf[a.id]-laneOf[b.id]));
-    if(opt.facing){if(opt.log)logPage(doc,pg,here,label,newPage);else facingPage(doc,pg,here,label,newPage,cuts);}
+    if(opt.facing)facingPage(doc,pg,here,label,newPage,cuts);
     newPage();let curRow=0;const lay=list.map(i=>{const e=E[i];const lines=wrapTok(e.x,WRAP[e.t]||60);const row=Math.max(e.row,curRow);curRow=row+lines.length;return {i,e,lines,row};});const lh=Math.min(12,(792-72-40)/Math.max(1,curRow));const Y=r=>72+r*lh+9;const CW=7.2;
-    doc.setFont('courier','normal');doc.setFontSize(9);doc.setTextColor(0);doc.text(label,108,32);doc.text(pg+'.',540,32,{align:'right'});cfDraw(doc,26,767,8);
+    if(opt.margin){doc.setFont('courier','normal');doc.setFontSize(9);doc.setTextColor(0);doc.text(label,40,30);doc.text(pg+'.',572,30,{align:'right'});doc.setDrawColor(0);doc.setLineWidth(.6);doc.line(40,36,572,36);cfDraw(doc,26,767,8);doc.internal.write(`q ${f3(MS)} 0 0 ${f3(MS)} ${f3(20*(1-MS))} ${f3((792-MY)*(1-MS))} cm`);}
+    else{doc.setFont('courier','normal');doc.setFontSize(9);doc.setTextColor(0);doc.text(label,108,32);doc.text(pg+'.',540,32,{align:'right'});cfDraw(doc,26,767,8);}
+    const pNotes=[];
     lay.forEach(o=>{const k=elSc[o.i];const start=k>=0&&SC[k].i===o.i?SC[k]:null;doc.setFontSize(12);doc.setTextColor(0);doc.setFont('courier',o.e.t==='h'?'bold':'normal');const bx=PX[o.e.t]||108;
-      o.lines.forEach((ln,j)=>{if(o.e.t==='tr')doc.text(ln.text,PX.tr,Y(o.row+j),{align:'right'});else doc.text(ln.text,bx,Y(o.row+j));});
+      lyA.forEach(a=>{if(a.s[0]>o.i||a.t[0]<o.i)return;const c0=a.s[0]<o.i?0:a.s[1],c1=a.t[0]>o.i?1e9:a.t[1];const nc=a.k==='hl'?(HLRGB[a.c]||HLRGB[0]):rgbOf(anNoteHex(a));
+        o.lines.forEach((ln,j)=>{const hit=ln.toks.filter(tk=>tk.o<c1&&tk.o+tk.l>c0);if(!hit.length||o.e.t==='tr')return;const a0=hit[0],a1=hit[hit.length-1];const x0=bx+a0.col*CW-1,x1=bx+(a1.col+pdfSafe(o.e.x.substr(a1.o,a1.l)).length)*CW+1,yy=Y(o.row+j);
+          if(a.k==='hl'){doc.setFillColor(...nc);doc.rect(x0,yy-9,x1-x0,11.5,'F');}else{doc.setDrawColor(...nc);doc.setLineWidth(1.2);doc.line(x0,yy+2,x1,yy+2);if(a.s[0]===o.i&&!pNotes.some(z=>z.a===a))pNotes.push({a,y:yy-8,nc});}});});
+      doc.setTextColor(0);o.lines.forEach((ln,j)=>{if(o.e.t==='tr')doc.text(ln.text,PX.tr,Y(o.row+j),{align:'right'});else doc.text(ln.text,bx,Y(o.row+j));});
       if(start){doc.setFont('courier','normal');doc.setFontSize(o.e.t==='h'?12:9);doc.text(pdfSafe(start.num),96,Y(o.row),{align:'right'});if(o.e.t==='h')doc.text(pdfSafe(start.num),552,Y(o.row));}
       cuts.forEach(a=>{if(a.s[0]>o.i||a.t[0]<o.i)return;const c0=a.s[0]<o.i?0:a.s[1],c1=a.t[0]>o.i?1e9:a.t[1];doc.setDrawColor(200,40,40);doc.setLineWidth(1);
         o.lines.forEach((ln,j)=>{const hit=ln.toks.filter(t=>t.o<c1&&t.o+t.l>c0);if(!hit.length)return;const yy=Y(o.row+j)-3.2;if(o.e.t==='tr'){doc.line(PX.tr-ln.len*CW,yy,PX.tr,yy);return;}const a0=hit[0],a1=hit[hit.length-1];doc.line(bx+a0.col*CW-1,yy,bx+(a1.col+pdfSafe(o.e.x.substr(a1.o,a1.l)).length)*CW+1,yy);});});});
@@ -1702,7 +1717,12 @@ function linedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF
       doc.setFont('helvetica','bold');doc.setFontSize(8);const tag=pdfSafe(u.label)+(starts?'':' cont.');const tw=doc.getTextWidth(tag)+7;let ty=y0-11;
       for(let g=0;g<6;g++){const hit=tags.find(t=>Math.abs(t.x-x)<(t.w+tw)/2+1&&Math.abs(t.y-ty)<11);if(!hit)break;ty=hit.y-12;}tags.push({x,y:ty,w:tw});
       doc.setFillColor(col[0],col[1],col[2]);doc.roundedRect(x-tw/2,ty,tw,10.5,2,2,'F');doc.setTextColor(255);doc.text(tag,x,ty+7.6,{align:'center'});doc.setTextColor(0);});
-    if(here.length&&!opt.facing){doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(0);doc.text('Straight line: on camera.  Wavy: off camera.  Bar: shot ends.  Arrow: continues on the next page.',108,BOT+18);}});
+    if(here.length&&!opt.facing&&!opt.margin){doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(0);doc.text('Straight line: on camera.  Wavy: off camera.  Bar: shot ends.  Arrow: continues on the next page.',108,BOT+18);}
+    if(opt.margin){doc.internal.write('Q');doc.setTextColor(0);doc.setFillColor(255,255,255);doc.setDrawColor(0);doc.setLineWidth(.6);doc.line(MX,44,MX,760);doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.text('Notes',MX+6,54);
+      doc.setDrawColor(170);doc.setLineWidth(.35);for(let ry=72;ry<=756;ry+=14)doc.line(MX+6,ry,592,ry);
+      let ny=60;pNotes.sort((p,q)=>p.y-q.y).forEach(z=>{const yy=Math.max(ny,MY+(z.y-MY)*MS);doc.setFont('helvetica','normal');doc.setFontSize(7.4);const ls=doc.splitTextToSize(pdfSafe(z.a.x||''),592-MX-14);if(!ls.length)return;const h=ls.length*9+4;if(yy+h>760)return;
+        doc.setFillColor(255,255,255);doc.rect(MX+3,yy-1,592-MX-2,h,'F');doc.setFillColor(...z.nc);doc.rect(MX+4,yy,2,h-3,'F');doc.setTextColor(0);ls.forEach((l,q)=>doc.text(l,MX+10,yy+7+q*9));ny=yy+h+3;});
+      doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(0);if(here.length)doc.text('Straight: on camera. Wavy: off camera. Bar: shot ends. Arrow: continues.',MX-12,770,{align:'right'});}});
   if(first){doc.setFont('helvetica','normal');doc.setFontSize(12);doc.text('No pages to include yet.',72,96);}
   return {blob:doc.output('blob'),sheets:doc.getNumberOfPages()};}
 // the facing page: the script supervisor's notes for every shot on the script page beside it
@@ -2751,43 +2771,22 @@ function linkPush(id){if(!COL||!S||S.sample||S.example||!SC.length)return;clearT
   const n=Math.ceil(str.length/180000);const ps=[];for(let k=0;k<n;k++)ps.push(COL.doc('l_'+id+'_'+k).set({kind:'l',i:k,json:str.slice(k*180000,(k+1)*180000)}));await CW(Promise.all(ps));await CW(COL.doc('l_'+id).set({kind:'lm',title:listTitle(),updated:S.updated||Date.now(),n,scenes:d.scenes.length,shots:S.setups.length}));linkLast[id]=str;}catch(e){}},2500);}
 
 /* ============================================================
-   Shoot-day coverage pack, for the AD and script supervisor: the day's sides with the
-   planned coverage drawn on, a coverage plan in setup order, and a blank take log
-   facing each page to fill in by hand. (The editor's lined script is the other one:
-   the whole script, with the takes that were actually recorded.)
+   Shoot day: the AD's and script supervisor's lined script for the day's scenes, with a
+   ruled column on every page for notes by hand. (The sides are the other half, with no
+   shot lines; the editor's lined script is the whole script.)
    ============================================================ */
-function sidesOrPack(day){return sidesPDF(day);} // the shoot-day pack is being reworked
-function shootPackPDF(day){return linedPDF({keys:new Set(day.keys),log:true,facing:day.logs!==false,cover:day.cover!==false,cross:day.cross!==false,dayLabel:day.label||'Shoot day'});}
-function packCover(doc,opt,newPage){const keys=opt.keys;const scs=SC.filter(s=>keys.has(s.key));const W=612,L=40,R=572;newPage();
-  doc.setTextColor(0);cfDraw(doc,26,767,8);doc.setFont('garamond','bold');doc.setFontSize(22);doc.text(pdfSafe(S.title||'Untitled'),L,62);doc.setFont('garamond','normal');doc.setFontSize(14);doc.text(pdfSafe(`${opt.dayLabel} · sides and coverage`),L,82);
-  doc.setFont('helvetica','normal');doc.setFontSize(9);const shots=S.setups.filter(u=>keys.has((SC[elSc[u.e0]]||{}).key));doc.text(pdfSafe(`${scs.length} scene${scs.length===1?'':'s'} · ${fmt8(scs.reduce((t,s)=>t+s.e8,0))} pages · ${shots.length} shot${shots.length===1?'':'s'} in ${setupCount(shots)||'no'} setup${setupCount(shots)===1?'':'s'}${shots.some(u=>!u.grp)&&setupCount(shots)?' plus '+shots.filter(u=>!u.grp).length+' not in a setup':''}`),L,98);
-  let y=122;const th=(cols)=>{doc.setFillColor(238,238,238);doc.rect(L,y,R-L,15,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.5);cols.forEach(([t,x])=>doc.text(t,x+3,y+10.5));y+=15;};
-  doc.setFont('garamond','bold');doc.setFontSize(13);doc.text('Scenes',L,y);y+=8;th([['SC',L],['SCENE',L+34],['TIME',L+262],['PGS',L+340],['CAST',L+380]]);
-  doc.setFont('helvetica','normal');doc.setFontSize(9);scs.forEach(s=>{const cast=doc.splitTextToSize(pdfSafe(sceneCast(s).map(o=>o.name).join(', ')||'-'),R-L-386);const sl=doc.splitTextToSize(pdfSafe((s.ie?s.ie+'. ':'')+s.set),222);const h=Math.max(cast.length,sl.length)*11+5;if(y+h>740){newPage();y=58;}
-    doc.setFont('helvetica','bold');doc.text(pdfSafe(s.num),L+3,y+10);doc.setFont('helvetica','normal');doc.text(sl,L+37,y+10);doc.text(doc.splitTextToSize(pdfSafe(s.tod||''),72)[0]||'',L+265,y+10);doc.text(fmt8(s.e8),L+343,y+10);doc.text(cast,L+383,y+10);y+=h;doc.setDrawColor(210);doc.line(L,y,R,y);
-    if(s.syn){doc.setFont('helvetica','italic');doc.setFontSize(8.5);const sy=doc.splitTextToSize(pdfSafe(s.syn),R-L-40);if(y+sy.length*10>740){newPage();y=58;}doc.text(sy,L+37,y+9);y+=sy.length*10+3;doc.setFont('helvetica','normal');doc.setFontSize(9);}});
-  // coverage plan: each scene's shots grouped by setup, in the order you'd shoot them
-  y+=20;if(y>680){newPage();y=58;}doc.setFont('garamond','bold');doc.setFontSize(13);doc.text('Coverage plan',L,y);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text('Grouped by setup: everything in a setup shoots before the next relight.',L+100,y);y+=8;
-  const C=[['SC',L],['SETUP',L+28],['SHOT',L+76],['SIZE · ANGLE · MOVE · LENS',L+114],['DESCRIPTION',L+262],['COVERS',L+410]];th(C);
-  if(!shots.length){doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text('No shots lined in these scenes yet. Line them in Script Desk (select lines, press L).',L+3,y+12);y+=18;}
-  scs.forEach(s=>{const k=SC.indexOf(s);covShots(k).forEach((u,j,arr)=>{const spec=[u.sz,u.ang,u.mv,u.lens].filter(Boolean).join(' · ');const sp=doc.splitTextToSize(pdfSafe(spec||'-'),144),ds=doc.splitTextToSize(pdfSafe(u.desc||''),144);
-      const cov=`${snipAt(u.e0,suO0(u),false).slice(0,26)} … ${fmt8(setupE8(u))}`;const cv=doc.splitTextToSize(pdfSafe(cov),R-L-414);const h=Math.max(sp.length,ds.length,cv.length,1)*10.5+6;if(y+h>745){newPage();y=58;th(C);}
-      const newGrp=j===0||(arr[j-1].grp||0)!==(u.grp||0)||!u.grp;if(newGrp&&j){doc.setDrawColor(120);doc.setLineWidth(.8);doc.line(L+28,y,R,y);doc.setLineWidth(.5);}
-      const col=rgbOf(SHOTCOL[u.id]||LINE_COLS[Math.max(0,S.setups.indexOf(u))%LINE_COLS.length]);doc.setFillColor(col[0],col[1],col[2]);doc.rect(L+74,y+3,2.5,h-6,'F');
-      doc.setFontSize(9);doc.setFont('helvetica','bold');if(j===0)doc.text(pdfSafe(s.num),L+3,y+11);if(newGrp)doc.text(u.grp?'Setup '+u.grp:'-',L+31,y+11);doc.text(pdfSafe(u.label),L+80,y+11);doc.setFont('helvetica','normal');doc.text(sp,L+117,y+11);doc.text(ds,L+265,y+11);doc.setFontSize(8);doc.text(cv,L+413,y+11);y+=h;});
-    doc.setDrawColor(0);doc.setLineWidth(.6);doc.line(L,y,R,y);doc.setLineWidth(.5);});}
-// a blank take log for the script supervisor, one block per shot on the facing page
-function logPage(doc,pg,here,label,newPage){const L=40,R=572;newPage();doc.setTextColor(0);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(label,L,32);doc.text(`take log · page ${pg}`,R,32,{align:'right'});cfDraw(doc,26,767,8);
-  let y=56;doc.setFont('garamond','bold');doc.setFontSize(15);doc.text(`Script page ${pg} · take log`,L,y);y+=14;
-  const C=[['TAKE',L,40],['PRINT',L+40,40],['TIME',L+80,52],['SOUND',L+132,52],['NOTES',L+184,R-L-184]];
-  if(!here.length){doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('No shots planned on this page.',L,y+14);}
-  here.forEach(u=>{if(y+40+4*18>748){newPage();doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.text(label,L,32);doc.text(`take log · page ${pg}, continued`,R,32,{align:'right'});y=50;}const rows=Math.max(4,Math.min(6,Math.floor((748-y-40)/18)));
-    const spec=[u.sz,u.ang,u.mv,u.lens].filter(Boolean).join(' · ');const col=rgbOf(SHOTCOL[u.id]||LINE_COLS[Math.max(0,S.setups.indexOf(u))%LINE_COLS.length]);
-    y+=10;doc.setFillColor(col[0],col[1],col[2]);doc.rect(L,y,4,14,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);doc.text(pdfSafe(u.label),L+9,y+11);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pdfSafe([u.grp?'Setup '+u.grp:'',spec,u.desc].filter(Boolean).join(' · ')).slice(0,95),L+46,y+11);y+=18;
-    doc.setFillColor(242,242,242);doc.rect(L,y,R-L,13,'F');doc.setFont('helvetica','bold');doc.setFontSize(7);C.forEach(([t,x])=>doc.text(t,x+3,y+9));y+=13;doc.setDrawColor(150);doc.setLineWidth(.5);
-    for(let r=0;r<rows;r++){y+=18;doc.line(L,y,R,y);}C.slice(1).forEach(([t,x])=>doc.line(x,y-rows*18-13,x,y));doc.rect(L,y-rows*18-13,R-L,rows*18+13);});
-  doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.text('Circle the takes to print. Log them in Script Desk afterwards (+ Take on the shot card) for the editor’s lined script.',L,762);}
-
+function dayCover(doc,day,kind){const keys=new Set(day.keys);const scs=SC.filter(s=>keys.has(s.key));const L=72,R=540;const E=S.els;
+  const pages=[...new Set(E.filter((e,i)=>elSc[i]>=0&&keys.has(SC[elSc[i]].key)).map(e=>e.pg))].sort((a,b)=>a-b);
+  doc.setTextColor(0);cfDraw(doc,26,767,8);doc.setFont('garamond','bold');doc.setFontSize(24);doc.text(pdfSafe(S.title||'Untitled'),L,96);
+  doc.setFont('garamond','normal');doc.setFontSize(15);doc.text(pdfSafe(`${kind} · ${day.label||''}`),L,120);
+  doc.setFont('helvetica','normal');doc.setFontSize(9);const e8=scs.reduce((t,s)=>t+s.e8,0);doc.text(pdfSafe(`${scs.length} scene${scs.length===1?'':'s'} · ${fmt8(e8)} page${e8>8?'s':''} · script page${pages.length===1?'':'s'} ${pages.join(', ')}`),L,140);
+  const shots=kind!=='Sides';let y=176;const C=shots?[['Sc',L],['Scene',L+34],['Pages',L+290],['Shots',L+330],['Cast',L+368]]:[['Sc',L],['Scene',L+34],['Pages',L+300],['Cast',L+348]];
+  doc.setFont('helvetica','bold');doc.setFontSize(8.5);C.forEach(([n,x])=>doc.text(n,x,y));doc.setDrawColor(0);doc.setLineWidth(.8);doc.line(L,y+5,R,y+5);y+=20;
+  scs.forEach((s,i)=>{const k=SC.indexOf(s);doc.setFont('courier','normal');doc.setFontSize(9.5);const hl=doc.splitTextToSize(pdfSafe(s.slug),250);doc.setFont('helvetica','normal');doc.setFontSize(9.5);const cw=R-C[C.length-1][1];const cl=doc.splitTextToSize(pdfSafe(sceneCast(s).map(o=>o.name).join(', ')||'-'),cw);
+    const sy=s.syn?doc.splitTextToSize(pdfSafe(s.syn),250):[];const h=Math.max(hl.length+sy.length,cl.length)*12+8;if(y+h>740){doc.addPage();cfDraw(doc,26,767,8);y=72;}
+    doc.setFont('helvetica','bold');doc.text(pdfSafe(s.num),L,y);doc.setFont('courier','normal');doc.text(hl,L+34,y);doc.setFont('helvetica','normal');doc.text(fmt8(s.e8),C[2][1],y);if(shots)doc.text(String(covShots(k).length||'-'),C[3][1],y);doc.text(cl,C[C.length-1][1],y);
+    if(sy.length){doc.setFontSize(8.5);doc.text(sy,L+34,y+hl.length*12);}y+=h;doc.setDrawColor(205);doc.setLineWidth(.4);doc.line(L,y-12,R,y-12);});}
+function dayLinedPDF(day){return linedPDF({keys:new Set(day.keys),cross:day.cross!==false,margin:true,ly:new Set(day.ly||[]),coverDay:day.lcover!==false?day:null,dayLabel:day.label});}
 /* ============================================================
    Production report: the scale, difficulty and likely length of this shoot, so a
    producer can judge whether it's feasible with the days and people they have.
