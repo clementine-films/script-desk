@@ -592,16 +592,16 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
 <defs>
 <filter id="wlRough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
 <filter id="wlGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" values="0 0 0 0 .32  0 0 0 0 .24  0 0 0 0 .16  0 0 0 -1.4 .62"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-<filter id="wlSpeck" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency=".6" numOctaves="1" seed="4" result="t"/><feColorMatrix in="t" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -30 0 0 0 1.9"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-<radialGradient id="wlEdge" cx="45%" cy="40%" r="75%"><stop offset="60%" stop-color="#6b4b25" stop-opacity="0"/><stop offset="100%" stop-color="#6b4b25" stop-opacity=".22"/></radialGradient>
+<filter id="wlSpeck" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency=".6" numOctaves="1" seed="4" result="t"/><feColorMatrix in="t" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -26 0 0 0 2.1"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<radialGradient id="wlEdge" cx="45%" cy="40%" r="75%"><stop offset="45%" stop-color="#6b4b25" stop-opacity="0"/><stop offset="100%" stop-color="#5a3a17" stop-opacity=".42"/></radialGradient>
 <radialGradient id="wlRing" cx="50%" cy="50%" r="50%"><stop offset="76%" stop-color="#7a4a1d" stop-opacity="0"/><stop offset="87%" stop-color="#7a4a1d" stop-opacity=".2"/><stop offset="93%" stop-color="#7a4a1d" stop-opacity=".08"/><stop offset="100%" stop-color="#7a4a1d" stop-opacity="0"/></radialGradient>
 <clipPath id="wlPage"><path d="M0 0 H520 V398 L478 440 H0 Z"/></clipPath>
 </defs>
 <g clip-path="url(#wlPage)">
-<rect width="520" height="440" fill="#f3ead9"/>
+<rect width="520" height="440" fill="#ece0c6"/>
 <rect width="520" height="440" fill="url(#wlEdge)"/>
 <path d="M262 0 V440" stroke="#5b4428" stroke-opacity=".08"/>
-<circle cx="438" cy="372" r="56" fill="url(#wlRing)"/>
+
 <g fill="#0f0d0b"><circle cx="20" cy="66" r="7"/><circle cx="20" cy="220" r="7"/><circle cx="20" cy="374" r="7"/></g>
 <g fill="none" stroke="#c9b897" stroke-width="1.5"><circle cx="20" cy="66" r="8.5"/><circle cx="20" cy="220" r="8.5"/><circle cx="20" cy="374" r="8.5"/></g>
 
@@ -659,7 +659,7 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
 </g>
 <g font-family="Lato,system-ui,sans-serif" font-style="italic" font-weight="700" font-size="10" text-anchor="middle"><text x="318" y="42" fill="#1f8a3a">8B</text><text x="372" y="42" fill="#7b2fbf">8C</text><text x="426" y="144" fill="#1c4fb0">8D</text><text x="148" y="310" fill="#1f8a3a">9A</text><text x="300" y="310" fill="#1c4fb0">9B</text></g>
 
-<rect width="520" height="440" fill="#000" filter="url(#wlGrain)" opacity=".28"/>
+<rect width="520" height="440" fill="#000" filter="url(#wlGrain)" opacity=".5"/>
 <rect width="520" height="440" fill="#fff" filter="url(#wlSpeck)" opacity=".55"/>
 </g>
 <path d="M478 440 L520 398 H486 Q478 398 478 406 Z" fill="#ddcdb0"/>
