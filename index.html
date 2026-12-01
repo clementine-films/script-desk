@@ -372,6 +372,16 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 .bar i{display:block;height:100%;background:var(--good)}
 .sdTop{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .sdTop select{flex:0 1 170px}.sdTop input{flex:1 1 180px}
+#stRail{display:none}
+#modal.studio #stRail{display:block;background:var(--panel);border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;width:220px;flex:none;height:min(88vh,880px);overflow:auto;padding:16px 0 18px}
+#modal.studio #modalBox{width:min(1040px,calc(100% - 220px))!important;height:min(88vh,880px);max-height:none;border-radius:0 12px 12px 0}
+.stTitle{font:500 21px/1.2 var(--serif);padding:0 18px 6px;color:var(--ink)}
+.stH{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);padding:14px 18px 4px}
+.stI{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:7px 15px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.stI:hover{background:var(--accentSoft)}.stI.on{border-left-color:var(--accent);background:var(--accentSoft);color:var(--ink);font-weight:700}
+#modal.studio #modalBox .mFoot{position:sticky;bottom:-18px;background:var(--panel);margin:12px -20px -18px;padding:12px 20px;border-top:1px solid var(--line);z-index:2}
+.csvPv{max-height:58vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}.csvPv .t{font-size:12px;white-space:nowrap}
+@media (max-width:760px){#modal.studio{flex-direction:column;align-items:stretch}#modal.studio #stRail{width:auto;height:auto;display:flex;overflow-x:auto;white-space:nowrap;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:6px}.stH,.stTitle{display:none}.stI{width:auto;border-left:0;border-bottom:3px solid transparent;padding:6px 10px}.stI.on{border-bottom-color:var(--accent)}#modal.studio #modalBox{width:auto!important;height:auto;max-height:80vh;border-radius:0 0 12px 12px}}
 .sdGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 #sdList{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
 .sdRow{display:grid;grid-template-columns:auto 38px 1fr auto;gap:8px;align-items:baseline;padding:6px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px}
@@ -1513,9 +1523,9 @@ function sidesPDF(day){const {jsPDF}=window.jspdf;const half=!!day.half;const do
       if(start){doc.setFont('courier','normal');doc.setFontSize((o.e.t==='h'?12:9)*sc);doc.text(pdfSafe(start.num),X(96),Y(o.row),{align:'right'});if(o.e.t==='h')doc.text(pdfSafe(start.num),X(552),Y(o.row));}});
     doc.setDrawColor(150);doc.setLineWidth(.8*sc);runs.forEach(r=>{const y0=(72+r.r0*lh-2)*sc,y1=(72+r.r1*lh+1)*sc;if(r.r1-r.r0<1)return;doc.line(X(104),y0,X(544),y1);doc.line(X(104),y1,X(544),y0);});});
   return {blob:doc.output('blob'),pages:slot,sheets:doc.getNumberOfPages()};}
-function openSides(){if(!SC.length){toast('Import a script with scenes first');return;}
+function openSides(mode){if(!SC.length){toast('Import a script with scenes first');return;}
   if(!S.days.length)S.days.push({id:'d'+uid(),label:'Day 1',keys:[SC[cur].key],cover:true,cross:true,half:false});
-  let day=S.days.find(d=>d.id===V.dayId)||S.days[S.days.length-1];let pdfDoc=null,pvPage=1,q='',token=0,pv='sides';
+  let day=S.days.find(d=>d.id===V.dayId)||S.days[S.days.length-1];let pdfDoc=null,pvPage=1,q='',token=0,pv=mode==='lined'?'lined':'sides';
   const draw=()=>{V.dayId=day.id;const keys=new Set(day.keys);const picked=SC.filter(s=>keys.has(s.key));
     openModal(`<h3>Shoot day</h3><div class="pSub">Sides for everyone, and a lined script with room for notes for the AD and script supervisor. Two separate PDFs.</div><div class="sdTop"><select class="in" id="sdDay" aria-label="Shoot day">${S.days.map(d=>`<option value="${d.id}" ${d===day?'selected':''}>${esc(d.label||'Untitled day')}</option>`).join('')}<option value="__new">New day…</option></select><input class="in" id="sdLabel" value="${esc(day.label)}" placeholder="Day 3 · Thu Nov 14" aria-label="Day label">${S.days.length>1?'<button class="btn sm danger" id="sdDel">Delete day</button>':''}</div>
      <div class="sdGrid"><div><input class="in" id="sdQ" placeholder="Find a scene" value="${esc(q)}" aria-label="Find a scene" style="margin-bottom:6px"><div id="sdList">${SC.map((s,k)=>({s,k})).filter(({s})=>!q||(s.num+' '+s.slug).toLowerCase().includes(q.toLowerCase())).map(({s})=>`<label class="sdRow"><input type="checkbox" data-sk="${s.key}" ${keys.has(s.key)?'checked':''}><span class="n">${esc(s.num)}</span><span class="s">${esc(s.slug)}</span><span class="e">${fmt8(s.e8)}</span></label>`).join('')}</div>
@@ -1531,6 +1541,7 @@ function openSides(){if(!SC.length){toast('Import a script with scenes first');r
        </div>
       <div class="sdPrev"><canvas id="sdCv" aria-label="Preview of the sides"></canvas><div class="sdNav"><button class="btn sm" id="sdPrevB">‹</button><span id="sdPg" class="pSub" style="margin:0">Preview</span><button class="btn sm" id="sdNextB">›</button></div></div></div>
      <div class="mFoot"><button class="btn" data-close>Close</button></div>`,true);
+    if($('#modal').classList.contains('studio')){stCur=pv==='lined'?'dayLined':'sides';V.stLast=stCur;document.querySelectorAll('#stRail .stI').forEach(b=>b.classList.toggle('on',b.dataset.st===stCur));}
     const mb=$('#modalBox');
     mb.oninput=e=>{if(e.target.id==='sdLabel'){day.label=e.target.value;const o=$('#sdDay').selectedOptions[0];if(o)o.textContent=day.label||'Untitled day';scheduleSave();}if(e.target.id==='sdQ'){q=e.target.value;const ql=q.toLowerCase();document.querySelectorAll('#sdList .sdRow').forEach(r=>{r.hidden=!!ql&&!r.textContent.toLowerCase().includes(ql);});}};
     mb.onchange=e=>{const t=e.target;if(t.id==='sdDay'){if(t.value==='__new'){day={id:'d'+uid(),label:'Day '+(S.days.length+1),keys:[],cover:true,cross:true,half:false};S.days.push(day);}else day=S.days.find(d=>d.id===t.value)||day;pvPage=1;scheduleSave();draw();return;}
@@ -1890,7 +1901,7 @@ function openAnnotated(){if(!S||!S.els.length){toast('Import a script first');re
    <label class="chk"><input type="checkbox" id="anOnly"> Only pages with the marks chosen above</label>
    <div class="mFoot"><button class="btn" data-close>Cancel</button><button class="btn pri" id="anGo">Download PDF</button></div>`);
   $('#modalBox').onclick=async ev=>{if(ev.target.id!=='anGo')return;document.querySelectorAll('#modalBox [data-aly]').forEach(c=>opt.layers[c.dataset.aly]=c.checked);opt.scene=$('#anScene').checked;opt.tags=$('#anTags').checked;opt.only=$('#anOnly').checked;opt.hl=$('#anHl').checked;opt.notes=$('#anNotes').checked;opt.tx=$('#anTx').checked;opt.lines=$('#anLines').checked;opt.ink=$('#anInk').checked;opt.rev=$('#anRev').checked;opt.cuts=$('#anCuts').checked;
-    if(!(await ensureJsPDF0())){toast('The PDF maker did not load. Check your connection and try again.',5000);return;}const r=annotatedPDF(opt);saveFile(`${slug(S.title)}-annotated.pdf`,r.blob);closeModal();};}
+    if(!(await ensureJsPDF0())){toast('The PDF maker did not load. Check your connection and try again.',5000);return;}const r=annotatedPDF(opt);saveFile(`${slug(S.title)}-annotated.pdf`,r.blob);if(!$('#modal').classList.contains('studio'))closeModal();};}
 
 /* ---- text typed on the script: under a line or a scene heading, on one layer or all ---- */
 const TXCOLS=[['ink','Ink','#1d2024'],['red','Red','#c92a2a'],['blue','Blue','#1c64c4'],['green','Green','#2b8a3e'],['orange','Orange','#d9480f'],['purple','Purple','#7048e8']];
@@ -2154,7 +2165,7 @@ function openDOOD(){const days=(S.days||[]).filter(d=>(d.keys||[]).length);const
     <div class="f"><label>Include</label>${CATS.filter(([c])=>['cast','extras','stunts','animals','vehicles','wardrobe','makeup','sfx','equip'].includes(c)).map(([c,n])=>`<label class="chk"><input type="checkbox" data-dc="${c}" ${def.includes(c)?'checked':''}> ${esc(n)}</label>`).join('')}</div>
     <div class="mFoot">${days.length?'':'<button class="btn" data-m2="sides">Make sides…</button>'}<button class="btn" data-close>Cancel</button><button class="btn pri" id="ddGo" ${days.length?'':'disabled'}>Download PDF</button></div>`);
   $('#modalBox').onclick=async e=>{if(e.target.closest('[data-m2="sides"]')){closeModal();menuAct('sides');return;}if(e.target.id!=='ddGo')return;const cats=[...document.querySelectorAll('[data-dc]')].filter(c=>c.checked).map(c=>c.dataset.dc);if(!cats.length){toast('Pick at least one category');return;}
-    if(!(await needPDF()))return;saveFile(`${slug(S.title)}-day-out-of-days.pdf`,doodPDF({cats}));closeModal();};}
+    if(!(await needPDF()))return;saveFile(`${slug(S.title)}-day-out-of-days.pdf`,doodPDF({cats}));if(!$('#modal').classList.contains('studio'))closeModal();};}
 async function downloadLocations(){if(!SC.length){toast('Import a script with scenes first');return;}if(!(await needPDF()))return;saveFile(`${slug(S.title)}-locations.pdf`,locationsPDF());}
 {const _ma=menuAct;menuAct=function(m){if(m==='bdPDF')return openBreakdownPDF();if(m==='dood')return openDOOD();if(m==='locPDF')return downloadLocations();return _ma(m);};}
 {const mm=$('#moreMenu');const anchor=mm&&mm.querySelector('[data-m="csvEls"]');if(anchor)anchor.insertAdjacentHTML('beforebegin','<button data-m="bdPDF">Breakdown sheets, PDF…<small>One sheet per scene with every element, special scenes and needs</small></button><button data-m="dood">Day Out of Days, PDF…<small>Cast and elements across your shooting days</small></button><button data-m="locPDF">Locations & set needs, PDF<small>Each set: what it must have, dressing, props, special scenes</small></button>');}
@@ -2939,6 +2950,65 @@ function openReport(){if(!SC.length){toast('Import a script with scenes first');
     if(id==='rpGo'){if(!(await ensureJsPDF())){toast('The PDF maker did not load. Check your connection and try again.',5000);return;}saveFile(`${slug(S.title)}-production-report.pdf`,reportPDF(o).blob);}};
   preview();}
 {const _ma=menuAct;menuAct=function(m){if(m==='report')return openReport();return _ma(m);};}
+
+/* ============================================================
+   Print & Export: every export grouped by stage on the left; the export's options in the
+   middle and a live preview on the right. The rail sits beside the dialog, so each export
+   keeps its own dialog and options.
+   ============================================================ */
+const STUDIO=[['Development',[['annotated','Annotated script','The script with your highlights, and each note in the margin beside its line.'],['notes','Notes summary','Every note and highlight, by page, scene or type, to copy or download.'],['revReport','Changes in this draft','What changed from the earlier draft, scene by scene.'],['report','Production report','Scale, complexity and a potential schedule, to judge against your days.']]],
+ ['Prep',[['bdPDF','Breakdown sheets','A stripboard, then one sheet per scene with every element.'],['dood','Day Out of Days','Who and what works on each shooting day.'],['locs','Locations','Each location and set: what it needs, dressing, props and special scenes.'],['clearances','Clearances','Music, brands, artwork and screens to clear, with plan and status.'],['csvSetups','Shot list','Every shot with size, angle, movement, lens and setup.'],['csvScenes','Scene breakdown','One row per scene with every category.'],['csvEls','Element list','Every element with the scenes it appears in.'],['sheetCopy','Data for your sheets','Rows to paste into the scheduling, breakdown and call sheet templates.']]],
+ ['Shoot day',[['sides','Sides','The day’s pages without shot lines, as a full-size set or a half-size booklet.'],['dayLined','Lined script for the day','The day’s pages with shot lines and a ruled column for notes, for the AD and script supervisor.'],['link','Send to Shot Plot','Scenes, their pages and your shots, ready to import into the Shot Plot.']]],
+ ['Post',[['editor','Editor’s lined script','The whole script lined with coverage, with facing pages of takes and changes.']]]];
+const STM={};STUDIO.forEach(([g,l])=>l.forEach(([id,n,d])=>STM[id]={g,n,d}));
+let stCur=null;
+// a live PDF preview in any dialog: the pane's HTML, then bind it to a builder
+const pvPaneHTML=()=>`<div class="sdPrev"><canvas id="sdCv" aria-label="Preview"></canvas><div class="sdNav"><button class="btn sm" id="sdPrevB" aria-label="Previous page">‹</button><span id="sdPg" class="pSub" style="margin:0">Preview</span><button class="btn sm" id="sdNextB" aria-label="Next page">›</button></div></div>`;
+function pvBind(make){let doc=null,pv=1,tok=0,t0=0;
+  const show=async()=>{const cv=$('#sdCv');if(!cv||!doc)return;const mine=tok;const p=await doc.getPage(pv);if(mine!==tok||!$('#sdCv'))return;const b=p.getViewport({scale:1});const w=Math.min(520,cv.parentElement.clientWidth||360);const vp=p.getViewport({scale:w/b.width*1.5});cv.width=vp.width;cv.height=vp.height;cv.style.width=w+'px';await p.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;const g=$('#sdPg');if(g)g.textContent=`Page ${pv} of ${doc.numPages}`;};
+  const build=async()=>{const mine=++tok;const g=$('#sdPg');if(g)g.textContent='Building preview…';if(!(await ensureJsPDF())||!window.pdfjsLib){if(g)g.textContent='Preview unavailable';return;}
+    try{let r=make();if(!r){if(g)g.textContent='Nothing to preview yet';const cv=$('#sdCv');if(cv)cv.width=cv.width;return;}const blob=r instanceof Blob?r:r.blob;const buf=await blob.arrayBuffer();if(mine!==tok)return;doc=await pdfjsLib.getDocument({data:buf}).promise;if(mine!==tok)return;pv=Math.min(pv,doc.numPages);show();}catch(e){console.error(e);if(g)g.textContent='Preview unavailable';}};
+  const pb=$('#sdPrevB'),nb=$('#sdNextB');if(pb)pb.addEventListener('click',()=>{if(doc&&pv>1){pv--;show();}});if(nb)nb.addEventListener('click',()=>{if(doc&&pv<doc.numPages){pv++;show();}});
+  build();return {refresh(){clearTimeout(t0);t0=setTimeout(build,380);}};}
+// put a dialog's options on the left and a preview on the right (for dialogs built without one)
+function pvWrap(make){const mb=$('#modalBox');if(mb.querySelector('#sdCv'))return null;const foot=mb.querySelector('.mFoot');const head=[...mb.children].filter(c=>c.tagName==='H3'||(c.classList.contains('pSub')&&c===mb.querySelector('.pSub')));
+  const g=document.createElement('div');g.className='sdGrid';const left=document.createElement('div');[...mb.children].filter(c=>!head.includes(c)&&c!==foot).forEach(c=>left.appendChild(c));g.appendChild(left);g.insertAdjacentHTML('beforeend',pvPaneHTML());
+  if(foot)mb.insertBefore(g,foot);else mb.appendChild(g);const P=pvBind(make);g.addEventListener('change',()=>P.refresh());g.addEventListener('input',()=>P.refresh());return P;}
+// the rail
+function stRailHTML(){return STUDIO.map(([g,l])=>{const items=l.filter(([id])=>id!=='revReport'||(S&&S.rev));return `<div class="stH">${esc(g)}</div>`+items.map(([id,n])=>`<button class="stI ${id===stCur?'on':''}" data-st="${id}">${esc(n)}</button>`).join('');}).join('');}
+const ST_OPEN={annotated:()=>openAnnotated(),notes:()=>openSummary(),revReport:()=>openRevReport(false),report:()=>openReport(),bdPDF:()=>openBreakdownPDF(),dood:()=>openDOOD(),locs:()=>openLocations(),clearances:()=>openClearances(),
+  csvSetups:()=>openCSV('csvSetups'),csvScenes:()=>openCSV('csvScenes'),csvEls:()=>openCSV('csvEls'),sheetCopy:()=>openSheetCopy(),sides:()=>openSides('sides'),dayLined:()=>openSides('lined'),link:()=>openLink(),editor:()=>openEditorPack()};
+// after an export opens: its rail name as the title and the one-line description under it, then a preview where it makes a PDF
+const ST_PV={annotated:()=>annotatedPDF(anOpts()),bdPDF:()=>breakdownPDF(bdOpts()),dood:()=>{const cats=[...document.querySelectorAll('[data-dc]')].filter(c=>c.checked).map(c=>c.dataset.dc);return cats.length&&(S.days||[]).some(d=>(d.keys||[]).length)?doodPDF({cats}):null;},clearances:()=>clAll().length?clPDF():null};
+function stDecorate(){if(!stCur||stCur==='sides'||stCur==='dayLined')return;const mb=$('#modalBox');const m=STM[stCur];const h=mb.querySelector('h3');if(h&&!mb.querySelector('.bdRev'))h.textContent=m.n;const p=mb.querySelector('h3 + .pSub');if(p&&!p.dataset.st&&!mb.querySelector('.bdRev')){p.dataset.st=1;p.textContent=m.d;}}
+function openStudio(id){if(!S||!S.els||!S.els.length){toast('Import a script first');return;}if(!ST_OPEN[id]||(id==='revReport'&&!S.rev))id=V.stLast&&ST_OPEN[V.stLast]?V.stLast:'annotated';stCur=id;V.stLast=id;try{localStorage.setItem('sdesk.ui',JSON.stringify(V));}catch(e){}
+  const md=$('#modal');let r=$('#stRail');if(!r){r=document.createElement('nav');r.id='stRail';r.setAttribute('aria-label','Exports');md.insertBefore(r,$('#modalBox'));r.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)openStudio(b.dataset.st);});}
+  const sc=r.scrollTop;r.innerHTML=`<div class="stTitle">Print &amp; Export</div>`+stRailHTML();r.scrollTop=sc;md.classList.add('studio');
+  stOpening=true;try{ST_OPEN[id]();}finally{stOpening=false;}if(!md.classList.contains('open')){md.classList.remove('studio');return;}
+  stDecorate();if(ST_PV[id])pvWrap(ST_PV[id]);const on=r.querySelector('.stI.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});}
+let stOpening=false;
+{const _om=openModal;openModal=function(html,wide){_om(html,wide);if($('#modal').classList.contains('studio')&&!stOpening)stDecorate();};}
+{const _cm=closeModal;closeModal=function(){_cm();$('#modal').classList.remove('studio');stCur=null;};}
+// option readers for the previews (the same ones each dialog downloads with)
+function anOpts(){const o={layers:{},tags:false,scene:true,only:false};document.querySelectorAll('#modalBox [data-aly]').forEach(c=>o.layers[c.dataset.aly]=c.checked);const v=id=>{const e=$('#'+id);return !!(e&&e.checked);};
+  Object.assign(o,{scene:v('anScene'),tags:v('anTags'),only:v('anOnly'),hl:v('anHl'),notes:v('anNotes'),tx:v('anTx'),lines:v('anLines'),ink:v('anInk'),rev:v('anRev'),cuts:v('anCuts')});return o;}
+function bdOpts(){const v=id=>{const e=$('#'+id);return !!(e&&e.checked);};const pk=$('#bdPick');const keys=pk&&!pk.hidden?[...document.querySelectorAll('[data-bk]')].filter(c=>c.checked).map(c=>c.dataset.bk):null;
+  return {keys,empty:v('bdEmpty'),summary:v('bdSum'),risk:v('bdRisk'),needs:v('bdNeeds'),clear:v('bdClear'),notes:v('bdNotes')};}
+// locations: no options, so a preview and a download
+function openLocations(){if(!SC.length){toast('Import a script with scenes first');return;}
+  openModal(`<h3>Locations</h3><div class="pSub"></div><div class="sdGrid"><div><div class="pSub">${SC.length} scenes across ${new Set(SC.map(s=>keyOf(locOf(s.set)))).size} locations. Location needs come from each scene’s Scene tab.</div></div>${pvPaneHTML()}</div>
+   <div class="mFoot"><button class="btn" data-close>Close</button><button class="btn pri" id="lcGo">Download PDF</button></div>`,true);
+  pvBind(()=>locationsPDF());$('#modalBox').onclick=async e=>{if(e.target.id==='lcGo'&&(await needPDF()))saveFile(`${slug(S.title)}-locations.pdf`,locationsPDF());};}
+// CSVs: the first rows as a table, then download
+function csvRows(txt){const rows=[];let row=[],f='',q=false;for(let i=0;i<txt.length;i++){const c=txt[i];if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}else if(c==='"')q=true;else if(c===','){row.push(f);f='';}else if(c==='\n'){row.push(f);rows.push(row);row=[];f='';}else if(c!=='\r')f+=c;}if(f||row.length){row.push(f);rows.push(row);}return rows;}
+function openCSV(kind){const make={csvSetups:()=>setupsCSV(),csvScenes:()=>scenesCSV(),csvEls:()=>elsCSV()}[kind];const file={csvSetups:'shot-list',csvScenes:'scene-breakdown',csvEls:'elements'}[kind];const txt=make();const R=csvRows(txt);const head=R[0]||[],body=R.slice(1).filter(r=>r.some(x=>x));
+  openModal(`<h3>${esc(STM[kind].n)}</h3><div class="pSub"></div><div class="pSub">${body.length} row${body.length===1?'':'s'} · CSV, opens in Excel, Numbers or Google Sheets${body.length>15?' · first 15 shown':''}</div>
+   <div class="csvPv"><table class="t"><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${body.slice(0,15).map(r=>`<tr>${r.map(c=>`<td>${esc(c.length>60?c.slice(0,58)+'…':c)}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${head.length||1}">Nothing yet.</td></tr>`}</table></div>
+   <div class="mFoot"><button class="btn" data-close>Close</button><button class="btn pri" id="cvGo" ${body.length?'':'disabled'}>Download CSV</button></div>`,true);
+  $('#modalBox').onclick=e=>{if(e.target.id==='cvGo')saveFile(`${slug(S.title)}-${file}.csv`,make());};}
+// every way in opens here: the Print & Export button, the More menu's export items, and Make sides
+openExportHub=function(){openStudio(V.stLast||'annotated');};$('#bExport').onclick=openExportHub;
+{const _ma=menuAct;const route={locPDF:'locs',dayLined:'dayLined'};menuAct=function(m){const id=route[m]||m;if(ST_OPEN[id]&&!stOpening)return openStudio(id);return _ma(m);};}
 
 /* ============================================================
    Sample + init
