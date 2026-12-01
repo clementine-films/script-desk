@@ -445,10 +445,10 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 .mnBtn.txt{font:600 11.5px var(--sans);width:auto;padding:2px 6px;color:var(--ink)}
 .cvTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 12px}.cvTiles>div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 10px}.cvTiles small{display:block;font-size:11.5px;color:var(--ink)}.cvTiles b{font-size:18px}
 .cvTiles .bad{background:#fdecec;border-color:#f3b4b4;color:#7f1d1d}.cvTiles .warn{background:#fdf3e1;border-color:#f0cf8e;color:#6b4206}.cvTiles .bad small,.cvTiles .warn small{color:inherit}
-.cvWrap{overflow:auto;max-height:58vh;border:1px solid var(--line);border-radius:8px}
+.cvWrap{overflow:auto;max-height:66vh;border:1px solid var(--line);border-radius:8px}
 .cvT{border-collapse:collapse;width:100%;font-size:12.5px;color:var(--ink)}.cvT th,.cvT td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:center;vertical-align:middle}
-.cvT thead th{position:sticky;background:var(--panel);z-index:1}.cvT tr.cvG th{top:0;font:600 11px var(--sans);color:var(--ink);border-bottom:0}.cvT tr.cvG th[colspan]:not(:empty){background:var(--paper);border-left:2px solid var(--panel)}.cvT thead tr:last-child th{top:22px}
-.cvL{text-align:left!important;min-width:240px;max-width:340px}.cvL label{display:flex;gap:7px;align-items:flex-start;cursor:pointer}.cvL span{font:12px/1.4 var(--mono);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cvT thead{position:sticky;top:0;z-index:1;background:var(--panel);box-shadow:0 1px 0 var(--line)}.cvT thead th{background:var(--panel)}.cvT tr.cvG th{font:600 11px var(--sans);color:var(--ink);border-bottom:0}.cvT tr.cvG th[colspan]:not(:empty){background:var(--paper);border-left:2px solid var(--panel)}
+.cvL{text-align:left!important;min-width:300px}.cvL label{display:flex;gap:7px;align-items:flex-start;cursor:pointer}.cvL span{font:12px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .cvH{cursor:pointer;min-width:62px}.cvH span{display:block;font:700 12.5px var(--mono);color:var(--lc)}.cvH small{display:block;font:500 10.5px var(--sans);color:var(--ink);max-width:90px;margin:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvH:hover{background:var(--paper)}
 .cvC{cursor:pointer}.cvC i{display:inline-block;width:28px;height:14px;border-radius:3px;background:var(--lc)}.cvC i.off{background:transparent;border:1.5px dashed var(--lc)}.cvC i.film{box-shadow:0 0 0 2px #15803d}
 .cvC em{display:inline-block;width:28px;height:14px;border-radius:3px}.cvC:hover em{border:1.5px dotted var(--lc)}
@@ -769,7 +769,7 @@ function refreshEls(a,b){for(let i=a;i<=b;i++){const n=elNode[i];if(n)n.innerHTM
 function refreshHeads(){SC.forEach((s,k)=>{const n=heads[k];if(n){n.dataset.e8=fmt8(s.e8);n.dataset.num=s.num;}});}
 function goEl(i,flash){setView('script');const n=elNode[i];if(!n)return;n.scrollIntoView({block:S.els[i].t==='h'?'start':'center'});if(flash){n.classList.remove('flash');void n.offsetWidth;n.classList.add('flash');}}
 function setCur(k,scroll){if(k<0||k>=SC.length)return;const ch=k!==cur;cur=k;document.querySelectorAll('.sRow.cur').forEach(n=>n.classList.remove('cur'));const row=document.querySelector(`.sRow[data-k="${k}"]`);if(row){row.classList.add('cur');if(!scroll&&V.nav&&!V.narrow)row.scrollIntoView({block:'nearest'});}
-  if(scroll){spyHold=Date.now()+900;setView('script');if(heads[k])heads[k].scrollIntoView({block:'start'});}if(ch&&V.tab==='scene'&&!$('#panel').contains(document.activeElement))renderSide();}
+  if(scroll){spyHold=Date.now()+900;setView('script');if(heads[k])heads[k].scrollIntoView({block:'start'});}if(ch&&V.tab==='scene'){const ae=document.activeElement;const typing=$('#panel').contains(ae)&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);if(!typing)renderSide();}}
 let spyT=0,spyHold=0;$('#scriptWrap').addEventListener('scroll',()=>{if(spyT||Date.now()<spyHold)return;spyT=requestAnimationFrame(()=>{spyT=0;if(!heads.length)return;const y=$('#scriptWrap').scrollTop-$('#page').offsetTop+110;let lo=0,hi=heads.length-1,k=0;while(lo<=hi){const m=(lo+hi)>>1;if(heads[m].offsetTop<=y){k=m;lo=m+1;}else hi=m-1;}if(k!==cur)setCur(k,false);});},{passive:true});
 
 /* ============================================================
@@ -1409,12 +1409,12 @@ function sceneProdHTML(s){const k=SC.indexOf(s);const list=setupsIn(k);const gap
   return `<div class="f"><label for="fStatus">Shooting status</label><select class="in" id="fStatus" data-sf="status">${STATUS.map(([v,l])=>`<option value="${v}" ${stOf(s)===v?'selected':''}>${l}</option>`).join('')}</select></div>
    <div class="f"><label for="fDay">Changed on the day</label><textarea class="in" id="fDay" data-sf="dayNote" rows="2" placeholder="What was cut, added or played differently when this was shot">${esc((S.sc[s.key]||{}).dayNote||'')}</textarea></div>
    <div class="cat" style="--tc:var(--accent)"><h4><i></i>Coverage <span>${list.length||''}</span></h4>${list.map(u=>`<div class="eRow"><b data-act="editSetup" data-su="${u.id}" style="font-family:var(--mono)">${esc(u.label)}</b><div style="min-width:0;overflow-wrap:anywhere">${esc([specTxt(u),u.desc].filter(Boolean).join(' · ')||'No details')}</div><span>${fmt8(setupE8(u))}${u.takes&&u.takes.length?' · '+u.takes.filter(t=>t.c).length+'/'+u.takes.length+' takes':''}${u.shot?' ✓':''}</span></div>`).join('')}
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" data-act="addSetupScene">Add a shot for the whole scene</button>${list.length?`<button class="btn sm" data-act="cov">Coverage grid</button>`:''}${list.length&&gap.length?`<button class="btn sm" data-act="gap">Show what’s not covered</button>`:''}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" data-act="addSetupScene" data-k="${k}">Add a shot for the whole scene</button>${list.length?`<button class="btn sm" data-act="cov" data-k="${k}">Coverage grid</button>`:''}${list.length&&gap.length?`<button class="btn sm" data-act="gap">Show what’s not covered</button>`:''}</div>
     <div class="pSub" style="margin-top:8px">${list.length&&!gap.length&&(covStats(k).wide+covStats(k).offonly)?`Every line has a shot, but ${covStats(k).wide+covStats(k).offonly} only play in the wide or off camera. Open the coverage grid to see which.`:!list.length?'No shots yet. To line part of a scene, highlight exactly what the camera covers and press <b>L</b> (or choose <b>Shot</b>).':gap.length?`${gap.length} paragraph${gap.length===1?'':'s'} of action or dialogue ${gap.length===1?'has':'have'} no shot yet.`:'Every line of action and dialogue is covered.'}</div></div>`;}
 function prodAct(act,b){const s=SC[cur];
   if(act==='editSetup'){if(V.narrow){V.side=false;applyUI();}activateShot(b.dataset.su);return true;}
-  if(act==='addSetupScene'&&s){createShot({e0:s.i,e1:s.end});return true;}
-  if(act==='cov'&&s){openCoverage(cur);return true;}
+  if(act==='addSetupScene'){const s2=b.dataset.k!=null?SC[+b.dataset.k]:s;if(s2)createShot({e0:s2.i,e1:s2.end});return true;}
+  if(act==='cov'){openCoverage(b.dataset.k!=null?+b.dataset.k:cur);return true;}
   if(act==='gap'&&s){const g=uncovered(cur);if(g.length){goEl(g[0],true);if(V.narrow){V.side=false;applyUI();}}return true;}
   return false;}
 function setupsCSV(){return 'Scene,Shot,Setup,Size,Angle,Movement,Lens,Description,Pages,Filmed\n'+S.setups.slice().sort((a,b)=>a.e0-b.e0).map(u=>{const s=SC[elSc[u.e0]];return [s?s.num:'',u.label,u.grp||'',u.sz||'',u.ang||'',u.mv||'',u.lens||'',u.desc,fmt8(setupE8(u)),u.shot?'yes':''].map(csvq).join(',');}).join('\n');}
@@ -2358,18 +2358,19 @@ function covShots(k){return setupsIn(k).slice().sort((a,b)=>(a.grp||1e9)-(b.grp|
 function covFlag(k,i,shots){const by=shots.filter(u=>u.e0<=i&&u.e1>=i);if(!by.length)return 'none';const on=by.filter(u=>!isOff(u,i));if(!on.length)return S.els[i].t==='d'?'offonly':'';if(shots.some(u=>!isWideShot(u))&&on.every(isWideShot))return 'wide';return '';}
 function setupCount(list){return new Set(list.filter(u=>u.grp).map(u=>u.grp)).size+list.filter(u=>!u.grp).length;}
 function covStats(k){const shots=covShots(k);const rows=covRows(k);const f={none:0,wide:0,offonly:0};if(shots.length)rows.forEach(i=>{const x=covFlag(k,i,shots);if(x)f[x]++;});else f.none=rows.length;return {shots:shots.length,setups:setupCount(shots),filmed:shots.filter(u=>u.shot).length,...f};}
-function openCoverage(k){const s=SC[k];if(!s)return;let pick=new Set();
-  const draw=()=>{const shots=covShots(k),rows=covRows(k),st=covStats(k);
+function openCoverage(k){const s=SC[k];if(!s)return;let pick=new Set(),keepScroll=0;
+  const draw=()=>{const w0=$('#modalBox .cvWrap');keepScroll=w0&&$('#modal').classList.contains('open')?w0.scrollTop:0;const shots=covShots(k),rows=covRows(k),st=covStats(k);
     const groups=[];shots.forEach(u=>{const g=u.grp||0;const last=groups[groups.length-1];if(last&&last.g===g&&g)last.n++;else groups.push({g,n:1});});
     const flagTxt={none:['Not covered','cvNone'],wide:['Wide only','cvWide'],offonly:['Off camera only','cvOff']};
     const line=i=>{const e=S.els[i];const t=e.x.replace(/\s+/g,' ');return e.t==='d'?`<b>${esc(speakerOf(i))}</b> ${esc(t)}`:esc(t);};
     openModal(`<h3>Coverage · scene ${esc(s.num)} <span class="pSub" style="font-weight:500">${esc(s.slug||'')}</span></h3>
      <div class="cvTiles"><div><small>Shots</small><b>${st.shots}</b></div><div><small>Setups</small><b>${st.setups}</b></div><div class="${st.none?'bad':''}"><small>Not covered</small><b>${st.none} line${st.none===1?'':'s'}</b></div><div class="${st.wide+st.offonly?'warn':''}"><small>Wide or off camera only</small><b>${st.wide+st.offonly} line${st.wide+st.offonly===1?'':'s'}</b></div></div>
-     <div class="cvWrap"><table class="cvT"><thead>${shots.length?`<tr class="cvG"><th></th>${groups.map(g=>`<th colspan="${g.n}">${g.g?'Setup '+g.g:''}</th>`).join('')}<th></th></tr>`:''}
+     <div class="cvWrap"><table class="cvT"><thead>${shots.some(u=>u.grp)?`<tr class="cvG"><th></th>${groups.map(g=>`<th colspan="${g.n}">${g.g?'Setup '+g.g:''}</th>`).join('')}<th></th></tr>`:''}
       <tr><th class="cvL">Line</th>${shots.map(u=>`<th class="cvH" data-cvu="${u.id}" style="--lc:${SHOTCOL[u.id]||'var(--accent)'}" title="Open shot ${esc(u.label)}"><span>${esc(u.label)}${u.shot?' ✓':''}</span><small>${esc(specTxt(u,true)||u.desc||'')}</small></th>`).join('')}<th></th></tr></thead>
       <tbody>${rows.map(i=>{const f=shots.length?covFlag(k,i,shots):'none';return `<tr class="${f==='none'?'cvRowNone':''}"><td class="cvL"><label><input type="checkbox" data-cvp="${i}" ${pick.has(i)?'checked':''}><span>${line(i)}</span></label></td>${shots.map(u=>{const inR=u.e0<=i&&u.e1>=i;return `<td class="cvC" data-cvc="${u.id}" data-i="${i}" style="--lc:${SHOTCOL[u.id]||'var(--accent)'}">${inR?`<i class="${isOff(u,i)?'off':''}${u.shot?' film':''}"></i>`:'<em></em>'}</td>`;}).join('')}<td class="cvF">${f?`<span class="${flagTxt[f][1]}" data-cvgo="${i}">${flagTxt[f][0]}</span>`:''}</td></tr>`;}).join('')}</tbody></table></div>
      <div class="cvLegend"><span><i></i>On camera</span><span><i class="off"></i>Off camera</span><span><i class="film"></i>Filmed</span><span>Click a filled cell to switch on or off camera. Click an empty cell to stretch the shot to that line.</span></div>
      <div class="mFoot"><button class="btn" id="cvAdd" ${pick.size?'':'disabled'}>New shot from ${pick.size||'the'} ticked line${pick.size===1?'':'s'}</button><span class="sp" style="flex:1"></span><button class="btn pri" data-close>Done</button></div>`,true);
+    $('#modalBox').style.width='min(1180px,100%)';{const w=$('#modalBox .cvWrap');if(w)w.scrollTop=keepScroll;}
     $('#modalBox').onclick=ev=>{const h=ev.target.closest('[data-cvu]');if(h){closeModal();setView('script');activateShot(h.dataset.cvu);return;}
       const g=ev.target.closest('[data-cvgo]');if(g){closeModal();goEl(+g.dataset.cvgo,true);return;}
       const c=ev.target.closest('[data-cvc]');if(c){const u=shotById(c.dataset.cvc);const i=+c.dataset.i;if(!u)return;
