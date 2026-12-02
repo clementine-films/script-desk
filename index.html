@@ -3837,11 +3837,14 @@ const SD_ALLOWS={o:'run the project, edit everything and manage the team',e:'edi
 const SP_ALLOWS={o:'run the project, edit everything and manage the team',e:'build and edit setups and lighting plots',c:'see the setups and plots, and add notes',v:'see the setups and plots shared with you'};
 const sensDefault=sd=>sd==='o'||sd==='e'?{rep:'e',min:'e',con:'e'}:{rep:'h',min:'h',con:'h'};
 const fmtDay=t=>new Date(t).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
+// who can approve someone who signs in with a different email: every owner, the person who invited first
+function ownerNames(){const d=PJ.doc||{};const me=pjUid();const ids=(d.owners||[]).slice().sort((a,b)=>(a===me?-1:b===me?1:0));return ids.map(u=>((d.members||{})[u]||{}).name||((d.members||{})[u]||{}).email||'').filter(Boolean);}
+const orList=a=>a.length<=1?(a[0]||''):a.length===2?a[0]+' or '+a[1]:a.slice(0,-1).join(', ')+' or '+a[a.length-1];
 function inviteLink(inv,tok){return location.origin+location.pathname+'?join='+inv.pid+'.'+tok;}
 function inviteMail(inv,tok){const me=pjMe()||{};const nm=me.name||pjName();
   const subj=`${nm} invited you to ${inv.ptitle} through Clementine Films`;
   const can=`You'll be able to ${SD_ALLOWS[inv.sd]} in Script Desk`+(inv.sp&&inv.sp!=='n'?` and ${SP_ALLOWS[inv.sp]} in Shot Plot`:'')+'.';
-  const body=`Hi ${inv.name||''},\n\n${nm} has added you to collaborate on ${inv.ptitle}${inv.title?` as ${inv.title}`:''}.\n\n${can}\n\nJoin here: ${inviteLink(inv,tok)}\n\nThe unique link takes you to the Clementine Films site to join ${inv.ptitle}. Create your free account with this email address (${inv.email}), or sign in if you already have one. If you choose to use a different email, ${nm} will need to approve you first. The link expires on ${fmtDay(inv.exp)}.\n\n${nm}\n${[me.title,inv.ptitle,'Clementine Films'].filter(Boolean).join(' · ')}`;
+  const body=`Hi ${inv.name||''},\n\n${nm} has added you to collaborate on ${inv.ptitle}${inv.title?` as ${inv.title}`:''}.\n\n${can}\n\nJoin here: ${inviteLink(inv,tok)}\n\nThe unique link takes you to the Clementine Films site to join ${inv.ptitle}. Create your free account with this email address (${inv.email}), or sign in if you already have one. If you choose to use a different email, ${orList(ownerNames().length?ownerNames():[nm])} will need to approve you first. The link expires on ${fmtDay(inv.exp)}.\n\n${nm}\n${[me.title,inv.ptitle,'Clementine Films'].filter(Boolean).join(' · ')}`;
   return {subj,body};}
 
 let SHARE_TAB='people';
@@ -3885,9 +3888,9 @@ async function openSharePanel(tab){if(tab)SHARE_TAB=tab;if(!S||!S.els||!S.els.le
       if(b.id==='ivGo'){const name=$('#ivName').value.trim(),email=$('#ivEmail').value.trim().toLowerCase(),title=$('#ivTitle').value.trim(),sd=$('#ivSd').value,sp=$('#ivSp').value;const err=$('#ivErr');
         if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.hidden=false;err.textContent=!name?'Enter their name.':'Enter a valid email address.';return;}
         if(Object.values(PJ.doc.members||{}).some(m=>m.email===email)){err.hidden=false;err.textContent='That person is already on the project.';return;}
-        const tok=uid()+uid()+uid();const now=Date.now();const o={pid:PJ.id,ptitle:PJ.doc.title||S.title||'Untitled',email,name,title,sd,sp,sens:sd==='o'?{rep:'e',min:'e',con:'e'}:sensDefault(sd),by:pjUid(),byName:pjName(),created:now,exp:now+14*864e5,sent:false,status:'open'};
+        const tok=uid()+uid()+uid();const now=Date.now();const o={pid:PJ.id,ptitle:PJ.doc.title||S.title||'Untitled',email,name,title,sd,sp,sens:sd==='o'?{rep:'e',min:'e',con:'e'}:sensDefault(sd),by:pjUid(),byName:pjName(),created:now,exp:now+14*864e5,sent:false,status:'open',apprv:ownerNames()};
         b.disabled=true;try{await CW(pjDB().doc(pjP()+'/invites/'+tok).set(o));invites.push(Object.assign({tok},o));toast(`Invite for ${name} created. Send it with Mail, Gmail or the link.`,5000);}catch(x){toast('The invite couldn’t be created. The Firestore rules for team projects may not be published yet.',7000);}draw();return;}
-      const sent=async t=>{const i=inv(t);if(i&&!i.sent){i.sent=true;try{await pjDB().doc(pjP()+'/invites/'+t).update({sent:true});}catch(x){}draw();}};
+      const sent=async t=>{const i=inv(t);if(!i)return;const ap=ownerNames();const ch=!i.sent||JSON.stringify(i.apprv||[])!==JSON.stringify(ap);i.sent=true;i.apprv=ap;if(ch){try{await pjDB().doc(pjP()+'/invites/'+t).update({sent:true,apprv:ap});}catch(x){}draw();}};
       if(b.dataset.mail){const i=inv(b.dataset.mail);const m=inviteMail(i,i.tok);location.href=`mailto:${encodeURIComponent(i.email)}?subject=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(m.body)}`;sent(i.tok);return;}
       if(b.dataset.gmail){const i=inv(b.dataset.gmail);const m=inviteMail(i,i.tok);window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(i.email)}&su=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(m.body)}`,'_blank','noopener');sent(i.tok);return;}
       if(b.dataset.copy){const i=inv(b.dataset.copy);try{await navigator.clipboard.writeText(inviteLink(i,i.tok));toast('Link copied. Send it to '+(i.name||i.email)+'.');}catch(x){prompt('Copy this link:',inviteLink(i,i.tok));}sent(i.tok);return;}
@@ -3951,7 +3954,7 @@ async function bootJoin(){const {pid,tok}=JOIN;let inv=null;
     // a different email: ask the owner
     let have=null;try{have=await pjGet(`projects/${pid}/requests/${u.uid}`);}catch(e){}
     if(!have){try{await pjDB().doc(`projects/${pid}/requests/${u.uid}`).set({inv:tok,email,name:u.displayName||'',at:Date.now()});}catch(e){shell(`${roles}<p class="acErr">The request couldn’t be sent. Check your connection and try again.</p><div class="mFoot"><button class="btn pri" id="jnTry">Try again</button></div>`);$('#jnTry').onclick=afterAuth;return;}}
-    shell(`${roles}<p>You’re signed in as <b>${esc(email)}</b>, not ${esc(inv.email)}, so <b>${esc(inv.byName||'the owner')}</b> needs to approve you first. They’ve been asked. Once they approve, the project appears under <b>My scripts</b>.</p><div class="mFoot"><button class="btn" id="jnOut">Sign in with ${esc(inv.email)} instead</button><button class="btn pri" id="jnCheck">Check again</button></div>`);
+    shell(`${roles}<p>You’re signed in as <b>${esc(email)}</b>, not ${esc(inv.email)}, so <b>${esc(orList(inv.apprv&&inv.apprv.length?inv.apprv:[inv.byName||'the owner']))}</b> ${(inv.apprv||[]).length>1?'need':'needs'} to approve you first. ${(inv.apprv||[]).length>1?'They’ve':'They’ve'} been asked. Once they approve, the project appears under <b>My scripts</b>.</p><div class="mFoot"><button class="btn" id="jnOut">Sign in with ${esc(inv.email)} instead</button><button class="btn pri" id="jnCheck">Check again</button></div>`);
     $('#jnOut').onclick=async()=>{await CFAccount.signOut();signForm();};
     $('#jnCheck').onclick=async()=>{try{const p=await pjGet('projects/'+pid);if(p&&(p.memberIds||[]).includes(u.uid)){history.replaceState(null,'',location.pathname);closeModal();await pjOpen(pid);return;}}catch(e){}toast('Not approved yet.');};};
   const u=CFAccount.user()||await new Promise(r=>{let done=false;CFAccount.onChange(x=>{if(!done){done=true;r(x);}});setTimeout(()=>{if(!done){done=true;r(null);}},4000);});
