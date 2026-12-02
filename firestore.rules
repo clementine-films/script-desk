@@ -137,6 +137,27 @@ service cloud.firestore {
         allow delete: if isOwnerP(p);
       }
 
+      // activity: who changed what (60 days). Changes on a layer are logged under that layer, so only its members see them
+      match /act/{x} {
+        allow read: if isMem(p);
+        allow create: if isMem(p) && request.resource.data.by == request.auth.uid;
+        allow delete: if isOwnerP(p);
+      }
+      match /layers/{l}/act/{x} {
+        allow read: if isOwnerP(p) || (isMem(p) && request.auth.uid in get(/databases/$(database)/documents/projects/$(p)/layers/$(l)).data.members);
+        allow create: if isMem(p) && request.resource.data.by == request.auth.uid
+                      && (isOwnerP(p) || request.auth.uid in get(/databases/$(database)/documents/projects/$(p)/layers/$(l)).data.members);
+        allow delete: if isOwnerP(p);
+      }
+      // daily snapshots: written once a day by whoever opens the project first; only owners read or restore them
+      match /snap/{x} {
+        allow read, delete: if isOwnerP(p);
+        allow create: if isMem(p) && request.resource.data.by == request.auth.uid
+          && (request.resource.data.part == 'shared' ? canEdit(p)
+              : request.resource.data.part == 'plot' ? spEdit(p)
+              : (isOwnerP(p) || request.auth.uid in get(/databases/$(database)/documents/projects/$(p)/layers/$(request.resource.data.ly)).data.members));
+      }
+
       // invites: the link holder can read theirs; owners make and cancel them
       match /invites/{t} {
         allow get: if true;

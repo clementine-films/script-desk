@@ -574,6 +574,16 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
 .wmBox{border:1px solid var(--line);border-left:3px solid #bd5103;border-radius:8px;padding:9px 12px;margin:4px 0 12px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;color:var(--ink)}
 .wmBox b{width:100%}.wmBox label{display:flex;align-items:center;gap:6px}.wmBox select.in{width:auto}.wmNote{width:100%;font-size:12px}
 .wmWho{font-size:12.5px}
+.nwDot{display:inline-block;min-width:16px;height:16px;line-height:16px;border-radius:8px;background:#bd5103;color:#fff;font:700 10px Lato,sans-serif;text-align:center;padding:0 4px;margin-left:6px;vertical-align:1px}
+.mnote.nwNew{box-shadow:0 0 0 2px #bd5103}
+.mnote.nwNew::before{content:'New';position:absolute;top:-8px;right:8px;background:#bd5103;color:#fff;font:700 9.5px Lato,sans-serif;border-radius:6px;padding:1px 6px}
+.mnote{position:relative}
+.acDay{margin:14px 0 6px;font:700 12px Lato,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+.acRow{display:flex;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink);line-height:1.45}.acT{flex:none;width:64px;font-size:12px}
+.acLy{display:inline-block;font-size:11px;border:1px solid var(--c,#bd5103);color:var(--ink);border-radius:8px;padding:0 6px;margin-left:4px}
+.shBody{max-height:62vh;overflow:auto}.snIntro{font-size:13px;color:var(--ink)}
+.snT{width:100%;border-collapse:collapse;font-size:13px;color:var(--ink)}.snT th,.snT td{text-align:left;padding:7px 8px;border-top:1px solid var(--line)}.snT small{font-size:11.5px}.snNow td{background:var(--panel2)}
+.snAsk h4{font:500 18px 'EB Garamond',serif;margin:6px 0}.snAsk p{font-size:13px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -3713,6 +3723,7 @@ async function pjPush(){if(!inPJ()||PJ.loading)return true;if(PJ.pushing){PJ.pen
     const want=pjDocsOf(S,PJ.did);const ops=[];let blocked=0,blockedItem=0;
     for(const [p,o] of want){const j=JSON.stringify(o);if(PJ.last.get(p)===j)continue;if(!pjMine(p))continue;if(pjMay(p,o,'w'))ops.push(['set',p,o,j]);else{blocked++;if(p!==pjD())blockedItem++;}}
     for(const p of [...PJ.last.keys()]){if(want.has(p)||!pjMine(p))continue;if(pjMay(p,null,'d'))ops.push(['del',p]);else{blocked++;blockedItem++;}}
+    try{if(typeof pjActNote==='function')pjActNote(ops);}catch(e){console.error(e);}
     for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(op=>{const ref=pjDB().doc(op[1]);if(op[0]==='set')b.set(ref,pjEnc(op[1],op[2]));else b.delete(ref);});
       const c=b.commit();ops.slice(i,i+400).forEach(op=>{if(op[0]==='set')PJ.last.set(op[1],op[3]);else PJ.last.delete(op[1]);});await CW(c);}
     if(blockedItem){if(Date.now()-PJ.warned>8000){PJ.warned=Date.now();toast(sdRole()==='c'?'As a commenter you can add notes, highlights and replies. Other changes weren’t saved.':sdRole()==='v'?'You can read this project but not change it.':'You can only change your own notes. That change wasn’t saved.',6000);}pjRebuild();}}
@@ -3930,7 +3941,7 @@ async function openSharePanel(tab){if(tab)SHARE_TAB=tab;if(!S||!S.els||!S.els.le
           try{await pjDB().doc(pjP()+'/invites/'+r.inv).update({status:'claimed',claimedBy:u,claimedAt:Date.now()});}catch(x){}invites.forEach(x=>{if(x.tok===r.inv)x.status='claimed';});}
         try{await pjDB().doc(pjP()+'/requests/'+u).delete();}catch(x){}reqs=reqs.filter(x=>x.uid!==u);draw();}};};
   draw();}
-function shareTabsHTML(n){const own=!inPJ()||CAN.manage;return `<div class="shTabs" role="tablist"><button data-shtab="people" class="${SHARE_TAB==='people'?'on':''}">People</button>${inPJ()&&own?`<button data-shtab="requests" class="${SHARE_TAB==='requests'?'on':''}">Requests${n?` <span class="shBadge">${n}</span>`:''}</button>`:''}<button data-shtab="links" class="${SHARE_TAB==='links'?'on':''}">Read-only links</button></div>`;}
+function shareTabsHTML(n){const own=!inPJ()||CAN.manage;return `<div class="shTabs" role="tablist"><button data-shtab="people" class="${SHARE_TAB==='people'?'on':''}">People</button>${inPJ()&&own?`<button data-shtab="requests" class="${SHARE_TAB==='requests'?'on':''}">Requests${n?` <span class="shBadge">${n}</span>`:''}</button>`:''}<button data-shtab="links" class="${SHARE_TAB==='links'?'on':''}">Read-only links</button>${inPJ()?`<button data-shtab="activity" class="${SHARE_TAB==='activity'?'on':''}">Activity</button>`:''}${inPJ()&&own?`<button data-shtab="snaps" class="${SHARE_TAB==='snaps'?'on':''}">Snapshots</button>`:''}</div>`;}
 function shareTabs(){const mb=$('#modalBox');if(!mb.querySelector('.shTabs')){const h=mb.querySelector('h3');if(h){h.textContent='Share '+(PJ.doc&&PJ.doc.title||S.title||'this script');h.insertAdjacentHTML('afterend',shareTabsHTML());}}
   mb.querySelectorAll('[data-shtab]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openSharePanel(b.dataset.shtab);},true));}
 async function pjRequestCount(){if(!inPJ()||!CAN.manage)return 0;try{return (await pjDB().collection(pjP()+'/requests').get()).size;}catch(e){return 0;}}
@@ -4229,6 +4240,125 @@ function wmAddBox(id){const mb=$('#modalBox');if(!mb||mb.querySelector('.wmBox')
 $('#bExport').onclick=()=>openExportHub();
 // exports that open their dialog a moment later (sides, permits…) get the box too
 {const _om=openModal;openModal=function(){_om.apply(this,arguments);if($('#modal').classList.contains('studio')&&stCur)setTimeout(()=>{try{wmAddBox(stCur);}catch(e){}},0);};}
+
+/* ---- Stage 5: what changed since you looked, who changed what, and a copy of the project each day ---- */
+const HDAY=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const HCLIP=(t,n=60)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n-1)+'…':t;};
+
+/* markers: anything someone else added or changed on a layer you can see, until you open it */
+function nwKey(){return 'sdesk.seen.'+PJ.id+'.'+pjUid();}
+function nwSt(){let s=LS.get(nwKey());if(!s||!s.t){s={t:Date.now(),ids:{}};LS.set(nwKey(),s);}return s;}
+function nwScOf(v){const d=v.d||{};if(d.s&&d.s.length)return elSc[d.s[0]];if(v.kind==='ink'&&d.e!=null)return elSc[d.e];if(v.kind==='gn'&&d.key)return SC.findIndex(s=>s.key===d.key);
+  if(v.kind==='rp'&&d.p){const a=(S.an||[]).find(x=>x.id===d.p);if(a&&a.s)return elSc[a.s[0]];const g=(S.gn||[]).find(x=>x.id===d.p);if(g&&g.key)return SC.findIndex(s=>s.key===g.key);}return -1;}
+function nwList(){if(!inPJ()||!PJ.docs||PJ.loading)return [];const st=nwSt(),me=pjUid(),out=[];
+  for(const [p,v] of PJ.docs){if(!pjIsItem(p)||!v||!v.at||v.by===me||v.at<=st.t)continue;const parts=p.split('/'),lid=parts[3],id=parts[5];const L=pjLayer(lid);if(!L||L.draft!==PJ.did||!myLayer(lid))continue;if((st.ids[id]||0)>=v.at)continue;
+    out.push({id,v,k:nwScOf(v),p:(v.kind==='rp'&&v.d)?v.d.p:null});}return out;}
+function nwSeen(ids){ids=ids.filter(Boolean);if(!ids.length)return;const st=nwSt(),now=Date.now();ids.forEach(i=>st.ids[i]=now);
+  const cut=now-90*864e5;Object.keys(st.ids).forEach(k=>{if(st.ids[k]<cut)delete st.ids[k];});LS.set(nwKey(),st);nwPaint();}
+function nwPaint(){document.querySelectorAll('.nwDot').forEach(e=>e.remove());document.querySelectorAll('.nwNew').forEach(e=>e.classList.remove('nwNew'));if(!inPJ())return;
+  const L=nwList();const by={};L.forEach(x=>{if(x.k>=0)by[x.k]=(by[x.k]||0)+1;});
+  Object.entries(by).forEach(([k,n])=>{const r=document.querySelector(`.sRow[data-k="${k}"]`);if(r)r.insertAdjacentHTML('beforeend',`<span class="nwDot" title="${n} new from your team since you last opened this scene">${n}</span>`);});
+  const ids=new Set(L.flatMap(x=>[x.id,x.p]));document.querySelectorAll('.mnote[data-mn]').forEach(e=>{if(ids.has(e.dataset.mn))e.classList.add('nwNew');});}
+{const _r=renderNav;renderNav=function(){const r=_r.apply(this,arguments);try{nwPaint();}catch(e){}return r;};}
+{const _r=renderAll;renderAll=function(){const r=_r.apply(this,arguments);setTimeout(()=>{try{nwPaint();}catch(e){}},0);return r;};}
+document.addEventListener('click',e=>{if(!inPJ())return;const r=e.target.closest('.sRow[data-k]');if(r){const k=+r.dataset.k;setTimeout(()=>nwSeen(nwList().filter(x=>x.k===k).map(x=>x.id)),0);return;}
+  const n=e.target.closest('.mnote[data-mn]');if(n){const id=n.dataset.mn;nwSeen(nwList().filter(x=>x.id===id||x.p===id).map(x=>x.id));}},true);
+
+/* activity: each save is summarised and written a little later, in plain words */
+const ACT={buf:new Map(),t:0};
+const ACT_LAB={note:'a note',hl:'a highlight',tx:'text on the script',ink:'a drawing',rp:'a reply',gn:'a scene note',sn:'a whole-script note'};
+function actItem(p,o,prev){const sh=p.split('/');
+  if(pjIsItem(p)){const v=o||prev;if(!v)return null;const d=v.d||{};const w=v.kind==='an'?(d.k||'note'):v.kind==='gn'?(d.scope==='script'?'sn':'gn'):v.kind;const k=nwScOf(v);
+    return {g:'L'+sh[3],e:{w,sc:k>=0&&SC[k]?String(SC[k].num):'',t:HCLIP(d.x||'')}};}
+  const i=sh.indexOf('drafts');if(i<0)return null;const c=sh[i+2];if(!c)return null;const v=o||prev||{};
+  if(c==='su')return {g:'S',e:{w:'shot',t:HCLIP(v.label||'',20),sc:(()=>{const k=elSc[v.e0];return k>=0&&SC[k]?String(SC[k].num):'';})()}};
+  if(c==='bd'){const d=v.d||{};return {g:'S',e:{w:'tag',t:HCLIP(d.name||d.q||'',30),c:(CAT[d.cat]||{}).name||''}};}
+  if(c==='dy')return {g:'S',e:{w:'day',t:HCLIP(v.label||'',20)}};
+  if(c==='sc'){const k=SC.findIndex(s=>s.key===v.k);return {g:'S',e:{w:'scene',sc:k>=0?String(SC[k].num):''}};}
+  if(c==='pm')return {g:'S',e:{w:'permit',t:HCLIP(dec(sh[i+3]||''),30)}};
+  if(c==='cl')return {g:'S',e:{w:'clearance'}};return null;}
+function pjActNote(ops){if(!inPJ())return;ops.forEach(op=>{const p=op[1];let prev=null;try{const l=PJ.last.get(p);prev=l?JSON.parse(l):null;}catch(e){}
+  const it=actItem(p,op[0]==='set'?op[2]:null,prev);if(!it)return;const was=ACT.buf.get(p);let kind=op[0]==='del'?'del':prev?'edit':'add';
+  if(was&&was.op==='add'&&kind!=='del')kind='add';if(was&&was.op==='add'&&kind==='del'){ACT.buf.delete(p);return;}
+  ACT.buf.set(p,{g:it.g,op:kind,e:it.e});});
+  clearTimeout(ACT.t);ACT.t=setTimeout(actFlush,30000);}
+async function actFlush(){if(!inPJ()||!ACT.buf.size)return;const groups={};ACT.buf.forEach(x=>{(groups[x.g]=groups[x.g]||[]).push(Object.assign({op:x.op},x.e));});ACT.buf.clear();
+  const base={by:pjUid(),byN:pjName(),at:Date.now(),app:'sd',did:PJ.did,dr:(PJ.doc.drafts||[]).find(d=>d.id===PJ.did)?.draft||''};
+  for(const [g,items] of Object.entries(groups)){const col=g==='S'?pjP()+'/act':pjP()+'/layers/'+g.slice(1)+'/act';try{await CW(pjDB().collection(col).doc('a'+Date.now().toString(36)+uid()).set(Object.assign({},base,{items:items.slice(0,80),more:Math.max(0,items.length-80)})));}catch(e){console.error(e);}}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')actFlush();});
+function actLine(a){const W={note:'note',hl:'highlight',tx:'text on the script',ink:'drawing',rp:'reply',gn:'scene note',sn:'whole-script note',shot:'shot',tag:'tag',day:'shooting day',scene:'scene details',permit:'permit',clearance:'clearance',comment:'comment',setup:'setup',gear:'gear',plotshot:'shot',plotscene:'scene'};
+  const V={add:'added',edit:'changed',del:'removed'};const by={};(a.items||[]).forEach(i=>{const k=(V[i.op]||'changed')+' '+(W[i.w]||i.w);(by[k]=by[k]||[]).push(i);});
+  return Object.entries(by).map(([k,list])=>{const n=list.length;const ex=list.slice(0,3).map(i=>[i.sc?'Sc '+i.sc:'',i.t?'“'+i.t+'”':'',i.c?'('+i.c+')':''].filter(Boolean).join(' ')).filter(Boolean);
+    const gear=/ gear$/.test(k);return `${gear?k:n>1?k.replace(/^(\w+) (.+)$/,(m,v,w)=>`${v} ${n} ${w}${/s$/.test(w)?'':'s'}`):k.replace(/^(\w+) /,'$1 a ')}${ex.length?': '+esc(ex.join('; '))+(n>3?'…':''):''}`;}).join(' · ')+(a.more?` · and ${a.more} more`:'');}
+async function actLoad(){const since=Date.now()-60*864e5;const out=[];const add=(list,ly)=>list.forEach(d=>{const v=d.data();if((v.at||0)>=since)out.push(Object.assign({id:d.id,ly},v));});
+  try{add((await pjDB().collection(pjP()+'/act').get()).docs,null);}catch(e){}
+  for(const L of PJ.layers.filter(l=>myLayer(l.id))){try{add((await pjDB().collection(pjP()+'/layers/'+L.id+'/act').get()).docs,L);}catch(e){}}
+  // things that already carry who and when
+  (PJ.doc.drafts||[]).forEach(d=>{if(d.made>=since&&d.made)out.push({at:d.made,byN:'',sys:`${esc(d.draft||'A draft')} was imported`});});
+  Object.values(PJ.doc.members||{}).forEach(m=>{if(m.joined>=since&&m.name)out.push({at:m.joined,byN:m.name,sys:'joined the project'+(m.title?' as '+esc(m.title):'')});});
+  (PJ.props||[]).forEach(q=>{const d=q.d||{};const what=d.kind==='add'?`adding shot ${esc(d.to)}`:d.kind==='cut'?`cutting shot ${esc(d.from)}`:`renaming ${esc(d.from)} to ${esc(d.to)}`;
+    if(q.at>=since)out.push({at:q.at,byN:q.byN,sys:`proposed ${what} in Shot Plot`});if(q.decAt>=since)out.push({at:q.decAt,byN:q.decBy||'',sys:`${q.status==='accepted'?'accepted':'declined'} ${what}`});});
+  try{(await pjDB().collection(pjP()+'/pc').get()).docs.forEach(d=>{const v=d.data();if((v.at||0)>=since){let t='';try{t=JSON.parse(v.j).x||'';}catch(e){}out.push({at:v.at,byN:v.byN,sys:`commented in Shot Plot${t?': “'+esc(HCLIP(t))+'”':''}`});}});}catch(e){}
+  if(CAN.manage){const old=[];try{(await pjDB().collection(pjP()+'/act').get()).docs.forEach(d=>{if((d.data().at||0)<since)old.push(d.ref);});}catch(e){}if(old.length){const b=pjDB().batch();old.slice(0,400).forEach(r=>b.delete(r));b.commit().catch(()=>{});}}
+  return out.sort((a,b)=>b.at-a.at);}
+function actHTML(list){if(!list.length)return '<p>Nothing yet. Changes your team makes will show here for 60 days.</p>';let day='',h='';
+  list.forEach(a=>{const d=new Date(a.at);const k=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});if(k!==day){day=k;h+=`<h4 class="acDay">${esc(k)}</h4>`;}
+    h+=`<div class="acRow"><span class="acT">${esc(d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))}</span><div><b>${esc(a.byN||'')}</b> ${a.sys||actLine(a)}${a.ly?` <span class="acLy" style="--c:${esc(a.ly.color||'#bd5103')}">${esc(a.ly.name)}</span>`:''}${a.app==='sp'?' <span class="acLy">Shot Plot</span>':''}</div></div>`;});return h;}
+
+/* daily snapshots: the first person to open the project each day keeps a copy of what they can see */
+function snapParts(){const did=PJ.did,D=pjD(did),parts=[];const shared={};let su=0,bd=0,dy=0;
+  for(const [p,v] of PJ.docs){if(p===D||(p.startsWith(D+'/')&&/\/(bd|su|dy|sc|pm|cl)\//.test(p.slice(D.length)))){shared[p]=v;if(p.includes('/su/'))su++;else if(p.includes('/bd/'))bd++;else if(p.includes('/dy/'))dy++;}}
+  if(CAN.edit)parts.push({part:'shared',docs:shared,cnt:{shots:su,tags:bd,days:dy}});
+  PJ.layers.filter(l=>l.draft===did&&myLayer(l.id)).forEach(L=>{const docs={};let n=0;for(const [p,v] of PJ.docs){if(p.startsWith(pjP()+'/layers/'+L.id+'/it/')){docs[p]=v;n++;}}parts.push({part:'L'+L.id,ly:L.id,name:L.name,docs,cnt:{notes:n}});});return parts;}
+async function snapWrite(dayId,label,parts){const me=pjUid(),nm=pjName(),at=Date.now();
+  for(const P of parts){const j=JSON.stringify(P.docs);const ch=[];for(let i=0;i<j.length;i+=800000)ch.push(j.slice(i,i+800000));if(!ch.length)ch.push('{}');
+    const b=pjDB().batch();ch.forEach((c,k)=>{const rec={date:dayId,label,part:P.part==='shared'||P.part==='plot'?P.part:'layer',k,of:ch.length,did:PJ.did,at,by:me,byN:nm,cnt:P.cnt,j:c};if(P.ly){rec.ly=P.ly;rec.name=P.name||'';}b.set(pjDB().doc(`${pjP()}/snap/${dayId}_${P.part}_${k}`),rec);});
+    try{await CW(b.commit());}catch(e){/* already taken today by someone else */}}}
+async function snapDaily(){if(!inPJ()||PJ.loading)return;const key='sdesk.snap.'+PJ.id+'.'+HDAY();if(LS.get(key))return;LS.set(key,1);try{await snapWrite(HDAY(),'',snapParts());}catch(e){console.error(e);}}
+{const _o=pjOpen;pjOpen=async function(){const ok=await _o.apply(this,arguments);if(ok&&inPJ()){nwSt();setTimeout(()=>{snapDaily();nwPaint();},1500);}return ok;};}
+async function snapList(){const by={};try{(await pjDB().collection(pjP()+'/snap').get()).docs.forEach(d=>{const v=d.data();(by[v.date]=by[v.date]||[]).push(Object.assign({id:d.id,ref:d.ref},v));});}catch(e){return null;}
+  // keep 14 days
+  const cut=HDAY(new Date(Date.now()-14*864e5));const old=Object.keys(by).filter(k=>k.slice(0,10)<cut);if(old.length){const b=pjDB().batch();old.flatMap(k=>by[k]).slice(0,400).forEach(x=>b.delete(x.ref));b.commit().catch(()=>{});old.forEach(k=>delete by[k]);}
+  return by;}
+function snapSum(list){const c={notes:0,shots:0,tags:0,days:0,setups:0};list.filter(x=>x.k===0).forEach(x=>Object.entries(x.cnt||{}).forEach(([k,v])=>{c[k]=(c[k]||0)+v;}));return c;}
+function snapNow(){const c={notes:0,shots:0,tags:0,days:0};snapParts().forEach(P=>Object.entries(P.cnt).forEach(([k,v])=>c[k]=(c[k]||0)+v));
+  if(!CAN.edit){for(const p of PJ.docs.keys()){if(p.includes('/su/'))c.shots++;else if(p.includes('/bd/'))c.tags++;else if(p.includes('/dy/'))c.days++;}}return c;}
+async function snapRestore(dayId,list){const did=list[0].did;if(did!==PJ.did){toast('That copy is of another draft. Open that draft first, then restore.',6000);return;}
+  // keep today first, so a restore can be undone
+  const t=new Date();await snapWrite(HDAY()+'r'+t.getHours()+String(t.getMinutes()).padStart(2,'0'),'Before restoring '+dayId,snapParts().concat(await snapPlotPart()));
+  const parts={};list.sort((a,b)=>a.k-b.k).forEach(x=>{const key=x.part==='layer'?'L'+x.ly:x.part;(parts[key]=parts[key]||[]).push(x.j);});
+  const ops=[];const D=pjD(did);
+  for(const [key,chunks] of Object.entries(parts)){let docs={};try{docs=JSON.parse(chunks.join(''));}catch(e){continue;}
+    let scope;if(key==='shared')scope=p=>p===D||(p.startsWith(D+'/')&&/\/(bd|su|dy|sc|pm|cl)\//.test(p.slice(D.length)));else if(key==='plot')scope=p=>p.startsWith(pjP()+'/plot/');else scope=p=>p.startsWith(pjP()+'/layers/'+key.slice(1)+'/it/');
+    Object.entries(docs).forEach(([p,v])=>ops.push(['set',p,key==='plot'?v:pjEnc(p,v)]));
+    const have=key==='plot'?await snapPlotPaths():[...PJ.docs.keys()];have.filter(p=>scope(p)&&!(p in docs)).forEach(p=>ops.push(['del',p]));}
+  for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(([o,p,v])=>{if(o==='set')b.set(pjDB().doc(p),v);else b.delete(pjDB().doc(p));});await CW(b.commit());}
+  toast('Restored to '+dayId+'. A copy of how it was just before is kept in Snapshots.',7000);}
+async function snapPlotPart(){if(!CAN.manage)return [];try{const q=await pjDB().collection(pjP()+'/plot').get();const docs={};q.docs.forEach(d=>docs[pjP()+'/plot/'+d.id]=d.data());return [{part:'plot',docs,cnt:{setups:q.docs.filter(d=>d.id.startsWith('su_')).length}}];}catch(e){return [];}}
+async function snapPlotPaths(){try{return (await pjDB().collection(pjP()+'/plot').get()).docs.map(d=>pjP()+'/plot/'+d.id);}catch(e){return [];}}
+function snapHTML(by){if(!by)return '<p>Snapshots couldn’t be loaded. The Firestore rules for snapshots may not be published yet.</p>';const days=Object.keys(by).sort().reverse();
+  if(!days.length)return '<p>No snapshots yet. The first person to open the project each day keeps a copy; owners can restore one for 14 days.</p>';const now=snapNow();
+  return `<p class="snIntro">A copy of the project is kept each day. Restoring replaces the notes, breakdown, shots, schedule and Shot Plot plan with that day’s; the script text and drafts don’t change. Today’s state is saved first, so a restore can be undone.</p>
+   <table class="snT"><thead><tr><th>Day</th><th>Notes</th><th>Shots</th><th>Tags</th><th>Shooting days</th><th>Plot setups</th><th></th></tr></thead><tbody>
+   <tr class="snNow"><td><b>Now</b></td><td>${now.notes}</td><td>${now.shots}</td><td>${now.tags}</td><td>${now.days}</td><td></td><td></td></tr>
+   ${days.map(k=>{const L=by[k],c=snapSum(L),x=L[0];const lab=x.label||new Date(x.at).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});const dr=(PJ.doc.drafts||[]).find(d=>d.id===x.did);
+     const only=!L.some(y=>y.part==='shared')?(L.every(y=>y.part==='plot')?' · Shot Plot plan only':' · notes only'):'';return `<tr><td><b>${esc(lab)}</b><br><small>${esc(new Date(x.at).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))} · ${esc(dr?dr.draft:'')}${only}</small></td><td>${c.notes}</td><td>${c.shots}</td><td>${c.tags}</td><td>${c.days}</td><td>${c.setups||'—'}</td><td><button class="btn sm" data-snres="${esc(k)}">Restore</button></td></tr>`;}).join('')}</tbody></table>`;}
+// the two new tabs in Share
+{const _sp=openSharePanel;openSharePanel=async function(tab){if(tab)SHARE_TAB=tab;if(!inPJ()||!['activity','snaps'].includes(SHARE_TAB))return _sp.apply(this,arguments);
+  if(SHARE_TAB==='snaps'&&!CAN.manage){SHARE_TAB='people';return _sp.call(this,'people');}
+  openModal(`<h3>Share</h3><div class="shBody"><p>Loading…</p></div><div class="mFoot"><button class="btn pri" data-close>Done</button></div>`,true);shareTabs();
+  const mb=$('#modalBox');mb.querySelectorAll('[data-shtab]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openSharePanel(b.dataset.shtab);},true));
+  const body=mb.querySelector('.shBody');
+  if(SHARE_TAB==='activity'){await actFlush();body.innerHTML=actHTML(await actLoad());return;}
+  const draw=async()=>{const by=await snapList();body.innerHTML=snapHTML(by);
+    body.querySelectorAll('[data-snres]').forEach(b=>b.onclick=()=>{const k=b.dataset.snres;const L=by[k];const lab=L[0].label||k;
+      body.innerHTML=`<div class="snAsk"><h4>Restore the project to ${esc(lab)}?</h4><p>The notes, breakdown, shots, shooting days and Shot Plot plan go back to how they were then. The script text and drafts stay as they are.</p><p>A copy of how everything is right now is saved first, so you can undo this from Snapshots.</p><div class="mFoot" style="justify-content:flex-start"><button class="btn" id="snNo">Cancel</button><button class="btn pri" id="snYes">Restore</button></div></div>`;
+      $('#snNo').onclick=()=>draw();$('#snYes').onclick=async e=>{e.target.disabled=true;e.target.textContent='Restoring…';try{await snapRestore(k,L);}catch(x){console.error(x);toast('The restore didn’t finish: '+((x&&(x.message||x.code))||'unknown error'),8000);}draw();};});};
+  draw();};}
+// owners and editors in Shot Plot keep a copy of the plan too
+{const _sd=snapDaily;snapDaily=async function(){if(!inPJ()||PJ.loading)return;const key='sdesk.snap.'+PJ.id+'.'+HDAY();if(LS.get(key))return;LS.set(key,1);
+  const sp=((PJ.doc.members||{})[pjUid()]||{}).sp;let parts=snapParts();if(CAN.manage||sp==='e'||sp==='o'){try{const q=await pjDB().collection(pjP()+'/plot').get();const docs={};q.docs.forEach(d=>docs[pjP()+'/plot/'+d.id]=d.data());parts=parts.concat([{part:'plot',docs,cnt:{setups:q.docs.filter(d=>d.id.startsWith('su_')).length}}]);}catch(e){}}
+  try{await snapWrite(HDAY(),'',parts);}catch(e){console.error(e);}};}
 
 /* ============================================================
    Sample + init
