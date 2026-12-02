@@ -4205,14 +4205,14 @@ function wmCoverPage(doc,c){const W0=doc.internal.pageSize.getWidth(),H0=doc.int
   doc.setTextColor(...ink);F('garamond','bold');doc.setFontSize(30);doc.text(pdfSafe(S.title||'Untitled'),W/2,H*.3,{align:'center'});
   F('garamond','normal');doc.setFontSize(16);doc.text(pdfSafe(what),W/2,H*.3+30,{align:'center'});
   F('helvetica','normal');doc.setFontSize(10.5);doc.text(pdfSafe([S.draft||'',S.lock?revName(S.lock.col||0)+' revision':'',date].filter(Boolean).join('  ·  ')),W/2,H*.3+52,{align:'center'});
-  const I=c.seal!=='off'?wmImgFor(c,'stamp'):null;if(I&&c.seal!=='pages'){const s=Math.min(W,H)*(c.seal==='open'?.52:.5),h=s*I.h/I.w;wmGS(doc,c.bw?.9:.95);doc.addImage(I.url,'PNG',(W-s)/2,Math.min(H*.4,H-h-60),s,h,'wmCv'+(c.bw?'b':'')+c.seal,'FAST');wmGS(doc,1);}
+  const I=c.seal!=='off'?wmImgFor(c,'stamp'):null;if(I&&c.seal!=='pages'){const s=Math.min(W,H)*(c.seal==='open'?.44:.42),h=s*I.h/I.w;wmGS(doc,c.bw?.9:.95);doc.addImage(I.url,'PNG',W-58-s,H-64-h,s,h,'wmCv'+(c.bw?'b':'')+c.seal,'FAST');wmGS(doc,1);}
   doc.setTextColor(0);}
 function wmTitlePage(doc,c){doc.insertPage(1);doc.setPage(1);const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();doc.setTextColor(17,17,17);doc.setFont('courier','normal');doc.setFontSize(12);
   const T=pdfSafe(String(S.title||'Untitled').toUpperCase());let y=H*.36;doc.text(T,W/2,y,{align:'center'});const tw=doc.getTextWidth(T);doc.setLineWidth(.6);doc.setDrawColor(17,17,17);doc.line(W/2-tw/2,y+2,W/2+tw/2,y+2);y+=42;
   String(S.credit||'').split(/\s*[·•|]\s*/).map(x=>x.trim()).filter(Boolean).forEach(cr=>{const m=/^(.*?\bby)\s+(.+)$/i.exec(cr);if(m){doc.text(m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase(),W/2,y,{align:'center'});doc.text(pdfSafe(m[2]),W/2,y+24,{align:'center'});y+=60;}else{doc.text(pdfSafe(cr),W/2,y,{align:'center'});y+=30;}});
   const con=String(S.contact||'').split('\n').map(x=>x.trim()).filter(Boolean);con.forEach((l,i)=>doc.text(pdfSafe(l),90,H-72-(con.length-1-i)*14));
   const dr=[S.draft||'',S.lock?revName(S.lock.col||0)+' revision':'',new Date().toLocaleDateString(undefined,{month:'numeric',day:'numeric',year:'2-digit'})].filter(Boolean);dr.forEach((l,i)=>doc.text(pdfSafe(l),W-72,H-72-(dr.length-1-i)*14,{align:'right'}));
-  if(c.seal==='stamp'||c.seal==='open'){const I=wmImgFor(c,'stamp');if(I){const y0=y+4;let s=Math.min(W,H)*.36;const room=H-110-y0;if(s*I.h/I.w>room)s=Math.max(90,room*I.w/I.h);const h=s*I.h/I.w;wmGS(doc,c.bw?.9:.95);doc.addImage(I.url,'PNG',(W-s)/2,y0,s,h,'wmTp'+(c.bw?'b':'')+c.seal,'FAST');wmGS(doc,1);}}
+  if(c.seal==='stamp'||c.seal==='open'){const I=wmImgFor(c,'stamp');if(I){const bottom=H-72-dr.length*14-10;let s=Math.min(W,H)*.32;const room=bottom-(y+4);if(s*I.h/I.w>room)s=Math.max(90,room*I.w/I.h);const h=s*I.h/I.w;wmGS(doc,c.bw?.9:.95);doc.addImage(I.url,'PNG',W-66-s,bottom-h,s,h,'wmTp'+(c.bw?'b':'')+c.seal,'FAST');wmGS(doc,1);}}
   doc.setTextColor(0);}
 function wmStamp(doc){const c=wmCfg();if(!doc.getNumberOfPages())return;if(stCur==='annotated'&&c.tp)wmTitlePage(doc,c);
   if(c.cover&&!WM_SCRIPT.includes(stCur)&&stCur)wmCoverPage(doc,c);
