@@ -3799,7 +3799,20 @@ async function pjCreate(){if(!pjUid()){toast('Sign in first');openStorage();retu
       for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(([p,v])=>b.set(pjDB().doc(p),pjEnc(p,v)));await CW(b.commit());}}
     const map=LS.get('sdesk.pjmap')||{};chain.forEach(st=>map[st.id]=pid);LS.set('sdesk.pjmap',map);
     PJ.id=keepId;await pjOpen(pid,S.id);toast('This script is now a team project. Your layers are still private: only you can see them until you add people.',7000);return pid;}
-  catch(err){console.error(err);PJ.id=keepId;toast(err&&err.code==='permission-denied'?'Your account refused the project. The Firestore rules for team projects may not be published yet.':'The project could not be set up: '+((err&&(err.message||err.code))||'unknown error'),12000);refreshSave&&refreshSave();return null;}}
+  catch(err){console.error(err);PJ.id=keepId;pjWipe(pid,doc).catch(e=>console.error(e));toast(err&&err.code==='permission-denied'?'Your account refused the project. The Firestore rules for team projects may not be published yet.':'The project could not be set up: '+((err&&(err.message||err.code))||'unknown error'),12000);refreshSave&&refreshSave();return null;}}
+
+/* ---- projects that didn't finish setting up ---- */
+// set-up writes the project first and the script last, so no script text means it never finished
+async function pjBroken(p){const d=p.cur||((p.drafts||[])[0]||{}).id;if(!d)return true;try{const s=await pjDB().doc('projects/'+p.id+'/drafts/'+d+'/body/0').get();return !s.exists;}catch(e){return false;}}
+async function pjWipe(pid,p){const db=pjDB(),P='projects/'+pid,paths=[];
+  const grab=async c=>{try{const q=await db.collection(c).get();q.docs.forEach(d=>paths.push(c+'/'+d.id));return q.docs.map(d=>d.id);}catch(e){return [];}};
+  for(const d of (p.drafts||[]).map(x=>x.id)){for(const c of ['body','bd','su','dy','sc','pm','cl','lk','sens'])await grab(P+'/drafts/'+d+'/'+c);paths.push(P+'/drafts/'+d);}
+  for(const l of await grab(P+'/layers'))await grab(P+'/layers/'+l+'/it');
+  for(const c of ['plot','img','pc','props','invites','requests'])await grab(P+'/'+c);
+  // children first, the project last (the rules read the project to allow the rest)
+  const kids=paths.filter(x=>x.split('/').length>3).sort((a,b)=>b.split('/').length-a.split('/').length);
+  for(let i=0;i<kids.length;i+=400){const b=db.batch();kids.slice(i,i+400).forEach(x=>b.delete(db.doc(x)));await CW(b.commit());}
+  await CW(db.doc(P).delete());}
 
 /* ---- a new draft or revision in a project (owners) ---- */
 async function pjAddDraft(o){const P=pjP();const prev=PJ.did;
@@ -3964,12 +3977,17 @@ async function bootJoin(){const {pid,tok}=JOIN;let inv=null;
 {const _l=openLibrary;openLibrary=async function(pick){await _l.apply(this,arguments);if(!pjUid())return;let list=[];
   try{const q=await pjDB().collection('projects').where('memberIds','array-contains',pjUid()).get();list=q.docs.map(d=>Object.assign({id:d.id},d.data()));}catch(e){return;}
   const mb=$('#modalBox');if(!mb||!mb.querySelector('.libRow, .pSub'))return;const map=LS.get('sdesk.pjmap')||{};
-  mb.querySelectorAll('[data-open]').forEach(b=>{if(map[b.dataset.open]){const row=b.closest('.libRow');if(row)row.remove();}});
-  const row=p=>{const me=(p.members||{})[pjUid()]||{};const n=(p.memberIds||[]).length;return `<div class="libRow ${inPJ()&&PJ.id===p.id?'cur':''}"><div><b>${esc(p.title||'Untitled')}</b><small>${n} ${n===1?'person':'people'} · ${esc(ROLE_N[(p.owners||[]).includes(pjUid())?'o':me.sd]||'')}${me.title?' · '+esc(me.title):''}</small></div>${inPJ()&&PJ.id===p.id?'<span class="pSub" style="margin:0">open</span>':`<button class="btn sm" data-pjopen="${p.id}">Open</button>`}</div>`;};
+  mb.querySelectorAll('[data-open],[data-del]').forEach(b=>{const id=b.dataset.open||b.dataset.del;if(map[id]){const row=b.closest('.libRow');if(row)row.remove();}});
+  const bad=new Set();await Promise.all(list.map(async p=>{if(await pjBroken(p))bad.add(p.id);}));
+  list=list.filter(p=>!bad.has(p.id)||(p.owners||[]).includes(pjUid()));
+  const row=p=>{if(bad.has(p.id))return `<div class="libRow pjBad"><div><b>${esc(p.title||'Untitled')}</b><small>Didn’t finish setting up · nothing is in it</small></div><button class="btn sm danger" data-pjdel="${p.id}">Delete</button></div>`;const me=(p.members||{})[pjUid()]||{};const n=(p.memberIds||[]).length;return `<div class="libRow ${inPJ()&&PJ.id===p.id?'cur':''}"><div><b>${esc(p.title||'Untitled')}</b><small>${n} ${n===1?'person':'people'} · ${esc(ROLE_N[(p.owners||[]).includes(pjUid())?'o':me.sd]||'')}${me.title?' · '+esc(me.title):''}</small></div>${inPJ()&&PJ.id===p.id?'<span class="pSub" style="margin:0">open</span>':`<button class="btn sm" data-pjopen="${p.id}">Open</button>`}</div>`;};
   const mine=list.filter(p=>(p.owners||[]).includes(pjUid())),shared=list.filter(p=>!(p.owners||[]).includes(pjUid()));
   const h=`${mine.length?`<h2 class="rh">Your projects</h2>${mine.map(row).join('')}`:''}${shared.length?`<h2 class="rh">Shared with you</h2>${shared.map(row).join('')}`:''}${list.length?'<h2 class="rh">Your scripts</h2>':''}`;
   const sub=mb.querySelector('h3 + .pSub, h3 + .stoBox');if(sub)sub.insertAdjacentHTML('afterend',h);
-  mb.addEventListener('click',async e=>{const b=e.target.closest('[data-pjopen]');if(!b)return;toast('Opening…');const ok=await pjOpen(b.dataset.pjopen);if(ok){closeModal();toast('Opened '+S.title);}},true);
+  {const hs=[...mb.querySelectorAll('h2.rh')].pop();if(hs&&/Your scripts/.test(hs.textContent)){let x=hs.nextElementSibling;while(x&&!x.classList.contains('libRow')&&x.tagName!=='H2'&&!x.classList.contains('mFoot'))x=x.nextElementSibling;if(!x||!x.classList.contains('libRow'))hs.remove();}}
+  mb.addEventListener('click',async e=>{const x=e.target.closest('[data-pjdel]');if(x){e.stopPropagation();const p=list.find(q=>q.id===x.dataset.pjdel);if(!p)return;x.disabled=true;x.textContent='Deleting…';
+      try{await pjWipe(p.id,p);const r=x.closest('.libRow');r.remove();list=list.filter(q=>q.id!==p.id);toast('Deleted the unfinished copy of '+(p.title||'Untitled')+'.');}catch(err){console.error(err);x.disabled=false;x.textContent='Delete';toast('It couldn’t be deleted: '+((err&&(err.message||err.code))||'unknown error'));}return;}
+    const b=e.target.closest('[data-pjopen]');if(!b)return;toast('Opening…');const ok=await pjOpen(b.dataset.pjopen);if(ok){closeModal();toast('Opened '+S.title);}},true);
   const im=$('#libImport');if(im)im.textContent='New script from file';};}
 
 {const _ma=menuAct;menuAct=function(m){if(inPJ()&&!CAN.manage&&['newDraft','lockT'].includes(m)){toast('Only the project’s owners can import drafts, lock or unlock.');return;}return _ma(m);};}
