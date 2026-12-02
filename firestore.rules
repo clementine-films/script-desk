@@ -39,6 +39,10 @@ service cloud.firestore {
       let m = pdoc(p).members[request.auth.uid];
       return isOwnerP(p) || (a in m.sens && (lv == 'v' ? m.sens[a] in ['v', 'e'] : m.sens[a] == 'e'));
     }
+    function spR(p) { return isOwnerP(p) ? 'o' : pdoc(p).members[request.auth.uid].sp; }
+    function spSee(p) { return isMem(p) && spR(p) in ['o', 'e', 'c', 'v']; }
+    function spEdit(p) { return isMem(p) && spR(p) in ['o', 'e']; }
+    function spTalk(p) { return isMem(p) && spR(p) in ['o', 'e', 'c']; }
     function joining(p) {
       let uid = request.auth.uid;
       let m = request.resource.data.members[uid];
@@ -88,8 +92,8 @@ service cloud.firestore {
           allow write: if isMem(p) && sensOK(p, a, 'e');
         }
         match /{c}/{i} {
-          allow read: if isMem(p) && c in ['bd', 'su', 'dy', 'sc', 'pm', 'cl'] && (c in ['sc', 'dy'] || role(p) != 'v' || isOwnerP(p));
-          allow write: if canEdit(p) && c in ['bd', 'su', 'dy', 'sc', 'pm', 'cl'];
+          allow read: if isMem(p) && c in ['bd', 'su', 'dy', 'sc', 'pm', 'cl', 'lk'] && (c in ['sc', 'dy', 'lk'] || role(p) != 'v' || isOwnerP(p));
+          allow write: if canEdit(p) && c in ['bd', 'su', 'dy', 'sc', 'pm', 'cl', 'lk'];
         }
       }
 
@@ -106,6 +110,31 @@ service cloud.firestore {
                           || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['res']));
           allow delete: if inL() && (resource.data.by == request.auth.uid || isOwnerP(p));
         }
+      }
+
+      // Shot Plot: the plan (one record per scene, setup, shot and item) and its images
+      match /plot/{x} {
+        allow read: if spSee(p);
+        allow write: if spEdit(p);
+      }
+      match /img/{x} {
+        allow read: if spSee(p);
+        allow write: if spEdit(p);
+      }
+      // comments on setups
+      match /pc/{x} {
+        allow read: if spSee(p);
+        allow create: if spTalk(p) && request.resource.data.by == request.auth.uid;
+        allow update: if spTalk(p) && (resource.data.by == request.auth.uid || isOwnerP(p)
+                          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['res']));
+        allow delete: if spTalk(p) && (resource.data.by == request.auth.uid || isOwnerP(p));
+      }
+      // shot changes proposed in Shot Plot, accepted or declined in Script Desk
+      match /props/{x} {
+        allow read: if isMem(p);
+        allow create: if spEdit(p) && request.resource.data.by == request.auth.uid && request.resource.data.status == 'open';
+        allow update: if canEdit(p) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decBy', 'decAt']);
+        allow delete: if isOwnerP(p);
       }
 
       // invites: the link holder can read theirs; owners make and cancel them

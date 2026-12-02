@@ -4099,6 +4099,33 @@ document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.close
 
 {const _al=applyLists;applyLists=function(){const r=_al.apply(this,arguments);if(inPJ()&&S&&S.layers){LY=LY.filter(l=>S.layers.some(x=>x[0]===l[0]));if(!LY.length)LY=S.layers.map(l=>l.slice());LYM=toMap(LY);}return r;};}
 
+/* ---- Shot Plot link: the current draft's scenes and shots, for Shot Plot to read ---- */
+let pjLinkT=0;
+function pjLinkSoon(){clearTimeout(pjLinkT);pjLinkT=setTimeout(pjLink,1200);}
+async function pjLink(){if(!inPJ()||!CAN.edit||PJ.loading||!S||!S.els.length)return;try{const o=linkData('all');o.scenes.forEach(x=>{const s=SC.find(z=>String(z.num)===String(x.num));if(s){x.i=s.i;x.key=s.key;}});delete o.exported;o.did=PJ.did;const j=JSON.stringify(o);if(j===PJ.linkJ)return;PJ.linkJ=j;await pjDB().doc(pjD()+'/lk/link').set({j,at:Date.now()});}catch(e){console.error(e);}}
+{const _d=doSave;doSave=async function(){const r=await _d.apply(this,arguments);if(inPJ())pjLinkSoon();return r;};}
+{const _o=pjOpen;pjOpen=async function(){const ok=await _o.apply(this,arguments);if(ok&&inPJ()){try{const l=await pjDB().doc(pjD()+'/lk/link').get();PJ.linkJ=l.exists?l.data().j:'';}catch(e){PJ.linkJ='';}pjLinkSoon();pjPropsWatch();}return ok;};}
+/* ---- shot changes proposed in Shot Plot ---- */
+PJ.props=[];
+function pjPropsWatch(){PJ.props=[];if(!CAN.edit)return;let first=true;PJ.unsub.push(pjDB().collection(pjP()+'/props').where('status','==','open').onSnapshot(q=>{const n0=PJ.props.length;PJ.props=q.docs.map(d=>{const v=d.data();let x={};try{x=JSON.parse(v.j);}catch(e){}return Object.assign({id:d.id},v,{d:x});}).sort((a,b)=>a.at-b.at);
+    if(!first&&PJ.props.length>n0)toast(`${PJ.props.length} shot change${PJ.props.length===1?'':'s'} from Shot Plot to review. Open the draft menu ▸ Shot changes to review.`,7000);first=false;pjPropsChrome();},()=>{}));}
+function pjPropsChrome(){const n=inPJ()?PJ.props.length:0;const m=$('#scriptMenu');if(m&&!m.querySelector('[data-m="shotProps"]')){const h=m.querySelector('[data-m="shotHist"]');if(h)h.insertAdjacentHTML('beforebegin','<button data-m="shotProps" hidden>Shot changes to review<small>Proposed in Shot Plot</small></button>');}
+  const b=m&&m.querySelector('[data-m="shotProps"]');if(b){b.hidden=!n;b.firstChild.textContent=`Shot changes to review (${n})`;}const c=$('#bScript');if(c){let d=c.querySelector('.pjDot');if(!d){c.style.position='relative';c.insertAdjacentHTML('beforeend','<b class="pjDot" hidden></b>');d=c.querySelector('.pjDot');}d.hidden=!n;}}
+{const _ma=menuAct;menuAct=function(m){if(m==='shotProps')return openShotProps();return _ma(m);};}
+function openShotProps(){const desc=p=>{const d=p.d;return d.kind==='rename'?`Rename <b>${esc(d.from)}</b> to <b>${esc(d.to)}</b> · scene ${esc(d.sc)}`:d.kind==='add'?`Add shot <b>${esc(d.to)}</b> to scene ${esc(d.sc)}${d.desc?' · '+esc(d.desc):''}`:`Cut <b>${esc(d.from||d.to)}</b> from scene ${esc(d.sc)}`;};
+  openModal(`<h3>Shot changes to review</h3><div class="pSub">Proposed in Shot Plot by people who don’t edit Script Desk. Accepting changes the script’s shot list. Declining puts the shot back the way it was in Shot Plot; setups and plots are never deleted.</div>
+   ${PJ.props.map(p=>`<div class="shReq"><div><b>${esc(nameOf(p.by,p.byN))}</b>${crewOf(p.by)?' · '+esc(crewOf(p.by)):''} <small>${ago(p.at)}</small><div>${desc(p)}</div></div><div class="shReqB"><button class="btn sm" data-pdec="${p.id}">Decline</button><button class="btn sm pri" data-pacc="${p.id}">Accept</button></div></div>`).join('')||'<p>Nothing to review.</p>'}
+   <div class="mFoot"><button class="btn pri" data-close>Done</button></div>`,true);
+  $('#modalBox').onclick=async e=>{const b=e.target.closest('[data-pacc],[data-pdec]');if(!b)return;const id=b.dataset.pacc||b.dataset.pdec;const p=PJ.props.find(x=>x.id===id);if(!p)return;const d=p.d;
+    if(b.dataset.pacc){const u=S.setups.find(x=>x.id===d.sdId);
+      if(d.kind==='rename'){if(!u){toast('That shot is no longer in the script.');return;}pushUndo();u.label=d.to;u.auto=false;afterSetups();}
+      else if(d.kind==='add'){const s=SC.find(z=>String(z.num).toLowerCase()===String(d.sc).toLowerCase());if(!s){toast(`Scene ${d.sc} isn’t in this draft.`);return;}if(!u){pushUndo();S.setups.push({id:d.sdId,label:d.to,desc:d.desc||'',e0:s.i,e1:s.i,o0:0,o1:null,shot:false,off:[],auto:false,unl:1});afterSetups();}}
+      else if(d.kind==='cut'){if(u){pushUndo();DF_SKIPLOG=true;S.setups=S.setups.filter(x=>x!==u);dfLog(S,{kind:'cut',id:u.id,label:u.label});afterSetups();DF_SKIPLOG=false;dfSeenSync();}}
+      scheduleSave();}
+    try{await pjDB().doc(pjP()+'/props/'+id).update({status:b.dataset.pacc?'accepted':'declined',decBy:pjName(),decAt:Date.now()});}catch(x){toast('That couldn’t be saved. Check your connection.',5000);return;}
+    PJ.props=PJ.props.filter(x=>x.id!==id);pjPropsChrome();toast(b.dataset.pacc?(d.kind==='add'?`${d.to} added. It isn’t lined yet: select its lines and use it from the shot card.`:'Accepted'):'Declined. Shot Plot puts it back.',5000);openShotProps();};}
+{const _rs=renderStats;renderStats=function(){const r=_rs.apply(this,arguments);try{pjPropsChrome();}catch(e){}return r;};}
+
 /* ============================================================
    Sample + init
    ============================================================ */
