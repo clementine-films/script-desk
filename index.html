@@ -4184,22 +4184,31 @@ function wmStamp(doc){const c=wmCfg();const n=doc.getNumberOfPages();if(!n)retur
     if(prep){const col=c.bw?[0,0,0]:[189,81,3];doc.setFont('helvetica','bold');doc.setFontSize(7.5);const tw=doc.getTextWidth(prep);const x=(W-tw)/2,y=H-14;
       if(p===1){doc.setFillColor(...col);doc.rect(x-6,y-8,tw+12,11.5,'F');doc.setTextColor(c.bw?255:246,c.bw?255:239,c.bw?255:227);}else doc.setTextColor(...col);
       doc.text(prep,x,y);doc.setTextColor(0);doc.setFont('helvetica','normal');}}}
-// stamp every PDF on its way out
+// stamp every PDF on its way out (downloads and the live previews)
+function wmInstall(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J||J.__wm)return;const W=function(...a){const d=new J(...a);const _o=d.output;d.output=function(t){if(!d.__wmDone&&['blob','arraybuffer','datauristring','bloburl','datauri'].includes(t)){d.__wmDone=1;try{wmStamp(d);}catch(e){console.error(e);}}return _o.apply(d,arguments);};return d;};
+  Object.setPrototypeOf(W,J);W.API=J.API;W.__wm=1;window.jspdf.jsPDF=W;}
+{const _e=ensureJsPDF;ensureJsPDF=async function(){const ok=await _e.apply(this,arguments);if(ok){wmInstall();}return ok;};}
 {const _n=needPDF;needPDF=async function(){const ok=await _n.apply(this,arguments);if(!ok)return ok;
   if(wmDL()==='v'){toast('The project’s owners have set you to view only, so downloads are off.',6000);return false;}
-  await wmPrep();const J=window.jspdf&&window.jspdf.jsPDF;if(J&&!J.__wm){const W=function(...a){const d=new J(...a);const _o=d.output;d.output=function(t){if(!d.__wmDone&&['blob','arraybuffer','datauristring','bloburl','datauri'].includes(t)){d.__wmDone=1;try{wmStamp(d);}catch(e){console.error(e);}}return _o.apply(d,arguments);};return d;};
-    Object.setPrototypeOf(W,J);W.API=J.API;W.__wm=1;window.jspdf.jsPDF=W;}return ok;};}
+  await wmPrep();wmInstall();return ok;};}
 // view only: no CSV or backup downloads either
 {const _ma=menuAct;menuAct=function(m){if(inPJ()&&wmDL()==='v'&&['csvScenes','csvEls','csvSetups','sheetCopy','backup','editor','link'].includes(m)){toast('The project’s owners have set you to view only, so downloads are off.',6000);return;}return _ma.apply(this,arguments);};}
-// the Watermark settings, at the top of Print & Export
-{const _h=openExportHub;openExportHub=function(){const r=_h.apply(this,arguments);const mb=$('#modalBox');if(!mb||mb.querySelector('.wmBox'))return r;const c=wmCfg(),own=wmIsOwner();
-  const lock=inPJ()&&!own;const h=`<div class="wmBox"><b>Watermark on PDFs</b>
+// the Watermark settings, at the top of every PDF export in Print & Export
+const WM_NOPDF=['csvSetups','csvScenes','csvEls','sheetCopy','link'];
+function wmBoxHTML(){const c=wmCfg(),own=wmIsOwner(),lock=inPJ()&&!own;return `<div class="wmBox"><b>Watermark on PDFs</b>
    <label>Seal <select class="in" id="wmSeal">${[['off','Off'],['cover','Closed can on the cover'],['open','Open can on the cover'],['pages','Light seal across every page']].map(([k,l])=>`<option value="${k}" ${c.seal===k?'selected':''}>${l}</option>`).join('')}</select></label>
-   <label class="chk"><input type="checkbox" id="wmPrep" ${c.prep?'checked':''} ${lock?'disabled':''}> “Prepared for ${esc(wmName()||'you')} · date · CF”</label>
+   <label class="chk"><input type="checkbox" id="wmPrep" ${c.prep?'checked':''} ${lock?'disabled':''}> “Prepared for ${esc(wmName()||'you')} · date · CF”${wmName()?'':' (sign in to use your name)'}</label>
    <label class="chk"><input type="checkbox" id="wmBw" ${c.bw?'checked':''}> Printing in black and white</label>
-   ${lock?`<div class="wmNote">${wmDL()==='y'?'Your name is added to what you export from this project.':'The owners have turned off the name on your exports.'}</div>`:''}</div>`;
-  const h3=mb.querySelector('h3');if(h3)h3.insertAdjacentHTML('afterend',h);
-  mb.querySelector('.wmBox').addEventListener('change',()=>{const n={seal:$('#wmSeal').value,prep:$('#wmPrep').checked,bw:$('#wmBw').checked};if(lock)delete n.prep;LS.set('sdesk.wm',Object.assign(LS.get('sdesk.wm')||{},n));});return r;};}
+   ${lock?`<div class="wmNote">${wmDL()==='y'?'Your name is added to what you export from this project.':'The owners have turned off the name on your exports.'}</div>`:''}</div>`;}
+function wmAddBox(id){const mb=$('#modalBox');if(!mb||mb.querySelector('.wmBox')||WM_NOPDF.includes(id))return;const lock=inPJ()&&!wmIsOwner();
+  const left=mb.querySelector('.sdGrid > div:first-child');if(left)left.insertAdjacentHTML('afterbegin',wmBoxHTML());else{const h=mb.querySelector('h3 + .pSub')||mb.querySelector('h3');if(!h)return;h.insertAdjacentHTML('afterend',wmBoxHTML());}
+  const box=mb.querySelector('.wmBox');const grid=mb.querySelector('.sdGrid');
+  box.addEventListener('change',async()=>{const n={seal:$('#wmSeal').value,prep:$('#wmPrep').checked,bw:$('#wmBw').checked};if(lock)delete n.prep;LS.set('sdesk.wm',Object.assign(LS.get('sdesk.wm')||{},n));await wmPrep();if(grid)grid.dispatchEvent(new Event('change'));});
+  wmPrep().then(()=>{if(grid&&wmCfg().seal!=='off')grid.dispatchEvent(new Event('change'));});}
+{const _s=openStudio;openStudio=function(id){const r=_s.apply(this,arguments);try{wmAddBox(stCur||id);}catch(e){console.error(e);}return r;};}
+$('#bExport').onclick=()=>openExportHub();
+// exports that open their dialog a moment later (sides, permits…) get the box too
+{const _om=openModal;openModal=function(){_om.apply(this,arguments);if($('#modal').classList.contains('studio')&&stCur)setTimeout(()=>{try{wmAddBox(stCur);}catch(e){}},0);};}
 
 /* ============================================================
    Sample + init
