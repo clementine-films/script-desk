@@ -3644,6 +3644,11 @@ const pjD=did=>pjP()+'/drafts/'+(did||PJ.did);
 const enc=k=>encodeURIComponent(String(k)).replace(/\./g,'%2E');
 const dec=k=>decodeURIComponent(k);
 const pjDB=()=>CFAccount.db();
+// Firestore can't hold a list inside a list, so records are stored as JSON text; only the fields the rules read stay as fields
+const pjIsItem=p=>/\/layers\/[^/]+\/it\//.test(p);
+const pjIsDraft=p=>/^projects\/[^/]+\/drafts\//.test(p)&&!/\/body\//.test(p);
+function pjEnc(p,o){if(!o)return o;if(pjIsItem(p)){const r={kind:o.kind,by:o.by,byN:o.byN||'',at:o.at||0,j:JSON.stringify(o.d)};if(o.res)r.res=o.res;return r;}if(pjIsDraft(p))return {j:JSON.stringify(o)};return o;}
+function pjDec(p,v){if(!v||typeof v.j!=='string')return v;try{if(pjIsItem(p)){const r={kind:v.kind,d:JSON.parse(v.j),by:v.by,byN:v.byN,at:v.at};if(v.res)r.res=v.res;return r;}if(pjIsDraft(p))return JSON.parse(v.j);}catch(e){}return v;}
 const pjLayer=lid=>PJ.layers.find(l=>l.id===lid);
 const myLayer=lid=>{const l=pjLayer(lid);return !!l&&(isOwnerPJ()||(l.members||[]).includes(pjUid()));};
 function pjName(){const m=pjMe();const u=CFAccount.user();return (m&&m.name)||(u&&(u.displayName||u.email))||'Someone';}
@@ -3700,7 +3705,7 @@ async function pjPush(){if(!inPJ()||PJ.loading)return true;if(PJ.pushing){PJ.pen
     const want=pjDocsOf(S,PJ.did);const ops=[];let blocked=0,blockedItem=0;
     for(const [p,o] of want){const j=JSON.stringify(o);if(PJ.last.get(p)===j)continue;if(!pjMine(p))continue;if(pjMay(p,o,'w'))ops.push(['set',p,o,j]);else{blocked++;if(p!==pjD())blockedItem++;}}
     for(const p of [...PJ.last.keys()]){if(want.has(p)||!pjMine(p))continue;if(pjMay(p,null,'d'))ops.push(['del',p]);else{blocked++;blockedItem++;}}
-    for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(op=>{const ref=pjDB().doc(op[1]);if(op[0]==='set')b.set(ref,op[2]);else b.delete(ref);});
+    for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(op=>{const ref=pjDB().doc(op[1]);if(op[0]==='set')b.set(ref,pjEnc(op[1],op[2]));else b.delete(ref);});
       const c=b.commit();ops.slice(i,i+400).forEach(op=>{if(op[0]==='set')PJ.last.set(op[1],op[3]);else PJ.last.delete(op[1]);});await CW(c);}
     if(blockedItem){if(Date.now()-PJ.warned>8000){PJ.warned=Date.now();toast(sdRole()==='c'?'As a commenter you can add notes, highlights and replies. Other changes weren’t saved.':sdRole()==='v'?'You can read this project but not change it.':'You can only change your own notes. That change wasn’t saved.',6000);}pjRebuild();}}
   catch(err){ok=false;const c=err&&err.code;if(c==='permission-denied'){toast('The project refused that change. Your role may have changed; reopening it.',6000);pjResync();}else if(c!=='pending')throw err;else throw err;}
@@ -3726,16 +3731,16 @@ function pjApply(){if(!S||!inPJ()||PJ.loading)return;const changed=[...PJ.applyQ
   const o=pjAssemble(M,S);PJ_PERS.forEach(k=>{if(k in S)o[k]=S[k];});pjAdopt(o);
   if(who)toast(`${who} changed this at the same moment, so their version is showing.`,6000);}
 function pjWatch(ref,isDoc){const off=ref.onSnapshot(snap=>{const paths=[];
-    if(isDoc){const p=ref.path;if(snap.exists)PJ.docs.set(p,snap.data());else PJ.docs.delete(p);paths.push(p);}
-    else{const base=ref.path+'/';const seen=new Set();snap.docs.forEach(d=>{const p=base+d.id;seen.add(p);const v=d.data();if(JSON.stringify(PJ.docs.get(p))!==JSON.stringify(v)){PJ.docs.set(p,v);paths.push(p);}});
+    if(isDoc){const p=ref.path;if(snap.exists)PJ.docs.set(p,pjDec(p,snap.data()));else PJ.docs.delete(p);paths.push(p);}
+    else{const base=ref.path+'/';const seen=new Set();snap.docs.forEach(d=>{const p=base+d.id;seen.add(p);const v=pjDec(p,d.data());if(JSON.stringify(PJ.docs.get(p))!==JSON.stringify(v)){PJ.docs.set(p,v);paths.push(p);}});
       for(const p of [...PJ.docs.keys()])if(p.startsWith(base)&&!p.slice(base.length).includes('/')&&!seen.has(p)){PJ.docs.delete(p);paths.push(p);}}
     if(paths.length)pjQueue(paths);},err=>{if(err&&err.code==='permission-denied')pjResync();});PJ.unsub.push(off);return off;}
 let pjResyncT=0;function pjResync(){clearTimeout(pjResyncT);pjResyncT=setTimeout(()=>{if(inPJ())pjOpen(PJ.id,PJ.did,true);},800);}
 
 /* ---- opening a project ---- */
 function pjClose(){PJ.unsub.forEach(f=>{try{f();}catch(e){}});Object.values(PJ.lyUnsub).forEach(f=>{try{f();}catch(e){}});PJ.unsub=[];PJ.lyUnsub={};PJ.id=null;PJ.doc=null;PJ.did=null;PJ.layers=[];PJ.docs=new Map();PJ.last=new Map();LS.set('sdesk.lastpj',null);document.body.classList.remove('pjOn','pjRo','pjRc','pjRv');pjChrome();}
-async function pjGet(path){const s=await pjDB().doc(path).get();return s.exists?s.data():null;}
-async function pjGetAll(path){const q=await pjDB().collection(path).get();const out=[];q.docs.forEach(d=>out.push([path+'/'+d.id,d.data()]));return out;}
+async function pjGet(path){const s=await pjDB().doc(path).get();return s.exists?pjDec(path,s.data()):null;}
+async function pjGetAll(path){const q=await pjDB().collection(path).get();const out=[];q.docs.forEach(d=>out.push([path+'/'+d.id,pjDec(path+'/'+d.id,d.data())]));return out;}
 async function pjBody(did){const D=pjD(did);const m=await pjGet(D);if(!m)return null;let j='';for(let k=0;k<(m.bodyN||1);k++){const b=await pjGet(D+'/body/'+k);j+=b?b.j:'';}try{return unpack(JSON.parse(j));}catch(e){return null;}}
 async function pjLoadLayers(){const col=pjDB().collection(pjP()+'/layers');const q=isOwnerPJ()?col:col.where('members','array-contains',pjUid());const s=await q.get();return s.docs.map(d=>Object.assign({id:d.id},d.data()));}
 async function pjOpen(pid,did,quiet){if(!pjUid()){toast('Sign in to open team projects.');openStorage();return false;}
@@ -3791,10 +3796,10 @@ async function pjCreate(){if(!pjUid()){toast('Sign in first');openStorage();retu
       if(isCur&&S.lyActive&&lmap[S.lyActive])S.lyActive=lmap[S.lyActive];if(isCur&&S.lyHidden){const h={};Object.keys(S.lyHidden).forEach(k=>{if(lmap[k])h[lmap[k]]=1;});S.lyHidden=h;}
       PJ.did=o.id;const body=JSON.stringify(pack(o.els));const parts=[];for(let i=0;i<body.length;i+=700000)parts.push(body.slice(i,i+700000));o.bodyN=parts.length;const m=pjDocsOf(o,o.id,lmap);
       const ops=[...m.entries()];parts.forEach((j,k)=>ops.push([pjD(o.id)+'/body/'+k,{j}]));
-      for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(([p,v])=>b.set(pjDB().doc(p),v));await CW(b.commit());}}
+      for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(([p,v])=>b.set(pjDB().doc(p),pjEnc(p,v)));await CW(b.commit());}}
     const map=LS.get('sdesk.pjmap')||{};chain.forEach(st=>map[st.id]=pid);LS.set('sdesk.pjmap',map);
     PJ.id=keepId;await pjOpen(pid,S.id);toast('This script is now a team project. Your layers are still private: only you can see them until you add people.',7000);return pid;}
-  catch(err){console.error(err);PJ.id=keepId;toast(err&&err.code==='permission-denied'?'Your account refused the project. The Firestore rules for team projects may not be published yet.':'The project could not be set up. Check your connection and try again.',8000);refreshSave&&refreshSave();return null;}}
+  catch(err){console.error(err);PJ.id=keepId;toast(err&&err.code==='permission-denied'?'Your account refused the project. The Firestore rules for team projects may not be published yet.':'The project could not be set up: '+((err&&(err.message||err.code))||'unknown error'),12000);refreshSave&&refreshSave();return null;}}
 
 /* ---- a new draft or revision in a project (owners) ---- */
 async function pjAddDraft(o){const P=pjP();const prev=PJ.did;
@@ -3802,10 +3807,9 @@ async function pjAddDraft(o){const P=pjP();const prev=PJ.did;
   o.an=(o.an||[]).filter(a=>a.k==='tag'||!pjRoute(a));o.gn=(o.gn||[]).filter(a=>!pjRoute(a));o.ink=(o.ink||[]).filter(a=>!pjRoute(a));o.rp=[];
   PJ.did=o.id;const body=JSON.stringify(pack(o.els));const parts=[];for(let i=0;i<body.length;i+=700000)parts.push(body.slice(i,i+700000));o.bodyN=parts.length;const m=pjDocsOf(o,o.id);
   const ops=[...m.entries()];parts.forEach((j,k)=>ops.push([pjD(o.id)+'/body/'+k,{j}]));
-  for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(([p,v])=>b.set(pjDB().doc(p),v));await CW(b.commit());}
+  for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(([p,v])=>b.set(pjDB().doc(p),pjEnc(p,v)));await CW(b.commit());}
   const drafts=(PJ.doc.drafts||[]).concat([{id:o.id,draft:o.draft||'Draft',made:o.made||Date.now(),lock:o.lock?{col:o.lock.col||0}:null}]);
   await CW(pjDB().doc(P).update({drafts,cur:o.id,updated:Date.now()}));PJ.doc.drafts=drafts;PJ.doc.cur=o.id;
-  try{await pjDB().doc(pjD(prev)).update({next:o.id});}catch(e){}
   await pjOpen(PJ.id,o.id,true);}
 
 /* ---- hooks into saving, opening and drafts ---- */
@@ -4049,7 +4053,7 @@ async function pjMoveLayer(lid){const L=pjLayer(lid);if(!L||!CAN.manage)return;i
     else if(v.kind==='gn'){if(d.key&&/^h\d+$/.test(d.key)){const j=mapEl(+d.key.slice(1));if(j>=0&&to[j].t==='h')d.key='h'+j;else ok=false;}}
     else if(v.kind==='ink'){if(d.e!=null){const j=mapEl(d.e);if(j>=0)d.e=j;else ok=false;}}
     (ok?out:miss).push([p,Object.assign({},v,{d})]);}
-  const apply=async(extra,drop)=>{try{const all=out.concat(extra);for(let i=0;i<all.length;i+=400){const b=pjDB().batch();all.slice(i,i+400).forEach(([p,v])=>b.set(pjDB().doc(p),v));await CW(b.commit());}
+  const apply=async(extra,drop)=>{try{const all=out.concat(extra);for(let i=0;i<all.length;i+=400){const b=pjDB().batch();all.slice(i,i+400).forEach(([p,v])=>b.set(pjDB().doc(p),pjEnc(p,v)));await CW(b.commit());}
       for(const p of drop)await pjDB().doc(p).delete();await CW(pjDB().doc(pjP()+'/layers/'+lid).update({draft:PJ.did}));closeModal();toast(`${L.name} moved to this draft`);}catch(x){toast('The layer couldn’t be moved. Check your connection.',6000);}};
   if(!miss.length){await apply([],[]);return;}
   const choice={};const scOpts=sel=>`<option value="">Leave it out (delete)</option>`+SC.map(s=>`<option value="${s.key}" ${s.key===sel?'selected':''}>${esc(s.num)} · ${esc(s.slug)}</option>`).join('');
