@@ -566,6 +566,11 @@ body.pjNo #scriptMenu [data-m="newDraft"],body.pjNo #scriptMenu [data-m="lockT"]
 body.pjRc #panel .spot,body.pjRv #panel .spot{display:none!important}
 body.pjRc #panel :is(input,select,textarea,button):not(.gn *):not([data-act="addSceneNote"]):not([data-act="addScriptNote"]):not([data-act="summary"]):not([data-nf]):not([data-ntf]):not([data-go]){pointer-events:none;opacity:.55}
 body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
+/* light mode: black text, no grays */
+@media not (prefers-color-scheme:dark){:root:not([data-theme="dark"]){--ink:#111;--sub:#111;--dim:#111;--paperInk:#111}}
+:root[data-theme="light"]{--ink:#111;--sub:#111;--dim:#111;--paperInk:#111}
+@media not (prefers-color-scheme:dark){:root:not([data-theme="dark"]) ::placeholder{color:#111!important;opacity:1}}
+:root[data-theme="light"] ::placeholder{color:#111!important;opacity:1}
 </style>
 </head>
 <body>
@@ -4120,9 +4125,15 @@ document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.close
 /* ---- Shot Plot link: the current draft's scenes and shots, for Shot Plot to read ---- */
 let pjLinkT=0;
 function pjLinkSoon(){clearTimeout(pjLinkT);pjLinkT=setTimeout(pjLink,1200);}
-async function pjLink(){if(!inPJ()||!CAN.edit||PJ.loading||!S||!S.els.length)return;try{const o=linkData('all');o.scenes.forEach(x=>{const s=SC.find(z=>String(z.num)===String(x.num));if(s){x.i=s.i;x.key=s.key;}});delete o.exported;o.did=PJ.did;const j=JSON.stringify(o);if(j===PJ.linkJ)return;PJ.linkJ=j;await pjDB().doc(pjD()+'/lk/link').set({j,at:Date.now()});}catch(e){console.error(e);}}
+function pjHash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)+'.'+s.length;}
+// the link (scenes and shots) and the scene pages, written together; pages only when they change
+async function pjLink(){if(!inPJ()||!CAN.edit||PJ.loading||!S||!S.els.length)return;try{const o=linkData('all',true);const tx={};o.scenes.forEach(x=>{tx[x.num]=typeof x.text==='string'?x.text:'';delete x.text;const s=SC.find(z=>String(z.num)===String(x.num));if(s){x.i=s.i;x.key=s.key;}});delete o.exported;o.did=PJ.did;
+  const j=JSON.stringify(o),tj=JSON.stringify(tx),th=pjHash(tj);if(j===PJ.linkJ&&th===PJ.linkTH)return;
+  const db=pjDB(),base=pjD()+'/lk/',b=db.batch();let tn=PJ.linkTN||0;
+  if(th!==PJ.linkTH){const parts=[];for(let k=0;k<tj.length;k+=700000)parts.push(tj.slice(k,k+700000));parts.forEach((p,k)=>b.set(db.doc(base+'t'+k),{j:p,th}));for(let k=parts.length;k<tn;k++)b.delete(db.doc(base+'t'+k));tn=parts.length;}
+  b.set(db.doc(base+'link'),{j,at:Date.now(),th,tn});await CW(b.commit());PJ.linkJ=j;PJ.linkTH=th;PJ.linkTN=tn;}catch(e){console.error(e);}}
 {const _d=doSave;doSave=async function(){const r=await _d.apply(this,arguments);if(inPJ())pjLinkSoon();return r;};}
-{const _o=pjOpen;pjOpen=async function(){const ok=await _o.apply(this,arguments);if(ok&&inPJ()){try{const l=await pjDB().doc(pjD()+'/lk/link').get();PJ.linkJ=l.exists?l.data().j:'';}catch(e){PJ.linkJ='';}pjLinkSoon();pjPropsWatch();}return ok;};}
+{const _o=pjOpen;pjOpen=async function(){const ok=await _o.apply(this,arguments);if(ok&&inPJ()){try{const l=await pjDB().doc(pjD()+'/lk/link').get();const d=l.exists?l.data():{};PJ.linkJ=d.j||'';PJ.linkTH=d.th||'';PJ.linkTN=d.tn||0;}catch(e){PJ.linkJ='';PJ.linkTH='';PJ.linkTN=0;}pjLinkSoon();pjPropsWatch();}return ok;};}
 /* ---- shot changes proposed in Shot Plot ---- */
 PJ.props=[];
 function pjPropsWatch(){PJ.props=[];if(!CAN.edit)return;let first=true;PJ.unsub.push(pjDB().collection(pjP()+'/props').where('status','==','open').onSnapshot(q=>{const n0=PJ.props.length;PJ.props=q.docs.map(d=>{const v=d.data();let x={};try{x=JSON.parse(v.j);}catch(e){}return Object.assign({id:d.id},v,{d:x});}).sort((a,b)=>a.at-b.at);
