@@ -530,6 +530,42 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
 .dfActs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.dfBtns{white-space:nowrap}.dfBtns .btn{margin-left:4px}tr.dfCur td{background:#f3e9d7}
 .dfWarn{border:1.5px solid #e8590c;border-radius:8px;padding:8px 12px;margin:10px 0;color:var(--ink)}.dfWarn ul{margin:4px 0 0 18px;padding:0}.dfRevHead{margin:4px 0 8px;font:600 13px var(--sans)}.dfNote{border-left:3px solid var(--accent);padding:4px 10px;margin:6px 0 10px}
 .trBars{display:flex;gap:14px;align-items:flex-end;margin:10px 0 14px;overflow-x:auto}.trBar{display:flex;flex-direction:column;align-items:center;font-size:11.5px;min-width:64px}.trBar i{display:block;width:34px;border-radius:3px 3px 0 0;border:1px solid #0003}.trBar b{margin-top:3px}.trUp,.trDn{color:var(--ink);font-size:10px}
+#bImport{display:none!important}
+#pjFaces{display:inline-flex;align-items:center;cursor:pointer;margin-right:2px;position:relative}#pjFaces i{font:600 10.5px var(--sans);font-style:normal;width:27px;height:27px;border-radius:50%;border:2px solid var(--bar,var(--paper));margin-left:-8px;display:inline-flex;align-items:center;justify-content:center;color:#111}#pjFaces i:first-child{margin-left:0}
+.pjDot{position:absolute;top:-2px;right:-3px;width:9px;height:9px;border-radius:50%;background:#e8590c;border:1.5px solid var(--paper)}
+#bAcct.acRound.acIn{width:32px;height:32px;min-width:32px;padding:0;border-radius:50%;font:600 13px var(--sans);justify-content:center}
+#bLayers{display:inline-flex;align-items:center;gap:6px;max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bLayers b{font-weight:600;overflow:hidden;text-overflow:ellipsis}#bLayers span{font-weight:400}.lyDot{width:9px;height:9px;border-radius:50%;display:inline-block;border:1px solid #0003;flex:none}
+#lyPop{width:min(880px,calc(100% - 28px))!important;padding:10px 12px!important}
+.lySRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lySRow+.lySRow{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.lyLbl{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);margin-right:4px}
+.lyChip{border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:4px 10px;font:500 12.5px var(--sans);color:var(--ink);display:inline-flex;gap:6px;align-items:center;cursor:pointer;user-select:none}
+.lyChip i{width:9px;height:9px;border-radius:50%;display:inline-block;border:1px solid #0003}.lyChip small{font-size:11px}
+.lyChip:not(.on):not(.add):not(.far){opacity:.62}.lyChip.on{border-color:#bd5103}.lyChip.write{background:#bd5103;border-color:#bd5103;color:#fff}
+.lyChip.far{border-style:dashed;cursor:default}.lyChip.far u{color:#bd5103;cursor:pointer}.lyChip.add{border-style:dashed}
+.lyPen,.lyGear{border:0;background:none;color:inherit;font:600 12px var(--sans);padding:0 2px;cursor:pointer;opacity:.5}.lyChip:hover .lyPen,.lyChip.write .lyPen,.lyChip:hover .lyGear{opacity:1}
+.lySeg{margin-left:auto;display:inline-flex;border:1.5px solid var(--line);border-radius:7px;overflow:hidden}.lySeg button{border:0;background:var(--paper);font:500 12px var(--sans);padding:4px 9px;color:var(--ink);cursor:pointer}.lySeg button.on{background:var(--ink);color:var(--paper)}
+.lyPin{border:0;background:none;font:500 12px var(--sans);color:var(--ink);text-decoration:underline;cursor:pointer}
+.lyShow label{display:inline-flex;gap:5px;align-items:center;font:500 12.5px var(--sans);color:var(--ink);margin-right:8px}.lyShow select.in{width:auto;padding:3px 6px}
+.lySw{display:flex;gap:6px}.lySw button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer}.lySw button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--paper) inset}
+.dayHd{display:flex;align-items:baseline;gap:12px;margin:30px 0 10px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:6px;font:600 13px var(--sans);color:var(--ink)}.dayHd span{font-weight:400;font-size:12px}.dayHd:first-child{margin-top:0}
+.mnBy{font:500 11.5px var(--sans);color:var(--ink);display:flex;gap:4px;align-items:baseline;margin-bottom:3px}.mnBy span{margin-left:auto;font-weight:400;font-size:10.5px}.mnBy .mnBtn{margin-left:4px}
+.mnReps{border-top:1px solid #0001;margin-top:6px;padding-top:6px}.mnReps:empty{display:none}.mnRx{font-size:12.5px;margin:0 0 7px;color:var(--ink);white-space:pre-wrap}
+.mnRb{display:flex;gap:6px;align-items:center}.mnRi{flex:1;padding:4px 7px!important;font-size:12px!important}.mnRb .mnBtn,.mnRes .mnBtn{opacity:1!important;visibility:visible!important;display:inline-block!important}
+.mnRes{font:500 11.5px var(--sans);color:var(--ink);margin-top:6px}.mnResolved .mnText{opacity:.65}
+.nBy{font:600 11.5px var(--sans);margin-left:6px}.nItem .m span+span{margin-left:6px}
+.shTabs{display:flex;gap:18px;border-bottom:1.5px solid var(--line);margin:4px 0 12px}.shTabs button{border:0;background:none;padding:6px 0;font:500 13.5px var(--sans);color:var(--ink);cursor:pointer;border-bottom:2.5px solid transparent}.shTabs button.on{border-bottom-color:#bd5103}
+.shBadge{background:#bd5103;color:#fff;border-radius:8px;padding:0 6px;font-size:11px}
+.shInv{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.shInv .in{flex:1 1 140px;padding:6px 8px}.shInv select.in{flex:0 1 auto;width:auto}
+.shPpl select.in{padding:3px 6px;width:auto}.shPpl small{font-size:11px}.shPend td{background:#fbf6ea}.shSend{display:flex;flex-wrap:wrap;gap:4px}
+.shReq,.mvRow{display:flex;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:10px 0}.shReqB{display:flex;gap:6px;flex:none}.mvRow select.in{width:260px;flex:none}
+#modal.joinM #modalBox{max-width:520px}
+body.pjRc .dkRow:has([data-d="tag"]),body.pjRc [data-d="setup"],body.pjRc .dkMore,body.pjRv [data-d="setup"]{display:none!important}
+body.pjRv #dock,body.pjRv #bDraw,body.pjRv #views [data-v="report"],body.pjRv #tabs [data-t="scene"],body.pjRv #tabs [data-t="els"],body.pjRv #tabs [data-t="story"]{display:none!important}
+body.pjSminh label:has(#elMinor){display:none!important}body.pjSconh .f:has(#pmContact){display:none!important}body.pjSconv #pmContact{pointer-events:none;background:transparent}
+body.pjNo #scriptMenu [data-m="newDraft"],body.pjNo #scriptMenu [data-m="lockT"],body.pjNo [data-dact="draft"],body.pjNo [data-dact="lock"],body.pjNo [data-dact="unlock"]{display:none!important}
+body.pjRc #panel .spot,body.pjRv #panel .spot{display:none!important}
+body.pjRc #panel :is(input,select,textarea,button):not(.gn *):not([data-act="addSceneNote"]):not([data-act="addScriptNote"]):not([data-act="summary"]):not([data-nf]):not([data-ntf]):not([data-go]){pointer-events:none;opacity:.55}
+body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
 </style>
 </head>
 <body>
@@ -701,7 +737,7 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
 <div id="toast"></div>
 <input type="file" id="fileIn" accept=".pdf,.fdx,.fountain,.spmd,.txt,.json,application/pdf" hidden>
 <script src="pdf.min.js"></script>
-<script src="cf-account.js"></script>
+<script src="cf-account.js?v=6"></script>
 <script>
 /* ============================================================
    Parsing: text / Fountain, Final Draft (.fdx), PDF
@@ -3581,6 +3617,482 @@ STUDIO[0][1].splice(3,0,['trend','Draft history','Pages, scenes, cast, locations
 {const _pp=parsePDF;parsePDF=async function(){const r=await _pp.apply(this,arguments);if(r)r.src='pdf';return r;};}
 
 /* ============================================================
+   Team projects: a script and all its drafts, shared with people in roles.
+   Firestore layout (rules in firestore.rules):
+     projects/{p}                      title, owners, memberIds, members{uid:{sd,sp,name,title,email,sens}}, drafts[], cur
+     projects/{p}/drafts/{d}           the draft's details (everything that isn't an item or personal)
+       /body/{k}  /bd/{id} /su/{id} /dy/{id} /sc/{key} /pm/{loc} /cl/{key} /sens/{min|con}
+     projects/{p}/layers/{l}           name, color, draft, members[], order
+       /it/{id}                        a note, highlight, text, drawing or reply on that layer
+     projects/{p}/invites/{token}  projects/{p}/requests/{uid}
+   Every item is its own record, so two people only collide on the very same item.
+   ============================================================ */
+const PJ={id:null,doc:null,did:null,layers:[],docs:new Map(),last:new Map(),unsub:[],lyUnsub:{},timer:0,applyQ:new Set(),pushing:false,pendingPush:false,warned:0,loading:false};
+const ROLE_N={o:'Owner',e:'Editor',c:'Commenter',v:'Viewer'};
+const SENS_A=[['rep','Production report'],['min','Minors’ details'],['con','Contacts']];
+const PJ_PERS=['lyHidden','lyActive','tagsHidden','sugHidden','linesHidden','revHidden','revStyle','updated','sample','fam','chunks','layers','pinLy','order'];
+const PJ_ITEMS=['an','setups','days','sc','permits','clear','minors','gn','ink','rp'];
+const inPJ=()=>!!PJ.id;
+const pjUid=()=>ACCT_UID||(CFAccount.user()&&CFAccount.user().uid)||'';
+const pjMe=()=>PJ.doc&&PJ.doc.members?PJ.doc.members[pjUid()]||null:null;
+const sdRole=()=>inPJ()?((pjMe()||{}).sd||'v'):'o';
+const isOwnerPJ=()=>!inPJ()||(PJ.doc&&(PJ.doc.owners||[]).includes(pjUid()));
+const CAN={get manage(){return isOwnerPJ();},get edit(){return ['o','e'].includes(sdRole());},get note(){return ['o','e','c'].includes(sdRole());},get seeBd(){return sdRole()!=='v';}};
+function sensOf(a){if(!inPJ()||isOwnerPJ())return 'e';const m=pjMe()||{};const v=(m.sens||{})[a];return v||(m.sd==='e'?'e':'h');}
+const pjP=()=>'projects/'+PJ.id;
+const pjD=did=>pjP()+'/drafts/'+(did||PJ.did);
+const enc=k=>encodeURIComponent(String(k)).replace(/\./g,'%2E');
+const dec=k=>decodeURIComponent(k);
+const pjDB=()=>CFAccount.db();
+const pjLayer=lid=>PJ.layers.find(l=>l.id===lid);
+const myLayer=lid=>{const l=pjLayer(lid);return !!l&&(isOwnerPJ()||(l.members||[]).includes(pjUid()));};
+function pjName(){const m=pjMe();const u=CFAccount.user();return (m&&m.name)||(u&&(u.displayName||u.email))||'Someone';}
+
+/* ---- S <-> documents ---- */
+function pjMetaOf(o,cur){const keep=S;S=o;let st;try{st=stateOf();}finally{S=keep;}[...PJ_ITEMS,...PJ_PERS,'clearNo'].forEach(k=>{if(k!=='clearNo')delete st[k];});st.sum=cur?dfSum():(o.sum||null);st.bodyN=o.bodyN||1;delete st.id;return st;}
+function pjRoute(a){return a.ly&&a.ly!=='*'&&!String(a.ly).startsWith('_')?a.ly:null;}
+// every document this script should be, as path -> data
+function pjDocsOf(o,did,lmap){const D=pjD(did),P=pjP(),m=new Map();const cur=o===S;
+  m.set(D,pjMeta(o,cur));
+  const put=(kind,it)=>{const lid=pjRoute(it);const d=JSON.parse(JSON.stringify(it));if(lmap&&lid&&lmap[lid])d.ly=lmap[lid];const L=lmap&&lid?lmap[lid]:lid;
+    if(L){const rec={kind,d,by:d.by||pjUid(),byN:d.byN||pjName(),at:d.at||Date.now()};if(d.res)rec.res=d.res;delete d.by;delete d.byN;delete d.at;delete d.res;m.set(`${P}/layers/${L}/it/${it.id}`,rec);}
+    else m.set(`${D}/bd/${it.id}`,{kind,d});};
+  (o.an||[]).forEach(a=>{if(a.k==='tag')m.set(`${D}/bd/${a.id}`,{kind:'an',d:JSON.parse(JSON.stringify(a))});else put('an',a);});
+  (o.gn||[]).forEach(n=>put('gn',n));(o.ink||[]).forEach(k=>put('ink',k));(o.rp||[]).forEach(r=>put('rp',r));
+  (o.setups||[]).forEach((u,i)=>m.set(`${D}/su/${u.id}`,Object.assign({},u,{o:i})));
+  (o.days||[]).forEach((d,i)=>m.set(`${D}/dy/${d.id}`,Object.assign({},d,{o:i})));
+  Object.entries(o.sc||{}).forEach(([k,v])=>m.set(`${D}/sc/${enc(k)}`,{k,v}));
+  const con={};Object.entries(o.permits||{}).forEach(([k,list])=>{m.set(`${D}/pm/${enc(k)}`,{k,v:(list||[]).map(p=>{const q=Object.assign({},p);if(q.contact)con[q.id]=q.contact;delete q.contact;return q;})});});
+  Object.entries(o.clear||{}).forEach(([k,v])=>m.set(`${D}/cl/${enc(k)}`,{k,v}));
+  if(!inPJ()||sensOf('min')!=='h')m.set(`${D}/sens/min`,{v:o.minors||{}});
+  if(!inPJ()||sensOf('con')!=='h')m.set(`${D}/sens/con`,{v:con});
+  return m;}
+function pjMeta(o,cur){return pjMetaOf(o,cur);}
+// back from documents to a script
+function pjAssemble(M,base){const D=pjD(),P=pjP();const o=Object.assign({},base);o.an=[];o.gn=[];o.ink=[];o.rp=[];o.sc={};o.permits={};o.clear={};const su=[],dy=[];
+  const meta=M.get(D);if(meta)Object.keys(meta).forEach(k=>{if(!PJ_PERS.includes(k))o[k]=meta[k];});
+  const con=(M.get(D+'/sens/con')||{}).v||{};o.minors=(M.get(D+'/sens/min')||{}).v||{};
+  const push=(kind,d)=>{(kind==='gn'?o.gn:kind==='ink'?o.ink:kind==='rp'?o.rp:o.an).push(d);};
+  for(const [p,v] of M){if(!v)continue;
+    if(p.startsWith(D+'/bd/'))push(v.kind||'an',Object.assign({},v.d));
+    else if(p.startsWith(P+'/layers/')&&p.includes('/it/')){const lid=p.slice(P.length+8).split('/')[0];const L=pjLayer(lid);if(!L||L.draft!==PJ.did)continue;const d=Object.assign({},v.d,{ly:lid,by:v.by,byN:v.byN,at:v.at});if(v.res)d.res=v.res;push(v.kind,d);}
+    else if(p.startsWith(D+'/su/'))su.push(v);else if(p.startsWith(D+'/dy/'))dy.push(v);
+    else if(p.startsWith(D+'/sc/'))o.sc[v.k]=v.v;else if(p.startsWith(D+'/cl/'))o.clear[v.k]=v.v;
+    else if(p.startsWith(D+'/pm/'))o.permits[v.k]=(v.v||[]).map(q=>Object.assign({},q,con[q.id]?{contact:con[q.id]}:{}));}
+  o.setups=su.sort((a,b)=>a.o-b.o).map(u=>{const x=Object.assign({},u);delete x.o;return x;});
+  o.days=dy.sort((a,b)=>a.o-b.o).map(u=>{const x=Object.assign({},u);delete x.o;return x;});
+  o.an.sort((a,b)=>(a.s?a.s[0]:0)-(b.s?b.s[0]:0)||(a.at||0)-(b.at||0));o.rp.sort((a,b)=>(a.at||0)-(b.at||0));
+  return o;}
+// paths that belong to what's open (so other drafts' and other layers' records are never touched)
+function pjMine(p){const D=pjD(),P=pjP();if(p===D||p.startsWith(D+'/'))return !p.startsWith(D+'/body/');if(p.startsWith(P+'/layers/')&&p.includes('/it/')){const L=pjLayer(p.slice(P.length+8).split('/')[0]);return !!L&&L.draft===PJ.did;}return false;}
+function pjMay(p,o,op){const D=pjD(),P=pjP();
+  if(p.startsWith(D+'/sens/'))return sensOf(p.endsWith('/min')?'min':'con')==='e';
+  if(p.startsWith(P+'/layers/')){const lid=p.slice(P.length+8).split('/')[0];if(!CAN.note||!myLayer(lid))return false;const prev=PJ.docs.get(p);
+    if(op==='d')return !prev||prev.by===pjUid()||isOwnerPJ();
+    if(!prev)return o.by===pjUid();if(prev.by===pjUid()||isOwnerPJ())return true;
+    // anyone on the layer may mark a thread resolved
+    const a=Object.assign({},prev),b=Object.assign({},o);delete a.res;delete b.res;return JSON.stringify(a)===JSON.stringify(b);}
+  return CAN.edit;}
+
+/* ---- saving: only what changed, each record on its own ---- */
+async function pjPush(){if(!inPJ()||PJ.loading)return true;if(PJ.pushing){PJ.pendingPush=true;return true;}PJ.pushing=true;let ok=true;
+  try{const me=pjUid(),nm=pjName(),now=Date.now();[...S.an,...(S.gn||[]),...(S.ink||[]),...(S.rp||[])].forEach(a=>{if(a.k!=='tag'&&pjRoute(a)&&!a.by){a.by=me;a.byN=nm;a.at=now;}});
+    const want=pjDocsOf(S,PJ.did);const ops=[];let blocked=0,blockedItem=0;
+    for(const [p,o] of want){const j=JSON.stringify(o);if(PJ.last.get(p)===j)continue;if(!pjMine(p))continue;if(pjMay(p,o,'w'))ops.push(['set',p,o,j]);else{blocked++;if(p!==pjD())blockedItem++;}}
+    for(const p of [...PJ.last.keys()]){if(want.has(p)||!pjMine(p))continue;if(pjMay(p,null,'d'))ops.push(['del',p]);else{blocked++;blockedItem++;}}
+    for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(op=>{const ref=pjDB().doc(op[1]);if(op[0]==='set')b.set(ref,op[2]);else b.delete(ref);});
+      const c=b.commit();ops.slice(i,i+400).forEach(op=>{if(op[0]==='set')PJ.last.set(op[1],op[3]);else PJ.last.delete(op[1]);});await CW(c);}
+    if(blockedItem){if(Date.now()-PJ.warned>8000){PJ.warned=Date.now();toast(sdRole()==='c'?'As a commenter you can add notes, highlights and replies. Other changes weren’t saved.':sdRole()==='v'?'You can read this project but not change it.':'You can only change your own notes. That change wasn’t saved.',6000);}pjRebuild();}}
+  catch(err){ok=false;const c=err&&err.code;if(c==='permission-denied'){toast('The project refused that change. Your role may have changed; reopening it.',6000);pjResync();}else if(c!=='pending')throw err;else throw err;}
+  finally{PJ.pushing=false;if(PJ.pendingPush){PJ.pendingPush=false;setTimeout(()=>pjPush().catch(()=>{}),50);}}
+  return ok;}
+function pjRebuild(){const keep=S;const o=pjAssemble(PJ.docs,keep);PJ_PERS.forEach(k=>{if(k in keep)o[k]=keep[k];});pjAdopt(o);}
+// replace what's open with o, keeping your place
+function pjAdopt(o){const curK=cur,scrollY=$('#scriptWrap')?$('#scriptWrap').scrollTop:0;Object.keys(S).forEach(k=>{if(!(k in o))delete S[k];});Object.assign(S,o);pjLists();computeScenes();cur=Math.min(curK,Math.max(0,SC.length-1));renderAll(true);const w=$('#scriptWrap');if(w)w.scrollTop=scrollY;pjChrome();}
+
+/* ---- live: other people's changes arrive here ---- */
+function pjQueue(paths){paths.forEach(p=>PJ.applyQ.add(p));clearTimeout(PJ.timer);PJ.timer=setTimeout(pjApply,120);}
+function pjApply(){if(!S||!inPJ()||PJ.loading)return;const changed=[...PJ.applyQ];PJ.applyQ.clear();if(!changed.length)return;
+  const want=pjDocsOf(S,PJ.did);let who=null,touched=false;const M=new Map(PJ.docs);
+  // keep your own changes that haven't reached the project yet, unless someone changed the same record
+  for(const [p,o] of want){if(!pjMine(p))continue;const j=JSON.stringify(o);if(PJ.last.get(p)!==j&&!changed.includes(p))M.set(p,o);}
+  for(const p of PJ.last.keys()){if(!want.has(p)&&pjMine(p)&&!changed.includes(p))M.delete(p);}
+  for(const p of changed){const r=PJ.docs.has(p)?JSON.stringify(PJ.docs.get(p)):null,last=PJ.last.has(p)?PJ.last.get(p):null,l=want.has(p)?JSON.stringify(want.get(p)):null;
+    if(r===last)continue;touched=true;if(l!==last&&l!==r&&r!==null){const v=PJ.docs.get(p);who=(v&&v.byN)||'Someone on the team';}
+    if(r===null)PJ.last.delete(p);else PJ.last.set(p,r);}
+  if(!touched)return;
+  // another person's change can't be undone from here
+  undoStack=[];redoStack=[];$('#bUndo').disabled=true;$('#bRedo').disabled=true;
+  const o=pjAssemble(M,S);PJ_PERS.forEach(k=>{if(k in S)o[k]=S[k];});pjAdopt(o);
+  if(who)toast(`${who} changed this at the same moment, so their version is showing.`,6000);}
+function pjWatch(ref,isDoc){const off=ref.onSnapshot(snap=>{const paths=[];
+    if(isDoc){const p=ref.path;if(snap.exists)PJ.docs.set(p,snap.data());else PJ.docs.delete(p);paths.push(p);}
+    else{const base=ref.path+'/';const seen=new Set();snap.docs.forEach(d=>{const p=base+d.id;seen.add(p);const v=d.data();if(JSON.stringify(PJ.docs.get(p))!==JSON.stringify(v)){PJ.docs.set(p,v);paths.push(p);}});
+      for(const p of [...PJ.docs.keys()])if(p.startsWith(base)&&!p.slice(base.length).includes('/')&&!seen.has(p)){PJ.docs.delete(p);paths.push(p);}}
+    if(paths.length)pjQueue(paths);},err=>{if(err&&err.code==='permission-denied')pjResync();});PJ.unsub.push(off);return off;}
+let pjResyncT=0;function pjResync(){clearTimeout(pjResyncT);pjResyncT=setTimeout(()=>{if(inPJ())pjOpen(PJ.id,PJ.did,true);},800);}
+
+/* ---- opening a project ---- */
+function pjClose(){PJ.unsub.forEach(f=>{try{f();}catch(e){}});Object.values(PJ.lyUnsub).forEach(f=>{try{f();}catch(e){}});PJ.unsub=[];PJ.lyUnsub={};PJ.id=null;PJ.doc=null;PJ.did=null;PJ.layers=[];PJ.docs=new Map();PJ.last=new Map();LS.set('sdesk.lastpj',null);document.body.classList.remove('pjOn','pjRo','pjRc','pjRv');pjChrome();}
+async function pjGet(path){const s=await pjDB().doc(path).get();return s.exists?s.data():null;}
+async function pjGetAll(path){const q=await pjDB().collection(path).get();const out=[];q.docs.forEach(d=>out.push([path+'/'+d.id,d.data()]));return out;}
+async function pjBody(did){const D=pjD(did);const m=await pjGet(D);if(!m)return null;let j='';for(let k=0;k<(m.bodyN||1);k++){const b=await pjGet(D+'/body/'+k);j+=b?b.j:'';}try{return unpack(JSON.parse(j));}catch(e){return null;}}
+async function pjLoadLayers(){const col=pjDB().collection(pjP()+'/layers');const q=isOwnerPJ()?col:col.where('members','array-contains',pjUid());const s=await q.get();return s.docs.map(d=>Object.assign({id:d.id},d.data()));}
+async function pjOpen(pid,did,quiet){if(!pjUid()){toast('Sign in to open team projects.');openStorage();return false;}
+  if(dirty&&S&&!inPJ())await doSave();if(inPJ()&&dirty)await pjPush().catch(()=>{});
+  const wasOpen=inPJ();PJ.unsub.forEach(f=>{try{f();}catch(e){}});Object.values(PJ.lyUnsub).forEach(f=>{try{f();}catch(e){}});PJ.unsub=[];PJ.lyUnsub={};
+  if(!quiet)setSave('busy','Opening the project…');
+  try{PJ.loading=true;PJ.ready=false;PJ.id=pid;PJ.doc=await pjGet('projects/'+pid);if(!PJ.doc||!(PJ.doc.memberIds||[]).includes(pjUid())){PJ.loading=false;PJ.id=null;toast('That project isn’t shared with this account.',6000);return false;}
+    did=did&&(PJ.doc.drafts||[]).some(d=>d.id===did)?did:(PJ.doc.cur||((PJ.doc.drafts||[]).slice(-1)[0]||{}).id);PJ.did=did;
+    const els=await pjBody(did);if(!els){PJ.loading=false;toast('That draft could not be loaded.',6000);if(!wasOpen)PJ.id=null;return false;}
+    PJ.layers=await pjLoadLayers();PJ.docs=new Map();const D=pjD(did);const meta=await pjGet(D);PJ.docs.set(D,meta);
+    const cols=['bd','su','dy','sc','pm','cl'].filter(c=>CAN.seeBd||['dy','sc'].includes(c));
+    for(const c of cols)(await pjGetAll(D+'/'+c)).forEach(([p,v])=>PJ.docs.set(p,v));
+    for(const a of ['min','con'])if(sensOf(a)!=='h'){const v=await pjGet(D+'/sens/'+a);if(v)PJ.docs.set(D+'/sens/'+a,v);}
+    for(const L of PJ.layers.filter(l=>l.draft===did&&myLayer(l.id)))(await pjGetAll(pjP()+'/layers/'+L.id+'/it')).forEach(([p,v])=>PJ.docs.set(p,v));
+    const pers=LS.get('sdesk.pjp.'+pid)||{};const o=pjAssemble(PJ.docs,Object.assign({id:did,els},pers));o.pj=pid;
+    PJ.last=new Map();for(const [p,v] of PJ.docs)if(pjMine(p))PJ.last.set(p,JSON.stringify(v));
+    PJ.loading=false;setScript(o,true);pjLists();computeScenes();renderAll(true);
+    // after setScript: the script's own derived fields may differ from the stored copy; don't echo them back
+    const want=pjDocsOf(S,PJ.did);for(const [p,v] of want)if(!PJ.last.has(p)&&!PJ.docs.has(p)){/* new derived record, push later */}
+    LS.set('sdesk.lastpj',{pid,did});pjListen();pjChrome(true);if(sdRole()==='v'){V.tab='notes';renderSide();}setSave('ok','Saved to the project');return true;}
+  catch(err){console.error(err);PJ.loading=false;toast(err&&err.code==='permission-denied'?'That project isn’t shared with this account.':'The project could not be opened. Check your connection.',6000);if(!wasOpen){PJ.id=null;PJ.doc=null;}return false;}}
+function pjListen(){const D=pjD();const db=pjDB();
+  PJ.unsub.push(db.doc(pjP()).onSnapshot(s=>{if(!s.exists)return;const d=s.data();const was=JSON.stringify(PJ.doc&&PJ.doc.members&&PJ.doc.members[pjUid()]);PJ.doc=d;
+    if(!(d.memberIds||[]).includes(pjUid())){toast('You were removed from this project.',6000);pjClose();loadSample&&loadSample();return;}
+    if(JSON.stringify(d.members[pjUid()])!==was){pjResync();return;}const ds=d.drafts||[];if(ds.length&&ds[ds.length-1].id!==PJ.did&&PJ.seenLatest!==ds[ds.length-1].id){PJ.seenLatest=ds[ds.length-1].id;if(PJ.ready)toast(`${ds[ds.length-1].draft} is now in the project. Open it from the draft menu (Drafts…).`,7000);}PJ.ready=true;pjChrome();},()=>{}));
+  pjWatch(db.doc(D),true);
+  ['bd','su','dy','sc','pm','cl'].filter(c=>CAN.seeBd||['dy','sc'].includes(c)).forEach(c=>pjWatch(db.collection(D+'/'+c)));
+  ['min','con'].forEach(a=>{if(sensOf(a)!=='h')pjWatch(db.doc(D+'/sens/'+a),true);});
+  const col=db.collection(pjP()+'/layers');const q=isOwnerPJ()?col:col.where('members','array-contains',pjUid());
+  PJ.unsub.push(q.onSnapshot(s=>{const ls=s.docs.map(d=>Object.assign({id:d.id},d.data()));const before=JSON.stringify(PJ.layers);PJ.layers=ls;pjLayerWatch();if(JSON.stringify(ls)!==before){
+      const gone=[...PJ.docs.keys()].filter(p=>p.startsWith(pjP()+'/layers/')&&!myLayer(p.slice(pjP().length+8).split('/')[0]));gone.forEach(p=>{PJ.docs.delete(p);PJ.last.delete(p);});pjQueue(gone.length?gone:[pjD()+'#layers']);pjLists();renderAll(true);pjChrome();}},()=>{}));
+  pjLayerWatch();}
+function pjLayerWatch(){const want=new Set(PJ.layers.filter(l=>l.draft===PJ.did&&myLayer(l.id)).map(l=>l.id));
+  Object.keys(PJ.lyUnsub).forEach(id=>{if(!want.has(id)){try{PJ.lyUnsub[id]();}catch(e){}delete PJ.lyUnsub[id];}});
+  want.forEach(id=>{if(!PJ.lyUnsub[id]){PJ.lyUnsub[id]=pjWatch(pjDB().collection(pjP()+'/layers/'+id+'/it'));PJ.unsub.pop();}});}
+// the layers you can see on this draft become the script's layer list
+function pjLists(){if(!inPJ()||!S)return;S.layers=PJ.layers.filter(l=>l.draft===PJ.did&&myLayer(l.id)).sort((a,b)=>(a.created||0)-(b.created||0)).map(l=>[l.id,l.name,l.color||'#1f4fd8']);
+  if(!S.layers.length)S.layers=[['_none','No layers yet','#868e96']];if(!S.layers.some(l=>l[0]===S.lyActive))S.lyActive=S.layers[0][0];applyLists();}
+
+/* ---- turning a script into a project ---- */
+async function pjCreate(){if(!pjUid()){toast('Sign in first');openStorage();return null;}if(dirty)await doSave();
+  const pid='p'+uid()+uid();const me=CFAccount.user();const chain=await dfChain();const now=Date.now();
+  setSave('busy','Setting up the project…');toast('Setting up the team project…',20000);
+  const drafts=chain.map(st=>({id:st.id,draft:st.draft||'Draft 1',made:st.made||st.updated||now,lock:st.lock?{col:st.lock.col||0}:null}));
+  const doc={title:S.title||'Untitled',owners:[me.uid],memberIds:[me.uid],members:{[me.uid]:{sd:'o',sp:'o',name:me.displayName||'',title:'',email:(me.email||'').toLowerCase(),sens:{rep:'e',min:'e',con:'e'},joined:now}},by:me.uid,created:now,updated:now,cur:S.id,drafts};
+  const keepId=PJ.id;PJ.id=pid;PJ.doc=doc;PJ.layers=[];
+  try{await CW(pjDB().doc('projects/'+pid).set(doc));
+    for(const st of chain){const isCur=st.id===S.id;const o=isCur?S:Object.assign({},st,{els:await loadBody(st.id)});if(!o.els)continue;
+      // layers: every one on the open draft; on older drafts, the ones with something on them
+      const used=new Set();[...(o.an||[]),...(o.gn||[]),...(o.ink||[])].forEach(a=>{if(a.k!=='tag'&&a.ly&&a.ly!=='*')used.add(a.ly);});
+      const names=isCur?LY.map(l=>l.slice()):[...used].map(id=>{const b=(o.layers||[]).find(l=>l[0]===id)||BASE_LY.find(l=>l[0]===id)||LY_ROLES.find(l=>l[0]===id)||[id,'Notes','#868e96'];return b.slice();});
+      const lmap={};let n=0;for(const [id,name,color] of names){if(!isCur&&!used.has(id))continue;const lid='L'+uid();lmap[id]=lid;const L={name:isCur?name:`${name} · ${o.draft||'Draft 1'}`,color,draft:o.id,members:[],order:'script',tpl:'',by:me.uid,created:now+(n++)};PJ.layers.push(Object.assign({id:lid},L));await CW(pjDB().doc(`projects/${pid}/layers/${lid}`).set(L));}
+      if(isCur&&S.lyActive&&lmap[S.lyActive])S.lyActive=lmap[S.lyActive];if(isCur&&S.lyHidden){const h={};Object.keys(S.lyHidden).forEach(k=>{if(lmap[k])h[lmap[k]]=1;});S.lyHidden=h;}
+      PJ.did=o.id;const body=JSON.stringify(pack(o.els));const parts=[];for(let i=0;i<body.length;i+=700000)parts.push(body.slice(i,i+700000));o.bodyN=parts.length;const m=pjDocsOf(o,o.id,lmap);
+      const ops=[...m.entries()];parts.forEach((j,k)=>ops.push([pjD(o.id)+'/body/'+k,{j}]));
+      for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(([p,v])=>b.set(pjDB().doc(p),v));await CW(b.commit());}}
+    const map=LS.get('sdesk.pjmap')||{};chain.forEach(st=>map[st.id]=pid);LS.set('sdesk.pjmap',map);
+    PJ.id=keepId;await pjOpen(pid,S.id);toast('This script is now a team project. Your layers are still private: only you can see them until you add people.',7000);return pid;}
+  catch(err){console.error(err);PJ.id=keepId;toast(err&&err.code==='permission-denied'?'Your account refused the project. The Firestore rules for team projects may not be published yet.':'The project could not be set up. Check your connection and try again.',8000);refreshSave&&refreshSave();return null;}}
+
+/* ---- a new draft or revision in a project (owners) ---- */
+async function pjAddDraft(o){const P=pjP();const prev=PJ.did;
+  // notes stay on their layers, with the draft they were written on; move a layer when you're ready
+  o.an=(o.an||[]).filter(a=>a.k==='tag'||!pjRoute(a));o.gn=(o.gn||[]).filter(a=>!pjRoute(a));o.ink=(o.ink||[]).filter(a=>!pjRoute(a));o.rp=[];
+  PJ.did=o.id;const body=JSON.stringify(pack(o.els));const parts=[];for(let i=0;i<body.length;i+=700000)parts.push(body.slice(i,i+700000));o.bodyN=parts.length;const m=pjDocsOf(o,o.id);
+  const ops=[...m.entries()];parts.forEach((j,k)=>ops.push([pjD(o.id)+'/body/'+k,{j}]));
+  for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(([p,v])=>b.set(pjDB().doc(p),v));await CW(b.commit());}
+  const drafts=(PJ.doc.drafts||[]).concat([{id:o.id,draft:o.draft||'Draft',made:o.made||Date.now(),lock:o.lock?{col:o.lock.col||0}:null}]);
+  await CW(pjDB().doc(P).update({drafts,cur:o.id,updated:Date.now()}));PJ.doc.drafts=drafts;PJ.doc.cur=o.id;
+  try{await pjDB().doc(pjD(prev)).update({next:o.id});}catch(e){}
+  await pjOpen(PJ.id,o.id,true);}
+
+/* ---- hooks into saving, opening and drafts ---- */
+{const _d=doSave;doSave=async function(){if(!inPJ())return _d.apply(this,arguments);if(saving){clearTimeout(saveTimer);saveTimer=setTimeout(doSave,700);return;}saving=true;dirty=false;
+  LS.set('sdesk.pjp.'+PJ.id,Object.fromEntries(PJ_PERS.filter(k=>k in S&&!['updated','sample','fam','chunks'].includes(k)).map(k=>[k,S[k]])));
+  try{setSave('busy','Saving to the project…');await pjPush();setSave('ok','Saved to the project');}
+  catch(err){if(err&&err.code==='pending')setSave('nb','Saved on this device · syncs to the project when you’re online');else{console.error(err);setSave('warn','Not saved to the project. Check your connection.');dirty=true;}}
+  finally{saving=false;}};}
+{const _s=setScript;setScript=function(o,saved){if(inPJ()&&!PJ.loading&&o&&o.id&&!(PJ.doc.drafts||[]).some(d=>d.id===o.id)){
+    if(o.prev&&(PJ.doc.drafts||[]).some(d=>d.id===o.prev)&&CAN.manage){_s(o,saved);o.pj=PJ.id;pjAddDraft(o).then(()=>toast('The new draft is in the project. Notes stay on their layers; move a layer to this draft from the layer strip when you’re ready.',7000)).catch(err=>{console.error(err);toast('The new draft could not be added to the project. Check your connection.',7000);});return;}
+    pjClose();}
+  return _s(o,saved);};}
+{const _o=openScript;openScript=async function(id){if(inPJ()&&(PJ.doc.drafts||[]).some(d=>d.id===id))return pjOpen(PJ.id,id);const pid=(LS.get('sdesk.pjmap')||{})[id];if(pid&&pjUid()){const ok=await pjOpen(pid,id);if(ok)return true;}if(inPJ())pjClose();return _o.apply(this,arguments);};}
+{const _st=dfState;dfState=async function(id){if(inPJ()&&(PJ.doc.drafts||[]).some(d=>d.id===id)){const m=PJ.docs.get(pjD(id))||await pjGet(pjD(id));return m?Object.assign({},m,{id}):null;}return _st.apply(this,arguments);};}
+{const _lb=loadBody;loadBody=async function(id){if(inPJ()&&(PJ.doc.drafts||[]).some(d=>d.id===id))return id===S.id?S.els:pjBody(id);return _lb.apply(this,arguments);};}
+{const _c=dfChain;dfChain=async function(){if(!inPJ())return _c.apply(this,arguments);const out=[];for(const d of PJ.doc.drafts||[]){const st=await dfState(d.id);if(st)out.push(st);}return out;};}
+{const _ca=connectAccount;connectAccount=async function(){const r=await _ca.apply(this,arguments);try{pjChrome();}catch(e){}const lp=LS.get('sdesk.lastpj');if(lp&&lp.pid&&!inPJ()&&!SHARE_ID&&!JOIN)pjOpen(lp.pid,lp.did,true);return r;};}
+{const _fi=finishImport;finishImport=function(res,fallback){if(!(typeof importMode!=='undefined'&&importMode)&&inPJ())pjClose();return _fi.apply(this,arguments);};}
+
+/* ============================================================
+   Share: people and their roles, invites by email, join requests, read-only links.
+   ============================================================ */
+const JOIN=(()=>{try{const v=new URLSearchParams(location.search).get('join');if(!v)return null;const [pid,tok]=v.split('.');return pid&&tok?{pid,tok}:null;}catch(e){return null;}})();
+const SD_ALLOWS={o:'run the project, edit everything and manage the team',e:'edit the breakdown, shots, schedule and notes',c:'read the script and breakdown, and add notes and replies',v:'read the notes on the layers shared with you'};
+const SP_ALLOWS={o:'run the project, edit everything and manage the team',e:'build and edit setups and lighting plots',c:'see the setups and plots, and add notes',v:'see the setups and plots shared with you'};
+const sensDefault=sd=>sd==='o'||sd==='e'?{rep:'e',min:'e',con:'e'}:{rep:'h',min:'h',con:'h'};
+const fmtDay=t=>new Date(t).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
+function inviteLink(inv,tok){return location.origin+location.pathname+'?join='+inv.pid+'.'+tok;}
+function inviteMail(inv,tok){const me=pjMe()||{};const nm=me.name||pjName();
+  const subj=`${nm} invited you to ${inv.ptitle} through Clementine Films`;
+  const can=`You'll be able to ${SD_ALLOWS[inv.sd]} in Script Desk`+(inv.sp&&inv.sp!=='n'?` and ${SP_ALLOWS[inv.sp]} in Shot Plot`:'')+'.';
+  const body=`Hi ${inv.name||''},\n\n${nm} has added you to collaborate on ${inv.ptitle}${inv.title?` as ${inv.title}`:''}.\n\n${can}\n\nJoin here: ${inviteLink(inv,tok)}\n\nThe unique link takes you to the Clementine Films site to join ${inv.ptitle}. Create your free account with this email address (${inv.email}), or sign in if you already have one. If you choose to use a different email, ${nm} will need to approve you first. The link expires on ${fmtDay(inv.exp)}.\n\n${nm}\n${[me.title,inv.ptitle,'Clementine Films'].filter(Boolean).join(' · ')}`;
+  return {subj,body};}
+
+let SHARE_TAB='people';
+async function openSharePanel(tab){if(tab)SHARE_TAB=tab;if(!S||!S.els||!S.els.length){toast('Import a script first');return;}
+  if(SHARE_TAB==='links'){await openShare();shareTabs();return;}
+  const signed=!!pjUid();
+  if(!signed){openModal(`<h3>Share ${esc(S.title||'this script')}</h3>${shareTabsHTML()}<p>Sign in to your Clementine Films account to invite people. Everyone you invite needs a free account too.</p><div class="mFoot"><button class="btn" data-close>Close</button><button class="btn pri" id="shSign">Sign in</button></div>`,true);$('#shSign').onclick=()=>openStorage();shareTabs();return;}
+  if(!inPJ()){openModal(`<h3>Share ${esc(S.title||'this script')}</h3>${shareTabsHTML()}
+    <p>Inviting someone turns <b>${esc(S.title||'this script')}</b> into a <b>team project</b>. All of its drafts and revisions come along, and your layers stay private (only you see them) until you add people to one.</p>
+    <p>Each person gets a role in Script Desk and in Shot Plot, and you choose, person by person, who can see the production report, minors’ details and contacts.</p>
+    <div class="mFoot"><button class="btn" data-close>Not now</button><button class="btn pri" id="shMake">Make it a team project</button></div>`,true);shareTabs();
+    $('#shMake').onclick=async e=>{e.target.disabled=true;e.target.textContent='Setting up…';const pid=await pjCreate();if(pid)openSharePanel('people');else{e.target.disabled=false;e.target.textContent='Make it a team project';}};return;}
+  openModal(`<h3>Share ${esc(PJ.doc.title||S.title)}</h3><div class="pSub">Loading…</div>`,true);
+  let invites=[],reqs=[];if(CAN.manage){try{invites=(await pjDB().collection(pjP()+'/invites').get()).docs.map(d=>Object.assign({tok:d.id},d.data()));}catch(e){}try{reqs=(await pjDB().collection(pjP()+'/requests').get()).docs.map(d=>Object.assign({uid:d.id},d.data()));}catch(e){}}
+  const draw=()=>{const doc=PJ.doc,own=CAN.manage,me=pjUid();const mem=Object.entries(doc.members||{}).filter(([u])=>(doc.memberIds||[]).includes(u)).sort((a,b)=>(a[1].joined||0)-(b[1].joined||0));
+    const rsel=(u,app,v)=>`<select class="in" data-role="${u}" data-app="${app}">${(app==='sp'?['o','e','c','v','n']:['o','e','c','v']).map(r=>`<option value="${r}" ${v===r?'selected':''}>${r==='n'?'No access':ROLE_N[r]}</option>`).join('')}</select>`;
+    const ssel=(u,a,v)=>`<select class="in" data-sens="${u}" data-a="${a}">${[['h','Hidden'],['v','View'],['e','Edit']].map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${l}</option>`).join('')}</select>`;
+    const sensV=(m,a)=>(m.sens||{})[a]||(m.sd==='e'?'e':'h');
+    const open=invites.filter(i=>i.status==='open'&&i.exp>Date.now());
+    let body='';
+    if(SHARE_TAB==='requests'){body=reqs.length?reqs.map(r=>{const inv=invites.find(i=>i.tok===r.inv)||{};return `<div class="shReq"><div><b>${esc(r.name||r.email)}</b> (${esc(r.email)}) wants to join${inv.title?' as '+esc(inv.title):''}.<div class="pSub" style="margin:2px 0 0">They opened the invite for ${esc(inv.email||'someone else')}${inv.name?' ('+esc(inv.name)+')':''} with a different email. Approving gives them that invite’s roles: ${esc(ROLE_N[inv.sd]||'')} in Script Desk${inv.sp&&inv.sp!=='n'?', '+esc(ROLE_N[inv.sp])+' in Shot Plot':''}.</div></div><div class="shReqB"><button class="btn sm" data-decline="${r.uid}">Decline</button><button class="btn sm pri" data-approve="${r.uid}">Approve</button></div></div>`;}).join(''):'<p>No requests waiting.</p>';}
+    else{body=`${own?`<div class="shInv"><input class="in" id="ivName" placeholder="Name"><input class="in" id="ivEmail" type="email" placeholder="Email address"><input class="in" id="ivTitle" placeholder="Crew title"><select class="in" id="ivSd">${['e','c','v','o'].map(r=>`<option value="${r}" ${r==='c'?'selected':''}>Script Desk: ${ROLE_N[r]}</option>`).join('')}</select><select class="in" id="ivSp">${['e','c','v','n','o'].map(r=>`<option value="${r}" ${r==='e'?'selected':''}>Shot Plot: ${r==='n'?'No access':ROLE_N[r]}</option>`).join('')}</select><button class="btn pri" id="ivGo">Create invite</button></div><div class="acErr" id="ivErr" hidden></div>`:''}
+      <div class="tblWrap"><table class="t shPpl"><thead><tr><th>Person</th><th>Script Desk</th><th>Shot Plot</th>${SENS_A.map(([,l])=>`<th>${l}</th>`).join('')}<th></th></tr></thead><tbody>
+      ${mem.map(([u,m])=>{const isO=(doc.owners||[]).includes(u);const edit=own&&!(isO&&u===me&&(doc.owners||[]).length<2);return `<tr><td><b>${esc(m.name||m.email||'Someone')}</b>${m.title?' · '+esc(m.title):''}<br><small>${u===me?'you':esc(m.email||'')}</small></td>
+        <td>${edit?rsel(u,'sd',isO?'o':m.sd):esc(ROLE_N[isO?'o':m.sd]||'')}</td><td>${edit?rsel(u,'sp',isO?'o':m.sp||'n'):esc(m.sp==='n'?'No access':ROLE_N[isO?'o':m.sp]||'')}</td>
+        ${SENS_A.map(([a])=>`<td>${isO?'Edit':own?ssel(u,a,sensV(m,a)):esc({h:'Hidden',v:'View',e:'Edit'}[sensV(m,a)])}</td>`).join('')}
+        <td>${own&&u!==me?`<button class="btn sm" data-rm="${u}">Remove</button>`:u===me&&!own||u===me&&(doc.owners||[]).length>1?`<button class="btn sm" data-leave="1">Leave</button>`:''}</td></tr>`;}).join('')}
+      ${own?open.map(i=>`<tr class="shPend"><td><b>${esc(i.name||i.email)}</b>${i.title?' · '+esc(i.title):''}<br><small>${esc(i.email)} · ${i.sent?'sent · expires '+esc(new Date(i.exp).toLocaleDateString(undefined,{month:'short',day:'numeric'})):'<b>not sent yet</b>'}</small></td><td>${esc(ROLE_N[i.sd])}</td><td>${i.sp==='n'?'No access':esc(ROLE_N[i.sp])}</td>${SENS_A.map(([a])=>`<td>${esc({h:'Hidden',v:'View',e:'Edit'}[(i.sens||{})[a]||'h'])}</td>`).join('')}
+        <td class="shSend"><button class="btn sm" data-mail="${i.tok}">Open in Mail</button><button class="btn sm" data-gmail="${i.tok}">Open in Gmail</button><button class="btn sm" data-copy="${i.tok}">Copy link</button><button class="btn sm" data-cancel="${i.tok}">Cancel</button></td></tr>`).join(''):''}
+      </tbody></table></div>${own?'<div class="pSub">Owners always have Edit on the sensitive areas. Make someone an Owner to share running the project; ownership moves by making another person Owner, then leaving.</div>':''}`;}
+    openModal(`<h3>Share ${esc(doc.title||S.title)}</h3>${shareTabsHTML(reqs.length)}${body}<div class="mFoot"><button class="btn pri" data-close>Done</button></div>`,true);shareTabs();
+    const mb=$('#modalBox');
+    const save=async(patch,msg)=>{try{await CW(pjDB().doc(pjP()).update(Object.assign(patch,{updated:Date.now()})));Object.assign(PJ.doc,patch);if(msg)toast(msg);}catch(e){toast(e&&e.code==='pending'?'Saved on this device · syncs when you’re online':'That change couldn’t be saved.',5000);}draw();};
+    mb.onchange=e=>{const t=e.target;
+      if(t.dataset.role){const u=t.dataset.role,app=t.dataset.app,v=t.value;const members=JSON.parse(JSON.stringify(PJ.doc.members));let owners=(PJ.doc.owners||[]).slice();
+        if(v==='o'){members[u].sd='o';members[u].sp='o';members[u].sens={rep:'e',min:'e',con:'e'};if(!owners.includes(u))owners.push(u);}
+        else{if(owners.includes(u)){if(owners.length<2){toast('A project needs at least one owner.');draw();return;}owners=owners.filter(x=>x!==u);if(app==='sd'){members[u].sp=members[u].sp==='o'?'e':members[u].sp;}else members[u].sd=members[u].sd==='o'?'e':members[u].sd;}members[u][app]=v;if(app==='sd'&&!members[u].sens)members[u].sens=sensDefault(v);}
+        save({members,owners},'Role updated');return;}
+      if(t.dataset.sens){const u=t.dataset.sens;const members=JSON.parse(JSON.stringify(PJ.doc.members));members[u].sens=Object.assign(sensDefault(members[u].sd),members[u].sens||{},{[t.dataset.a]:t.value});save({members},'Access updated');}};
+    mb.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const inv=t=>invites.find(i=>i.tok===t);
+      if(b.id==='ivGo'){const name=$('#ivName').value.trim(),email=$('#ivEmail').value.trim().toLowerCase(),title=$('#ivTitle').value.trim(),sd=$('#ivSd').value,sp=$('#ivSp').value;const err=$('#ivErr');
+        if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.hidden=false;err.textContent=!name?'Enter their name.':'Enter a valid email address.';return;}
+        if(Object.values(PJ.doc.members||{}).some(m=>m.email===email)){err.hidden=false;err.textContent='That person is already on the project.';return;}
+        const tok=uid()+uid()+uid();const now=Date.now();const o={pid:PJ.id,ptitle:PJ.doc.title||S.title||'Untitled',email,name,title,sd,sp,sens:sd==='o'?{rep:'e',min:'e',con:'e'}:sensDefault(sd),by:pjUid(),byName:pjName(),created:now,exp:now+14*864e5,sent:false,status:'open'};
+        b.disabled=true;try{await CW(pjDB().doc(pjP()+'/invites/'+tok).set(o));invites.push(Object.assign({tok},o));toast(`Invite for ${name} created. Send it with Mail, Gmail or the link.`,5000);}catch(x){toast('The invite couldn’t be created. The Firestore rules for team projects may not be published yet.',7000);}draw();return;}
+      const sent=async t=>{const i=inv(t);if(i&&!i.sent){i.sent=true;try{await pjDB().doc(pjP()+'/invites/'+t).update({sent:true});}catch(x){}draw();}};
+      if(b.dataset.mail){const i=inv(b.dataset.mail);const m=inviteMail(i,i.tok);location.href=`mailto:${encodeURIComponent(i.email)}?subject=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(m.body)}`;sent(i.tok);return;}
+      if(b.dataset.gmail){const i=inv(b.dataset.gmail);const m=inviteMail(i,i.tok);window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(i.email)}&su=${encodeURIComponent(m.subj)}&body=${encodeURIComponent(m.body)}`,'_blank','noopener');sent(i.tok);return;}
+      if(b.dataset.copy){const i=inv(b.dataset.copy);try{await navigator.clipboard.writeText(inviteLink(i,i.tok));toast('Link copied. Send it to '+(i.name||i.email)+'.');}catch(x){prompt('Copy this link:',inviteLink(i,i.tok));}sent(i.tok);return;}
+      if(b.dataset.cancel){const t=b.dataset.cancel;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Cancel invite?';return;}try{await pjDB().doc(pjP()+'/invites/'+t).delete();}catch(x){}invites=invites.filter(i=>i.tok!==t);draw();return;}
+      if(b.dataset.rm){const u=b.dataset.rm;const m=PJ.doc.members[u]||{};if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Remove '+(m.name||'them')+'?';return;}
+        const members=JSON.parse(JSON.stringify(PJ.doc.members));delete members[u];const memberIds=(PJ.doc.memberIds||[]).filter(x=>x!==u),owners=(PJ.doc.owners||[]).filter(x=>x!==u);
+        await save({members,memberIds,owners},`${m.name||'They'} can no longer open the project. Their notes stay, with their name on them.`);
+        for(const L of PJ.layers.filter(l=>(l.members||[]).includes(u))){try{await pjDB().doc(pjP()+'/layers/'+L.id).update({members:(L.members||[]).filter(x=>x!==u)});}catch(x){}}return;}
+      if(b.dataset.leave){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Leave the project?';return;}const u=pjUid();const members=JSON.parse(JSON.stringify(PJ.doc.members));delete members[u];
+        try{await pjDB().doc(pjP()).update({members,memberIds:(PJ.doc.memberIds||[]).filter(x=>x!==u),owners:(PJ.doc.owners||[]).filter(x=>x!==u),updated:Date.now()});closeModal();pjClose();loadSample();toast('You left the project.');}catch(x){toast('Leaving didn’t work. Check your connection.',5000);}return;}
+      if(b.dataset.approve||b.dataset.decline){const u=b.dataset.approve||b.dataset.decline;const r=reqs.find(x=>x.uid===u);if(!r)return;
+        if(b.dataset.approve){const i=inv(r.inv)||{sd:'c',sp:'n',title:''};const members=JSON.parse(JSON.stringify(PJ.doc.members));members[u]={sd:i.sd,sp:i.sp,name:r.name||i.name||r.email,title:i.title||'',email:r.email,sens:i.sens||sensDefault(i.sd),joined:Date.now(),inv:r.inv};
+          const owners=(PJ.doc.owners||[]).slice();if(i.sd==='o'&&!owners.includes(u))owners.push(u);await save({members,memberIds:[...new Set([...(PJ.doc.memberIds||[]),u])],owners},`${r.name||r.email} joined the project.`);
+          try{await pjDB().doc(pjP()+'/invites/'+r.inv).update({status:'claimed',claimedBy:u,claimedAt:Date.now()});}catch(x){}invites.forEach(x=>{if(x.tok===r.inv)x.status='claimed';});}
+        try{await pjDB().doc(pjP()+'/requests/'+u).delete();}catch(x){}reqs=reqs.filter(x=>x.uid!==u);draw();}};};
+  draw();}
+function shareTabsHTML(n){const own=!inPJ()||CAN.manage;return `<div class="shTabs" role="tablist"><button data-shtab="people" class="${SHARE_TAB==='people'?'on':''}">People</button>${inPJ()&&own?`<button data-shtab="requests" class="${SHARE_TAB==='requests'?'on':''}">Requests${n?` <span class="shBadge">${n}</span>`:''}</button>`:''}<button data-shtab="links" class="${SHARE_TAB==='links'?'on':''}">Read-only links</button></div>`;}
+function shareTabs(){const mb=$('#modalBox');if(!mb.querySelector('.shTabs')){const h=mb.querySelector('h3');if(h){h.textContent='Share '+(PJ.doc&&PJ.doc.title||S.title||'this script');h.insertAdjacentHTML('afterend',shareTabsHTML());}}
+  mb.querySelectorAll('[data-shtab]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openSharePanel(b.dataset.shtab);},true));}
+async function pjRequestCount(){if(!inPJ()||!CAN.manage)return 0;try{return (await pjDB().collection(pjP()+'/requests').get()).size;}catch(e){return 0;}}
+
+/* ---- the top bar: team faces, Share, the round account button ---- */
+function pjChrome(reqs){const top=$('#top');if(!top)return;let sh=$('#bShare');
+  if(!sh){$('#bExport').insertAdjacentHTML('beforebegin','<span id="pjFaces" hidden></span><button class="btn pri" id="bShare" type="button">Share</button>');sh=$('#bShare');sh.onclick=()=>openSharePanel('people');$('#pjFaces').onclick=()=>openSharePanel('people');}
+  const f=$('#pjFaces');const others=inPJ()?Object.entries(PJ.doc.members||{}).filter(([u])=>(PJ.doc.memberIds||[]).includes(u)):[];
+  if(inPJ()&&others.length>1){const ini=m=>(m.name||m.email||'?').split(/[\s@.]+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');const cols=['#f6c1d5','#a8c8f5','#bfe3ad','#fbe58b','#f4a98f','#d0bfff'];
+    f.innerHTML=others.slice(0,3).map(([u,m],i)=>`<i style="background:${cols[i%cols.length]}" title="${esc((m.name||m.email)+(m.title?' · '+m.title:''))}">${esc(ini(m))}</i>`).join('')+(others.length>3?`<i style="background:#ece0c6">+${others.length-3}</i>`:'')+'<b class="pjDot" hidden></b>';f.hidden=false;
+    if(reqs)pjRequestCount().then(n=>{PJ.reqN=n;const d=f.querySelector('.pjDot');if(d)d.hidden=!n;});else{const d=f.querySelector('.pjDot');if(d)d.hidden=!PJ.reqN;}}
+  else f.hidden=true;
+  document.body.classList.toggle('pjOn',inPJ());document.body.classList.toggle('pjNo',inPJ()&&!CAN.manage);['o','e','c','v'].forEach(r=>document.body.classList.toggle('pjR'+r,inPJ()&&sdRole()===r));
+  SENS_A.forEach(([a])=>{document.body.classList.toggle('pjS'+a+'h',sensOf(a)==='h');document.body.classList.toggle('pjS'+a+'v',sensOf(a)==='v');});
+  const ac=$('#bAcct');if(ac){const u=CFAccount&&CFAccount.user&&CFAccount.user();ac.classList.add('acRound');ac.textContent=u?((u.displayName||u.email||'A').trim()[0]||'A').toUpperCase():'Sign in';ac.classList.toggle('acIn',!!u);ac.title=u?'Account: '+(u.displayName||u.email):'Sign in';}
+  if(typeof renderLyLabel==='function')renderLyLabel();}
+
+/* ---- joining from an invite link ---- */
+async function bootJoin(){const {pid,tok}=JOIN;let inv=null;
+  try{await CFAccount.init();inv=await pjGet(`projects/${pid}/invites/${tok}`);}catch(e){}
+  const shell=html=>{openModal(`<h3>${inv?'Join '+esc(inv.ptitle):'Invite'}</h3>${html}`);$('#modal').classList.add('joinM');};
+  if(!inv||inv.status!=='open'||inv.exp<Date.now()){shell(`<p>${!inv?'This invite link isn’t valid. Ask the person who invited you for a new one.':inv.status!=='open'?'This invite has already been used. If that was you, open Script Desk and look under My scripts.':'This invite expired on '+esc(fmtDay(inv.exp))+'. Ask '+esc(inv.byName||'the owner')+' for a new one.'}</p><div class="mFoot"><button class="btn pri" id="jnDone">Open Script Desk</button></div>`);$('#jnDone').onclick=()=>{location.href=location.pathname;};return;}
+  const roles=`<p><b>${esc(inv.byName||'Someone')}</b> invited <b>${esc(inv.name||inv.email)}</b> to collaborate on <b>${esc(inv.ptitle)}</b>${inv.title?' as '+esc(inv.title):''}. You’ll be able to ${esc(SD_ALLOWS[inv.sd])} in Script Desk${inv.sp&&inv.sp!=='n'?' and '+esc(SP_ALLOWS[inv.sp])+' in Shot Plot':''}.</p>`;
+  const signForm=(msg)=>{shell(`${roles}${msg?`<div class="acErr">${msg}</div>`:''}<p>Create your free Clementine Films account with <b>${esc(inv.email)}</b>, or sign in if you already have one.</p>
+     <button class="btn acG" id="jnG">Continue with Google</button><div class="acOr"><span>or</span></div>
+     <div class="f"><label for="jnName">Your name</label><input class="in" id="jnName" value="${esc(inv.name||'')}"></div>
+     <div class="f"><label for="jnEmail">Email</label><input class="in" id="jnEmail" type="email" value="${esc(inv.email)}"></div>
+     <div class="f"><label for="jnPw">Password</label><input class="in" id="jnPw" type="password" placeholder="8 characters or more"></div>
+     <div class="acErr" id="jnErr" hidden></div>
+     <div class="mFoot"><button class="btn" id="jnIn">I have an account: sign in</button><button class="btn pri" id="jnNew">Create account</button></div>`);
+    const err=m=>{const e=$('#jnErr');e.hidden=!m;e.textContent=m||'';};
+    $('#jnG').onclick=async()=>{try{await CFAccount.google(inv.email);await afterAuth();}catch(e){err(CFAccount.friendly(e));}};
+    $('#jnIn').onclick=async()=>{try{await CFAccount.signIn($('#jnEmail').value,$('#jnPw').value);await afterAuth();}catch(e){err(CFAccount.friendly(e));}};
+    $('#jnNew').onclick=async()=>{try{await CFAccount.create($('#jnEmail').value,$('#jnPw').value,$('#jnName').value);await afterAuth();}catch(e){err(CFAccount.friendly(e));}};};
+  const afterAuth=async()=>{const u=await CFAccount.reload();if(!u){signForm();return;}const email=(u.email||'').toLowerCase();
+    if(email===inv.email){if(!u.emailVerified){shell(`${roles}<p>We sent a verification email to <b>${esc(email)}</b>. Click the link in it, then come back here.</p><div class="acErr" id="jnErr" hidden></div><div class="mFoot"><button class="btn" id="jnRe">Send it again</button><button class="btn pri" id="jnOk">I’ve verified my email</button></div>`);
+        $('#jnRe').onclick=async()=>{try{await CFAccount.resend();toast('Sent. Check your inbox and spam folder.');}catch(e){toast(CFAccount.friendly(e),5000);}};$('#jnOk').onclick=afterAuth;return;}
+      try{const me={sd:inv.sd,sp:inv.sp,name:u.displayName||inv.name||email,title:inv.title||'',email,sens:inv.sens||sensDefault(inv.sd),joined:Date.now(),inv:tok};
+        const up={['members.'+u.uid]:me,memberIds:CFAccount.arrayUnion([u.uid]),updated:Date.now()};if(inv.sd==='o')up.owners=CFAccount.arrayUnion([u.uid]);await pjDB().doc('projects/'+pid).update(up);
+        try{await pjDB().doc(`projects/${pid}/invites/${tok}`).update({status:'claimed',claimedBy:u.uid,claimedAt:Date.now()});}catch(e){}
+        history.replaceState(null,'',location.pathname);closeModal();$('#modal').classList.remove('joinM');hideWelcome&&hideWelcome();await pjOpen(pid);toast(`Welcome to ${inv.ptitle}.`,5000);}
+      catch(e){console.error(e);shell(`${roles}<p class="acErr">Joining didn’t work${e&&e.code==='permission-denied'?': the invite may have been used or cancelled':'. Check your connection and try again'}.</p><div class="mFoot"><button class="btn pri" id="jnTry">Try again</button></div>`);$('#jnTry').onclick=afterAuth;}
+      return;}
+    // a different email: ask the owner
+    let have=null;try{have=await pjGet(`projects/${pid}/requests/${u.uid}`);}catch(e){}
+    if(!have){try{await pjDB().doc(`projects/${pid}/requests/${u.uid}`).set({inv:tok,email,name:u.displayName||'',at:Date.now()});}catch(e){shell(`${roles}<p class="acErr">The request couldn’t be sent. Check your connection and try again.</p><div class="mFoot"><button class="btn pri" id="jnTry">Try again</button></div>`);$('#jnTry').onclick=afterAuth;return;}}
+    shell(`${roles}<p>You’re signed in as <b>${esc(email)}</b>, not ${esc(inv.email)}, so <b>${esc(inv.byName||'the owner')}</b> needs to approve you first. They’ve been asked. Once they approve, the project appears under <b>My scripts</b>.</p><div class="mFoot"><button class="btn" id="jnOut">Sign in with ${esc(inv.email)} instead</button><button class="btn pri" id="jnCheck">Check again</button></div>`);
+    $('#jnOut').onclick=async()=>{await CFAccount.signOut();signForm();};
+    $('#jnCheck').onclick=async()=>{try{const p=await pjGet('projects/'+pid);if(p&&(p.memberIds||[]).includes(u.uid)){history.replaceState(null,'',location.pathname);closeModal();await pjOpen(pid);return;}}catch(e){}toast('Not approved yet.');};};
+  const u=CFAccount.user()||await new Promise(r=>{let done=false;CFAccount.onChange(x=>{if(!done){done=true;r(x);}});setTimeout(()=>{if(!done){done=true;r(null);}},4000);});
+  if(u)afterAuth();else signForm();}
+
+/* ---- My scripts: projects first ---- */
+{const _l=openLibrary;openLibrary=async function(pick){await _l.apply(this,arguments);if(!pjUid())return;let list=[];
+  try{const q=await pjDB().collection('projects').where('memberIds','array-contains',pjUid()).get();list=q.docs.map(d=>Object.assign({id:d.id},d.data()));}catch(e){return;}
+  const mb=$('#modalBox');if(!mb||!mb.querySelector('.libRow, .pSub'))return;const map=LS.get('sdesk.pjmap')||{};
+  mb.querySelectorAll('[data-open]').forEach(b=>{if(map[b.dataset.open]){const row=b.closest('.libRow');if(row)row.remove();}});
+  const row=p=>{const me=(p.members||{})[pjUid()]||{};const n=(p.memberIds||[]).length;return `<div class="libRow ${inPJ()&&PJ.id===p.id?'cur':''}"><div><b>${esc(p.title||'Untitled')}</b><small>${n} ${n===1?'person':'people'} · ${esc(ROLE_N[(p.owners||[]).includes(pjUid())?'o':me.sd]||'')}${me.title?' · '+esc(me.title):''}</small></div>${inPJ()&&PJ.id===p.id?'<span class="pSub" style="margin:0">open</span>':`<button class="btn sm" data-pjopen="${p.id}">Open</button>`}</div>`;};
+  const mine=list.filter(p=>(p.owners||[]).includes(pjUid())),shared=list.filter(p=>!(p.owners||[]).includes(pjUid()));
+  const h=`${mine.length?`<h2 class="rh">Your projects</h2>${mine.map(row).join('')}`:''}${shared.length?`<h2 class="rh">Shared with you</h2>${shared.map(row).join('')}`:''}${list.length?'<h2 class="rh">Your scripts</h2>':''}`;
+  const sub=mb.querySelector('h3 + .pSub, h3 + .stoBox');if(sub)sub.insertAdjacentHTML('afterend',h);
+  mb.addEventListener('click',async e=>{const b=e.target.closest('[data-pjopen]');if(!b)return;toast('Opening…');const ok=await pjOpen(b.dataset.pjopen);if(ok){closeModal();toast('Opened '+S.title);}},true);
+  const im=$('#libImport');if(im)im.textContent='New script from file';};}
+
+{const _ma=menuAct;menuAct=function(m){if(inPJ()&&!CAN.manage&&['newDraft','lockT'].includes(m)){toast('Only the project’s owners can import drafts, lock or unlock.');return;}return _ma(m);};}
+setInterval(()=>{if(inPJ()&&CAN.manage&&document.visibilityState==='visible')pjChrome(true);},120000);
+
+/* ============================================================
+   Layers as shared spaces, the layer label and strip, shooting order,
+   who wrote each note, replies, and what each role can touch.
+   ============================================================ */
+const LY_TPL=[['','Blank','script',null],['dev','Development','script',/(direct|writ|produc)/i],['read','Table read','script',/(direct|writ|produc|actor|cast)/i],['shots','Shot list planning','script',/(direct|\bdp\b|d\.p|cinematograph|camera|gaffer)/i],['art','Art and locations','script',/(design|\bart\b|location|prop|wardrobe|\bset\b)/i],['day','Shoot day','shoot',/(direct|produc|\bad\b|a\.d|assistant director)/i],['sup','Script supervisor','shoot',/(supervisor|scripty|editor|direct)/i]];
+const lyOrder=()=>(S&&LS.get('sdesk.order.'+(PJ.id||S.id)))||'script';
+const lyPinned=()=>!!LS.get('sdesk.pinLy');
+function lyCount(id){if(!inPJ())return '';const L=pjLayer(id);if(!L)return '';const n=(L.members||[]).length;return n?String(n+((PJ.doc.owners||[]).length)):'you';}
+function renderLyLabel(){const b=$('#bLayers');if(!b||!S)return;const act=activeLy();const l=LY.find(x=>x[0]===act)||LY[0]||['','Layers','#868e96'];
+  const shown=LY.filter(x=>!S.lyHidden[x[0]]&&x[0]!==act).length;const canW=CAN.note&&!(inPJ()&&act==='_none');
+  b.innerHTML=`<i class="lyDot" style="background:${l[2]}"></i>${canW?'✎ ':''}<b>${esc(l[1])}</b>${shown?` <span>· +${shown} showing</span>`:''} ${$('#lyPop').hidden?'▴':'▾'}`;b.title='Layers: which notes show, and where yours go';}
+renderLayers=function(){const p=$('#lyPop');renderLyLabel();if(p.hidden)return;const act=activeLy();const allOff=LY.every(([id])=>S.lyHidden[id]);const ord=lyOrder();
+  const others=inPJ()?PJ.layers.filter(l=>l.draft!==PJ.did&&myLayer(l.id)):[];const dn=id=>((PJ.doc.drafts||[]).find(d=>d.id===id)||{}).draft||'another draft';
+  p.innerHTML=`<div class="lySRow"><span class="lyLbl">Layers</span><button class="lyChip ${allOff?'on':''}" data-lclean="1">Clean</button>
+    ${LY.filter(l=>l[0]!=='_none').map(([id,n,c])=>{const on=!S.lyHidden[id];const cnt=lyCount(id);return `<span class="lyChip ${on?'on':''} ${id===act&&CAN.note?'write':''}" data-lv2="${id}" title="Click to show or hide${CAN.note?'. ✎ makes it the layer your notes go on':''}"><i style="background:${id===act&&CAN.note?'#fff':c}"></i>${esc(n)}${cnt?`<small>${esc(cnt)}</small>`:''}${CAN.note?`<button class="lyPen" data-la="${id}" title="${id===act?'Your notes go here':'Write on this layer'}" aria-label="Write on ${esc(n)}">✎</button>`:''}${inPJ()&&CAN.manage?`<button class="lyGear" data-lset="${id}" title="Layer settings" aria-label="Settings for ${esc(n)}">⋯</button>`:''}</span>`;}).join('')}
+    ${others.map(l=>`<span class="lyChip far" title="This layer is on ${esc(dn(l.draft))}"><i style="background:${l.color}"></i>${esc(l.name)} · ${esc(dn(l.draft))} <u data-lopen="${l.id}">Open</u>${CAN.manage?` <u data-lmove="${l.id}">Move here</u>`:''}</span>`).join('')}
+    ${(inPJ()?CAN.manage:true)?`<button class="lyChip add" data-lnew="1">+ New layer</button>`:''}
+    <span class="lySeg"><button data-ord="script" class="${ord==='script'?'on':''}">Script order</button><button data-ord="shoot" class="${ord==='shoot'?'on':''}">Shooting order</button></span><button class="lyPin" data-lpin="1">${lyPinned()?'Unpin':'Pin'}</button></div>
+   <div class="lySRow lyShow"><span class="lyLbl">Show</span>${CAN.seeBd?`<label><input type="checkbox" data-lv="__tags" ${S.tagsHidden?'':'checked'}> Tags</label><label><input type="checkbox" data-lv="__sug" ${S.sugHidden?'':'checked'}> Suggestions</label><label><input type="checkbox" data-lv="__lines" ${S.linesHidden?'':'checked'}> Coverage lines</label>`:''}${S.rev?`<label><input type="checkbox" data-lv="__rev" ${S.revHidden?'':'checked'}> Revision marks</label>${S.revHidden?'':`<select class="in" data-rvs="1" aria-label="How revisions show">${[['words','* and changed words'],['stars','* in margin only'],['full','Whole paragraphs tinted']].map(([v,l])=>`<option value="${v}" ${revStyle()===v?'selected':''}>${l}</option>`).join('')}</select>`}`:''}
+    ${inPJ()?'':'<button class="btn sm" data-le="1">Edit layers…</button>'}</div>
+   ${ord==='shoot'&&!(S.days||[]).some(d=>(d.keys||[]).length)?'<div class="pSub" style="margin:6px 0 0">Shooting order follows your shoot days. Add scenes to a day (Breakdown ▸ Days) to use it.</div>':''}`;};
+document.addEventListener('click',e=>{if(lyPinned()&&S&&S.els&&S.els.length&&!e.target.closest('#modal')){const p=$('#lyPop');if(p.hidden){p.hidden=false;renderLayers();}}else renderLyLabel();});
+$('#lyPop').addEventListener('click',e=>{if(e.target.closest('[data-la]')){if(inPJ()){const L=pjLayer(activeLy());if(L&&L.order&&L.order!==lyOrder()){LS.set('sdesk.order.'+(PJ.id||S.id),L.order);renderAll(true);}}renderLyLabel();return;}
+  const t=e.target;
+  if(t.closest('[data-lclean]')){const all=LY.every(([id])=>S.lyHidden[id]);LY.forEach(([id])=>{if(all)delete S.lyHidden[id];else S.lyHidden[id]=1;});hideDock();renderAll(true);renderLayers();scheduleSave();return;}
+  if(t.closest('[data-lset]')){e.stopPropagation();openLayerDlg(t.closest('[data-lset]').dataset.lset);return;}
+  if(t.closest('[data-lopen]')){const L=pjLayer(t.closest('[data-lopen]').dataset.lopen);if(L){toast('Opening '+L.name+'…');pjOpen(PJ.id,L.draft);}return;}
+  if(t.closest('[data-lmove]')){pjMoveLayer(t.closest('[data-lmove]').dataset.lmove);return;}
+  if(t.closest('[data-lnew]')){$('#lyPop').hidden=true;if(inPJ())openLayerDlg(null);else openLayers();return;}
+  const o=t.closest('[data-ord]');if(o){LS.set('sdesk.order.'+(PJ.id||S.id),o.dataset.ord);renderAll(true);renderLayers();return;}
+  if(t.closest('[data-lpin]')){LS.set('sdesk.pinLy',!lyPinned());renderLayers();return;}
+  const c=t.closest('[data-lv2]');if(c&&!t.closest('button')){const id=c.dataset.lv2;if(S.lyHidden[id])delete S.lyHidden[id];else S.lyHidden[id]=1;hideDock();renderAll(true);renderLayers();scheduleSave();}});
+{const _ra=renderAll;renderAll=function(){const r=_ra.apply(this,arguments);renderLyLabel();return r;};}
+
+/* ---- shooting order: scenes grouped by shoot day ---- */
+{const _rs=renderScript;renderScript=function(){if(lyOrder()!=='shoot'||!S||!(S.days||[]).some(d=>(d.keys||[]).length))return _rs.apply(this,arguments);
+  const parts=[],seen=new Set(),byKey={};SC.forEach((s,k)=>byKey[s.key]=k);const block=k=>{const s=SC[k];for(let i=s.i;i<=s.end;i++)parts.push(elHTML(i));seen.add(k);};
+  const head=(t,ks)=>parts.push(`<div class="dayHd"><b>${esc(t)}</b><span>${ks.length} scene${ks.length===1?'':'s'} · ${fmt8(ks.reduce((a,k)=>a+SC[k].e8,0))} pages</span></div>`);
+  S.days.forEach((d,di)=>{const ks=(d.keys||[]).map(x=>byKey[x]).filter(x=>x!=null&&!seen.has(x));if(!ks.length)return;head(d.label||'Day '+(di+1),ks);ks.forEach(block);});
+  const rest=SC.map((s,k)=>k).filter(k=>!seen.has(k));if(rest.length){head('Not scheduled',rest);rest.forEach(block);}
+  const p=$('#page');p.innerHTML=parts.join('');elNode=[];p.querySelectorAll('.el[data-i]').forEach(n=>elNode[+n.dataset.i]=n);heads=SC.map((s,k)=>document.getElementById('sc'+k)||elNode[s.i]);p.style.setProperty('--z',V.z);if(typeof renderLines==='function')renderLines();};}
+
+/* ---- creating and changing layers (owners) ---- */
+function openLayerDlg(lid){const L=lid?pjLayer(lid):null;let tpl=L?(L.tpl||''):'';const mem=Object.entries(PJ.doc.members||{}).filter(([u])=>(PJ.doc.memberIds||[]).includes(u)&&!(PJ.doc.owners||[]).includes(u));
+  let pick=new Set(L?L.members||[]:[]);let name=L?L.name:'',color=L?L.color:LY_SW[LY.length%LY_SW.length][0],order=L?L.order||'script':'script',draft=L?L.draft:PJ.did,touched=!!L;
+  const suggest=()=>{const re=(LY_TPL.find(t=>t[0]===tpl)||[])[3];return re?new Set(mem.filter(([,m])=>re.test(m.title||'')).map(([u])=>u)):new Set();};
+  const draw=()=>{const sug=suggest();const list=mem.slice().sort((a,b)=>(sug.has(b[0])?1:0)-(sug.has(a[0])?1:0));
+    openModal(`<h3>${L?'Layer settings':'New layer'}</h3><div class="pSub">${L?'Only the people ticked here (and the project’s owners) can see this layer, including its name.':'A layer is a shared space for notes. Only the people you add (and the project’s owners) can see it, including its name.'}</div>
+     ${L?'':`<div class="f"><label for="lyTpl">Start from</label><select class="in" id="lyTpl">${LY_TPL.map(([k,n])=>`<option value="${k}" ${k===tpl?'selected':''}>${n}</option>`).join('')}</select></div>`}
+     <div class="f"><label for="lyName">Name</label><input class="in" id="lyName" value="${esc(name)}" placeholder="Shot list planning"></div>
+     <div class="f"><label>Color</label><div class="lySw">${LY_SW.map(([c,n])=>`<button type="button" data-lsw="${c}" class="${c===color?'on':''}" style="background:${c}" title="${n}" aria-label="${n}"></button>`).join('')}</div></div>
+     <div class="f"><label for="lyDraft">Draft</label>${L?`<div>${esc(((PJ.doc.drafts||[]).find(d=>d.id===draft)||{}).draft||'Draft')}${draft!==PJ.did?` · <button class="btn sm" id="lyMv">Move to the open draft…</button>`:''}</div>`:`<select class="in" id="lyDraft">${(PJ.doc.drafts||[]).map(d=>`<option value="${d.id}" ${d.id===draft?'selected':''}>${esc(d.draft||'Draft')}${d.lock?' · '+esc(revName(d.lock.col||0)):''}</option>`).join('')}</select>`}</div>
+     <div class="f"><label for="lyOrd">Opens in</label><select class="in" id="lyOrd"><option value="script" ${order==='script'?'selected':''}>Script order</option><option value="shoot" ${order==='shoot'?'selected':''}>Shooting order</option></select></div>
+     <div class="f"><label>Members</label>${list.length?list.map(([u,m])=>`<label class="chk"><input type="checkbox" data-lm="${u}" ${pick.has(u)?'checked':''}> <b>${esc(m.name||m.email)}</b>${m.title?' · '+esc(m.title):''} <small>${esc(ROLE_N[m.sd]||'')}</small>${sug.has(u)?' <span class="pill rvA">suggested</span>':''}</label>`).join(''):'<div class="pSub" style="margin:0">No one else is on the project yet. Invite people from Share.</div>'}</div>
+     <div class="mFoot">${L?'<button class="btn danger" id="lyDel">Delete layer</button><span class="sp" style="flex:1"></span>':''}<button class="btn" data-close>Cancel</button><button class="btn pri" id="lySave">${L?'Save':'Create layer'}</button></div>`);
+    const mb=$('#modalBox');
+    mb.onchange=e=>{const t=e.target;if(t.id==='lyTpl'){tpl=t.value;const T=LY_TPL.find(x=>x[0]===tpl);if(!touched||!name){name=tpl?T[1]:'';}order=T[2];pick=suggest();draw();return;}if(t.dataset.lm){t.checked?pick.add(t.dataset.lm):pick.delete(t.dataset.lm);}if(t.id==='lyDraft')draft=t.value;if(t.id==='lyOrd')order=t.value;};
+    mb.oninput=e=>{if(e.target.id==='lyName'){name=e.target.value;touched=true;}};
+    mb.onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.lsw){color=b.dataset.lsw;mb.querySelectorAll('[data-lsw]').forEach(x=>x.classList.toggle('on',x===b));return;}
+      if(b.id==='lyMv'){closeModal();pjMoveLayer(L.id);return;}
+      if(b.id==='lyDel'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Delete it and its notes?';return;}b.disabled=true;try{const items=await pjGetAll(pjP()+'/layers/'+L.id+'/it');for(let i=0;i<items.length;i+=400){const bt=pjDB().batch();items.slice(i,i+400).forEach(([p])=>bt.delete(pjDB().doc(p)));await CW(bt.commit());}await CW(pjDB().doc(pjP()+'/layers/'+L.id).delete());closeModal();toast('Layer deleted');}catch(x){toast('The layer couldn’t be deleted. Check your connection.',5000);b.disabled=false;}return;}
+      if(b.id==='lySave'){name=($('#lyName').value||'').trim();if(!name){toast('Name the layer');return;}const data={name,color,order,members:[...pick],tpl};b.disabled=true;
+        try{if(L)await CW(pjDB().doc(pjP()+'/layers/'+L.id).update(data));else{const id='L'+uid();Object.assign(data,{draft,by:pjUid(),created:Date.now()});await CW(pjDB().doc(pjP()+'/layers/'+id).set(data));if(draft===PJ.did){S.lyActive=id;delete S.lyHidden[id];LS.set('sdesk.order.'+PJ.id,order);}}
+          closeModal();toast(L?'Layer updated':`${name} created${pick.size?` for ${pick.size} ${pick.size===1?'person':'people'}`:''}`);}
+        catch(x){toast(x&&x.code==='pending'?'Saved on this device · syncs when you’re online':'The layer couldn’t be saved. Check your connection.',5000);b.disabled=false;closeModal();}}};};
+  draw();}
+
+/* ---- moving a layer to the open draft: notes follow their words; the rest you place yourself ---- */
+async function pjMoveLayer(lid){const L=pjLayer(lid);if(!L||!CAN.manage)return;if(L.draft===PJ.did){toast('That layer is already on this draft');return;}
+  toast('Matching '+L.name+' to this draft…',8000);const from=await pjBody(L.draft);const to=S.els;if(!from){toast('That draft couldn’t be loaded.',5000);return;}
+  const items=await pjGetAll(pjP()+'/layers/'+lid+'/it');const nf=from.length||1,nt=to.length||1;
+  const near=(i,cands)=>cands.length?cands.reduce((b,j)=>Math.abs(j/nt-i/nf)<Math.abs(b/nt-i/nf)?j:b):-1;
+  const idx={};to.forEach((e,j)=>{(idx[e.x]=idx[e.x]||[]).push(j);});
+  const mapEl=i=>from[i]?near(i,idx[from[i].x]||[]):-1;
+  const mapQ=(i,q)=>{if(!q)return -1;const c=[];to.forEach((e,j)=>{if(e.x.includes(q))c.push(j);});return near(i,c);};
+  const out=[],miss=[];
+  for(const [p,v] of items){const d=Object.assign({},v.d);let ok=true;
+    if(v.kind==='an'&&d.s&&d.t){const j=mapEl(d.s[0]),k=mapEl(d.t[0]);if(j>=0&&k>=j&&k-j===d.t[0]-d.s[0]){d.s=[j,d.s[1]];d.t=[k,d.t[1]];}else{const q=mapQ(d.s[0],d.q);if(q>=0&&d.s[0]===d.t[0]){const o=to[q].x.indexOf(d.q);d.s=[q,o];d.t=[q,o+d.q.length];}else ok=false;}}
+    else if(v.kind==='gn'){if(d.key&&/^h\d+$/.test(d.key)){const j=mapEl(+d.key.slice(1));if(j>=0&&to[j].t==='h')d.key='h'+j;else ok=false;}}
+    else if(v.kind==='ink'){if(d.e!=null){const j=mapEl(d.e);if(j>=0)d.e=j;else ok=false;}}
+    (ok?out:miss).push([p,Object.assign({},v,{d})]);}
+  const apply=async(extra,drop)=>{try{const all=out.concat(extra);for(let i=0;i<all.length;i+=400){const b=pjDB().batch();all.slice(i,i+400).forEach(([p,v])=>b.set(pjDB().doc(p),v));await CW(b.commit());}
+      for(const p of drop)await pjDB().doc(p).delete();await CW(pjDB().doc(pjP()+'/layers/'+lid).update({draft:PJ.did}));closeModal();toast(`${L.name} moved to this draft`);}catch(x){toast('The layer couldn’t be moved. Check your connection.',6000);}};
+  if(!miss.length){await apply([],[]);return;}
+  const choice={};const scOpts=sel=>`<option value="">Leave it out (delete)</option>`+SC.map(s=>`<option value="${s.key}" ${s.key===sel?'selected':''}>${esc(s.num)} · ${esc(s.slug)}</option>`).join('');
+  openModal(`<h3>Move ${esc(L.name)}: ${miss.length} to place</h3><div class="pSub">${out.length} note${out.length===1?'':'s'} and marks found their words in this draft. These didn’t: their lines were cut or rewritten. Put each one on a scene as a scene note, or leave it out.</div>
+    ${miss.map(([p,v],i)=>`<div class="mvRow"><div><b>${esc(v.byN||'')}</b> ${v.kind==='an'?`“${esc(v.d.q||'')}”`:v.kind==='ink'?'A drawing':'A scene note'}${v.d.x?`<div class="q">${esc(v.d.x)}</div>`:''}</div><select class="in" data-mv="${i}">${scOpts('')}</select></div>`).join('')}
+    <div class="mFoot"><button class="btn" data-close>Cancel</button><button class="btn pri" id="mvGo">Move the layer</button></div>`,true);
+  $('#modalBox').onchange=e=>{if(e.target.dataset.mv!=null)choice[e.target.dataset.mv]=e.target.value;};
+  $('#mvGo').onclick=async()=>{const extra=[],drop=[];miss.forEach(([p,v],i)=>{const k=choice[i];if(!k||v.kind==='ink'){drop.push(p);return;}const x=v.d.x||(v.d.q?'“'+v.d.q+'”':'');extra.push([p,{kind:'gn',d:{id:v.d.id,key:k,x,ty:v.d.ty||'gen'},by:v.by,byN:v.byN,at:v.at}]);});await apply(extra,drop);};}
+
+/* ---- who wrote each note, replies, resolved threads ---- */
+const ago=t=>{if(!t)return '';const m=Math.round((Date.now()-t)/6e4);return m<1?'now':m<60?m+'m':m<1440?Math.round(m/60)+'h':new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});};
+const crewOf=u=>((PJ.doc&&PJ.doc.members&&PJ.doc.members[u])||{}).title||'';
+const nameOf=(u,fb)=>((PJ.doc&&PJ.doc.members&&PJ.doc.members[u])||{}).name||fb||'Someone';
+{const _nc=noteCard;noteCard=function(a,inl){let h=_nc(a,inl);if(!inPJ()||!a.by)return h;const mine=a.by===pjUid();const can=CAN.note&&myLayer(a.ly);
+  const by=`<div class="mnBy"><b>${esc(nameOf(a.by,a.byN))}</b>${crewOf(a.by)?' · '+esc(crewOf(a.by)):''}<span>${ago(a.at)}</span></div>`;
+  if(!mine)h=h.replace('contenteditable="true"','contenteditable="false"').replace(/<button class="mnBtn" data-mo[^>]*>⋯<\/button>/,isOwnerPJ()?`<button class="mnBtn txt" data-rpdelnote="${a.id}" title="Remove this note">Remove</button>`:'');
+  h=h.replace('<div class="mnText"',by+'<div class="mnText"');
+  const reps=(S.rp||[]).filter(r=>r.p===a.id);
+  const rep=(a.res?`<div class="mnRes">Resolved by ${esc(a.res.byN||'someone')} · ${ago(a.res.at)}${can?` <button class="mnBtn txt" data-reopen="${a.id}">Reopen</button>`:''}</div>`:'')+
+    `<div class="mnReps">${reps.map(r=>`<div class="mnBy"><b>${esc(nameOf(r.by,r.byN))}</b>${crewOf(r.by)?' · '+esc(crewOf(r.by)):''}<span>${ago(r.at)}</span>${r.by===pjUid()||isOwnerPJ()?`<button class="mnBtn txt" data-rpdel="${r.id}" title="Delete reply" aria-label="Delete reply">×</button>`:''}</div><div class="mnRx">${esc(r.x)}</div>`).join('')}
+     ${can&&!a.res?`<div class="mnRb"><input class="in mnRi" data-rpi="${a.id}" placeholder="Reply…" aria-label="Reply"><button class="mnBtn txt" data-res="${a.id}">Resolve</button></div>`:''}</div>`;
+  h=h.replace(/<\/div>$/,rep+'</div>');if(a.res)h=h.replace('class="mnote','class="mnote mnResolved');return h;};}
+function pjNoteAct(e){const t=e.target;
+  const r=t.closest('[data-res],[data-reopen],[data-rpdel],[data-rpdelnote]');if(!r)return;e.preventDefault();e.stopPropagation();
+  if(r.dataset.res||r.dataset.reopen){const a=S.an.find(x=>x.id===(r.dataset.res||r.dataset.reopen));if(!a)return;if(r.dataset.res)a.res={by:pjUid(),byN:pjName(),at:Date.now()};else delete a.res;}
+  else if(r.dataset.rpdel){S.rp=(S.rp||[]).filter(x=>x.id!==r.dataset.rpdel);}
+  else if(r.dataset.rpdelnote){if(r.dataset.sure!=='1'){r.dataset.sure='1';r.textContent='Remove it?';return;}const id=r.dataset.rpdelnote;S.an=S.an.filter(x=>x.id!==id);S.rp=(S.rp||[]).filter(x=>x.p!==id);}
+  renderAll(true);scheduleSave();}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rpi]')){e.stopPropagation();return;}pjNoteAct(e);},true);
+['change','input','focusout','focusin'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('[data-rpi]'))e.stopPropagation();},true));
+document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('[data-rpi]');if(!i)return;e.stopPropagation();if(e.key!=='Enter'||e.shiftKey)return;e.preventDefault();const x=i.value.trim();if(!x)return;const a=S.an.find(y=>y.id===i.dataset.rpi);if(!a)return;
+  (S.rp=S.rp||[]).push({id:'r'+uid(),p:a.id,x,ly:a.ly,by:pjUid(),byN:pjName(),at:Date.now()});renderAll(true);scheduleSave();setTimeout(()=>{const n=document.querySelector(`[data-rpi="${a.id}"]`);if(n)n.focus();},30);},true);
+{const _pn=panelNotes;panelNotes=function(){let h=_pn.apply(this,arguments);if(!inPJ())return h;return h.replace(/data-go="([^"]+)"><div class="m">/g,(m,id)=>{const a=S.an.find(x=>x.id===id);if(!a||!a.by)return m;const n=(S.rp||[]).filter(r=>r.p===id).length;return m+`<b class="nBy">${esc(nameOf(a.by,a.byN))}${crewOf(a.by)?' · '+esc(crewOf(a.by)):''}</b>${n?`<span>${n} repl${n===1?'y':'ies'}</span>`:''}${a.res?'<span>resolved</span>':''}`;});};}
+
+/* ---- what each role can touch ---- */
+{const _sv=setView;setView=function(v){if(inPJ()&&sdRole()==='v'&&v==='report'){toast('Viewers see the notes on their layers.');return;}return _sv.apply(this,arguments);};}
+{const _ss=showSelDock;showSelDock=function(){if(inPJ()&&!CAN.note)return;return _ss.apply(this,arguments);};}
+{const _so=ST_OPEN.report;if(_so)ST_OPEN.report=function(){if(inPJ()&&sensOf('rep')==='h'){toast('You don’t have access to the production report on this project.');return;}return _so.apply(this,arguments);};}
+{const _or=openReport;openReport=function(){if(inPJ()&&sensOf('rep')==='h'){toast('You don’t have access to the production report on this project.');return;}return _or.apply(this,arguments);};}
+
+{const _al=applyLists;applyLists=function(){const r=_al.apply(this,arguments);if(inPJ()&&S&&S.layers){LY=LY.filter(l=>S.layers.some(x=>x[0]===l[0]));if(!LY.length)LY=S.layers.map(l=>l.slice());LYM=toMap(LY);}return r;};}
+
+/* ============================================================
    Sample + init
    ============================================================ */
 const SAMPLE=`Title: The Last Ferry (example)
@@ -3674,7 +4186,7 @@ function renderExBar(){const b=$('#exBar');if(!b)return;const on=!!(S&&S.example
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';
 // light / dark switch (first visit follows the device setting)
 $('#bTheme').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');const t=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sdesk.theme',t);}catch(e){}};
-window.addEventListener('resize',onResize);onResize();applyUI();if(SHARE_ID)bootShare();else boot();
+window.addEventListener('resize',onResize);onResize();applyUI();if(SHARE_ID)bootShare();else{boot();setTimeout(()=>{pjChrome();if(JOIN)bootJoin();},0);}
 /* offline: keep a copy of the app on this device; say so in the save status when the connection drops */
 if('serviceWorker' in navigator&&!(window.claude&&window.claude.use)&&/^(https:|http:\/\/localhost)/.test(location.href))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 window.addEventListener('offline',()=>{if(COL&&!saving)setSave('nb','Offline · saving on this device, syncs when you’re back online');});

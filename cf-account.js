@@ -51,7 +51,11 @@
     init,friendly,
     async onChange(cb){await init();return auth.onAuthStateChanged(cb);},
     user:()=>auth?auth.currentUser:null,
-    async google(){await init();const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});return auth.signInWithPopup(p);},
+    async google(hint){await init();const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters(hint?{prompt:'select_account',login_hint:hint}:{prompt:'select_account'});return auth.signInWithPopup(p);},
+    // the database itself, for team projects (projects/{id}/...)
+    db:()=>db,
+    arrayUnion:v=>(TEST&&TEST.db)?{__union:v}:firebase.firestore.FieldValue.arrayUnion(...v),
+    async reload(){await init();if(auth.currentUser)await auth.currentUser.reload();return auth.currentUser;},
     async signIn(email,pw){await init();return auth.signInWithEmailAndPassword(String(email).trim(),pw);},
     async create(email,pw,name){await init();if(String(pw||'').length<8)throw {code:'auth/weak-password'};const r=await auth.createUserWithEmailAndPassword(String(email).trim(),pw);name=String(name||'').trim();if(name)try{await r.user.updateProfile({displayName:name.slice(0,60)});}catch(e){}try{await r.user.sendEmailVerification();}catch(e){}return r;},
     // the name shown on the account (instead of the email)

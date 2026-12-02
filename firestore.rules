@@ -25,5 +25,107 @@ service cloud.firestore {
         allow write: if isOwner(get(/databases/$(database)/documents/shares/$(id)).data);
       }
     }
+
+    // ---- Team projects ----
+    // projects/{p}: who's on it and in what role. Everything under it checks that list.
+    function signedIn() { return request.auth != null; }
+    function pdoc(p) { return get(/databases/$(database)/documents/projects/$(p)).data; }
+    function isMem(p) { return signedIn() && request.auth.uid in pdoc(p).memberIds; }
+    function isOwnerP(p) { return signedIn() && request.auth.uid in pdoc(p).owners; }
+    function role(p) { return pdoc(p).members[request.auth.uid].sd; }
+    function canEdit(p) { return isMem(p) && (isOwnerP(p) || role(p) in ['o', 'e']); }
+    function canNote(p) { return isMem(p) && (isOwnerP(p) || role(p) in ['o', 'e', 'c']); }
+    function sensOK(p, a, lv) {
+      let m = pdoc(p).members[request.auth.uid];
+      return isOwnerP(p) || (a in m.sens && (lv == 'v' ? m.sens[a] in ['v', 'e'] : m.sens[a] == 'e'));
+    }
+    function joining(p) {
+      let uid = request.auth.uid;
+      let m = request.resource.data.members[uid];
+      let inv = get(/databases/$(database)/documents/projects/$(p)/invites/$(m.inv)).data;
+      return signedIn() && !(uid in resource.data.memberIds)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'memberIds', 'owners', 'updated'])
+        && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().union([uid].toSet())
+        && request.resource.data.members.diff(resource.data.members).affectedKeys() == [uid].toSet()
+        && (inv.sd == 'o'
+            ? request.resource.data.owners.toSet() == resource.data.owners.toSet().union([uid].toSet())
+            : request.resource.data.owners == resource.data.owners)
+        && inv.status == 'open' && inv.exp > request.time.toMillis()
+        && request.auth.token.email.lower() == inv.email
+        && request.auth.token.email_verified == true
+        && m.sd == inv.sd && m.sp == inv.sp && m.sens == inv.sens;
+    }
+    function leaving() {
+      let uid = request.auth.uid;
+      return signedIn() && uid in resource.data.memberIds
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'memberIds', 'owners', 'updated'])
+        && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().difference([uid].toSet())
+        && request.resource.data.owners.toSet() == resource.data.owners.toSet().difference([uid].toSet())
+        && request.resource.data.owners.size() > 0
+        && !(uid in request.resource.data.members);
+    }
+
+    match /projects/{p} {
+      allow get, list: if signedIn() && request.auth.uid in resource.data.memberIds;
+      allow create: if signedIn() && request.resource.data.owners == [request.auth.uid]
+                    && request.resource.data.memberIds == [request.auth.uid];
+      allow update: if (signedIn() && request.auth.uid in resource.data.owners && request.resource.data.owners.size() > 0)
+                    || joining(p) || leaving();
+      allow delete: if signedIn() && request.auth.uid in resource.data.owners;
+
+      // each draft: its details, the script text, and every item as its own record
+      match /drafts/{d} {
+        allow read: if isMem(p);
+        allow create, delete: if isOwnerP(p);
+        allow update: if canEdit(p);
+        match /body/{k} {
+          allow read: if isMem(p);
+          allow write: if isOwnerP(p);
+        }
+        // minors' details and contacts: per person, Hidden / View / Edit
+        match /sens/{a} {
+          allow read: if isMem(p) && sensOK(p, a, 'v');
+          allow write: if isMem(p) && sensOK(p, a, 'e');
+        }
+        match /{c}/{i} {
+          allow read: if isMem(p) && c in ['bd', 'su', 'dy', 'sc', 'pm', 'cl'] && (c in ['sc', 'dy'] || role(p) != 'v' || isOwnerP(p));
+          allow write: if canEdit(p) && c in ['bd', 'su', 'dy', 'sc', 'pm', 'cl'];
+        }
+      }
+
+      // layers: only their members (and owners) can see them, including the name
+      match /layers/{l} {
+        allow read: if isOwnerP(p) || (isMem(p) && request.auth.uid in resource.data.members);
+        allow write: if isOwnerP(p);
+        match /it/{i} {
+          function inL() { return isOwnerP(p) || (isMem(p) && request.auth.uid in get(/databases/$(database)/documents/projects/$(p)/layers/$(l)).data.members); }
+          allow read: if inL();
+          allow create: if inL() && canNote(p) && request.resource.data.by == request.auth.uid;
+          allow update: if inL() && canNote(p) && (isOwnerP(p)
+                          || (resource.data.by == request.auth.uid && request.resource.data.by == request.auth.uid)
+                          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['res']));
+          allow delete: if inL() && (resource.data.by == request.auth.uid || isOwnerP(p));
+        }
+      }
+
+      // invites: the link holder can read theirs; owners make and cancel them
+      match /invites/{t} {
+        allow get: if true;
+        allow list, create, delete: if isOwnerP(p);
+        allow update: if isOwnerP(p)
+          || (isMem(p) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'claimedBy', 'claimedAt'])
+              && request.resource.data.status == 'claimed' && request.resource.data.claimedBy == request.auth.uid);
+      }
+      // someone who opened an invite with a different email asks to join
+      match /requests/{u} {
+        allow create: if signedIn() && u == request.auth.uid
+          && request.resource.data.email == request.auth.token.email.lower()
+          && get(/databases/$(database)/documents/projects/$(p)/invites/$(request.resource.data.inv)).data.status == 'open'
+          && get(/databases/$(database)/documents/projects/$(p)/invites/$(request.resource.data.inv)).data.exp > request.time.toMillis();
+        allow get: if signedIn() && (u == request.auth.uid || isOwnerP(p));
+        allow list: if isOwnerP(p);
+        allow delete: if isOwnerP(p) || (signedIn() && u == request.auth.uid);
+      }
+    }
   }
 }
