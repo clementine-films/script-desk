@@ -584,6 +584,7 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
 .shBody{max-height:62vh;overflow:auto}.snIntro{font-size:13px;color:var(--ink)}
 .snT{width:100%;border-collapse:collapse;font-size:13px;color:var(--ink)}.snT th,.snT td{text-align:left;padding:7px 8px;border-top:1px solid var(--line)}.snT small{font-size:11.5px}.snNow td{background:var(--panel2)}
 .snAsk h4{font:500 18px 'EB Garamond',serif;margin:6px 0}.snAsk p{font-size:13px;color:var(--ink)}
+.wmTp{width:100%;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.wmF{display:flex!important;flex-direction:column;align-items:stretch!important;gap:3px!important;font-size:12px}.wmF[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1290,7 +1291,7 @@ function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const pack=els=>els.map(e=>[e.t,e.x,e.pg,e.row,e.n,e.num||'']);
 const unpack=b=>b.map(a=>({t:a[0],x:a[1],pg:a[2],row:a[3],n:a[4],num:a[5]||''}));
-const stateOf=()=>({rep:S.rep||{},v:1,spotNo:S.spotNo||{},sugHidden:!!S.sugHidden,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},permits:S.permits||{},permitNo:S.permitNo||{},credit:S.credit||'',shareOpt:S.shareOpt||null,bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example,fam:S.fam||'',next:S.next||'',lock:S.lock||null,pgLab:S.pgLab||null,pgCol:S.pgCol||null,shotLog:S.shotLog||[],made:S.made||0,sum:dfSum()});
+const stateOf=()=>({rep:S.rep||{},v:1,spotNo:S.spotNo||{},sugHidden:!!S.sugHidden,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},permits:S.permits||{},permitNo:S.permitNo||{},credit:S.credit||'',contact:S.contact||'',shareOpt:S.shareOpt||null,bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example,fam:S.fam||'',next:S.next||'',lock:S.lock||null,pgLab:S.pgLab||null,pgCol:S.pgCol||null,shotLog:S.shotLog||[],made:S.made||0,sum:dfSum()});
 let COL=null,bodySaved=true,saveTimer=0,saving=false,dirty=false;
 let LASTSAVE=['ok',''];
 function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
@@ -1984,7 +1985,7 @@ function annotatedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new j
   const gns=opt.scene?S.gn.filter(n=>n.x&&n.x.trim()&&lyOn(n)):[];const scNotes=i=>{const k=elSc[i];if(k<0||SC[k].i!==i)return [];return gns.filter(n=>n.scope==='scene'&&n.key===SC[k].key);};
   const inkOn=opt.ink!==false?(S.ink||[]).filter(k=>opt.layers[k.ly]!==false):[];const hasMark=pg=>byPg[pg].some(i=>inkOn.some(k=>k.e===i)||marks.some(a=>a.s[0]<=i&&a.t[0]>=i)||RVS.has(i)||(opt.lines&&S.setups.some(u=>u.e0<=i&&u.e1>=i))||(opt.tags&&tags.some(a=>a.s[0]<=i&&a.t[0]>=i))||scNotes(i).length);
   let pages=Object.keys(byPg).map(Number).sort((a,b)=>a-b);if(opt.only)pages=pages.filter(hasMark);const hasMargin=pages.some(p=>byPg[p].some(i=>marks.some(a=>(a.k==='note'||a.k==='tx')&&a.s[0]<=i&&a.t[0]>=i)||scNotes(i).length));if(!hasMargin){SCL=1;X=x=>x;CW=7.2;NX=575;}
-  const label=pdfSafe(`${S.title}${S.draft?' · '+S.draft:''} · annotated`);let first=true,nNotes=0;const newPage=()=>{if(!first)doc.addPage();first=false;};
+  const label=pdfSafe(`${S.title}${S.draft?' · '+S.draft:''}${S.credit?' · '+S.credit:''}`);let first=true,nNotes=0;const newPage=()=>{if(!first)doc.addPage();first=false;};
   const tyLab=t=>{const r=NT.find(q=>q[0]===t);return r?[r[1],rgbOf(r[2])]:['Note',[0,0,0]];};
   const head=(t,r)=>{doc.setFont('courier','normal');doc.setFontSize(8);doc.setTextColor(0);doc.text(t,X(108),34);doc.text(r,584,34,{align:'right'});};
   const script=gns.filter(n=>n.scope==='script');
@@ -4186,25 +4187,32 @@ async function wmLoad(f){if(WM_IMG[f])return WM_IMG[f];const b=await (await fetc
 async function wmPrep(){const c=wmCfg();if(c.seal==='off')return;const bw=c.bw?'_bw':'';
   const fs=c.seal==='pages'?[`wm_closed${bw}_r14.png`]:c.seal==='open'?[`wm_open${bw}.png`]:[`wm_closed${bw}_r11.png`];for(const f of fs){try{await wmLoad(f);}catch(e){console.error(e);}}}
 const WM_SCRIPT=['annotated','sides','dayLined','editor'];
-let WM_OWNCOVER=false;
+let WM_OWNCOVER=false,WM_HALF=false;
 function wmImgFor(c,where){const bw=c.bw?'_bw':'';if(where==='pages')return WM_IMG[`wm_closed${bw}_r14.png`];return WM_IMG[c.seal==='open'?`wm_open${bw}.png`:`wm_closed${bw}_r11.png`];}
 function wmGS(doc,o){try{doc.setGState(new doc.GState({opacity:o}));}catch(e){}}
 // drawn as each page is made, so it sits behind everything printed on it afterwards
 function wmUnder(doc,first){const c=wmCfg();if(c.seal==='off')return;const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
   try{if(c.seal==='pages'){const I=wmImgFor(c,'pages');if(!I)return;const s=Math.min(W,H)*.74;wmGS(doc,c.bw?.15:.28);doc.addImage(I.url,'PNG',(W-s)/2,(H-s)/2,s,s,'wmP'+(c.bw?'b':''),'FAST');wmGS(doc,1);return;}
     // the stamp: on the cover when there is one; otherwise small, in page 1's margin
-    if(!first||c.cover&&!WM_SCRIPT.includes(stCur)||WM_OWNCOVER)return;const I=wmImgFor(c,'stamp');if(!I)return;
-    const script=WM_SCRIPT.includes(stCur)&&W<H;const s=script?58:66,h=s*I.h/I.w;const x=script?8:W-26-s,y=script?H-118-h:H-40-h;
-    wmGS(doc,c.bw?.9:.95);doc.addImage(I.url,'PNG',x,y,s,h,'wmS'+(c.bw?'b':'')+c.seal,'FAST');wmGS(doc,1);}catch(e){console.error(e);}}
+    if(!first||c.cover&&!WM_SCRIPT.includes(stCur)||(stCur==='annotated'&&c.tp))return;const I=wmImgFor(c,'stamp');if(!I)return;
+    const PW=WM_HALF?W/2:W;const script=WM_SCRIPT.includes(stCur);let s,x,y;
+    if(WM_OWNCOVER){s=PW*.46;x=PW-s-PW*.08;y=H-s*I.h/I.w-H*.1;wmGS(doc,c.bw?.9:.95);}else{s=PW*(script?.36:.3);x=PW-(script?PW*.08:30)-s;y=H-(script?H*.08:44)-s*I.h/I.w;wmGS(doc,c.bw?.6:.7);}const h=s*I.h/I.w;doc.addImage(I.url,'PNG',x,y,s,h,'wmS'+(c.bw?'b':'')+c.seal,'FAST');wmGS(doc,1);}catch(e){console.error(e);}}
 function wmCoverPage(doc,c){const W0=doc.internal.pageSize.getWidth(),H0=doc.internal.pageSize.getHeight();doc.insertPage(1);doc.setPage(1);const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();
   const ink=[17,17,17];const F=(f,st)=>{try{doc.setFont(f,st);}catch(e){doc.setFont(f==='garamond'?'times':'helvetica',st);}};
   const what=(STM[stCur]&&STM[stCur].n)||'Export';const d=new Date();const date=d.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
   doc.setTextColor(...ink);F('garamond','bold');doc.setFontSize(30);doc.text(pdfSafe(S.title||'Untitled'),W/2,H*.3,{align:'center'});
   F('garamond','normal');doc.setFontSize(16);doc.text(pdfSafe(what),W/2,H*.3+30,{align:'center'});
   F('helvetica','normal');doc.setFontSize(10.5);doc.text(pdfSafe([S.draft||'',S.lock?revName(S.lock.col||0)+' revision':'',date].filter(Boolean).join('  ·  ')),W/2,H*.3+52,{align:'center'});
-  const I=c.seal!=='off'?wmImgFor(c,'stamp'):null;if(I&&c.seal!=='pages'){const s=Math.min(W,H)*(c.seal==='open'?.36:.34),h=s*I.h/I.w;wmGS(doc,c.bw?.9:.95);doc.addImage(I.url,'PNG',(W-s)/2,H*.42,s,h,'wmCv'+(c.bw?'b':'')+c.seal,'FAST');wmGS(doc,1);}
+  const I=c.seal!=='off'?wmImgFor(c,'stamp'):null;if(I&&c.seal!=='pages'){const s=Math.min(W,H)*(c.seal==='open'?.52:.5),h=s*I.h/I.w;wmGS(doc,c.bw?.9:.95);doc.addImage(I.url,'PNG',(W-s)/2,Math.min(H*.4,H-h-60),s,h,'wmCv'+(c.bw?'b':'')+c.seal,'FAST');wmGS(doc,1);}
   doc.setTextColor(0);}
-function wmStamp(doc){const c=wmCfg();if(!doc.getNumberOfPages())return;
+function wmTitlePage(doc,c){doc.insertPage(1);doc.setPage(1);const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();doc.setTextColor(17,17,17);doc.setFont('courier','normal');doc.setFontSize(12);
+  const T=pdfSafe(String(S.title||'Untitled').toUpperCase());let y=H*.36;doc.text(T,W/2,y,{align:'center'});const tw=doc.getTextWidth(T);doc.setLineWidth(.6);doc.setDrawColor(17,17,17);doc.line(W/2-tw/2,y+2,W/2+tw/2,y+2);y+=42;
+  String(S.credit||'').split(/\s*[·•|]\s*/).map(x=>x.trim()).filter(Boolean).forEach(cr=>{const m=/^(.*?\bby)\s+(.+)$/i.exec(cr);if(m){doc.text(m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase(),W/2,y,{align:'center'});doc.text(pdfSafe(m[2]),W/2,y+24,{align:'center'});y+=60;}else{doc.text(pdfSafe(cr),W/2,y,{align:'center'});y+=30;}});
+  const con=String(S.contact||'').split('\n').map(x=>x.trim()).filter(Boolean);con.forEach((l,i)=>doc.text(pdfSafe(l),90,H-72-(con.length-1-i)*14));
+  const dr=[S.draft||'',S.lock?revName(S.lock.col||0)+' revision':'',new Date().toLocaleDateString(undefined,{month:'numeric',day:'numeric',year:'2-digit'})].filter(Boolean);dr.forEach((l,i)=>doc.text(pdfSafe(l),W-72,H-72-(dr.length-1-i)*14,{align:'right'}));
+  if(c.seal==='stamp'||c.seal==='open'){const I=wmImgFor(c,'stamp');if(I){const s=Math.min(W,H)*.36,h=s*I.h/I.w;wmGS(doc,c.bw?.9:.95);doc.addImage(I.url,'PNG',(W-s)/2,Math.min(y+10,H*.55),s,h,'wmTp'+(c.bw?'b':'')+c.seal,'FAST');wmGS(doc,1);}}
+  doc.setTextColor(0);}
+function wmStamp(doc){const c=wmCfg();if(!doc.getNumberOfPages())return;if(stCur==='annotated'&&c.tp)wmTitlePage(doc,c);
   if(c.cover&&!WM_SCRIPT.includes(stCur)&&stCur)wmCoverPage(doc,c);
   const n=doc.getNumberOfPages();const d=new Date(),date=`${d.getMonth()+1}/${d.getDate()}/${String(d.getFullYear()).slice(2)}`,who=wmName();
   const prep=c.prep&&who?`Prepared for ${who} · ${date} · CF`:'';if(!prep)return;
@@ -4212,7 +4220,7 @@ function wmStamp(doc){const c=wmCfg();if(!doc.getNumberOfPages())return;
     const col=c.bw?[0,0,0]:[189,81,3];doc.setFont('helvetica','bold');doc.setFontSize(7.5);const tw=doc.getTextWidth(prep);const x=(W-tw)/2,y=H-29;
     if(p===1){doc.setFillColor(...col);doc.rect(x-6,y-8,tw+12,11.5,'F');doc.setTextColor(c.bw?255:246,c.bw?255:239,c.bw?255:227);}else doc.setTextColor(...col);
     doc.text(prep,x,y);doc.setTextColor(0);doc.setFont('helvetica','normal');}}
-{const _sp=sidesPDF;sidesPDF=function(day){WM_OWNCOVER=!!(day&&day.cover!==false);try{return _sp.apply(this,arguments);}finally{WM_OWNCOVER=false;}};}
+{const _sp=sidesPDF;sidesPDF=function(day){WM_OWNCOVER=!!(day&&day.cover!==false);WM_HALF=!!(day&&day.half);try{return _sp.apply(this,arguments);}finally{WM_OWNCOVER=false;WM_HALF=false;}};}
 // stamp every PDF on its way out (downloads and the live previews)
 function wmInstall(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J||J.__wm)return;const W=function(...a){const d=new J(...a);try{wmUnder(d,true);d.internal.events.subscribe('addPage',()=>{try{wmUnder(d,false);}catch(e){}});}catch(e){}const _o=d.output;d.output=function(t){if(!d.__wmDone&&['blob','arraybuffer','datauristring','bloburl','datauri'].includes(t)){d.__wmDone=1;try{wmStamp(d);}catch(e){console.error(e);}}return _o.apply(d,arguments);};return d;};
   Object.setPrototypeOf(W,J);W.API=J.API;W.__wm=1;window.jspdf.jsPDF=W;}
@@ -4230,16 +4238,22 @@ function wmBoxHTML(){const c=wmCfg(),own=wmIsOwner(),lock=inPJ()&&!own;return `<
    <label class="chk"><input type="checkbox" id="wmPrep" ${c.prep?'checked':''} ${lock?'disabled':''}> “Prepared for … · date · CF”</label>
    ${inPJ()?`<span class="wmWho">for ${esc(wmName()||'you')}</span>`:`<label>Name <input class="in" id="wmName" value="${esc(wmName())}" placeholder="Who it’s for" style="width:150px"></label>`}
    <label class="chk"><input type="checkbox" id="wmBw" ${c.bw?'checked':''}> Printing in black and white</label>
+   ${stCur==='annotated'?`<div class="wmTp"><label class="chk"><input type="checkbox" id="wmTpOn" ${c.tp?'checked':''}> Add a title page</label>
+     <label class="wmF">Directed / Written by<input class="in" id="wmCredit" value="${esc(S.credit||'')}" placeholder="Written by … · Directed by …"></label>
+     <label class="wmF" ${c.tp?'':'hidden'} id="wmConW">Contact, for the bottom of the title page<textarea class="in" id="wmCon" rows="2" placeholder="Name, phone, email">${esc(S.contact||'')}</textarea></label></div>`:''}
    ${lock?`<div class="wmNote">${wmDL()==='y'?'Your name is added to what you export from this project.':'The owners have turned off the name on your exports.'}</div>`:''}</div>`;}
 function wmAddBox(id){const mb=$('#modalBox');if(!mb||mb.querySelector('.wmBox')||WM_NOPDF.includes(id))return;const lock=inPJ()&&!wmIsOwner();
   const left=mb.querySelector('.sdGrid > div:first-child');if(left)left.insertAdjacentHTML('afterbegin',wmBoxHTML());else{const h=mb.querySelector('h3 + .pSub')||mb.querySelector('h3');if(!h)return;h.insertAdjacentHTML('afterend',wmBoxHTML());}
   const box=mb.querySelector('.wmBox');const grid=mb.querySelector('.sdGrid');
-  box.addEventListener('change',async()=>{const n={seal:$('#wmSeal').value,prep:$('#wmPrep').checked,bw:$('#wmBw').checked};const cv=$('#wmCover');if(cv)n.cover=cv.checked;const nm=$('#wmName');if(nm)n.name=nm.value;if(lock)delete n.prep;LS.set('sdesk.wm',Object.assign(LS.get('sdesk.wm')||{},n));await wmPrep();if(grid)grid.dispatchEvent(new Event('change'));});
+  box.addEventListener('change',async()=>{const n={seal:$('#wmSeal').value,prep:$('#wmPrep').checked,bw:$('#wmBw').checked};const cv=$('#wmCover');if(cv)n.cover=cv.checked;const tp=$('#wmTpOn');if(tp){n.tp=tp.checked;const cw=$('#wmConW');if(cw)cw.hidden=!tp.checked;}const nm=$('#wmName');if(nm)n.name=nm.value;if(lock)delete n.prep;LS.set('sdesk.wm',Object.assign(LS.get('sdesk.wm')||{},n));await wmPrep();if(grid)grid.dispatchEvent(new Event('change'));});
   wmPrep().then(()=>{if(grid&&wmCfg().seal!=='off')grid.dispatchEvent(new Event('change'));});}
 {const _s=openStudio;openStudio=function(id){const r=_s.apply(this,arguments);try{wmAddBox(stCur||id);}catch(e){console.error(e);}return r;};}
 $('#bExport').onclick=()=>openExportHub();
 // exports that open their dialog a moment later (sides, permits…) get the box too
 {const _om=openModal;openModal=function(){_om.apply(this,arguments);if($('#modal').classList.contains('studio')&&stCur)setTimeout(()=>{try{wmAddBox(stCur);}catch(e){}},0);};}
+
+// Director / Writer and the title-page contact are saved with the script as you type, so every preview shows them
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.id)return;if(t.id==='wmCredit'||t.id==='bdCredit'){S.credit=t.value.trim();scheduleSave();}else if(t.id==='bdDraft'){if(t.value.trim())S.draft=t.value.trim();scheduleSave();}else if(t.id==='wmCon'){S.contact=t.value;scheduleSave();}},true);
 
 /* ---- Stage 5: what changed since you looked, who changed what, and a copy of the project each day ---- */
 const HDAY=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
