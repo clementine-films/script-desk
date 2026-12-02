@@ -4180,7 +4180,8 @@ function wmMe(){if(!inPJ())return null;return (PJ.doc.members||{})[pjUid()]||{};
 function wmIsOwner(){return !inPJ()||(PJ.doc.owners||[]).includes(pjUid());}
 function wmDL(){return wmIsOwner()?'y':dlOf(wmMe());}
 function wmCfg(){const c=Object.assign({seal:'off',prep:false,bw:false,cover:false,name:''},LS.get('sdesk.wm')||{});if(c.seal==='cover')c.seal='stamp';if(inPJ()&&!wmIsOwner())c.prep=wmDL()==='y';return c;}
-function wmName(){const m=wmMe();if(m&&m.name)return m.name;if(!inPJ()){const n=(LS.get('sdesk.wm')||{}).name;if(n&&n.trim())return n.trim();}const u=CFAccount.user&&CFAccount.user();return (u&&u.displayName)||'';}
+function wmCanName(){return !inPJ()||wmIsOwner()||sdRole()==='e';}
+function wmName(){if(wmCanName()){const n=inPJ()?LS.get('sdesk.wm.name.'+PJ.id):(LS.get('sdesk.wm')||{}).name;if(n&&String(n).trim())return String(n).trim();}const m=wmMe();if(m&&m.name)return m.name;const u=CFAccount.user&&CFAccount.user();return (u&&u.displayName)||'';}
 const WM_IMG={};
 async function wmLoad(f){if(WM_IMG[f])return WM_IMG[f];const b=await (await fetch(f)).blob();const url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b);});
   const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=url;});return WM_IMG[f]={url,w:im.naturalWidth,h:im.naturalHeight};}
@@ -4236,7 +4237,7 @@ function wmBoxHTML(){const c=wmCfg(),own=wmIsOwner(),lock=inPJ()&&!own;return `<
    <label>Seal <select class="in" id="wmSeal">${[['off','Off'],['stamp','Stamp · closed can'],['open','Stamp · open can'],['pages','Light seal across every page']].map(([k,l])=>`<option value="${k}" ${c.seal===k?'selected':''}>${l}</option>`).join('')}</select></label>
    ${WM_SCRIPT.includes(stCur)?'':`<label class="chk"><input type="checkbox" id="wmCover" ${c.cover?'checked':''}> Add a cover page</label>`}
    <label class="chk"><input type="checkbox" id="wmPrep" ${c.prep?'checked':''} ${lock?'disabled':''}> “Prepared for … · date · CF”</label>
-   ${inPJ()?`<span class="wmWho">for ${esc(wmName()||'you')}</span>`:`<label>Name <input class="in" id="wmName" value="${esc(wmName())}" placeholder="Who it’s for" style="width:150px"></label>`}
+   ${wmCanName()?`<label>Name <input class="in" id="wmName" value="${esc(wmName())}" placeholder="Who it’s for" style="width:150px"></label>`:`<span class="wmWho">for ${esc(wmName()||'you')}</span>`}
    <label class="chk"><input type="checkbox" id="wmBw" ${c.bw?'checked':''}> Printing in black and white</label>
    ${stCur==='annotated'?`<div class="wmTp"><label class="chk"><input type="checkbox" id="wmTpOn" ${c.tp?'checked':''}> Add a title page</label>
      <label class="wmF">Directed / Written by<input class="in" id="wmCredit" value="${esc(S.credit||'')}" placeholder="Written by … · Directed by …"></label>
@@ -4245,7 +4246,7 @@ function wmBoxHTML(){const c=wmCfg(),own=wmIsOwner(),lock=inPJ()&&!own;return `<
 function wmAddBox(id){const mb=$('#modalBox');if(!mb||mb.querySelector('.wmBox')||WM_NOPDF.includes(id))return;const lock=inPJ()&&!wmIsOwner();
   const left=mb.querySelector('.sdGrid > div:first-child');if(left)left.insertAdjacentHTML('afterbegin',wmBoxHTML());else{const h=mb.querySelector('h3 + .pSub')||mb.querySelector('h3');if(!h)return;h.insertAdjacentHTML('afterend',wmBoxHTML());}
   const box=mb.querySelector('.wmBox');const grid=mb.querySelector('.sdGrid');
-  box.addEventListener('change',async()=>{const n={seal:$('#wmSeal').value,prep:$('#wmPrep').checked,bw:$('#wmBw').checked};const cv=$('#wmCover');if(cv)n.cover=cv.checked;const tp=$('#wmTpOn');if(tp){n.tp=tp.checked;const cw=$('#wmConW');if(cw)cw.hidden=!tp.checked;}const nm=$('#wmName');if(nm)n.name=nm.value;if(lock)delete n.prep;LS.set('sdesk.wm',Object.assign(LS.get('sdesk.wm')||{},n));await wmPrep();if(grid)grid.dispatchEvent(new Event('change'));});
+  box.addEventListener('change',async()=>{const n={seal:$('#wmSeal').value,prep:$('#wmPrep').checked,bw:$('#wmBw').checked};const cv=$('#wmCover');if(cv)n.cover=cv.checked;const tp=$('#wmTpOn');if(tp){n.tp=tp.checked;const cw=$('#wmConW');if(cw)cw.hidden=!tp.checked;}const nm=$('#wmName');if(nm){if(inPJ())LS.set('sdesk.wm.name.'+PJ.id,nm.value);else n.name=nm.value;}if(lock)delete n.prep;LS.set('sdesk.wm',Object.assign(LS.get('sdesk.wm')||{},n));await wmPrep();if(grid)grid.dispatchEvent(new Event('change'));});
   wmPrep().then(()=>{if(grid&&wmCfg().seal!=='off')grid.dispatchEvent(new Event('change'));});}
 {const _s=openStudio;openStudio=function(id){const r=_s.apply(this,arguments);try{wmAddBox(stCur||id);}catch(e){console.error(e);}return r;};}
 $('#bExport').onclick=()=>openExportHub();
