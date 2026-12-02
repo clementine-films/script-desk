@@ -4262,6 +4262,28 @@ function wmCred(){const o={w:'',d:'',p:''};String(S.credit||'').split(/\s*[·•
 
 // previews: a new drawing cancels the one still in progress on the same canvas
 function sdRender(cv,p,vp){if(cv._rt){try{cv._rt.cancel();}catch(e){}}const t=p.render({canvasContext:cv.getContext('2d'),viewport:vp});cv._rt=t;return t.promise.catch(e=>{if(!e||e.name!=='RenderingCancelledException')throw e;});}
+/* ---- File names: TITLE_Document_Version_YYYY-MM-DD(_INITIALS) ---- */
+function fnClean(t){return String(t||'').replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim();}
+function fnDate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function fnVer(){const m=/(\d+)/.exec(S.draft||'');return 'V'+(m?m[1]:'1');}
+function fnRev(){if(S.lock)return (S.lock.col||0)===0?'LOCKED':revName(S.lock.col)+' Rev';return fnVer();}
+function fnInit(){const c=wmCfg(),n=wmName();if(!c.prep||!n)return '';return n.split(/\s+/).map(w=>(w.match(/[A-Za-z]/)||[''])[0]).join('').toUpperCase();}
+function fnDay(lab){const d=(S.days||[]).find(x=>slug(x.label||'day')===lab);const L=d?d.label:lab;const m=/day\s*(\d+)/i.exec(L||'');return m?'D'+m[1]:fnClean(L);}
+function sdFileName(name){const pre=slug(S.title)+'-';if(!name.startsWith(pre)&&!name.startsWith(slug(S.title)+'.'))return name;
+  const T=fnClean(S.title).toUpperCase()||'UNTITLED',D=fnDate(),rest=name.slice(pre.length),ext=(/\.[a-z]+$/i.exec(name)||[''])[0];
+  const J=(...p)=>p.filter(Boolean).join('_');const pdf=ext==='.pdf';const tail=pdf?fnInit():'';
+  if(name.startsWith(slug(S.title)+'.scriptdesk'))return J(T,'Backup',D)+'.scriptdesk.json';
+  let m;
+  if(rest==='annotated.pdf')return J(T,fnVer(),'Annotations',D,tail)+ext;
+  if((m=/^sides-(.+)\.pdf$/.exec(rest)))return J(T,'Sides',fnDay(m[1]),fnRev(),D,tail)+ext;
+  if((m=/^lined-script-(.+)\.pdf$/.exec(rest)))return J(T,fnDay(m[1]),'Lined',D,tail)+ext;
+  const doc={'breakdown-sheets.pdf':['Full Breakdown',1],'day-out-of-days.pdf':['DOOD',1],'locations.pdf':['Locations',1],'clearances.pdf':['Clearances',1],'clearances.csv':['Clearances',1],
+    'permits.pdf':['Permits',1],'permits.csv':['Permits',1],'production-report.pdf':['Production Report',1],'draft-history.pdf':['Draft History',0],'lined-script.pdf':['Editors Lined Script',1],
+    'scene-breakdown.csv':['Scene Breakdown',1],'elements.csv':['Element List',1],'setups.csv':['Shot List',1],'takes-log.csv':['Takes Log',0],'notes.doc':['Notes',1],'notes.txt':['Notes',1],
+    'shoot-day-changes.txt':['Shoot Day Changes',0],'snapshot.pdf':['Snapshot',1],'for-shot-plot.json':['For Shot Plot',0]}[rest];
+  if(doc)return J(T,doc[0],doc[1]?fnRev():'',D,tail)+ext;
+  return J(T,fnClean(rest.replace(ext,'').replace(/-/g,' ')),D,tail)+ext;}
+{const _sf=saveFile;saveFile=function(name,data){try{if(S&&S.title)name=sdFileName(name);}catch(e){console.error(e);}return _sf.call(this,name,data);};}
 
 /* ---- Stage 5: what changed since you looked, who changed what, and a copy of the project each day ---- */
 const HDAY=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
