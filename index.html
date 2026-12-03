@@ -2949,7 +2949,7 @@ pgEl.addEventListener('click',e=>{const c=e.target.closest('.shotCard');if(!c)re
 
 /* ---- keep a ready-made Shot Plot link in the account, so Shot Plot can import straight from it ---- */
 let linkT=0;const linkLast={};
-function linkPush(id){if(!COL||!S||S.sample||S.example||!SC.length)return;clearTimeout(linkT);linkT=setTimeout(async()=>{if(!COL||!S||S.id!==id)return;try{const d=linkData('all',true);delete d.exported;d.title=S.title||'Untitled';d.draft=S.draft||'';const str=JSON.stringify(d);if(linkLast[id]===str)return;
+function linkPush(id){if(!COL||!S||S.sample||S.example||!SC.length)return;clearTimeout(linkT);linkT=setTimeout(async()=>{if(!COL||!S||S.id!==id)return;try{const d=linkData('all',true);delete d.exported;d.title=S.title||'Untitled';d.draft=S.draft||'';const str=JSON.stringify(d);if(linkLast[id]===str)return;d.sent=Date.now();
   const n=Math.ceil(str.length/180000);const ps=[];for(let k=0;k<n;k++)ps.push(COL.doc('l_'+id+'_'+k).set({kind:'l',i:k,json:str.slice(k*180000,(k+1)*180000)}));await CW(Promise.all(ps));await CW(COL.doc('l_'+id).set({kind:'lm',title:listTitle(),updated:S.updated||Date.now(),n,scenes:d.scenes.length,shots:S.setups.length}));linkLast[id]=str;}catch(e){}},2500);}
 
 /* ============================================================
@@ -4169,7 +4169,7 @@ async function pjLink(){if(!inPJ()||!CAN.edit||PJ.loading||!S||!S.els.length)ret
   const db=pjDB(),base=pjD()+'/lk/',b=db.batch();let tn=PJ.linkTN||0;
   if(th!==PJ.linkTH){const parts=[];for(let k=0;k<tj.length;k+=700000)parts.push(tj.slice(k,k+700000));parts.forEach((p,k)=>b.set(db.doc(base+'t'+k),{j:p,th}));for(let k=parts.length;k<tn;k++)b.delete(db.doc(base+'t'+k));tn=parts.length;}
   b.set(db.doc(base+'link'),{j,at:Date.now(),th,tn});await CW(b.commit());PJ.linkJ=j;PJ.linkTH=th;PJ.linkTN=tn;}catch(e){console.error(e);}}
-{const _d=doSave;doSave=async function(){const r=await _d.apply(this,arguments);if(inPJ())pjLinkSoon();return r;};}
+{const _d=doSave;doSave=async function(){const r=await _d.apply(this,arguments);if(inPJ()){pjLinkSoon();if(S&&S.id)linkPush(S.id);}return r;};}
 {const _o=pjOpen;pjOpen=async function(){const ok=await _o.apply(this,arguments);if(ok&&inPJ()){try{const l=await pjDB().doc(pjD()+'/lk/link').get();const d=l.exists?l.data():{};PJ.linkJ=d.j||'';PJ.linkTH=d.th||'';PJ.linkTN=d.tn||0;}catch(e){PJ.linkJ='';PJ.linkTH='';PJ.linkTN=0;}pjLinkSoon();pjPropsWatch();}return ok;};}
 /* ---- shot changes proposed in Shot Plot ---- */
 PJ.props=[];
