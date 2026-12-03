@@ -586,6 +586,7 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
 .snAsk h4{font:500 18px 'EB Garamond',serif;margin:6px 0}.snAsk p{font-size:13px;color:var(--ink)}
 .wmTp{width:100%;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.wmF{display:flex!important;flex-direction:column;align-items:stretch!important;gap:3px!important;font-size:12px}.wmF[hidden]{display:none!important}
 .wmCr{display:flex;gap:10px}.wmCr .wmF{flex:1}
+.synSug{display:inline-flex;gap:4px;align-items:flex-start;margin-top:6px;max-width:100%}.synSug button{font:inherit;font-size:12.5px;text-align:left;background:transparent;border:1.5px dashed #bd5103;color:inherit;padding:3px 7px;cursor:pointer;border-radius:3px;white-space:normal}.synSug button+button{flex:none;font-weight:700;padding:3px 6px}
 </style>
 </head>
 <body>
@@ -988,7 +989,7 @@ function panelScene(){const s=SC[cur];if(!s)return `<div class="pSub">Import a s
    <div class="f"><label for="fSlug">Scene heading</label><input class="in" id="fSlug" data-sf="slug" value="${esc(s.slug)}" placeholder="INT. KITCHEN - NIGHT"></div>`:''}
    <div class="f"><label for="fNum">Scene number</label><div style="display:flex;gap:8px;align-items:center"><input class="in" id="fNum" data-sf="num" value="${esc(s.num)}" style="width:90px;font-family:var(--mono)">${s.split?'<button class="btn sm" data-act="unsplit">Join with the part above</button>':s.manual?'<button class="btn sm" data-act="unsplit">Remove this scene start</button>':'<button class="btn sm" data-act="unhead" title="Use this if a line was wrongly read as a scene heading">Not a scene heading</button>'}</div></div>
    <div class="f"><label for="fLen">Length in eighths of a page</label><div style="display:flex;gap:8px;align-items:center"><input class="in" id="fLen" data-sf="ov" value="${fmt8(s.e8)}" style="width:90px;font-family:var(--mono)"><span class="pSub" style="margin:0">${st.ov?`measured ${fmt8(s.meas)} · <button class="btn sm" data-act="resetLen">use measured</button>`:'measured from the page'}</span></div></div>
-   <div class="f"><label for="fSyn">One-line synopsis</label><textarea class="in" id="fSyn" data-sf="syn" rows="2" placeholder="What happens in this scene">${esc(s.syn)}</textarea></div>
+   <div class="f"><label for="fSyn">One-line synopsis</label><textarea class="in" id="fSyn" data-sf="syn" rows="2" placeholder="What happens in this scene">${esc(s.syn)}</textarea>${(()=>{const g=!s.syn&&synSug(s);return g&&st.synRej!==g?`<div class="synSug"><button data-act="synAcc" title="Use this">✦ ${esc(g)}</button><button data-act="synRej" title="Reject">✕</button></div>`:''})()}</div>
    <div class="f"><label for="fSday">Script day</label><div style="display:flex;gap:8px;align-items:center"><input class="in" id="fSday" data-sf="sday" value="${esc(st.sday||'')}" placeholder="1" style="width:90px;font-family:var(--mono)"><span class="pSub" style="margin:0">Story day for continuity (1, 2, D3, Flashback…)${!st.sday&&cur>0&&(S.sc[SC[cur-1].key]||{}).sday?` · <button class="btn sm" data-act="sdayPrev">same as scene ${esc(SC[cur-1].num)}</button>`:''}</span></div></div>`;
   {const gl=gnList('scene',s.key);h+=`<div class="cat"><h4>Scene notes <span>${gl.length||''}</span></h4>${gl.map(gnRow).join('')}<button class="btn sm" data-act="addSceneNote">Add a note on this scene</button> <button class="btn sm" data-act="addSceneText" title="A note in the margin beside this scene heading">Note in the margin</button></div>`;}
   h+='<!--prod-->';
@@ -1013,8 +1014,8 @@ function renderReport(){if(V.view!=='report')return;const tot=sceneTotal();const
   const locs=new Map();SC.forEach(s=>{const k=(s.ie+'|'+s.set).toLowerCase();const o=locs.get(k)||{ie:s.ie,set:s.set,sc:[],e:0};o.sc.push(s.num);o.e+=s.e8;locs.set(k,o);});
   const elCell=s=>CATS.filter(([c])=>c!=='cast').map(([c,n])=>{const l=sceneEls(s,c);return l.length?`<span class="chip" style="--tc:${CAT[c].color};margin:0 4px 4px 0;padding:1px 8px 1px 6px"><i></i>${esc(n)} ${l.length}</span>`:'';}).join('');
   $('#reportWrap').innerHTML=`<div class="tiles">${tile('Scenes',SC.length,pages+' script pages')}${tile('Total length',fmt8(tot),'pages, in eighths')}${tile('Interior',cnt(isInt),fmt8(sum(isInt))+' pgs')}${tile('Exterior',cnt(isExt),fmt8(sum(isExt))+' pgs')}${tile('Day',cnt(day),fmt8(sum(day))+' pgs')}${tile('Night',cnt(night),fmt8(sum(night))+' pgs')}${tile('Elements',elCount,'cast, props and the rest')}</div>
-   <h2 class="rh">Scene breakdown <button class="btn sm" data-m="csvScenes">Download CSV</button></h2>
-   <div class="tblWrap"><table class="t"><thead><tr><th>Sc</th><th>I/E</th><th>Set</th><th>Time</th><th>Length</th><th>Pg</th><th>Cast</th><th>Elements</th><th>Synopsis</th></tr></thead><tbody>${SC.map((s,k)=>`<tr data-k="${k}"><td class="n"><b>${esc(s.num)}</b></td><td class="n">${esc(s.ie)}</td><td>${esc(s.set)}</td><td>${todPill(s.tod)}</td><td class="n">${fmt8(s.e8)}</td><td class="n">${s.pg}</td><td>${esc(sceneCast(s).map(o=>o.name).join(', '))}</td><td>${elCell(s)}</td><td>${esc(s.syn)}</td></tr>`).join('')||'<tr><td colspan="9">No scenes found.</td></tr>'}</tbody></table></div>
+   <h2 class="rh">Scene breakdown <button class="btn sm" data-m="csvScenes">Download CSV</button>${(()=>{const n=SC.filter(s=>{const g=!s.syn&&synSug(s);return g&&(S.sc[s.key]||{}).synRej!==g}).length;return n?` <button class="btn sm" data-synall="1">Accept all ${n} synopsis suggestion${n===1?'':'s'}</button>`:''})()}</h2>
+   <div class="tblWrap"><table class="t"><thead><tr><th>Sc</th><th>I/E</th><th>Set</th><th>Time</th><th>Length</th><th>Pg</th><th>Cast</th><th>Elements</th><th>Synopsis</th></tr></thead><tbody>${SC.map((s,k)=>`<tr data-k="${k}"><td class="n"><b>${esc(s.num)}</b></td><td class="n">${esc(s.ie)}</td><td>${esc(s.set)}</td><td>${todPill(s.tod)}</td><td class="n">${fmt8(s.e8)}</td><td class="n">${s.pg}</td><td>${esc(sceneCast(s).map(o=>o.name).join(', '))}</td><td>${elCell(s)}</td><td>${s.syn?esc(s.syn):(()=>{const g=synSug(s),st=S.sc[s.key]||{};return g&&st.synRej!==g?`<span class="synSug"><button data-syn="${k}|acc" title="Use this">✦ ${esc(g)}</button><button data-syn="${k}|rej" title="Reject">✕</button></span>`:''})()}</td></tr>`).join('')||'<tr><td colspan="9">No scenes found.</td></tr>'}</tbody></table></div>
    <h2 class="rh">Locations</h2>
    <div class="tblWrap"><table class="t"><thead><tr><th>I/E</th><th>Set</th><th>Scenes</th><th>Count</th><th>Length</th></tr></thead><tbody>${[...locs.values()].sort((a,b)=>b.e-a.e).map(o=>`<tr data-k="${SC.findIndex(s=>s.num===o.sc[0])}"><td class="n">${esc(o.ie)}</td><td>${esc(o.set)}</td><td class="n" style="white-space:normal">${esc(o.sc.join(', '))}</td><td class="n">${o.sc.length}</td><td class="n">${fmt8(o.e)}</td></tr>`).join('')}</tbody></table></div>
    <h2 class="rh">Elements <button class="btn sm" data-m="csvEls">Download CSV</button></h2>
@@ -1133,6 +1134,8 @@ $('#panel').addEventListener('click',e=>{const s=SC[cur];
   if(revAct(act,b))return;
   if(act==='unhead'&&s&&!s.split&&!s.manual){pushUndo();const st=S.sc[s.key];const prev=SC[cur-1];if(st&&st.els&&st.els.length&&prev){const ps=scState(prev);ps.els=(ps.els||[]).concat(st.els);}delete S.sc[s.key];S.unhead[s.i]=1;cur=Math.max(0,cur-1);renderAll(true);scheduleSave();toast('That line is now ordinary action. Undo, or mark it as a scene heading again, to bring it back.',4500);return;}
   if(act==='unsplit'&&s&&(s.split||s.manual)){pushUndo();const prev=SC[cur-1];const st=S.sc[s.key];if(st&&st.els&&st.els.length&&prev){const ps=scState(prev);ps.els=(ps.els||[]).concat(st.els);}delete S.sc[s.key];delete S.splits[s.i];cur=Math.max(0,cur-1);renderAll(true);scheduleSave();toast(s.manual?'Scene start removed':'Parts joined');return;}
+  if(act==='synAcc'&&s){const g=synSug(s);if(g){pushUndo();scState(s).syn=g;s.syn=g;renderAll(true);scheduleSave();}return;}
+  if(act==='synRej'&&s){const g=synSug(s);if(g){pushUndo();scState(s).synRej=g;renderAll(true);scheduleSave();}return;}
   if(act==='resetLen'&&s){pushUndo();delete scState(s).ov;light();scheduleSave();}
   if(act==='addEl'&&s){const cat=$('#addCat').value;const name=cleanName($('#addName').value,cat);if(!name){toast('Type the element’s name first');return;}pushUndo();const st=scState(s);(st.els||(st.els=[])).push({cat,name});light();scheduleSave();const f=$('#addName');if(f)f.focus();}
   if(act==='summary')openSummary();
@@ -1394,6 +1397,22 @@ async function boot(){const last=LS.get('sdesk.last');let ok=false;if(last){cons
     if(u&&d){const id=await u.id();if(id){COL=d.collection('data/users/'+id);await connectAccount(false);return;}}
     setSave('ok','Saved in this browser');
   }catch(e){setSave('ok','Saved in this browser');}}
+
+
+/* ---- rough-draft synopsis from the scene's first action lines ---- */
+function synSug(s){const E=S.els;if(!E||s.i==null)return '';const acts=[];for(let i=s.i;i<=s.end;i++){const e=E[i];if(e&&e.t==='a'&&e.x&&e.x.trim())acts.push(e.x.trim())}
+ const tc=w=>w.split(/([ \-'])/).map(x=>x.length>1?x[0]+x.slice(1).toLowerCase():x).join('');
+ if(!acts.length){const c=sceneCast(s).map(o=>tc(o.name));if(!c.length)return '';return c.length===1?`${c[0]} speaks.`:`${c.slice(0,-1).join(', ')} and ${c.at(-1)} talk.`}
+ let t=acts.join(' ').replace(/\s+/g,' ').trim();
+ t=t.replace(/\s*\((?:[^()]*\d[^()]*)\)/g,'').replace(/\b[A-Z][A-Z'\-]{2,}(?: [A-Z][A-Z'\-]{2,})*\b/g,m=>tc(m));
+ const se=(t.match(/[^.!?]+[.!?]+["”’)]?/g)||[t]).map(x=>x.trim());const names=sceneCast(s).map(o=>o.name.split(' ')[0].toLowerCase()).filter(n=>n.length>1);let k=se.slice(0,3).findIndex(x=>names.some(n=>new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(x)));if(k<0)k=0;let out=se[k];if(out.split(' ').length<6&&se[k+1])out+=' '+se[k+1];
+ const w=out.split(' ');if(w.length>20)out=w.slice(0,18).join(' ').replace(/[,;:\-–—]+$/,'')+'…';else if(!/[.!?…]["”’)]?$/.test(out))out+='.';
+ return out}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#reportWrap [data-syn],#reportWrap [data-synall]');if(!b)return;e.stopPropagation();e.preventDefault();pushUndo();
+ if(b.dataset.synall){for(const s of SC){if(s.syn)continue;const g=synSug(s);const st=S.sc[s.key]||{};if(g&&st.synRej!==g){scState(s).syn=g;s.syn=g}}}
+ else{const [k,a]=b.dataset.syn.split('|');const s=SC[+k];const g=synSug(s);if(a==='acc'){scState(s).syn=g;s.syn=g}else scState(s).synRej=g}
+ renderAll(true);scheduleSave()},true);
+
 /* ---- Clementine Films account (Firebase): sign in from Saving and backups; scripts sync to users/{uid}/scriptdesk ---- */
 const ACCT_FB=!(window.claude&&window.claude.use)&&!!window.CFAccount;let ACCT_UID=null,acctStarted=false,connectTry=0;var LIST_OK=true;
 function CW(p){p.catch(()=>{});return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'pending'}),10000))]);}
