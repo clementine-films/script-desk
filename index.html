@@ -852,10 +852,10 @@ async function parsePDF(buf,onProgress){
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
-const BASE_CATS=[['cast','Cast','#d92d20'],['extras','Background','#2f9e44'],['stunts','Stunts','#f08c00'],['props','Props','#7048e8'],['wardrobe','Wardrobe','#0c8599'],['makeup','Makeup & hair','#c2255c'],['setdress','Set dressing','#8a6d3b'],['vehicles','Vehicles','#e64980'],['animals','Animals','#5c940d'],['sfx','Special effects','#1971c2'],['vfx','Visual effects','#12b886'],['sound','Sound & music','#a0522d'],['equip','Special equipment','#495057'],['misc','Production notes','#868e96']];
+const BASE_CATS=[['cast','Cast','#d92d20'],['dayplayers','Day Players','#fa5252'],['extras','Background','#2f9e44'],['stunts','Stunts','#f08c00'],['props','Props','#7048e8'],['wardrobe','Wardrobe','#0c8599'],['makeup','Makeup & hair','#c2255c'],['setdress','Set dressing','#8a6d3b'],['vehicles','Vehicles','#e64980'],['animals','Animals','#5c940d'],['sfx','Special effects','#1971c2'],['vfx','Visual effects','#12b886'],['sound','Sound & music','#a0522d'],['equip','Special equipment','#495057'],['misc','Production notes','#868e96']];
 let CATS=BASE_CATS.map(c=>c.slice()),CAT={};
 function applyCats(list){CATS=(list&&list.length?list:BASE_CATS).map(c=>c.slice());const used=new Set();if(S){S.an.forEach(a=>{if(a.k==='tag')used.add(a.cat);});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(x=>used.add(x.cat)));}
-  used.forEach(id=>{if(!CATS.some(c=>c[0]===id)){const b=BASE_CATS.find(c=>c[0]===id);CATS.push(b?b.slice():[id,'Other','#868e96']);}});if(!CATS.some(c=>c[0]==='cast'))CATS.unshift(BASE_CATS[0].slice());
+  used.forEach(id=>{if(!CATS.some(c=>c[0]===id)){const b=BASE_CATS.find(c=>c[0]===id);CATS.push(b?b.slice():[id,'Other','#868e96']);}});if(!CATS.some(c=>c[0]==='cast'))CATS.unshift(BASE_CATS[0].slice());if(!CATS.some(c=>c[0]==='dayplayers'))CATS.splice(CATS.findIndex(c=>c[0]==='cast')+1,0,BASE_CATS[1].slice());
   CAT=Object.fromEntries(CATS.map(c=>[c[0],{id:c[0],name:c[1],color:c[2]}]));}
 const CAT_COLORS=['#e8590c','#2b8a3e','#1864ab','#862e9c','#a61e4d','#5f3dc4','#087f5b','#e67700','#364fc7','#c92a2a'];
 function listEditor(o){let list=o.list.map(c=>c.slice());
