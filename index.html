@@ -2949,9 +2949,11 @@ pgEl.addEventListener('click',e=>{const c=e.target.closest('.shotCard');if(!c)re
 
 /* ---- keep a ready-made Shot Plot link in the account, so Shot Plot can import straight from it ---- */
 let linkT=0;const linkLast={};
-function linkPush(id){if(!COL||!S||S.sample||S.example||!SC.length)return;clearTimeout(linkT);linkT=setTimeout(async()=>{if(!COL||!S||S.id!==id)return;try{const d=linkData('all',true);delete d.exported;d.title=S.title||'Untitled';d.draft=S.draft||'';const str=JSON.stringify(d);if(linkLast[id]===str)return;d.sent=Date.now();
+function linkPush(id){if(!S||S.sample||S.example||!SC.length)return;clearTimeout(linkT);linkT=setTimeout(async()=>{if(!COL||!S||S.id!==id)return;try{const d=linkData('all',true);delete d.exported;d.title=S.title||'Untitled';d.draft=S.draft||'';const str=JSON.stringify(d);if(linkLast[id]===str)return;d.sent=Date.now();
   const n=Math.ceil(str.length/180000);const ps=[];for(let k=0;k<n;k++)ps.push(COL.doc('l_'+id+'_'+k).set({kind:'l',i:k,json:str.slice(k*180000,(k+1)*180000)}));await CW(Promise.all(ps));await CW(COL.doc('l_'+id).set({kind:'lm',title:listTitle(),updated:S.updated||Date.now(),n,scenes:d.scenes.length,shots:S.setups.length}));linkLast[id]=str;}catch(e){}},2500);}
 
+{const _ss=setScript;setScript=function(){const r=_ss.apply(this,arguments);setTimeout(()=>{if(S&&S.id)linkPush(S.id)},1500);return r};}
+setInterval(()=>{if(COL&&S&&S.id&&!S.sample&&!S.example)linkPush(S.id)},20000);
 /* ============================================================
    Shoot day: the AD's and script supervisor's lined script for the day's scenes, with a
    ruled column on every page for notes by hand. (The sides are the other half, with no
