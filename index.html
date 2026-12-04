@@ -2950,7 +2950,16 @@ pgEl.addEventListener('click',e=>{const c=e.target.closest('.shotCard');if(!c)re
 /* ---- keep a ready-made Shot Plot link in the account, so Shot Plot can import straight from it ---- */
 let linkT=0;const linkLast={};
 function linkPush(id){if(!S||S.sample||S.example||!SC.length)return;clearTimeout(linkT);linkT=setTimeout(async()=>{if(!COL||!S||S.id!==id)return;try{const d=linkData('all',true);delete d.exported;d.title=S.title||'Untitled';d.draft=S.draft||'';const str=JSON.stringify(d);if(linkLast[id]===str)return;d.sent=Date.now();
-  const n=Math.ceil(str.length/180000);const ps=[];for(let k=0;k<n;k++)ps.push(COL.doc('l_'+id+'_'+k).set({kind:'l',i:k,json:str.slice(k*180000,(k+1)*180000)}));await CW(Promise.all(ps));await CW(COL.doc('l_'+id).set({kind:'lm',title:listTitle(),updated:S.updated||Date.now(),n,scenes:d.scenes.length,shots:S.setups.length}));linkLast[id]=str;}catch(e){}},2500);}
+  const n=Math.ceil(str.length/180000);const ps=[];for(let k=0;k<n;k++)ps.push(COL.doc('l_'+id+'_'+k).set({kind:'l',i:k,json:str.slice(k*180000,(k+1)*180000)}));await CW(Promise.all(ps));const up=S.updated||Date.now();await CW(COL.doc('l_'+id).set({kind:'lm',title:listTitle(),updated:up,n,scenes:d.scenes.length,shots:S.setups.length}));linkLast[id]=str;linkFeed(id,str,up);}catch(e){}},2500);}
+/* ---- and into every Grove production linked to this script, so teammates get the change right away.
+   The Grove keeps the list in g_<id> ({p:{productionId:true}}) and takes the copy in from the record `sdsrc`. */
+function linkHash(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193);}return (h>>>0).toString(36)+'.'+str.length.toString(36);}
+async function linkFeed(id,str,up){try{const g=await COL.doc('g_'+id).get();const ps=Object.keys((g.exists&&g.data().p)||{});if(!ps.length)return;
+  const fs=COL.firestore;const TS=firebase.firestore.FieldValue.serverTimestamp;const U=window.CFAccount&&CFAccount.user&&CFAccount.user();if(!U)return;const uid=U.uid;
+  const j=JSON.stringify({h:linkHash(str),id,o:JSON.parse(str),up});const big=j.length>700000;
+  for(const p of ps){try{const ref=fs.collection('productions').doc(p).collection('rec').doc('sdsrc');
+    await ref.set({ar:'base',w:['sched','seq'],t:'sdsrc',up:TS(),by:uid,x:false,d:null,dj:big?null:j,n:big?Math.ceil(j.length/700000):0});
+    if(big)for(let k=0;k*700000<j.length;k++)await ref.collection('parts').doc(String(k)).set({j:j.slice(k*700000,(k+1)*700000)});}catch(e){}}}catch(e){}}
 
 {const _ss=setScript;setScript=function(){const r=_ss.apply(this,arguments);setTimeout(()=>{if(S&&S.id)linkPush(S.id)},1500);return r};}
 setInterval(()=>{if(COL&&S&&S.id&&!S.sample&&!S.example)linkPush(S.id)},20000);
