@@ -355,7 +355,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 .sfGrid{display:flex;flex-wrap:wrap;gap:6px}.sfChip.on{border-color:var(--accent);background:var(--accentSoft);color:var(--ink);font-weight:600}.rkChip.L0{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}.rkChip.L0 b{font-family:var(--sans)}
 .rkSub.on{border-color:var(--accent,#c2410c);background:color-mix(in srgb,var(--accent,#c2410c) 7%,transparent)}.rkSub input{margin-top:3px}.rkSub em{color:var(--sub);font-style:normal;font-size:11.5px}
 .rkSub details{font-size:11.5px;color:var(--sub);margin-top:2px}.rkSub summary{cursor:pointer;list-style:none;color:var(--sub);text-decoration:underline dotted}.rkSub summary::-webkit-details-marker{display:none}
-.sugChip{border-style:dashed}.lnChip .x{margin-left:4px}
+.sugChip{border-style:dashed}.lnChip .x{margin-left:4px}.lnTx{cursor:text}.lnChip .lnEd{font:inherit;border:0;outline:0;background:transparent;color:inherit;padding:0;min-width:90px;width:auto}
 .pickList{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin-top:6px}
 .txBox{margin:.35em 0 .5em;padding:.25em .6em;border-left:3px solid var(--txc);font:500 .78em/1.35 var(--sans);color:var(--txc);background:color-mix(in srgb,var(--txc) 7%,transparent);border-radius:0 4px 4px 0;cursor:pointer;-webkit-user-select:none;user-select:none;white-space:normal;position:relative;z-index:1}
 .txBox:hover{background:color-mix(in srgb,var(--txc) 13%,transparent)}.txBox.txLg{font-size:.95em}
@@ -1981,7 +1981,10 @@ function linkData(scope,withText){const IE={'INT':'INT.','EXT':'EXT.','INT/EXT':
   if(scope==='all')pick=()=>true;else if(scope.startsWith('day:')){const d=S.days.find(x=>x.id===scope.slice(4));const ks=new Set(d?d.keys:[]);pick=s=>ks.has(s.key);}else pick=(s,k)=>S.setups.some(u=>elSc[u.e0]===k);
   const scenes=[];SC.forEach((s,k)=>{if(!pick(s,k)||/^OMITTED$/i.test(String(s.slug).trim()))return;const {t,off}=sceneLinkText(s);const o={num:s.num,ie:IE[s.ie]||'',loc:s.set,tod:s.tod,slug:s.slug,syn:s.syn||'',pages:fmt8(s.e8),cast:sceneCast(s).map(c=>c.name),status:stOf(s),setups:[],pg:String(s.pg??''),pgEnd:String(((S.els[s.end]||{}).pg)??s.pg??''),bd:CATS.filter(([c])=>c!=='cast').map(([c,n])=>[n,sceneEls(s,c).map(x=>x.name)]).filter(x=>x[1].length)};{const st0=S.sc[s.key]||{};o.risk=(st0.risk||[]).map(r=>({id:r.id,lvl:r.lvl,cat:r.cat,sub:r.sub,note:r.note||'',q:r.q||'',gEd:r.gEd||0}));o.safe=(st0.safe||[]).map(r=>({id:r.id,cat:r.cat,note:r.note||'',q:r.q||'',gEd:r.gEd||0}));}{const cl=((S.clear||{})[s.key]||[]).map(c=>({id:c.id,x:c.x,type:c.type,plan:c.plan,status:c.status,note:c.note||''}));if(cl.length)o.cl=cl;}if(withText){o.text=t;const br=[];let last=null;for(let i=s.i;i<=s.end;i++){const pg=(S.els[i]||{}).pg;if(off[i]&&pg!=null&&pg!==last){br.push([off[i][0],String(pg)]);last=pg;}}o.pgBreaks=br;}
     setupsIn(k).forEach(u=>{const a=Math.max(u.e0,s.i),b=Math.min(u.e1,s.end);o.setups.push({id:u.id,label:u.label,desc:u.desc||specTxt(u,true),sz:u.sz||'',ang:u.ang||'',mv:u.mv||'',lens:u.lens||'',grp:u.grp||0,shot:!!u.shot,pages:fmt8(setupE8(u)),s:off[a]?off[a][0]+(a===u.e0?suO0(u):0):0,e:off[b]?(b===u.e1?off[b][0]+suO1(u):off[b][1]):0});});scenes.push(o);});
-  return {kind:'scriptdesk-link',v:1,nyu:NYU(),title:S.title,draft:S.draft||'',credit:S.credit||'',shareOpt:S.shareOpt||null,exported:new Date().toISOString(),scenes,ids:S.setups.map(u=>u.id),shotLog:S.shotLog||[]};}
+  /* Location needs per set (Dec 14): The Grove offers them on that set's location in the Producer's Brief and reads them in Scouting.
+     Both tools can add, reword and remove (see linkPull); ed = reworded here at, gEd = the newest Grove edit taken in. */
+  const needs=[];{const sk=new Set();SC.forEach((s,k)=>{if(!pick(s,k)||/^OMITTED$/i.test(String(s.slug).trim()))return;const key=setKey(s);if(!key||sk.has(key))return;sk.add(key);const L=needsOf(s);if(L.length)needs.push({set:s.set,L:L.map(n=>({id:n.id,x:n.x,q:n.q||'',sc:n.sc,ed:n.ed||0,gEd:n.gEd||0}))});});}
+  return {kind:'scriptdesk-link',v:1,nyu:NYU(),title:S.title,draft:S.draft||'',credit:S.credit||'',shareOpt:S.shareOpt||null,exported:new Date().toISOString(),scenes,ids:S.setups.map(u=>u.id),shotLog:S.shotLog||[],needs,needsGone:(S.gGone||[]).slice(-300)};}
 function openLink(){if(!SC.length){toast('Import a script with scenes first');return;}let scope=S.setups.length?'setups':'all',withText=true;
   const draw=()=>{const d=linkData(scope,withText);const json=JSON.stringify(d);const nSet=d.scenes.reduce((t,s)=>t+s.setups.length,0);const big=json.length>150000;
     openModal(`<h3>Send to the Shot Plot</h3><div class="pSub">This packs scenes, their script pages and your shots into one file. In the Shot Plot, open <b>Shot list → Import from Script Desk</b> and choose the file or paste it. Each scene arrives with its heading and sides, and each shot comes in already linked to the lines it covers. Sending again updates the same scenes and shots.</div>
@@ -2184,7 +2187,7 @@ function addNeed(s,x,q){x=String(x).replace(/\s+/g,' ').trim().replace(/^[\s"'�
     <button class="btn sm" data-act="addRisk">${R.length?'Add another':'Flag a special scene'}</button>${R.length?'':'<span class="pSub" style="margin-left:6px">None flagged · Level 1</span>'}</div>`;
   const N=needsOf(s),sug=needSuggestions(s);
   h+=`<div class="cat"><h4><i style="background:#8a6d3b"></i>Location needs <span>${esc(s.set)}</span></h4><div class="pSub" style="margin:0 0 6px">What this set must have, for every scene shot here. Select words in the script and choose <b>Location need</b>, or add them here.</div>
-    <div class="chips">${N.map(n=>`<span class="chip lnChip" title="${esc(n.q?'“'+n.q+'” (scene '+n.sc+')':'From scene '+n.sc)}">${esc(n.x)}<button class="x" data-rmneed="${n.id}" aria-label="Remove">×</button></span>`).join('')||'<span class="pSub" style="margin:0">Nothing yet.</span>'}</div>
+    <div class="chips">${N.map(n=>`<span class="chip lnChip" title="${esc(n.q?'“'+n.q+'” (scene '+n.sc+')':'From scene '+n.sc)}"><span class="lnTx" data-edneed="${n.id}" role="button" tabindex="0" aria-label="Reword ${esc(n.x)}">${esc(n.x)}</span><button class="x" data-rmneed="${n.id}" aria-label="Remove">×</button></span>`).join('')||'<span class="pSub" style="margin:0">Nothing yet.</span>'}</div>
     <div style="display:flex;gap:6px;margin-top:6px"><input class="in" id="needIn" placeholder="e.g. brownstone with a stoop"><button class="btn sm" data-act="addNeed">Add</button></div>
     ${sug.length?`<div class="pSub" style="margin:6px 0 2px">Spotted in the script:</div><div class="chips">${sug.map(g=>`<button class="chip sugChip" data-sugneed="${esc(g.x)}" title="From scene ${esc(g.sc)} · click to add">+ ${esc(g.x)}</button>`).join('')}</div>`:''}</div>`;
   return h;};}
@@ -2193,10 +2196,20 @@ document.addEventListener('click',e=>{if(!S)return;const s=SC[cur];const t=e.tar
   const rk=t.closest('[data-rk]');if(rk&&s){e.stopPropagation();const r=riskOf(s).find(x=>x.id===rk.dataset.rk);if(r)riskDialog(s,r,r.q);return;}
   if(t.closest('[data-act="addNeed"]')&&s){e.stopPropagation();addNeed(s,$('#needIn').value);return;}
   const sg=t.closest('[data-sugneed]');if(sg&&s){e.stopPropagation();addNeed(s,sg.dataset.sugneed);return;}
-  const rn=t.closest('[data-rmneed]');if(rn&&s){e.stopPropagation();pushUndo();const k=setKey(s);S.locNeeds[k]=(S.locNeeds[k]||[]).filter(n=>n.id!==rn.dataset.rmneed);scheduleSave();renderAll(true);return;}
+  const rn=t.closest('[data-rmneed]');if(rn&&s){e.stopPropagation();pushUndo();const k=setKey(s);S.locNeeds[k]=(S.locNeeds[k]||[]).filter(n=>n.id!==rn.dataset.rmneed);S.gGone=(S.gGone||[]).concat([rn.dataset.rmneed]).slice(-300);scheduleSave();renderAll(true);return;}
+  const en=t.closest('[data-edneed]');if(en&&s){e.stopPropagation();needEdit(s,en);return;}
   if(t.closest('#dock [data-d="risk"]')&&curSel){e.stopPropagation();const k=elSc[curSel.s[0]];if(k<0)return toast('That text comes before the first scene heading');const q=curSel.q;window.getSelection().removeAllRanges();hideDock();riskDialog(SC[k],null,q);return;}
   if(t.closest('#dock [data-d="need"]')&&curSel){e.stopPropagation();const k=elSc[curSel.s[0]];if(k<0)return toast('That text comes before the first scene heading');const q=curSel.q;window.getSelection().removeAllRanges();hideDock();addNeed(SC[k],q,q);return;}},true);
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='needIn'){e.preventDefault();const s=SC[cur];if(s)addNeed(s,e.target.value);}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='needIn'){e.preventDefault();const s=SC[cur];if(s)addNeed(s,e.target.value);}
+  if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.edneed){e.preventDefault();const s=SC[cur];if(s)needEdit(s,e.target);}});
+/* reword a need where it sits: Enter or clicking away keeps it, Esc leaves it as it was. The Grove takes the new words in. */
+function needEdit(s,sp){const id=sp.dataset.edneed;const n=needsOf(s).find(z=>z.id===id);const chip=sp.closest('.lnChip');if(!n||!chip)return;
+  const inp=document.createElement('input');inp.className='lnEd';inp.value=n.x;inp.size=Math.max(8,n.x.length+1);inp.setAttribute('aria-label','Reword this location need');chip.replaceChildren(inp);inp.focus();inp.select();
+  let done=false;const fin=save=>{if(done)return;done=true;const v=inp.value.replace(/\s+/g,' ').trim();
+    if(save&&v&&v!==n.x){if(needsOf(s).some(z=>z.id!==id&&keyOf(z.x)===keyOf(v)))toast('Already on the list');else{pushUndo();n.x=v.length>80?v.slice(0,79)+'…':v;n.ed=Date.now();scheduleSave();}}
+    renderAll(true);};
+  inp.addEventListener('keydown',ev=>{ev.stopPropagation();if(ev.key==='Enter'){ev.preventDefault();fin(true);}else if(ev.key==='Escape'){ev.preventDefault();fin(false);}});
+  inp.addEventListener('input',()=>{inp.size=Math.max(8,inp.value.length+1);});inp.addEventListener('click',ev=>ev.stopPropagation());inp.addEventListener('blur',()=>fin(true));}
 {const _sd=showSelDock;showSelDock=function(){_sd();const row=$('#dock .dkShoot');if(row)row.insertAdjacentHTML('beforeend',(NYU()?'<button class="btn sm" data-d="risk" title="Flag this as an NYU special scene (Level 2 or 3)">Special scene…</button>':'<button class="btn sm" data-d="risk" title="Flag something the AD needs a safety plan for">Safety flag…</button>')+'<button class="btn sm" data-d="need" title="Add these words to what this location must have">Location need</button>');};}
 
 /* ---- cast numbers: most scenes first, then first appearance ---- */
@@ -2969,6 +2982,14 @@ async function linkPull(id){try{if(!COL||!S||S.id!==id||S.sample||S.example)retu
   const by={};SC.forEach(s=>{by[String(s.num).toUpperCase()]=s;});const gone=new Set(S.gGone||[]);
   for(const n in (o.t||{})){const s=by[String(n).toUpperCase()];if(!s)continue;const st=scState(s);for(const f of ['risk','safe'])for(const t of ((o.t[n]||{})[f]||[])){if(!t||!t.id||gone.has(t.id))continue;st[f]=st[f]||[];const cur=st[f].find(x=>x.id===t.id);const nw=Object.assign({},t,{gEd:t.ed||0});delete nw.ed;if(cur){if((t.ed||0)>(cur.gEd||0)){Object.assign(cur,nw);ch=true;}continue;}st[f].push(nw);ch=true;}}
   const X=new Set(o.x||[]);if(X.size)SC.forEach(s=>{const st=S.sc[s.key];if(!st)return;for(const f of ['risk','safe'])if((st[f]||[]).some(x=>X.has(x.id))){st[f]=st[f].filter(x=>!X.has(x.id));ch=true;}});
+  /* Location needs from The Grove (Dec 14): n = [{set,id,x,ed}] added or reworded there, nx = ids removed there.
+     Same ids both ways. The newer wording wins; one removed here stays removed (S.gGone). */
+  {const bySet={};SC.forEach(s=>{const k=setKey(s);if(k&&!bySet[k])bySet[k]=s;});S.locNeeds=S.locNeeds||{};
+    const find=id=>{for(const k in S.locNeeds){const n=(S.locNeeds[k]||[]).find(z=>z.id===id);if(n)return n;}return null;};
+    for(const t of (Array.isArray(o.n)?o.n:[])){if(!t||!t.id||gone.has(t.id))continue;const x=String(t.x||'').replace(/\s+/g,' ').trim();if(!x)continue;const cur=find(t.id);
+      if(cur){if((t.ed||0)>(cur.gEd||0)){if((t.ed||0)>(cur.ed||0))cur.x=x.length>80?x.slice(0,79)+'…':x;cur.gEd=t.ed||0;ch=true;}continue;}
+      const s=bySet[keyOf(t.set||'')];if(!s)continue;const k=setKey(s);(S.locNeeds[k]||(S.locNeeds[k]=[])).push({id:t.id,x:x.length>80?x.slice(0,79)+'…':x,sc:s.num,q:'',gEd:t.ed||0});ch=true;}
+    const NX=new Set(Array.isArray(o.nx)?o.nx:[]);if(NX.size)for(const k in S.locNeeds){const L=S.locNeeds[k]||[];if(L.some(n=>NX.has(n.id))){S.locNeeds[k]=L.filter(n=>!NX.has(n.id));ch=true;}}}
   if(ch){renderAll(true);scheduleSave();}
   if(typeof o.nyu==='boolean'&&o.nyu!==NYU()&&!pullAsked[id]){pullAsked[id]=1;openModal(`<h3>Match The Grove?</h3><div class="pSub">The Grove production linked to this script is ${o.nyu?'':'not '}an NYU production. Turn NYU Tisch features ${o.nyu?'on':'off'} for this script so both use the same special scenes list?</div><div class="mFoot"><button class="btn" data-close>Keep as is</button><button class="btn pri" id="gpNyu">Turn ${o.nyu?'on':'off'}</button></div>`);const mb=$('#modalBox');mb.onclick=e=>{if(e.target.id==='gpNyu'){closeModal();setNyu(o.nyu);}};}
 }catch(e){}}
