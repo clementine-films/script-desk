@@ -2503,7 +2503,7 @@ function locationsPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPD
   pdfHead(doc,S.title,'Locations & set needs'+(S.draft?' · '+S.draft:''),`${sets.size} sets`,W);let y=76;
   const need=n=>{if(y>H-50){pdfFoot(doc,W,H,draft);doc.addPage();pdfHead(doc,S.title,'Locations & set needs, continued','',W);y=76;}};
   byLoc.forEach((list,loc)=>{need();y+=4;doc.setFont('garamond','bold');doc.setFontSize(15);doc.text(pdfSafe(loc||'Unnamed'),28,y);y+=6;doc.setDrawColor(189,81,3);doc.setLineWidth(1);doc.line(28,y,W-28,y);y+=14;
-    {const P=typeof permitsOf==='function'?permitsOf(keyOf(loc||'(no location)')):[];if(P.length){doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(0);doc.text('PERMITS',36,y);P.forEach((p,i)=>{need();doc.setFont('helvetica','normal');doc.setFontSize(9);const col=rgbOf(PM_COL[p.status]||'#1d2024');doc.text(pdfSafe(pmName(p)+(p.by?' · '+p.by:'')+([p.from,p.to].filter(Boolean).length?' · '+[p.from,p.to].filter(Boolean).join(' to '):'')),140,y);doc.setFont('helvetica','bold');doc.setTextColor(col[0],col[1],col[2]);doc.text(pdfSafe(p.status||'Not started'),W-28,y,{align:'right'});doc.setTextColor(0);y+=12;});y+=6;}}
+    {const P=typeof pmShown==='function'?pmShown(keyOf(loc||'(no location)')):[];if(P.length){doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(0);doc.text('PERMITS',36,y);P.forEach((p,i)=>{need();doc.setFont('helvetica','normal');doc.setFontSize(9);const col=rgbOf(PM_COL[p.status]||'#1d2024');doc.text(pdfSafe(pmName(p)+(p.by?' · '+p.by:'')+([p.from,p.to].filter(Boolean).length?' · '+[p.from,p.to].filter(Boolean).join(' to '):'')),140,y);doc.setFont('helvetica','bold');doc.setTextColor(col[0],col[1],col[2]);doc.text(pdfSafe(p.status||'Not started'),W-28,y,{align:'right'});doc.setTextColor(0);y+=12;});y+=6;}}
     list.forEach(o=>{need();const N=needsOf(o.scenes[0]);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text(pdfSafe(o.set),28,y);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(0);doc.text(pdfSafe(`${[...o.ie].join('/')} · ${[...o.tod].join(', ')} · scenes ${o.scenes.map(s=>s.num).join(', ')} · ${fmt8(o.e8)} pgs`),W-28,y,{align:'right'});doc.setTextColor(0);y+=14;
       const lv=Math.max(1,...o.scenes.map(sceneLevel));const risks=o.scenes.flatMap(s=>riskOf(s).map(r=>({s,it:riskItem(r)})));
       const rows=[['Must have',N.map(n=>n.x).join(' · ')||'—'],['Set dressing',[...new Set(o.scenes.flatMap(s=>sceneEls(s,'setdress').map(e=>e.name)))].join(', ')],['Props',[...new Set(o.scenes.flatMap(s=>sceneEls(s,'props').map(e=>e.name)))].join(', ')],['Vehicles',[...new Set(o.scenes.flatMap(s=>sceneEls(s,'vehicles').map(e=>e.name)))].join(', ')],['Animals',[...new Set(o.scenes.flatMap(s=>sceneEls(s,'animals').map(e=>e.name)))].join(', ')],['Most cast at once',String(Math.max(0,...o.scenes.map(s=>sceneCast(s).length)))+' speaking · '+([...new Set(o.scenes.flatMap(s=>sceneEls(s,'extras').map(e=>e.name)))].join(', ')||'no background tagged')],['Special scenes',risks.map(r=>`Sc ${r.s.num}: L${r.it.lvl===23?'2-3':r.it.lvl} ${r.it.cat} — ${r.it.short}`).join(' · ')]].filter(r=>r[1]);
@@ -3330,7 +3330,7 @@ function reportPDF(o){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF(
   const op=o.open||{};if(op.on){const groups=[];
     if(op.cl!==false){const cl=clAll().filter(({c})=>!/Cleared|Replaced|Not needed/.test(c.status||'Open'));if(cl.length)groups.push(['Clearances not confirmed',cl.map(({s,c})=>[s.num,`${c.x}${c.type?' ('+c.type+')':''}`,c.status||'Open'])]);}
     if(op.bare!==false){const bare=SC.filter(s=>!['props','wardrobe','setdress','stunts','vehicles','extras','sfx','makeup','animals','vfx','sound','equip'].some(c=>sceneEls(s,c).length));if(bare.length)groups.push(['Scenes with no breakdown beyond cast',bare]);}
-    if(op.permits!==false&&typeof pmLocs==='function'){const rows=pmLocs().flatMap(o=>permitsOf(o.key).filter(p=>!pmDone(p)).map(p=>['',`${o.name}: ${pmName(p)}${p.by?' ('+p.by+')':''}`,p.status||'Not started']));if(rows.length)groups.push(['Permits not yet approved',rows]);}
+    if(op.permits!==false&&typeof pmLocs==='function'){const rows=pmLocs().flatMap(o=>pmShown(o.key).filter(p=>!pmDone(p)).map(p=>['',`${o.name}: ${pmName(p)}${p.by?' ('+p.by+')':''}`,p.status||'Not started']));if(rows.length)groups.push(['Permits not yet approved',rows]);}
     if(op.tod!==false){const nt=SC.filter(s=>!s.tod);if(nt.length)groups.push(['Scenes missing a time of day',nt]);}
     if(op.shots){const ns=SC.filter((s,k)=>!covShots(k).length);if(ns.length)groups.push(['Scenes with no shots lined',ns]);}
     const own=String(op.custom||'').split('\n').map(t=>t.trim()).filter(Boolean);
@@ -3484,18 +3484,18 @@ new MutationObserver(()=>{if(dockMode!=='sel'||$('#dock').hidden)pendClear();}).
    type, who issues it, a status, the dates it covers, a contact and a note. Suggestions
    come from the scenes at the location and their safety flags; you accept or dismiss them.
    ============================================================ */
-const PM_GROUPS=[['Government and public space',[['city','City or county film permit'],['state','State or federal land'],['parks','Parks department'],['street','Street, sidewalk or lane closure'],['parking','Parking permit or no-parking signs'],['police','Police or traffic control'],['fire','Fire department'],['drone','Drone or aviation'],['transit','Transit'],['ports','Ports and waterways']]],
- ['Private property and agreements',[['agreement','Location agreement or release'],['building','Building management or board approval'],['business','Business or shop permission'],['neighbors','Neighbor notification or sign-offs']]],
- ['School and institution',[['school','School production approval'],['campus','Campus location or facilities booking'],['equip','Equipment checkout or special-equipment sign-off']]],
- ['Safety and specialty',[['weapons','Weapons or prop firearms'],['specialty','Stunts, animals or minors'],['hazard','Hazardous effects']]],
- ['Insurance and paperwork',[['coi','Certificate of insurance (COI)'],['ai','Additional insured endorsement'],['other','Other']]]];
-const PMT={};PM_GROUPS.forEach(([g,l])=>l.forEach(([id,n])=>PMT[id]=n));
+const PM_GROUPS=[['Permits',[['city','City or county film permit'],['state','State or federal land'],['parks','Parks department'],['street','Street, sidewalk or lane closure'],['parking','Parking permit or no-parking signs'],['police','Police or traffic control'],['fire','Fire department'],['drone','Drone or aviation'],['transit','Transit'],['ports','Ports and waterways'],['other','Other']]],
+ ['Approvals',[['building','Building management or board approval'],['business','Business or shop permission'],['neighbors','Neighbor notification or sign-offs'],['school','School production approval'],['campus','Campus location or facilities booking']]],
+ ['Insurance',[['coi','Certificate of insurance (COI)'],['ai','Additional insured endorsement']]],
+ ['Location agreement',[['agreement','Location agreement or release']]]];
+const PMT={},PM_ORD={};PM_GROUPS.forEach(([g,l])=>l.forEach(([id,n])=>{PM_ORD[id]=Object.keys(PMT).length;PMT[id]=n}));
 const PM_STATUS=['Not started','Applied','Approved','Denied','Not needed'];
 const PM_COL={'Not started':'#c92a2a','Applied':'#b35c00','Approved':'#2b8a3e','Denied':'#c92a2a','Not needed':'#1d2024'};
 const pmDone=p=>p.status==='Approved'||p.status==='Not needed';
 const locKeyOf=s=>keyOf(locOf(s.set)||'(no location)');
 function pmLocs(){const m=new Map();SC.forEach(s=>{const k=locKeyOf(s);const o=m.get(k)||{key:k,name:locOf(s.set)||'(no location)',scenes:[]};o.scenes.push(s);m.set(k,o);});return [...m.values()];}
 function permitsOf(k){S.permits=S.permits||{};return S.permits[k]||[];}
+function pmShown(k){return permitsOf(k).filter(p=>p.type in PMT).map((p,i)=>[p,i]).sort((a,b)=>PM_ORD[a[0].type]-PM_ORD[b[0].type]||a[1]-b[1]).map(x=>x[0]);}
 const pmName=p=>p.type==='other'?(p.name||'Other'):(PMT[p.type]||p.type);
 // what the scenes at a location suggest: [type, why]
 function pmSuggest(k){const L=pmLocs().find(o=>o.key===k);if(!L)return [];const out=new Map();const add=(t,why)=>{if(!out.has(t))out.set(t,why);};const nm=[L.name,...L.scenes.map(s=>s.set||'')].join(' ').toUpperCase();
@@ -3510,10 +3510,10 @@ function pmSuggest(k){const L=pmLocs().find(o=>o.key===k);if(!L)return [];const 
   if(/\bCAB\b|TAXI|\bCAR\b|TRUCK|VAN\b/.test(nm)&&L.scenes.some(s=>/MOVING/i.test(s.slug)))add('police','a moving vehicle');
   L.scenes.forEach(s=>{riskOf(s).forEach(r=>{const c=r.cat;if(c==='weapons'||c==='tools')add('weapons','a weapon flagged in sc '+s.num);if(c==='fire')add('fire','fire flagged in sc '+s.num);if(c==='air'||c==='drones')add('drone','aircraft or drone in sc '+s.num);if(c==='stunts'||c==='animals'||c==='minors')add('specialty',riskItem(r).cat.toLowerCase()+' in sc '+s.num);if(c==='sfxmu'||c==='haz')add('hazard','effects in sc '+s.num);if(c==='vehicles'&&ext){add('street','vehicles in sc '+s.num);add('police','vehicles in sc '+s.num);}});
     if(sceneEls(s,'animals').length)add('specialty','animals in sc '+s.num);if(sceneCast(s).some(c=>isMinor(c.name)))add('specialty','a minor in sc '+s.num);});
-  const have=new Set(permitsOf(k).map(p=>p.type));const no=new Set((S.permitNo||{})[k]||[]);return [...out.entries()].filter(([t])=>!have.has(t)&&!no.has(t));}
+  const have=new Set(permitsOf(k).map(p=>p.type));const no=new Set((S.permitNo||{})[k]||[]);return [...out.entries()].filter(([t])=>(t in PMT)&&!have.has(t)&&!no.has(t));}
 // the permits section on the Scene tab
-{const _ps=panelScene;panelScene=function(){let h=_ps();const s=SC[cur];if(!s||!S)return h;const k=locKeyOf(s);const P=permitsOf(k);const sg=pmSuggest(k);const L=pmLocs().find(o=>o.key===k);
-  h+=`<div class="cat"><h4><i style="background:#1c64c4"></i>Permits <span>${esc(L?L.name:'')}</span></h4><div class="pSub" style="margin:0 0 6px">For every scene shot at this location${L&&L.scenes.length>1?` (${L.scenes.length} scenes)`:''}.</div>
+{const _ps=panelScene;panelScene=function(){let h=_ps();const s=SC[cur];if(!s||!S)return h;const k=locKeyOf(s);const P=pmShown(k);const sg=pmSuggest(k);const L=pmLocs().find(o=>o.key===k);
+  h+=`<div class="cat"><h4><i style="background:#1c64c4"></i>Permits <span>${esc(L?L.name:'')}</span></h4>
     <div class="pmList">${P.map(p=>`<button class="pmRow" data-pm="${p.id}"><b>${esc(pmName(p))}</b><span style="color:${PM_COL[p.status]||'#1d2024'}">${esc(p.status||'Not started')}</span>${p.by?`<small>${esc(p.by)}</small>`:''}</button>`).join('')||'<span class="pSub" style="margin:0">None yet.</span>'}</div>
     <button class="btn sm" data-act="addPm" style="margin-top:6px">Add a permit</button>
     ${sg.length?`<div class="pSub" style="margin:8px 0 2px">Suggested for this location:</div><div class="chips">${sg.map(([t,why])=>`<span class="chip sugChip pmSug"><button data-pmadd="${t}" title="Because of ${esc(why)}">+ ${esc(PMT[t])}</button><button class="x" data-pmno="${t}" aria-label="Not needed">×</button></span>`).join('')}</div>`:''}</div>`;
@@ -3542,10 +3542,10 @@ document.addEventListener('click',e=>{if(!S)return;const s=SC[cur];const t=e.tar
 // the permits list for Print & Export: every location, its permits and what's suggested
 function permitsPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF({unit:'pt',format:'letter'}));const L=40,R=572;let y=0,pg=0;const draft=`${S.title}${S.draft?' · '+S.draft:''}`;
   const head=()=>{pg++;if(pg>1)doc.addPage();doc.setTextColor(0);doc.setFont('garamond','bold');doc.setFontSize(12);doc.text(pdfSafe(S.title||'Untitled'),L,36);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(pdfSafe(`Permits${S.draft?' · '+S.draft:''} · ${new Date().toLocaleDateString()}`),R,36,{align:'right'});doc.setDrawColor(0);doc.setLineWidth(.8);doc.line(L,43,R,43);cfDraw(doc,26,767,8);doc.text(String(pg),R,770,{align:'right'});y=70;};
-  head();const locs=pmLocs();const all=locs.flatMap(o=>permitsOf(o.key));const open=all.filter(p=>!pmDone(p)).length;
+  head();const locs=pmLocs();const all=locs.flatMap(o=>pmShown(o.key));const open=all.filter(p=>!pmDone(p)).length;
   doc.setFont('garamond','bold');doc.setFontSize(20);doc.text('Permits',L,y);y+=16;doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pdfSafe(`${all.length} permit${all.length===1?'':'s'} across ${locs.length} location${locs.length===1?'':'s'} · ${open} not yet approved`),L,y);y+=22;
   const C=[['Permit',L,170],['Issued by',L+176,100],['Status',L+282,62],['Dates',L+350,80],['Contact and note',L+436,R-L-436]];
-  locs.forEach(o=>{const P=permitsOf(o.key),sg=pmSuggest(o.key);if(y>700)head();doc.setFont('garamond','bold');doc.setFontSize(13);doc.setTextColor(0);doc.text(pdfSafe(o.name),L,y);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(pdfSafe('Scenes '+o.scenes.map(s=>s.num).join(', ')),R,y,{align:'right'});y+=6;doc.setLineWidth(.8);doc.line(L,y,R,y);y+=12;
+  locs.forEach(o=>{const P=pmShown(o.key),sg=pmSuggest(o.key);if(y>700)head();doc.setFont('garamond','bold');doc.setFontSize(13);doc.setTextColor(0);doc.text(pdfSafe(o.name),L,y);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(pdfSafe('Scenes '+o.scenes.map(s=>s.num).join(', ')),R,y,{align:'right'});y+=6;doc.setLineWidth(.8);doc.line(L,y,R,y);y+=12;
     if(P.length){doc.setFont('helvetica','bold');doc.setFontSize(7.8);C.forEach(([t,x])=>doc.text(t,x,y));y+=11;
       P.forEach(p=>{doc.setFontSize(8.8);const cells=[pmName(p),p.by||'',p.status||'Not started',[p.from,p.to].filter(Boolean).join(' to '),[p.contact,p.note].filter(Boolean).join(' · ')].map((v,j)=>doc.splitTextToSize(pdfSafe(v),C[j][2]-6));const h=Math.max(...cells.map(c=>c.length))*10.5+4;if(y+h>748)head();
         cells.forEach((c,j)=>{doc.setFont('helvetica',j===0||j===2?'bold':'normal');if(j===2){const col=rgbOf(PM_COL[p.status]||'#1d2024');doc.setTextColor(col[0],col[1],col[2]);}else doc.setTextColor(0);doc.text(c,C[j][1],y);});doc.setTextColor(0);y+=h;doc.setDrawColor(205);doc.setLineWidth(.4);doc.line(L,y-8,R,y-8);});}
@@ -3553,9 +3553,9 @@ function permitsPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF(
     if(sg.length){doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('Suggested, not added:',L,y+2);doc.setFont('helvetica','normal');const ls=doc.splitTextToSize(pdfSafe(sg.map(([t,w])=>`${PMT[t]} (${w})`).join(' · ')),R-L-104);doc.text(ls,L+104,y+2);y+=ls.length*10.5+4;}
     y+=14;});
   return doc.output('blob');}
-function pmCSV(){const q=csvq;return 'Location,Scenes,Permit,Issued by,Status,From,To,Contact,Note\n'+pmLocs().flatMap(o=>permitsOf(o.key).map(p=>[o.name,o.scenes.map(s=>s.num).join(' '),pmName(p),p.by,p.status,p.from,p.to,p.contact,p.note].map(q).join(','))).join('\n');}
+function pmCSV(){const q=csvq;return 'Location,Scenes,Permit,Issued by,Status,From,To,Contact,Note\n'+pmLocs().flatMap(o=>pmShown(o.key).map(p=>[o.name,o.scenes.map(s=>s.num).join(' '),pmName(p),p.by,p.status,p.from,p.to,p.contact,p.note].map(q).join(','))).join('\n');}
 function openPermits(){const draw=()=>{const locs=pmLocs();
-  openModal(`<h3>Permits</h3><div class="pSub"></div><div class="sdGrid"><div class="pmOver">${locs.map(o=>{const P=permitsOf(o.key),sg=pmSuggest(o.key);return `<div class="pmLoc"><div class="pmLocH"><b>${esc(o.name)}</b><span class="pSub" style="margin:0">sc ${esc(o.scenes.map(s=>s.num).join(', '))}</span><button class="btn sm" data-pmnew="${esc(o.key)}">Add</button></div>
+  openModal(`<h3>Permits</h3><div class="pSub"></div><div class="sdGrid"><div class="pmOver">${locs.map(o=>{const P=pmShown(o.key),sg=pmSuggest(o.key);return `<div class="pmLoc"><div class="pmLocH"><b>${esc(o.name)}</b><span class="pSub" style="margin:0">sc ${esc(o.scenes.map(s=>s.num).join(', '))}</span><button class="btn sm" data-pmnew="${esc(o.key)}">Add</button></div>
      ${P.map(p=>`<div class="pmLine"><button class="pmRow" data-pmk="${esc(o.key)}" data-pme="${p.id}"><b>${esc(pmName(p))}</b>${p.by?`<small>${esc(p.by)}</small>`:''}</button><select class="in sm" data-pmk="${esc(o.key)}" data-pms="${p.id}" aria-label="Status">${PM_STATUS.map(x=>`<option ${x===(p.status||'Not started')?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')}
      ${sg.length?`<div class="chips" style="margin-top:4px">${sg.map(([t,why])=>`<span class="chip sugChip pmSug"><button data-pmk="${esc(o.key)}" data-pmadd2="${t}" title="Because of ${esc(why)}">+ ${esc(PMT[t])}</button><button class="x" data-pmk="${esc(o.key)}" data-pmno2="${t}" aria-label="Not needed">×</button></span>`).join('')}</div>`:''}</div>`;}).join('')}</div>${pvPaneHTML()}</div>
    <div class="mFoot"><button class="btn" id="pmCsv">Download CSV</button><button class="btn" data-close>Close</button><button class="btn pri" id="pmPdf">Download PDF</button></div>`,true);
@@ -3575,7 +3575,7 @@ function openPermits(){const draw=()=>{const locs=pmLocs();
 
 // shoot day: a warning when the day's locations have permits that aren't approved yet, or none entered where some are suggested
 function sdPmWarn(picked){if(typeof pmLocs!=='function'||!picked.length)return '';const ks=[...new Set(picked.map(locKeyOf))];const lines=[];
-  ks.forEach(k=>{const L=pmLocs().find(o=>o.key===k);if(!L)return;const P=permitsOf(k);const open=P.filter(p=>!pmDone(p));if(open.length)lines.push(`${esc(L.name)}: ${open.map(p=>`${esc(pmName(p))} (${esc(p.status||'Not started')})`).join(', ')}`);else if(!P.length&&pmSuggest(k).length)lines.push(`${esc(L.name)}: no permits entered`);});
+  ks.forEach(k=>{const L=pmLocs().find(o=>o.key===k);if(!L)return;const P=pmShown(k);const open=P.filter(p=>!pmDone(p));if(open.length)lines.push(`${esc(L.name)}: ${open.map(p=>`${esc(pmName(p))} (${esc(p.status||'Not started')})`).join(', ')}`);else if(!P.length&&pmSuggest(k).length)lines.push(`${esc(L.name)}: no permits entered`);});
   return lines.length?`<div class="sdWarn"><b>Permits not approved yet</b><br>${lines.join('<br>')}</div>`:'';}
 
 /* ============================================================
