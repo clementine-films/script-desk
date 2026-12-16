@@ -587,6 +587,10 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
 .wmTp{width:100%;display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}.wmF{display:flex!important;flex-direction:column;align-items:stretch!important;gap:3px!important;font-size:12px}.wmF[hidden]{display:none!important}
 .wmCr{display:flex;gap:10px}.wmCr .wmF{flex:1}
 .synSug{display:inline-flex;gap:4px;align-items:flex-start;margin-top:6px;max-width:100%}.synSug button{font:inherit;font-size:12.5px;text-align:left;background:transparent;border:1.5px dashed #bd5103;color:inherit;padding:3px 7px;cursor:pointer;border-radius:3px;white-space:normal}.synSug button+button{flex:none;font-weight:700;padding:3px 6px}
+.hdBox label{display:flex;justify-content:space-between;align-items:center}.hdRow{display:grid;grid-template-columns:110px 1fr;gap:6px}.hdRow input[data-hd="set"]{grid-column:1/-1;order:-1}.hdRow .in{min-width:0}
+.hdMods{margin-top:6px;flex-wrap:wrap;display:flex;gap:6px;align-items:center}.hdAdd{width:180px;flex:none;padding:4px 8px;font-size:12px}
+.hdAsk{outline:2px solid #bd5103;outline-offset:-1px}.hdDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#bd5103;margin-right:5px;vertical-align:1px}
+.scGo{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.scGo button{font-family:var(--mono);font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer}.scGo button:hover{border-color:#bd5103;color:#bd5103}
 </style>
 </head>
 <body>
@@ -759,21 +763,21 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
 <input type="file" id="fileIn" accept=".pdf,.fdx,.fountain,.spmd,.txt,.json,application/pdf" hidden>
 <script src="pdf.min.js"></script>
 <script src="cf-account.js?v=6"></script>
+<script src="slug.js?v=1"></script>
 <script>
 /* ============================================================
    Parsing: text / Fountain, Final Draft (.fdx), PDF
    Elements: {t,x,pg,row,n,num}  t: h heading, a action, c character, d dialogue, p parenthetical, tr transition
    ============================================================ */
 const HEAD=/^(?:(\d+[A-Z]{0,2})\.?\s+)?((?:INT|EXT|EST|I\/E)(?:\.|(?=[\s\/]))(?:\s*\/\s*(?:INT|EXT)\.?)?)\s*(.*?)\s*$/;
+var RELTOD=/^(CONT(INUOUS|INUED|\.|'D)?|SAME( TIME)?|LATER|MOMENTS? LATER|A? ?MOMENT LATER|SECONDS LATER|MINUTES LATER|HOURS LATER|SHORTLY AFTER|IMMEDIATELY AFTER|SIMULTANEOUS)$/i;
 const isUpper=s=>s===s.toUpperCase()&&/[A-Z]/.test(s);
 const isCue=s=>isUpper(s)&&s.length<=42&&!/[.!?,:;]$/.test(s.replace(/\(.*?\)\s*\^?$/,'').trim())&&!HEAD.test(s);
 const JUNK=/^(\(?CONTINUED\)?:?(\s*\(\d+\))?|\(MORE\)|\(CONT(INUED|'D)\))$/i;
 function headEl(s,raw){const m=s.match(HEAD);if(!m)return null;let x=(m[2]+' '+m[3]).replace(/\s+/g,' ').trim(),num=m[1]||'';
   const t=x.match(/^(.*?)\s+(\d+[A-Z]{0,2})\.?$/);if(t&&(t[2]===num||(raw&&/\s{3,}\d+[A-Z]{0,2}\.?\s*$/.test(raw)))){x=t[1].trim();num=num||t[2];}
   return {t:'h',x,num};}
-function parseSlug(x){const m=x.match(/^(INT\.?\s*\/\s*EXT\.?|EXT\.?\s*\/\s*INT\.?|I\/E\.?|INT\.?|EXT\.?|EST\.?)\s*[-.:]?\s*(.*)$/);if(!m){const k0=Math.max(x.lastIndexOf(' - '),x.lastIndexOf(' – '),x.lastIndexOf(' — '));return k0>0?{ie:'',set:x.slice(0,k0).trim(),tod:x.slice(k0+3).trim()}:{ie:'',set:x,tod:''};}
-  let ie=m[1].replace(/\s+/g,'').replace(/\.$/,'').toUpperCase();if(ie==='I/E')ie='INT/EXT';ie=ie.replace(/\./g,'');let rest=m[2].trim(),tod='';const k=Math.max(rest.lastIndexOf(' - '),rest.lastIndexOf(' – '),rest.lastIndexOf(' — '));
-  if(k>0){tod=rest.slice(k+3).trim();rest=rest.slice(0,k).trim();}return {ie,set:rest,tod};}
+function parseSlug(x){const p=GroveSlug.parseHead(x);return {ie:p.ie,set:p.set,tod:p.tod||p.rel,rel:p.rel,mods:p.mods,todW:p.tod};}
 const cueName=x=>x.replace(/\s*\([^)]*\)\s*/g,' ').replace(/\^\s*$/,'').replace(/\s+CONT['’]?D\.?\s*$/i,'').replace(/\s+/g,' ').trim();
 const NOTCUE=/^(CONTINUED|CONT['’]?D|MORE|(SMASH |MATCH |JUMP )?CUT TO|FADE (IN|OUT|TO)( BLACK)?|DISSOLVE TO|BACK TO( SCENE)?|INTERCUT|SUPER|TITLE( CARD)?|INSERT|MONTAGE|END (OF )?MONTAGE|SERIES OF SHOTS|THE END|END|LATER|CONTINUOUS|FLASHBACK|END (OF )?FLASHBACK|OMITTED|BLACK|CREDITS?)\b/i;
 
@@ -908,11 +912,21 @@ function canon(cat,name){let n=name,g=0;while(S&&S.alias&&g++<20){const a=S.alia
 function mergedInto(cat,k){if(!S||!S.alias)return [];return Object.entries(S.alias).filter(([q,a])=>q.startsWith(cat+'|')&&keyOf(canon(cat,a.to))===k).map(([q,a])=>({q,from:a.from}));}
 function addEl(s,cat,name,manual){if(!CAT[cat]||!name)return;name=canon(cat,name);const m=s.el[cat]||(s.el[cat]=new Map());const k=keyOf(name);const o=m.get(k);if(o){o.n++;if(manual)o.manual=true;}else m.set(k,{name,n:1,manual:!!manual});}
 function computeScenes(){const E=S.els,R=S.R||54;SC=[];elSc=new Array(E.length).fill(-1);let auto=0;const withNum=E.filter((e,i)=>e.t==='h'&&e.num&&!S.unhead[i]).length,hc=E.filter((e,i)=>e.t==='h'&&!S.unhead[i]).length;const useNum=hc>0&&withNum>=hc*.6;let prevNum='';
-  E.forEach((e,i)=>{const sp=S.splits[i];if(e.t==='h'&&!S.unhead[i]){auto++;const p=parseSlug(e.x);const num=useNum?(e.num||prevNum+'+'):String(auto);prevNum=num;SC.push({i,key:'h'+i,num,base:num,slug:e.x,ie:p.ie,set:p.set,tod:p.tod,pg:e.pg,end:i,el:{}});}
-    else if(sp&&sp.m){auto++;const p=parseSlug(sp.slug);const num=useNum?prevNum+'A':String(auto);if(!useNum)prevNum=num;SC.push({i,key:'x'+i,manual:true,whole:!!sp.whole,num,base:num,slug:sp.slug,ie:p.ie,set:p.set,tod:p.tod,pg:e.pg,end:i,el:{}});}
-    else if(sp&&SC.length){const par=SC[SC.length-1];SC.push({i,key:'x'+i,split:true,num:par.base,base:par.base,slug:par.slug,ie:par.ie,set:par.set,tod:par.tod,pg:e.pg,end:i,el:{}});}
+  E.forEach((e,i)=>{const sp=S.splits[i];if(e.t==='h'&&!S.unhead[i]){auto++;const p=parseSlug(e.x);const num=useNum?(e.num||prevNum+'+'):String(auto);prevNum=num;SC.push({i,key:'h'+i,num,base:num,slug:e.x,ie:p.ie,set:p.set,tod:p.tod,mods:p.mods,pg:e.pg,end:i,el:{}});}
+    else if(sp&&sp.m&&sp.c&&SC.length){const par=[...SC].reverse().find(x=>!x.carve)||SC[SC.length-1];const p=parseSlug(sp.slug);SC.push({i,key:'x'+i,manual:true,carve:true,of:par.key,whole:!!sp.whole,num:par.base,base:par.base,slug:sp.slug,ie:p.ie,set:p.set,tod:p.tod,mods:p.mods,pg:e.pg,end:i,el:{}});}
+    else if(sp&&sp.m){auto++;const p=parseSlug(sp.slug);const num=useNum?prevNum+'A':String(auto);if(!useNum)prevNum=num;SC.push({i,key:'x'+i,manual:true,whole:!!sp.whole,num,base:num,slug:sp.slug,ie:p.ie,set:p.set,tod:p.tod,mods:p.mods,pg:e.pg,end:i,el:{}});}
+    else if(sp&&sp.ret&&SC.length){const par=[...SC].reverse().find(x=>!x.carve&&!x.ret)||SC[SC.length-1];SC.push({i,key:'x'+i,split:true,ret:true,of:par.key,num:par.base,base:par.base,slug:par.slug,ie:par.ie,set:par.set,tod:par.tod,mods:(par.mods||[]).slice(),pg:e.pg,end:i,el:{}});}
+    else if(sp&&SC.length){const par=SC[SC.length-1];SC.push({i,key:'x'+i,split:true,num:par.base,base:par.base,slug:par.slug,ie:par.ie,set:par.set,tod:par.tod,mods:(par.mods||[]).slice(),pg:e.pg,end:i,el:{}});}
     if(SC.length){elSc[i]=SC.length-1;SC[SC.length-1].end=i;}});
-  for(let k=0;k<SC.length;k++){if(SC[k].split)continue;let n=1;while(SC[k+n]&&SC[k+n].split)n++;if(n>1){const dot=/[A-Za-z]$/.test(SC[k].base);for(let j=0;j<n;j++)SC[k+j].num=SC[k].base+(dot?'.'+(j+1):j<26?String.fromCharCode(65+j):'Z'+(j-25));}}
+  for(let k=0;k<SC.length;k++){if(SC[k].split||SC[k].carve)continue;let n=1;while(SC[k+n]&&(SC[k+n].split||SC[k+n].carve))n++;if(n>1){const dot=/[A-Za-z]$/.test(SC[k].base);
+    // a scene with a part carved out as its own scene keeps its number (12), the pieces after it are 12A, 12B…; plain splits are 4A, 4B
+    const keep=SC.slice(k+1,k+n).some(x=>x.carve||x.ret);for(let j=keep?1:0;j<n;j++){const q=keep?j-1:j;SC[k+j].num=SC[k].base+(dot?'.'+(q+1):q<26?String.fromCharCode(65+q):'Z'+(q-25));}}}
+  // headings corrected by hand (here or in The Grove) win over what the page says; no time of day takes the scene before's
+  SC.forEach(s=>{const hd=(S.sc[s.key]||{}).hd;s.mods=(s.mods||[]).slice();s.todW=s.tod&&!RELTOD.test(s.tod)?s.tod:'';if(!hd)return;if(hd.ie!=null)s.ie=hd.ie;if(hd.set!=null)s.set=hd.set;if(hd.tod)s.tod=s.todW=hd.tod;if(hd.mods)s.mods=hd.mods.slice();});
+  SC.forEach((s,k)=>{const hd=(S.sc[s.key]||{}).hd||{};s.inh=!s.todW;s.todR=s.todW;if(s.inh){for(let j=k-1;j>=0;j--)if(SC[j].todR){s.todR=SC[j].todR;s.from=SC[j].num;break;}}s.ask=s.inh&&!hd.inhOk;});
+  SC.forEach(s=>{s.rel=RELTOD.test(String(s.tod||'').trim())?String(s.tod).trim().toUpperCase():'';if(s.todR)s.tod=s.todR;});
+  // a scene carved out of another has no heading on the page: its heading is the one set for it
+  SC.forEach(s=>{if(!s.carve)return;const ie=String(s.ie||'');s.slug=((ie?(ie==='INT/EXT'?'INT./EXT.':ie+'.')+' ':'')+(s.set||'')+(s.todR?' - '+s.todR:'')+((s.mods||[]).length?' ('+s.mods.join(', ')+')':'')).trim();});
   SC.forEach(s=>{const st=S.sc[s.key];if(st&&st.num)s.num=st.num;});
   const abs=e=>(e.pg-1)*R+e.row;
   SC.forEach((s,k)=>{const first=E[s.i],last=E[s.end];let end=abs(last)+last.n+1;if(SC[k+1])end=abs(E[SC[k+1].i]);s.a0=abs(first);s.a1=Math.max(s.a0+1,end);s.rows=s.a1-s.a0;const st=S.sc[s.key]||{};s.syn=st.syn||'';
@@ -935,7 +949,7 @@ function castHiddenHTML(s){const here=Object.entries((S.sc[s.key]||{}).noCast||{
   return `<div class="pSub" style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;align-items:center">${here.length?`Removed from this scene: ${here.map(([k,n])=>b('sc',k,n)).join('')}`:''}${all.length?`<span style="margin-left:${here.length?8:0}px">Not characters (whole script):</span> ${all.map(([k,n])=>b('all',k,n)).join('')}`:''}</div>`;}
 function sceneCast(s){const m=new Map();s.autoCast.forEach((n,k)=>m.set(k,{name:n,auto:true}));const t=s.el.cast;if(t)t.forEach((o,k)=>{if(m.has(k))m.get(k).tagged=true;else m.set(k,{name:o.name});});return [...m.values()];}
 function sceneEls(s,cat){if(cat==='cast')return sceneCast(s);const m=s.el[cat];return m?[...m.values()]:[];}
-function allEls(){const out={};SC.forEach(s=>CATS.forEach(([c])=>sceneEls(s,c).forEach(o=>{const m=out[c]||(out[c]=new Map());const k=keyOf(o.name);if(!m.has(k))m.set(k,{name:o.name,scenes:[]});m.get(k).scenes.push(s.num);})));return out;}
+function allEls(){const out={};SC.forEach((s,i)=>CATS.forEach(([c])=>sceneEls(s,c).forEach(o=>{const m=out[c]||(out[c]=new Map());const k=keyOf(o.name);if(!m.has(k))m.set(k,{name:o.name,scenes:[],ks:[]});const x=m.get(k);x.scenes.push(s.num);x.ks.push(i);})));return out;}
 let RA=new Set(),RC=new Set();
 function reindex(){RA=new Set(S.rev&&!S.revHidden?S.rev.add:[]);RC=new Set(S.rev&&!S.revHidden?S.rev.chg:[]);RW=S.rev&&!S.revHidden&&revStyle()==='words'&&S.rev.wd||{};if(S.rev&&!S.rev.wd&&typeof backfillRevWords==='function')setTimeout(backfillRevWords,50);byEl={};beatAt={};S.beats.forEach(b=>(beatAt[b.i]||(beatAt[b.i]=[])).push(b));TX={};S.an.forEach(a=>{if(!vis(a))return;if(a.k==='tx'){(TX[a.s[0]]||(TX[a.s[0]]=[])).push(a);return;}for(let i=a.s[0];i<=a.t[0];i++)(byEl[i]||(byEl[i]=[])).push(a);});}
 let TX={};
@@ -968,8 +982,9 @@ function refreshEls(a,b){for(let i=a;i<=b;i++){const n=elNode[i];if(n)n.innerHTM
 function refreshHeads(){SC.forEach((s,k)=>{const n=heads[k];if(n){n.dataset.e8=fmt8(s.e8);n.dataset.num=s.num;}});}
 function goEl(i,flash){setView('script');const n=elNode[i];if(!n)return;n.scrollIntoView({block:S.els[i].t==='h'?'start':'center'});if(flash){n.classList.remove('flash');void n.offsetWidth;n.classList.add('flash');}}
 function setCur(k,scroll){if(k<0||k>=SC.length)return;const ch=k!==cur;cur=k;document.querySelectorAll('.sRow.cur').forEach(n=>n.classList.remove('cur'));const row=document.querySelector(`.sRow[data-k="${k}"]`);if(row){row.classList.add('cur');if(!scroll&&V.nav&&!V.narrow)row.scrollIntoView({block:'nearest'});}
-  if(scroll){spyHold=Date.now()+900;setView('script');if(heads[k])heads[k].scrollIntoView({block:'start'});}if(ch&&V.tab==='scene'){const ae=document.activeElement;const typing=$('#panel').contains(ae)&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);if(!typing)renderSide();}}
-let spyT=0,spyHold=0;$('#scriptWrap').addEventListener('scroll',()=>{if(spyT||Date.now()<spyHold)return;spyT=requestAnimationFrame(()=>{spyT=0;if(!heads.length)return;const y=$('#scriptWrap').scrollTop-$('#page').offsetTop+110;let lo=0,hi=heads.length-1,k=0;while(lo<=hi){const m=(lo+hi)>>1;if(heads[m].offsetTop<=y){k=m;lo=m+1;}else hi=m-1;}if(k!==cur)setCur(k,false);});},{passive:true});
+  if(scroll){spyHold=Date.now()+900;spyLock=true;setView('script');if(heads[k])heads[k].scrollIntoView({block:'start'});}if(ch&&V.tab==='scene'){const ae=document.activeElement;const typing=$('#panel').contains(ae)&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);if(!typing)renderSide();}}
+let spyT=0,spyHold=0,spyLock=false;['wheel','touchstart','mousedown','keydown'].forEach(t=>$('#scriptWrap').addEventListener(t,()=>{spyLock=false},{passive:true}));
+$('#scriptWrap').addEventListener('scroll',()=>{if(spyT||spyLock||Date.now()<spyHold)return;spyT=requestAnimationFrame(()=>{spyT=0;if(!heads.length)return;const y=$('#scriptWrap').scrollTop-$('#page').offsetTop+110;let lo=0,hi=heads.length-1,k=0;while(lo<=hi){const m=(lo+hi)>>1;if(heads[m].offsetTop<=y){k=m;lo=m+1;}else hi=m-1;}if(k!==cur)setCur(k,false);});},{passive:true});
 
 /* ============================================================
    Rendering — chrome
@@ -980,13 +995,13 @@ function sizeTitle(){const t=$('#title');if(!t)return;const c=sizeTitle.c||(size
 function todPill(t){const u=(t||'').toUpperCase();const c=/NIGHT|EVENING|DUSK|MIDNIGHT/.test(u)?'night':/DAY|MORNING|AFTERNOON|DAWN|NOON/.test(u)?'day':'';return t?`<span class="pill ${c}">${esc(t)}</span>`:'';}
 function renderNav(){const q=($('#navQ').value||'').toLowerCase();const rows=SC.map((s,k)=>({s,k})).filter(({s})=>!q||(s.num+' '+s.slug).toLowerCase().includes(q));
   $('#navCount').textContent=SC.length?fmt8(sceneTotal())+' pgs':'';
-  $('#sceneList').innerHTML=rows.map(({s,k})=>`<button class="sRow ${k===cur?'cur':''}" data-k="${k}"><span class="n">${esc(s.num)}</span><span class="s">${esc((s.ie?s.ie+'. ':'')+s.set)}<small>${s.split?'continues · ':''}${esc(s.tod||'')}${s.syn?' · '+esc(s.syn.slice(0,60)):''}</small></span><span class="e">${(S.sc[s.key]||{}).status==='shot'?'✓ ':''}${fmt8(s.e8)}</span></button>`).join('')||`<div class="pSub" style="padding:10px">${SC.length?'No scene matches.':'No scene headings found yet. Headings start with INT. or EXT.'}</div>`;}
+  $('#sceneList').innerHTML=rows.map(({s,k})=>`<button class="sRow ${k===cur?'cur':''}" data-k="${k}"><span class="n">${esc(s.num)}</span><span class="s">${esc((s.ie?s.ie+'. ':'')+s.set)}<small>${s.split&&!s.ret?'continues · ':''}${s.ask?'<i class="hdDot" title="No time of day in the heading"></i>':''}${esc(s.todR||'')}${(s.mods||[]).length?' · '+esc(s.mods.map(GroveSlug.modLabel).join(' · ')):''}${s.syn?' · '+esc(s.syn.slice(0,60)):''}</small></span><span class="e">${(S.sc[s.key]||{}).status==='shot'?'✓ ':''}${fmt8(s.e8)}</span></button>`).join('')||`<div class="pSub" style="padding:10px">${SC.length?'No scene matches.':'No scene headings found yet. Headings start with INT. or EXT.'}</div>`;}
 const isMinor=n=>!!(S.minors&&S.minors[keyOf(n)]);
 const sdayOf=s=>((S.sc[s.key]||{}).sday)||'';
 function chipHTML(cat,o,k){return `<span class="chip ${o.auto&&!o.tagged?'auto':''}" style="--tc:${CAT[cat].color}" title="${o.auto?'Speaks in this scene':''}"><i></i><span data-el="${cat}|${esc(keyOf(o.name))}" style="cursor:pointer" title="Rename, merge${cat==='cast'?' or mark as a minor':''}">${esc(o.name)}</span>${cat==='cast'&&isMinor(o.name)?'<b class="minTag" title="Minor (under 18)">minor</b>':''}${`<button class="x" data-rm="${cat}|${esc(keyOf(o.name))}" aria-label="Remove ${esc(o.name)}">×</button>`}</span>`;}
 function panelScene(){const s=SC[cur];if(!s)return `<div class="pSub">Import a script, or open one from <b>More → My scripts</b>.</div>`;const st=S.sc[s.key]||{};
-  let h=`<div class="pTitle">${esc(s.num)} &nbsp;${esc(s.slug)}</div><div class="pSub">Breakdown sheet · script page ${s.pg}${s.split?' · a part split from scene '+esc(s.base):s.manual?' · a scene you marked by hand':''}</div>${s.manual?`
-   <div class="f"><label for="fSlug">Scene heading</label><input class="in" id="fSlug" data-sf="slug" value="${esc(s.slug)}" placeholder="INT. KITCHEN - NIGHT"></div>`:''}
+  let h=`<div class="pTitle">${esc(s.num)} &nbsp;${esc(s.slug)}</div><div class="pSub">Breakdown sheet · script page ${s.pg}${s.carve?' · its own scene inside '+esc(s.base):s.ret?' · back to scene '+esc(s.base):s.split?' · a part split from scene '+esc(s.base):s.manual?' · a scene you marked by hand':''}</div>${s.manual&&!s.carve?`
+   <div class="f"><label for="fSlug">Heading as written</label><input class="in" id="fSlug" data-sf="slug" value="${esc(s.slug)}" placeholder="INT. KITCHEN - NIGHT"></div>`:''}${hdHTML(s,st)}
    <div class="f"><label for="fNum">Scene number</label><div style="display:flex;gap:8px;align-items:center"><input class="in" id="fNum" data-sf="num" value="${esc(s.num)}" style="width:90px;font-family:var(--mono)">${s.split?'<button class="btn sm" data-act="unsplit">Join with the part above</button>':s.manual?'<button class="btn sm" data-act="unsplit">Remove this scene start</button>':'<button class="btn sm" data-act="unhead" title="Use this if a line was wrongly read as a scene heading">Not a scene heading</button>'}</div></div>
    <div class="f"><label for="fLen">Length in eighths of a page</label><div style="display:flex;gap:8px;align-items:center"><input class="in" id="fLen" data-sf="ov" value="${fmt8(s.e8)}" style="width:90px;font-family:var(--mono)"><span class="pSub" style="margin:0">${st.ov?`measured ${fmt8(s.meas)} · <button class="btn sm" data-act="resetLen">use measured</button>`:'measured from the page'}</span></div></div>
    <div class="f"><label for="fSyn">One-line synopsis</label><textarea class="in" id="fSyn" data-sf="syn" rows="2" placeholder="What happens in this scene">${esc(s.syn)}</textarea>${(()=>{const g=!s.syn&&synSug(s);return g&&st.synRej!==g?`<div class="synSug"><button data-act="synAcc" title="Use this">✦ ${esc(g)}</button><button data-act="synRej" title="Reject">✕</button></div>`:''})()}</div>
@@ -997,6 +1012,20 @@ function panelScene(){const s=SC[cur];if(!s)return `<div class="pSub">Import a s
   h+=`<div class="addRow"><select class="in" id="addCat" aria-label="Category">${CATS.map(([c,n])=>`<option value="${c}" ${c==='props'?'selected':''}>${esc(n)}</option>`).join('')}</select><input class="in" id="addName" placeholder="Add an element by name" aria-label="Element name"><button class="btn" data-act="addEl">Add</button></div>
    <div class="pSub" style="margin-top:12px">To tag from the page, select a word or phrase in the script and pick a category. Dashed cast chips are characters who speak in the scene.</div>
    <div class="pSub">To split a long scene into parts (4A, 4B…), select the first words of the new part in the script and choose <b>Split into parts here</b>. If a scene was missed, select its heading line and choose <b>Mark as scene heading</b>.</div>`;h=h.replace('<!--prod-->',sceneProdHTML(s));return h;}
+/* Heading (Dec 16): the parts of a scene heading, correctable by hand. One record with The Grove (st.hd, ed = when). */
+function hdHTML(s,st){const hd=st.hd||{};const IEs=['INT','EXT','INT/EXT','EST'];const T=GroveSlug.TODS;const ie=String(s.ie||'');
+  const todOpts=(s.inh?`<option value="" ${!hd.tod?'selected':''}>${s.from?'Same as '+esc(s.from)+(s.todR?' · '+esc(s.todR):''):'None'}</option>`:'')+T.map(t=>`<option ${s.todW===t&&!s.inh?'selected':''}>${t}</option>`).join('')+(s.todW&&!T.includes(s.todW)?`<option selected>${esc(s.todW)}</option>`:'');
+  const mods=s.mods||[];const left=GroveSlug.MODS.filter(m=>!mods.includes(m));
+  return `<div class="f hdBox"><label>Heading${hd.ed?` <button class="btn sm hdReset" data-act="hdReset">Use what's written</button>`:''}</label>
+   <div class="hdRow"><select class="in" data-hd="ie" aria-label="Interior or exterior">${IEs.concat(IEs.includes(ie)||!ie?[]:[ie]).map(x=>`<option ${x===ie?'selected':''}>${esc(x)}</option>`).join('')}<option value="" ${!ie?'selected':''}>None</option></select>
+   <input class="in" data-hd="set" aria-label="Set" value="${esc(s.set||'')}"><select class="in ${s.ask?'hdAsk':''}" data-hd="tod" aria-label="Time of day">${todOpts}</select></div>
+   <div class="chips hdMods">${mods.map((m,i)=>`<span class="chip"><span>${esc(GroveSlug.modLabel(m))}</span><button class="x" data-hdx="${i}" aria-label="Remove ${esc(GroveSlug.modLabel(m))}">×</button></span>`).join('')}<input class="in hdAdd" data-hd="mod" list="hdModList" placeholder="+ Flashback, Montage…" aria-label="Add to the heading"><datalist id="hdModList">${left.map(m=>`<option value="${esc(GroveSlug.modLabel(m))}">`).join('')}</datalist></div></div>`;}
+function hdSet(s,f,v){const st=scState(s);const hd=st.hd=Object.assign({},st.hd||{});
+  if(f==='ie')hd.ie=v;else if(f==='set')hd.set=String(v).replace(/\s+/g,' ').trim().toUpperCase();
+  else if(f==='tod'){if(v){hd.tod=String(v).toUpperCase();delete hd.inhOk;}else{delete hd.tod;hd.inhOk=1;}}
+  else if(f==='mod'){const m=String(v).replace(/\s+/g,' ').trim().toUpperCase();if(!m)return false;const cur=(s.mods||[]).slice();if(cur.includes(m))return false;hd.mods=cur.concat(m);}
+  else if(f==='modx'){hd.mods=(s.mods||[]).filter((x,i)=>i!==+v);}
+  hd.ed=Date.now();return true;}
 function annoScene(a){const k=elSc[a.s[0]];return k>=0?SC[k]:null;}
 function panelNotes(){const f=V.noteFilter,tf=NTM[V.noteTy]?V.noteTy:'all';const list=S.an.filter(a=>a.k!=='tag'&&a.k!=='cut'&&a.k!=='tx'&&vis(a)&&(f==='all'||(f==='hl'?a.k==='hl':a.k==='note'))&&(tf==='all'||(a.k==='note'&&tyOf(a)===tf))).sort((a,b)=>a.s[0]-b.s[0]||a.s[1]-b.s[1]);const gs=gnList('script');
   let h=revNotesHTML()+`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><div class="seg">${[['notes','Notes'],['hl','Highlights'],['all','Both']].map(([v,l])=>`<button data-nf="${v}" class="${f===v?'on':''}">${l}</button>`).join('')}</div><select class="in" data-ntf="1" style="width:auto;flex:1 1 100px" aria-label="Filter by note type"><option value="all">All types</option>${ntOpts(tf)}</select></div>
@@ -1046,7 +1075,7 @@ function showSelDock(){dockMode='sel';const d=$('#dock');d.hidden=false;const re
   d.innerHTML=`<div class="dkRow"><span class="dkQ">“${esc(curSel.q)}”</span>${closeBtn}</div>
   <div class="dkRow"><span class="dkDots">${dots(-1)}</span><button class="btn sm dkPri" data-d="note" title="Write a note in the margin (N)">Note <kbd>N</kbd></button><button class="btn sm" data-d="setup" title="Line exactly what you selected as one shot (L)">Shot <kbd>L</kbd></button><span class="sp"></span><button class="btn sm" data-d="more" aria-expanded="${more}">${more?'Less ▴':'More ▾'}</button></div>
   <div class="dkRow"><span class="lab">Tag</span>${rec.map(c=>`<button class="chip" data-d="tag" data-cat="${c}" style="--tc:${CAT[c].color}"><i></i>${esc(CAT[c].name)}</button>`).join('')}<div class="tagPick"><input class="in" id="dkTag" placeholder="${rec.length?'Other category… (T)':'Tag as… type a category (T)'}" autocomplete="off" spellcheck="false"><div class="tagList" id="dkTagList" hidden></div></div></div>
-  <div class="dkRow dkMore" ${more?'':'hidden'}><span class="lab">Scene</span><button class="btn sm" data-d="scene" title="Use this for a scene the import missed: the selected line becomes its heading">Mark as scene heading</button><button class="btn sm" data-d="split" title="Start a new part of this scene at this paragraph (4A, 4B…)">Split into parts here</button><button class="btn sm" data-d="beat" title="Mark a turn in the story at this line">Story beat</button></div>
+  <div class="dkRow dkMore" ${more?'':'hidden'}><span class="lab">Scene</span><button class="btn sm" data-d="scene" title="Use this for a scene the import missed: the selected line becomes its heading">Mark as scene heading</button><button class="btn sm" data-d="split" title="Start a new part of this scene at this paragraph (4A, 4B…)">Split into parts here</button><button class="btn sm" data-d="own" title="The selected lines become their own scene with their own heading; the scene picks up again after them">Make its own scene</button><button class="btn sm" data-d="beat" title="Mark a turn in the story at this line">Story beat</button></div>
   <div class="dkRow dkMore dkShoot" ${more?'':'hidden'}><span class="lab">Shoot</span><button class="btn sm" data-d="dcut" title="Strike these words: they were cut or not shot on the day">Cut on the day</button></div>
   <div class="dkRow dkMore" ${more?'':'hidden'}><span class="lab">Tags</span><button class="btn sm" data-d="cats">Edit categories…</button></div>`;}
 function cleanName(t,cat){t=t.replace(/\s+/g,' ').replace(/^[\s"'“”‘’(.,;:!?-]+|[\s"'“”‘’).,;:!?-]+$/g,'').slice(0,60);if(!t)return '';if(cat==='cast')t=t.toUpperCase();else if(t===t.toLowerCase())t=t[0].toUpperCase()+t.slice(1);
@@ -1084,6 +1113,14 @@ dock.addEventListener('click',e=>{dockTouch=Date.now();const b=e.target.closest(
     if(E[i].t==='h'||(elSc[i]>=0&&SC[elSc[i]].i===i&&SC[elSc[i]].manual)){toast('That line is already a scene heading');return;}
     pushUndo();let slug=text.slice(0,100),num='';const m=slug.match(/^(\d+[A-Z]{0,2})\.?\s+(.*?)\s+\1\.?$/);if(m){num=m[1];slug=m[2];}S.splits[i]={m:1,slug,whole};delete S.sc['x'+i];if(num)S.sc['x'+i]={num};
     renderAll(true);const k=elSc[i];setCur(k,false);V.tab='scene';if(!V.narrow&&!V.side){V.side=true;applyUI();}renderSide();scheduleSave();toast(`Scene ${SC[k].num} added. Check its number and heading on the Scene tab.`,4500);return;}
+  if(d==='own'&&curSel){const E=S.els;let i=curSel.s[0];while(i>0&&(E[i].t==='d'||E[i].t==='p'))i--;let j=curSel.t[0];window.getSelection().removeAllRanges();hideDock();
+    if(elSc[i]<0){toast('That text comes before the first scene heading');return;}const par=SC[elSc[i]];
+    if((E[i].t==='h'&&!S.unhead[i])||(par.i===i&&!par.ret)){toast('A scene already starts there. Select lines inside the scene.');return;}
+    const txt=E.slice(i,j+1).map(e=>e.x).join(' ').toUpperCase();const base=par.ret||par.carve?SC.find(x=>x.key===par.of)||par:par;
+    const mods=(base.mods||[]).filter(m=>!['MONTAGE','SERIES OF SHOTS'].includes(m));['MONTAGE','SERIES OF SHOTS','FLASHBACK','DREAM'].forEach(m=>{if(txt.includes(m)&&!mods.includes(m))mods.push(m);});
+    pushUndo();S.splits[i]={m:1,c:1,slug:base.slug};S.sc['x'+i]={hd:{ie:base.ie,set:base.set,mods,ed:Date.now()}};
+    const k0=elSc[i],endOf=par.end;if(j<endOf){let r=j+1;while(r<=endOf&&(E[r].t==='d'||E[r].t==='p'))r++;if(r<=endOf&&!S.splits[r]&&!(E[r].t==='h'&&!S.unhead[r])){S.splits[r]={ret:1};delete S.sc['x'+r];}}
+    renderAll(true);const k=elSc[i];setCur(k,false);V.tab='scene';if(!V.side){V.side=true;if(V.narrow)V.nav=false;applyUI();}renderSide();scheduleSave();toast(`Scene ${SC[k].num} made`);return;}
   if(d==='split'&&curSel){let i=curSel.s[0];const E=S.els;while(i>0&&(E[i].t==='d'||E[i].t==='p'))i--;window.getSelection().removeAllRanges();hideDock();
     if(elSc[i]<0){toast('That text comes before the first scene heading');return;}if((E[i].t==='h'&&!S.unhead[i])||SC[elSc[i]].i===i){toast('A scene already starts there');return;}
     pushUndo();S.splits[i]=1;renderAll(true);const k=elSc[i];setCur(k,false);V.tab='scene';renderSide();scheduleSave();toast(`Scene split: ${SC[k-1].num} and ${SC[k].num}. Join them again from the Scene tab.`,4500);return;}
@@ -1108,7 +1145,7 @@ $('#page').addEventListener('click',e=>{const sel=window.getSelection();if(sel&&
    ============================================================ */
 function scState(s){return S.sc[s.key]||(S.sc[s.key]={});}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){V.tab=b.dataset.t;saveUI();renderSide();}});
-$('#panel').addEventListener('input',e=>{const t=e.target,s=SC[cur];if(t.dataset.gx){const n=S.gn.find(x=>x.id===t.dataset.gx);if(n){if(!t._u){pushUndo();t._u=1;}n.x=t.value;scheduleSave();}return;}if(t.dataset.sf==='dayNote'&&s){if(!t._u){pushUndo();t._u=1;}const st=scState(s);if(t.value)st.dayNote=t.value;else delete st.dayNote;scheduleSave();return;}if(t.dataset.sf==='sday'&&s){if(!t._u){pushUndo();t._u=1;}const st=scState(s);const v=t.value.trim();if(v)st.sday=v;else delete st.sday;scheduleSave();return;}if(t.dataset.sf==='syn'&&s){if(!t._u){pushUndo();t._u=1;}scState(s).syn=t.value;s.syn=t.value;scheduleSave();}});
+$('#panel').addEventListener('input',e=>{const t=e.target,s=SC[cur];if(t.dataset.gx){const n=S.gn.find(x=>x.id===t.dataset.gx);if(n){if(!t._u){pushUndo();t._u=1;}n.x=t.value;scheduleSave();}return;}if(t.dataset.sf==='dayNote'&&s){if(!t._u){pushUndo();t._u=1;}const st=scState(s);if(t.value)st.dayNote=t.value;else delete st.dayNote;scheduleSave();return;}if(t.dataset.sf==='sday'&&s){if(!t._u){pushUndo();t._u=1;}const st=scState(s);const v=t.value.trim();if(v)st.sday=v;else delete st.sday;st.sdayEd=Date.now();scheduleSave();return;}if(t.dataset.sf==='syn'&&s){if(!t._u){pushUndo();t._u=1;}scState(s).syn=t.value;s.syn=t.value;scheduleSave();}});
 $('#panel').addEventListener('change',e=>{const t=e.target,s=SC[cur];
   if(t.dataset.gt){const n=S.gn.find(x=>x.id===t.dataset.gt);if(n){pushUndo();n.ty=t.value;V.lastTy=t.value;saveUI();scheduleSave();}return;}
   if(t.dataset.ntf){V.noteTy=t.value;renderSide();return;}
@@ -1116,9 +1153,12 @@ $('#panel').addEventListener('change',e=>{const t=e.target,s=SC[cur];
   if(t.dataset.sf==='ov'){const v=parse8(t.value);if(!(v>0)){toast('Type a length like 1 3/8, 5/8 or 2');t.value=fmt8(s.e8);return;}pushUndo();const st=scState(s);if(v===s.meas)delete st.ov;else st.ov=v;light();scheduleSave();}
   if(t.dataset.sf==='syn'){renderNav();renderReport();}
   if(t.dataset.sf==='status'){pushUndo();const st=scState(s);if(t.value)st.status=t.value;else delete st.status;renderNav();renderReport();scheduleSave();return;}
+  if(t.dataset.hd==='mod')return;
+  if(t.dataset.hd){const v=t.value;pushUndo();if(hdSet(s,t.dataset.hd,v)){renderAll(true);scheduleSave();}return;}
   if(t.dataset.sf==='slug'&&s.manual){const v=t.value.replace(/\s+/g,' ').trim();if(!v){t.value=s.slug;return;}pushUndo();S.splits[s.i].slug=v;renderAll(true);scheduleSave();return;}
   if(t.dataset.sf==='num'){const v=t.value.trim().slice(0,12);pushUndo();const st=scState(s);if(v)st.num=v;else delete st.num;light();scheduleSave();}});
-$('#panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='addName'){e.preventDefault();$('#panel [data-act="addEl"]').click();}});
+$('#panel').addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.hd==='mod'&&(!e.inputType||e.inputType==='insertReplacementText')){const v=t.value.trim().toUpperCase();const s=SC[cur];if(s&&v&&GroveSlug.MODS.includes(v)){pushUndo();if(hdSet(s,'mod',v)){renderAll(true);scheduleSave();}}}});
+$('#panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.hd==='mod'){e.preventDefault();const s=SC[cur];if(s&&e.target.value.trim()){pushUndo();if(hdSet(s,'mod',e.target.value)){renderAll(true);scheduleSave();}}return;}if(e.key==='Enter'&&e.target.id==='addName'){e.preventDefault();$('#panel [data-act="addEl"]').click();}});
 $('#panel').addEventListener('click',e=>{const s=SC[cur];
   const gd=e.target.closest('[data-gdel]');if(gd){pushUndo();S.gn=S.gn.filter(n=>n.id!==gd.dataset.gdel);renderSide();scheduleSave();return;}
   const bed=e.target.closest('[data-bed]');if(bed){const b=S.beats.find(x=>x.id===bed.dataset.bed);if(b)beatDialog(b);return;}
@@ -1126,6 +1166,7 @@ $('#panel').addEventListener('click',e=>{const s=SC[cur];
   const cgo=e.target.closest('[data-cgo]');if(cgo){goEl(+cgo.dataset.cgo,true);if(V.narrow){V.side=false;applyUI();}return;}
   const nf=e.target.closest('[data-nf]');if(nf){V.noteFilter=nf.dataset.nf;saveUI();renderSide();return;}
   const go=e.target.closest('[data-go]');if(go){const a=S.an.find(x=>x.id===go.dataset.go);if(a){goEl(a.s[0],true);if(a.k==='note'){if(V.narrow){V.side=false;applyUI();}focusNote(a.id);return;}openCard([a.id],false);if(V.narrow){V.side=false;applyUI();}}return;}
+  const hx=e.target.closest('[data-hdx]');if(hx&&s){pushUndo();hdSet(s,'modx',hx.dataset.hdx);renderAll(true);scheduleSave();return;}
   const el=e.target.closest('[data-el]');if(el){const [c,k]=el.dataset.el.split('|');elementDialog(c,k);return;}
   const uc=e.target.closest('[data-uncast]');if(uc&&s){const [kind,k]=uc.dataset.uncast.split('|');pushUndo();if(kind==='sc'){const st=scState(s);if(st.noCast)delete st.noCast[k];}else delete S.notCast[k];renderAll(true);scheduleSave();return;}
   const rm=e.target.closest('[data-rm]');if(rm&&s){const [c,k]=rm.dataset.rm.split('|');pushUndo();const st=scState(s);if(c==='cast'&&s.autoCast.has(k)){(st.noCast||(st.noCast={}))[k]=s.autoCast.get(k);toast(`${s.autoCast.get(k)} removed from this scene’s cast. Restore it under Cast.`,4000);renderAll(true);}if(st.els)st.els=st.els.filter(x=>!(x.cat===c&&keyOf(x.name)===k));const before=S.an.length;S.an=S.an.filter(a=>!(a.k==='tag'&&a.cat===c&&keyOf(a.name)===k&&elSc[a.s[0]]===cur));if(S.an.length!==before){reindex();light(s.i,s.end);}else light();scheduleSave();return;}
@@ -1133,6 +1174,7 @@ $('#panel').addEventListener('click',e=>{const s=SC[cur];
   if(prodAct(act,b))return;
   if(revAct(act,b))return;
   if(act==='unhead'&&s&&!s.split&&!s.manual){pushUndo();const st=S.sc[s.key];const prev=SC[cur-1];if(st&&st.els&&st.els.length&&prev){const ps=scState(prev);ps.els=(ps.els||[]).concat(st.els);}delete S.sc[s.key];S.unhead[s.i]=1;cur=Math.max(0,cur-1);renderAll(true);scheduleSave();toast('That line is now ordinary action. Undo, or mark it as a scene heading again, to bring it back.',4500);return;}
+  if(act==='hdReset'&&s){pushUndo();const st=scState(s);delete st.hd;renderAll(true);scheduleSave();return;}
   if(act==='unsplit'&&s&&(s.split||s.manual)){pushUndo();const prev=SC[cur-1];const st=S.sc[s.key];if(st&&st.els&&st.els.length&&prev){const ps=scState(prev);ps.els=(ps.els||[]).concat(st.els);}delete S.sc[s.key];delete S.splits[s.i];cur=Math.max(0,cur-1);renderAll(true);scheduleSave();toast(s.manual?'Scene start removed':'Parts joined');return;}
   if(act==='synAcc'&&s){const g=synSug(s);if(g){pushUndo();scState(s).syn=g;s.syn=g;renderAll(true);scheduleSave();}return;}
   if(act==='synRej'&&s){const g=synSug(s);if(g){pushUndo();scState(s).synRej=g;renderAll(true);scheduleSave();}return;}
@@ -1141,10 +1183,10 @@ $('#panel').addEventListener('click',e=>{const s=SC[cur];
   if(act==='summary')openSummary();
   if(act==='noteTypes')openNoteTypes();
   if(act==='addScriptNote')addGn('script');
-  if(act==='sdayPrev'&&s&&cur>0){const p=(S.sc[SC[cur-1].key]||{}).sday;if(p){pushUndo();scState(s).sday=p;renderSide();scheduleSave();}return;}
+  if(act==='sdayPrev'&&s&&cur>0){const p=(S.sc[SC[cur-1].key]||{}).sday;if(p){pushUndo();scState(s).sday=p;scState(s).sdayEd=Date.now();renderSide();scheduleSave();}return;}
   if(act==='addSceneNote'&&s)addGn('scene',s.key);
   if(act==='cats')openCats();});
-function elementDialog(c,k){const o=allEls()[c]&&allEls()[c].get(k);if(!o)return;openModal(`<h3>${esc(CAT[c].name)}: ${esc(o.name)}</h3><div class="pSub">Appears in ${o.scenes.length} scene${o.scenes.length===1?'':'s'}: ${esc(o.scenes.join(', '))}</div>
+function elementDialog(c,k){const o=allEls()[c]&&allEls()[c].get(k);if(!o)return;openModal(`<h3>${esc(CAT[c].name)}: ${esc(o.name)}</h3><div class="f"><label>${o.scenes.length} scene${o.scenes.length===1?'':'s'}</label><div class="scGo">${o.ks.map(k=>`<button data-gosc="${k}" title="${esc((SC[k].ie?SC[k].ie+'. ':'')+SC[k].set)}">${esc(SC[k].num)}</button>`).join('')}</div></div>
   <div class="f"><label for="elName">Name</label><input class="in" id="elName" value="${esc(o.name)}"></div><div class="f"><label for="elCat">Category</label><select class="in" id="elCat">${CATS.map(([cc,n])=>`<option value="${cc}" ${cc===c?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
   ${c==='cast'?`<label class="chk" style="margin:4px 0 8px"><input type="checkbox" id="elMinor" ${isMinor(o.name)?'checked':''}> Minor (under 18)<span class="pSub" style="margin:0 0 0 6px">flags child-performer paperwork and shows on breakdowns and exports</span></label>`:''}<div class="pSub">${c==='cast'?'Renaming changes it in every scene, list and export. The script text stays as written. If this isn’t a character at all, use <b>Not a character</b>.':'Renaming or moving it changes every tag of this element.'}</div>
   ${(()=>{const mg=mergedInto(c,k);const others=[...allEls()[c].values()].filter(x=>keyOf(x.name)!==k).sort((a,b)=>a.name.localeCompare(b.name));return `<div class="f" style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><label for="elInto">Same thing, written differently?</label>${others.length?`<div style="display:flex;gap:6px"><select class="in" id="elInto" style="flex:1;min-width:0"><option value="">Merge into…</option>${others.map(x=>`<option value="${esc(x.name)}">${esc(x.name)} (${x.scenes.length} sc)</option>`).join('')}</select><button class="btn" id="elMerge">Merge</button></div><div class="pSub" style="margin-top:6px">“${esc(o.name)}” will be counted as the one you pick, in every scene, list and export. The script text and your tags stay as written, and you can separate them again.</div>`:`<div class="pSub">There is no other ${esc(CAT[c].name.toLowerCase())} element to merge with yet.</div>`}${mg.length?`<div class="pSub" style="margin-top:8px">Also counted as “${esc(o.name)}”:</div>${mg.map(m=>`<div class="eRow"><b style="cursor:default">${esc(m.from)}</b><button class="btn sm" data-unmerge="${esc(m.q)}">Separate</button></div>`).join('')}`:''}</div>`;})()}
@@ -1183,6 +1225,7 @@ document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.tes
 /* ============================================================
    Modal, toast, files
    ============================================================ */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gosc]');if(!b)return;e.preventDefault();e.stopPropagation();const k=+b.dataset.gosc;if(!SC[k])return;closeModal();spyLock=true;V.tab='scene';if(!V.narrow&&!V.side){V.side=true;applyUI();}goEl(SC[k].i,true);setCur(k,false);renderSide();setTimeout(()=>{if(cur!==k){setCur(k,false);renderSide();}},350);},true);
 function openModal(html,wide){const mb=$('#modalBox');mb.onclick=null;mb.oninput=null;mb.onchange=null;mb.style.width=wide?'min(820px,100%)':'';mb.innerHTML=html;$('#modal').classList.add('open');}
 function closeModal(){if(typeof importMode!=='undefined')importMode=null;$('#modal').classList.remove('open');}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal();});
@@ -1979,7 +2022,7 @@ async function openCompare(){if(!S.prev){toast('This script was not imported as 
 function sceneLinkText(s){const E=S.els;let t='';const off={};if(E[s.i].t!=='h'||S.unhead[s.i])t=s.slug;for(let i=s.i;i<=s.end;i++){const e=E[i];if(t)t+=(e.t==='d'||e.t==='p')?'\n':'\n\n';const a=t.length;t+=e.x;off[i]=[a,t.length];}return {t,off};}
 function linkData(scope,withText){const IE={'INT':'INT.','EXT':'EXT.','INT/EXT':'INT./EXT.','EXT/INT':'INT./EXT.','EST':'EXT.'};let pick;
   if(scope==='all')pick=()=>true;else if(scope.startsWith('day:')){const d=S.days.find(x=>x.id===scope.slice(4));const ks=new Set(d?d.keys:[]);pick=s=>ks.has(s.key);}else pick=(s,k)=>S.setups.some(u=>elSc[u.e0]===k);
-  const scenes=[];SC.forEach((s,k)=>{if(!pick(s,k)||/^OMITTED$/i.test(String(s.slug).trim()))return;const {t,off}=sceneLinkText(s);const o={num:s.num,ie:IE[s.ie]||'',loc:s.set,tod:s.tod,slug:s.slug,syn:s.syn||'',pages:fmt8(s.e8),cast:sceneCast(s).map(c=>c.name),status:stOf(s),setups:[],pg:String(s.pg??''),pgEnd:String(((S.els[s.end]||{}).pg)??s.pg??''),bd:CATS.filter(([c])=>c!=='cast').map(([c,n])=>[n,sceneEls(s,c).map(x=>x.name)]).filter(x=>x[1].length)};{const st0=S.sc[s.key]||{};o.risk=(st0.risk||[]).map(r=>({id:r.id,lvl:r.lvl,cat:r.cat,sub:r.sub,note:r.note||'',q:r.q||'',gEd:r.gEd||0}));o.safe=(st0.safe||[]).map(r=>({id:r.id,cat:r.cat,note:r.note||'',q:r.q||'',gEd:r.gEd||0}));}{const cl=((S.clear||{})[s.key]||[]).map(c=>({id:c.id,x:c.x,type:c.type,plan:c.plan,status:c.status,note:c.note||''}));if(cl.length)o.cl=cl;}if(withText){o.text=t;const br=[];let last=null;for(let i=s.i;i<=s.end;i++){const pg=(S.els[i]||{}).pg;if(off[i]&&pg!=null&&pg!==last){br.push([off[i][0],String(pg)]);last=pg;}}o.pgBreaks=br;}
+  const scenes=[];SC.forEach((s,k)=>{if(!pick(s,k)||/^OMITTED$/i.test(String(s.slug).trim()))return;const {t,off}=sceneLinkText(s);const st1=S.sc[s.key]||{};const ofS=s.of&&SC.find(x=>x.key===s.of);const o={key:s.key,num:s.num,ie:IE[s.ie]||'',loc:s.set,tod:s.todR||'',rel:s.rel||'',mods:(s.mods||[]).slice(),inh:!!s.inh,ask:!!s.ask,sday:st1.sday||'',hdEd:(st1.hd&&st1.hd.ed)||0,of:ofS?ofS.num:'',part:s.carve?'own':s.ret?'back':s.split?'part':'',minors:sceneCast(s).filter(c=>isMinor(c.name)).map(c=>c.name),slug:s.slug,syn:s.syn||'',pages:fmt8(s.e8),cast:sceneCast(s).map(c=>c.name),status:stOf(s),setups:[],pg:String(s.pg??''),pgEnd:String(((S.els[s.end]||{}).pg)??s.pg??''),bd:CATS.filter(([c])=>c!=='cast').map(([c,n])=>[n,sceneEls(s,c).map(x=>x.name)]).filter(x=>x[1].length)};{const st0=S.sc[s.key]||{};o.risk=(st0.risk||[]).map(r=>({id:r.id,lvl:r.lvl,cat:r.cat,sub:r.sub,note:r.note||'',q:r.q||'',gEd:r.gEd||0}));o.safe=(st0.safe||[]).map(r=>({id:r.id,cat:r.cat,note:r.note||'',q:r.q||'',gEd:r.gEd||0}));}{const cl=((S.clear||{})[s.key]||[]).map(c=>({id:c.id,x:c.x,type:c.type,plan:c.plan,status:c.status,note:c.note||''}));if(cl.length)o.cl=cl;}if(withText){o.text=t;const br=[];let last=null;for(let i=s.i;i<=s.end;i++){const pg=(S.els[i]||{}).pg;if(off[i]&&pg!=null&&pg!==last){br.push([off[i][0],String(pg)]);last=pg;}}o.pgBreaks=br;}
     setupsIn(k).forEach(u=>{const a=Math.max(u.e0,s.i),b=Math.min(u.e1,s.end);o.setups.push({id:u.id,label:u.label,desc:u.desc||specTxt(u,true),sz:u.sz||'',ang:u.ang||'',mv:u.mv||'',lens:u.lens||'',grp:u.grp||0,shot:!!u.shot,pages:fmt8(setupE8(u)),s:off[a]?off[a][0]+(a===u.e0?suO0(u):0):0,e:off[b]?(b===u.e1?off[b][0]+suO1(u):off[b][1]):0});});scenes.push(o);});
   /* Location needs per set (Dec 14): The Grove offers them on that set's location in the Producer's Brief and reads them in Scouting.
      Both tools can add, reword and remove (see linkPull); ed = reworded here at, gEd = the newest Grove edit taken in. */
@@ -2232,11 +2275,18 @@ function pdfFoot(doc,W,H){cfDraw(doc,26,H-25,8);doc.setFont('helvetica','normal'
 const dayOfScene=s=>(S.days||[]).filter(d=>(d.keys||[]).includes(s.key)).map(d=>d.label||'Day');
 
 // strip colors, from the user's Stripboard template rules (first match wins)
-function stripColor(ie,tod){const I=String(ie||'').toUpperCase(),T=String(tod||'').toUpperCase();const ext=/^EXT/.test(I),int=/^INT/.test(I);
-  if(/DREAM/.test(T))return '#f4b6b6';if(ext&&/NIGHT/.test(T))return '#b6d6a8';if(int&&/NIGHT/.test(T))return '#ffe499';
-  if(int){if(/SUNRISE|DAWN/.test(T))return '#f7dcd0';if(/MORNING/.test(T))return '#fff4d5';if(/LATE AFTERNOON/.test(T))return '#e2b778';if(/AFTERNOON/.test(T))return '#f9ebca';if(/SUNSET|DUSK|MAGIC|EVENING/.test(T))return '#f1c4a1';return '#fff8e7';}
-  if(ext){if(/SUNRISE|DAWN/.test(T))return '#d9d2e9';if(/MORNING/.test(T))return '#ddebf7';if(/LATE AFTERNOON/.test(T))return '#6a9bd1';if(/AFTERNOON/.test(T))return '#9dc3ea';if(/SUNSET|DUSK|MAGIC|EVENING/.test(T))return '#b4a7d5';return '#c6dded';}
-  return '#ffffff';}
+/* Strip colors = The Grove's palette (Dec 16): the linked production's Strip Colors (The Grove writes them to g_<id>.sc), else
+   the person's default saved in The Grove (users/<uid>/grove/pl__defaults .sc), else The Grove's built-in palette. */
+const PAL0=(()=>{const rows=['MORNING','DAY','AFTERNOON','LATE AFTERNOON','SUNSET','EVENING','NIGHT','SUNRISE','DAWN','DUSK','MAGIC HOUR'],cell={};
+  const I={'MORNING':'#fff8e7','DAY':'#fff8e7','AFTERNOON':'#fff8e7','LATE AFTERNOON':'#fff8e7','SUNSET':'#faebcb','EVENING':'#e0edd4','NIGHT':'#b6d7a8','SUNRISE':'#fff8e7','DAWN':'#fff8e7','DUSK':'#e0edd4','MAGIC HOUR':'#faebcb'};
+  const X={'MORNING':'#f9d3e0','DAY':'#ffe599','AFTERNOON':'#ffe599','LATE AFTERNOON':'#ffe599','SUNSET':'#ffc448','EVENING':'#ff9d1c','NIGHT':'#9dc3ea','SUNRISE':'#f4b6b6','DAWN':'#f7dcd0','DUSK':'#ffc677','MAGIC HOUR':'#e3b778'};
+  for(const r of rows){cell['INT|'+r]={bg:I[r]};cell['EXT|'+r]={bg:X[r]};cell['INT/EXT|'+r]={bg:X[r]};}return {cols:['INT','EXT','INT/EXT'],rows,cell};})();
+let PAL_PROD=null,PAL_MINE=null;
+const palNow=()=>PAL_PROD||PAL_MINE||PAL0;
+async function palLoad(){try{const c=window.CFAccount&&CFAccount.collection&&CFAccount.collection('grove');if(!c)return;const d=await c.doc('pl__defaults').get();const v=d.exists&&d.data().sc;const was=JSON.stringify(PAL_MINE);PAL_MINE=v&&v.cell?v:null;if(was!==JSON.stringify(PAL_MINE)&&SC.length)renderAll(true);}catch(e){}}
+setInterval(()=>{if(window.CFAccount&&CFAccount.user&&CFAccount.user())palLoad();},60000);setTimeout(palLoad,2500);
+function stripColor(ie,tod){const P=palNow();const pick=(v,list)=>{v=String(v||'').toUpperCase().replace(/\./g,'').replace(/\s*\/\s*/g,'/').trim();if(v==='EST')v='EXT';if(v==='EXT/INT'||v==='I/E')v='INT/EXT';if(list.includes(v))return v;const t=v.split('/');for(let i=t.length-1;i>=0;i--)if(list.includes(t[i]))return t[i];return 'Other';};
+  const c=P.cell[pick(ie,P.cols)+'|'+pick(tod,P.rows)];return (c&&c.bg)||'#ffffff';}
 /* what each scene's sheet says: built from tags, or the user's saved edits for that scene */
 function bdAuto(s,opt,CN){const blocks=CATS.map(([c,n])=>{let items=sceneEls(s,c).map(o=>o.name);if(c==='cast')items=sceneCast(s).map(o=>({n:CN.num.get(keyOf(o.name))||99,t:o.name+(isMinor(o.name)?' (minor)':'')})).sort((a,b)=>a.n-b.n).map(o=>`${o.n}  ${o.t}`);return {n,items,color:CAT[c].color,c};}).filter(b=>b.items.length||b.c==='cast'||(opt&&opt.empty));
   const N=needsOf(s);if(!opt||opt.needs!==false)if(N.length)blocks.push({n:'Location needs',items:N.map(n=>n.x),color:'#8a6d3b',c:'_needs'});
@@ -2245,8 +2295,7 @@ function bdAuto(s,opt,CN){const blocks=CATS.map(([c,n])=>{let items=sceneEls(s,c
   return {syn:s.syn||'',blocks,risk,lv,notes:(!opt||opt.notes!==false)?gn.concat(tx):[]};}
 function bdData(s,opt,CN){const a=bdAuto(s,opt,CN);const e=(S.bdEdit||{})[s.key];if(!e)return a;return {syn:e.syn!=null?e.syn:a.syn,blocks:e.blocks||a.blocks,risk:e.risk||a.risk,lv:a.lv,notes:e.notes||a.notes,edited:true};}
 // CONTINUOUS / SAME / LATER carry the time of day from the scene before (for strip colors)
-const RELTOD=/^(CONT(INUOUS|\.)?|SAME( TIME)?|LATER|MOMENTS LATER|A? ?MOMENT LATER|SECONDS LATER|MINUTES LATER|CONTINUED)$/i;
-function todFor(s){let k=SC.indexOf(s);let t=String(s.tod||'').trim();while(RELTOD.test(t)&&k>0){k--;t=String(SC[k].tod||'').trim();}return RELTOD.test(t)?'':t;}
+function todFor(s){if(s&&s.todR!=null)return s.todR;let k=SC.indexOf(s);let t=String(s.tod||'').trim();while(RELTOD.test(t)&&k>0){k--;t=String(SC[k].tod||'').trim();}return RELTOD.test(t)?'':t;}
 /* ---- breakdown sheets: stripboard-style list, then one sheet per scene ---- */
 function bdOrder(scenes){const days=(S.days||[]).filter(d=>(d.keys||[]).length);if(!days.length)return [{day:null,list:scenes}];const used=new Set();const out=days.map(d=>{const list=d.keys.map(k=>scenes.find(s=>s.key===k)).filter(Boolean);list.forEach(s=>used.add(s.key));return {day:d,list};});const rest=scenes.filter(s=>!used.has(s.key));if(rest.length)out.push({day:null,list:rest,unsched:true});return out;}
 function breakdownPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF({unit:'pt',format:'letter'}));const W=612,H=792,L=28,R=W-28;const CN=castNumbers();const scenes=SC.filter(s=>!opt.keys||opt.keys.includes(s.key));
@@ -2963,7 +3012,7 @@ pgEl.addEventListener('click',e=>{const c=e.target.closest('.shotCard');if(!c)re
 /* ---- keep a ready-made Shot Plot link in the account, so Shot Plot can import straight from it ---- */
 let linkT=0;const linkLast={};
 function linkPush(id){if(!S||S.sample||S.example||!SC.length)return;clearTimeout(linkT);linkT=setTimeout(async()=>{if(!COL||!S||S.id!==id)return;try{const d=linkData('all',true);delete d.exported;d.title=S.title||'Untitled';d.draft=S.draft||'';const str=JSON.stringify(d);if(linkLast[id]===str)return;d.sent=Date.now();
-  const n=Math.ceil(str.length/180000);const ps=[];for(let k=0;k<n;k++)ps.push(COL.doc('l_'+id+'_'+k).set({kind:'l',i:k,json:str.slice(k*180000,(k+1)*180000)}));await CW(Promise.all(ps));const up=S.updated||Date.now();await CW(COL.doc('l_'+id).set({kind:'lm',title:listTitle(),updated:up,n,scenes:d.scenes.length,shots:S.setups.length}));linkLast[id]=str;linkFeed(id,str,up);}catch(e){}},2500);}
+  const n=Math.ceil(str.length/180000);const ps=[];for(let k=0;k<n;k++)ps.push(COL.doc('l_'+id+'_'+k).set({kind:'l',i:k,json:str.slice(k*180000,(k+1)*180000)}));await CW(Promise.all(ps));const up=S.updated||Date.now();await CW(COL.doc('l_'+id).set({kind:'lm',title:listTitle(),updated:up,n,scenes:d.scenes.length,shots:S.setups.length}));linkLast[id]=str;linkFeed(id,str,up);}catch(e){}},700);}
 /* ---- and into every Grove production linked to this script, so teammates get the change right away.
    The Grove keeps the list in g_<id> ({p:{productionId:true}}) and takes the copy in from the record `sdsrc`. */
 function linkHash(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193);}return (h>>>0).toString(36)+'.'+str.length.toString(36);}
@@ -2990,10 +3039,15 @@ async function linkPull(id){try{if(!COL||!S||S.id!==id||S.sample||S.example)retu
       if(cur){if((t.ed||0)>(cur.gEd||0)){if((t.ed||0)>(cur.ed||0))cur.x=x.length>80?x.slice(0,79)+'…':x;cur.gEd=t.ed||0;ch=true;}continue;}
       const s=bySet[keyOf(t.set||'')];if(!s)continue;const k=setKey(s);(S.locNeeds[k]||(S.locNeeds[k]=[])).push({id:t.id,x:x.length>80?x.slice(0,79)+'…':x,sc:s.num,q:'',gEd:t.ed||0});ch=true;}
     const NX=new Set(Array.isArray(o.nx)?o.nx:[]);if(NX.size)for(const k in S.locNeeds){const L=S.locNeeds[k]||[];if(L.some(n=>NX.has(n.id))){S.locNeeds[k]=L.filter(n=>!NX.has(n.id));ch=true;}}}
+  if(o.sc&&o.sc.cell&&JSON.stringify(o.sc)!==JSON.stringify(PAL_PROD)){PAL_PROD=o.sc;ch=true;}else if(!o.sc&&PAL_PROD){PAL_PROD=null;ch=true;}
+  /* scene headings corrected in The Grove (Dec 16): h = {sceneKey:{ie,set,tod,mods,sday,ed}}; the newer edit wins, same record both ways */
+  for(const k in (o.h||{})){const g=o.h[k]||{};const s=SC.find(x=>x.key===k);if(!s)continue;const st=scState(s);const hd=st.hd||{};if((g.ed||0)<=(hd.ed||0)&&(g.ed||0)<=(st.sdayEd||0))continue;
+    if((g.ed||0)>(hd.ed||0)&&(g.ie!=null||g.set!=null||g.tod!=null||g.mods)){const n=Object.assign({},hd);if(g.ie!=null)n.ie=g.ie;if(g.set!=null)n.set=g.set;if(g.tod!=null){if(g.tod)n.tod=g.tod;else{delete n.tod;n.inhOk=1;}}if(g.mods)n.mods=g.mods.slice();n.ed=g.ed;st.hd=n;ch=true;}
+    if(g.sday!=null&&(g.ed||0)>(st.sdayEd||0)&&String(g.sday)!==String(st.sday||'')){if(g.sday)st.sday=String(g.sday);else delete st.sday;st.sdayEd=g.ed;ch=true;}}
   if(ch){renderAll(true);scheduleSave();}
   if(typeof o.nyu==='boolean'&&o.nyu!==NYU()&&!pullAsked[id]){pullAsked[id]=1;openModal(`<h3>Match The Grove?</h3><div class="pSub">The Grove production linked to this script is ${o.nyu?'':'not '}an NYU production. Turn NYU Tisch features ${o.nyu?'on':'off'} for this script so both use the same special scenes list?</div><div class="mFoot"><button class="btn" data-close>Keep as is</button><button class="btn pri" id="gpNyu">Turn ${o.nyu?'on':'off'}</button></div>`);const mb=$('#modalBox');mb.onclick=e=>{if(e.target.id==='gpNyu'){closeModal();setNyu(o.nyu);}};}
 }catch(e){}}
-{const _ss=setScript;setScript=function(){const r=_ss.apply(this,arguments);setTimeout(()=>{if(S&&S.id){linkPull(S.id);linkPush(S.id)}},1500);return r};}
+{const _ss=setScript;setScript=function(){PAL_PROD=null;const r=_ss.apply(this,arguments);setTimeout(()=>{if(S&&S.id){linkPull(S.id);linkPush(S.id)}},1500);return r};}
 let pullN=0;setInterval(()=>{if(COL&&S&&S.id&&!S.sample&&!S.example&&(++pullN%3===0))linkPull(S.id)},20000);
 setInterval(()=>{if(COL&&S&&S.id&&!S.sample&&!S.example)linkPush(S.id)},20000);
 /* ============================================================
@@ -4213,7 +4267,7 @@ async function pjLink(){if(!inPJ()||!CAN.edit||PJ.loading||!S||!S.els.length)ret
   const db=pjDB(),base=pjD()+'/lk/',b=db.batch();let tn=PJ.linkTN||0;
   if(th!==PJ.linkTH){const parts=[];for(let k=0;k<tj.length;k+=700000)parts.push(tj.slice(k,k+700000));parts.forEach((p,k)=>b.set(db.doc(base+'t'+k),{j:p,th}));for(let k=parts.length;k<tn;k++)b.delete(db.doc(base+'t'+k));tn=parts.length;}
   b.set(db.doc(base+'link'),{j,at:Date.now(),th,tn});await CW(b.commit());PJ.linkJ=j;PJ.linkTH=th;PJ.linkTN=tn;}catch(e){console.error(e);}}
-{const _d=doSave;doSave=async function(){const r=await _d.apply(this,arguments);if(inPJ()){pjLinkSoon();if(S&&S.id)linkPush(S.id);}return r;};}
+{const _d=doSave;doSave=async function(){const r=await _d.apply(this,arguments);if(inPJ())pjLinkSoon();if(S&&S.id)linkPush(S.id);return r;};}
 {const _o=pjOpen;pjOpen=async function(){const ok=await _o.apply(this,arguments);if(ok&&inPJ()){try{const l=await pjDB().doc(pjD()+'/lk/link').get();const d=l.exists?l.data():{};PJ.linkJ=d.j||'';PJ.linkTH=d.th||'';PJ.linkTN=d.tn||0;}catch(e){PJ.linkJ='';PJ.linkTH='';PJ.linkTN=0;}pjLinkSoon();pjPropsWatch();}return ok;};}
 /* ---- shot changes proposed in Shot Plot ---- */
 PJ.props=[];
