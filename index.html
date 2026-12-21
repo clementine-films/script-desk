@@ -1157,7 +1157,7 @@ $('#panel').addEventListener('change',e=>{const t=e.target;if(t.dataset.icx==nul
 $('#panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('sgOther')){e.preventDefault();const b=$('#panel [data-act="sgIc"]');if(b)b.click();}},true);
 /* Heading (Dec 16): the parts of a scene heading, correctable by hand. One record with The Grove (st.hd, ed = when). */
 function hdHTML(s,st){const hd=st.hd||{};const IEs=['INT','EXT','INT/EXT','EST'];const T=GroveSlug.TODS;const ie=String(s.ie||'');
-  const todOpts=(s.inh?`<option value="" ${!hd.tod?'selected':''}>${s.from?'Same as '+esc(s.from)+(s.todR?' · '+esc(s.todR):''):'None'}</option>`:'')+T.map(t=>`<option ${s.todW===t&&!s.inh?'selected':''}>${t}</option>`).join('')+(s.todW&&!T.includes(s.todW)?`<option selected>${esc(s.todW)}</option>`:'');
+  const todOpts=(s.inh?`<option value="" ${!hd.tod?'selected':''}>${s.from?'Same As '+esc(s.from)+(s.todR?' · '+esc(s.todR):''):'None'}</option>`:'')+T.map(t=>`<option ${s.todW===t&&!s.inh?'selected':''}>${t}</option>`).join('')+(s.todW&&!T.includes(s.todW)?`<option selected>${esc(s.todW)}</option>`:'');
   const mods=s.mods||[];const left=GroveSlug.MODS.filter(m=>!mods.includes(m));
   return `<div class="f hdBox"><label>Heading${hd.ed?` <button class="btn sm hdReset" data-act="hdReset">Use What's Written</button>`:''}</label>
    <div class="hdRow"><select class="in" data-hd="ie" aria-label="Interior or exterior">${IEs.concat(IEs.includes(ie)||!ie?[]:[ie]).map(x=>`<option ${x===ie?'selected':''}>${esc(x)}</option>`).join('')}<option value="" ${!ie?'selected':''}>None</option></select>
