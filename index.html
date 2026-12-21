@@ -3567,7 +3567,7 @@ function kbStart(){if(!S||V.view!=='script'||!S.els.length)return;let p=null;con
   if(!p)return;KB.on=true;KB.h=p;document.body.classList.add('kbOn');kbHint(true);kbApply();}
 function kbStop(){KB.on=false;document.body.classList.remove('kbOn');kbHint(false);}
 function kbHint(on){let h=$('#kbHint');if(!on){if(h)h.remove();return;}if(!h){h=document.createElement('div');h.id='kbHint';h.setAttribute('role','status');$('#main').appendChild(h);}
-  h.innerHTML=`<b>Keyboard Selection</b><button class="btn sm" id="kbDone">Done</button>`;h.querySelector('#kbDone').onclick=()=>{kbStop();window.getSelection().removeAllRanges();hideDock();};}
+  h.innerHTML=`<b>Keyboard Selection</b><button class="btn sm" id="kbDone">Done</button>`;h.querySelector('#kbDone').onclick=()=>{kbStop();window.getSelection().removeAllRanges();hideDock();};kbPlace();}
 document.addEventListener('keydown',e=>{const ae=document.activeElement;const typing=ae&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);
   if(e.altKey&&!e.metaKey&&!e.ctrlKey&&e.code==='KeyK'&&!typing){if($('#modal').classList.contains('open')||V.view!=='script'||!keysFree())return;e.preventDefault();e.stopPropagation();if(KB.on)kbStop();else kbStart();return;}
   if(!KB.on||typing||$('#modal').classList.contains('open')||HLP.on)return;
@@ -4900,6 +4900,10 @@ document.addEventListener('keydown',e=>{if(!HLP.on)return;if(dockMode!=='sel'||$
   else if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();hlPickClose();}
   else if(!/^(Shift|Meta|Alt|Control|CapsLock)$/.test(e.key)){hlPickClose();}},true);
 new MutationObserver(()=>{if(HLP.on&&!$('#dock .dkDots.pick'))HLP.on=false;}).observe($('#dock'),{childList:true});
+// the Keyboard Selection label sits clear of the selection bar, the view bar and the ink bar
+function kbPlace(){const h=$('#kbHint');if(!h)return;const d=$('#dock');const m=$('#main').getBoundingClientRect();let b=14;
+  if(d&&!d.hidden){const r=d.getBoundingClientRect();if(r.height)b=Math.max(b,Math.round(m.bottom-r.top)+10);}h.style.bottom=b+'px';}
+new MutationObserver(kbPlace).observe($('#dock'),{childList:true,attributes:true,attributeFilter:['hidden','style','class']});window.addEventListener('resize',kbPlace);
 
 /* ---- keys that work anywhere in the app ---- */
 document.addEventListener('keydown',e=>{const md=$('#modal');const modal=md.classList.contains('open');const wl=$('#welcome');if(wl&&!wl.hidden)return;

@@ -98,8 +98,10 @@ await p.keyboard.press('Shift+N'); await wait(p, 300); ok('K5: ⇧N again switch
 // --- keyboard selection: label + Done, placed clear of the ink bar and view bar (SV36)
 await p.keyboard.press('Alt+k'); await wait(p, 300);
 ok('SV36: ⌥K shows a short Keyboard Selection label with Done', await ev(() => KB.on && /^Keyboard Selection\s*Done$/.test($('#kbHint').textContent.trim())));
-const ov = await ev(() => { const r = a => a && !a.hidden && a.offsetParent ? a.getBoundingClientRect() : null; const k = r($('#kbHint')); const z = r($('#zoom')); const ib = r($('#inkBar')); const hit = (a, b2) => a && b2 && !(a.right <= b2.left || b2.right <= a.left || a.bottom <= b2.top || b2.bottom <= a.top); return { zoom: hit(k, z), ink: hit(k, ib) }; });
-ok('SV36: the label never overlaps the view bar or the ink bar', !ov.zoom && !ov.ink, JSON.stringify(ov));
+const ovf = () => ev(() => { const r = a => a && !a.hidden && a.offsetParent ? a.getBoundingClientRect() : null; const k = r($('#kbHint')); const z = r($('#zoom')); const ib = r($('#inkBar')); const dk = r($('#dock')); const hit = (a, b2) => a && b2 && !(a.right <= b2.left || b2.right <= a.left || a.bottom <= b2.top || b2.bottom <= a.top); return { zoom: hit(k, z), ink: hit(k, ib), dock: hit(k, dk) }; });
+let ov = await ovf(); ok('SV36: the label never overlaps the view bar, the ink bar or the selection bar', !ov.zoom && !ov.ink && !ov.dock, JSON.stringify(ov));
+await p.keyboard.press('ArrowRight'); await p.keyboard.press('Shift+ArrowRight'); await wait(p, 400); ov = await ovf();
+ok('SV36: with words selected it moves above the selection bar', !ov.dock && !ov.zoom, JSON.stringify(ov)); await shot(p, 'kb-selection-words');
 await shot(p, 'kb-selection');
 await p.keyboard.press('ArrowRight'); await p.keyboard.press('Shift+ArrowRight'); await wait(p, 300);
 await p.keyboard.press('h'); await wait(p, 300); ok('keyboard selection: H highlights', (await hls()).length === nh + 1);
