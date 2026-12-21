@@ -1,0 +1,9 @@
+script {"pages":111,"strokes":3330,"marks":262}
+UNDO STEP SIZE 4118524 chars
+TIME highlight + undo: median 846.5 ms (643, 821, 847, 963, 1033)
+TIME undo alone: median 464.8 ms (445, 455, 465, 503, 537)
+TIME layer toggle (renderAll): median 409.1 ms (358, 399, 409, 439, 450)
+TIME heading edit (renderAll): median 419.6 ms (410, 414, 420, 450, 464)
+TIME pushUndo: median 49.7 ms (47, 48, 50, 52, 55)
+ok   ran
+TOTAL 1 passed, 0 failed

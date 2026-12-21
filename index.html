@@ -133,8 +133,8 @@ body.narrow #nav{left:0}body.narrow #side{right:0}
 #save{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink);white-space:nowrap}
 #bAcct{display:inline-flex;align-items:center;gap:7px}#bAcct .av{width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accentInk);font:700 11px/20px var(--sans);text-align:center;flex:none}#bAcct.on{padding:4px 9px 4px 5px}#bAcct.out{border-color:var(--accent);color:var(--accent);font-weight:600}#bAcct.out:hover{background:var(--accentSoft)}
 #bAcct .ico{display:none}.phoneOnly{display:none!important}
-@media (max-width:520px){#bLib .lbl,#bExport .lbl{display:none}#bLib,#bExport{padding:5px 7px}#gearWrap,#titleWrap,#bUndo,#bRedo{display:none!important}
-  #top{gap:5px;padding:0 6px}#bNav,#bSide{padding:6px 5px}#bImport,#bExport{padding-left:7px!important;padding-right:7px!important}#save,#title,#stats,#top .sp{display:none}#bAcct.out .lbl{display:none}#bAcct.out .ico{display:block}#bAcct.out{padding:5px 6px}.menu .phoneOnly{display:block!important}}
+@media (max-width:520px){#bLib .lbl,#bExport .lbl{display:none}#bLib,#bExport{padding:5px 7px}#gearWrap,#titleWrap{display:none!important}#bUndo,#bRedo{padding:6px 4px}
+  #top{gap:2px;padding:0 5px}#bNav,#bSide{padding:6px 5px}#bImport,#bExport{padding-left:7px!important;padding-right:7px!important}#save,#title,#stats,#top .sp{display:none}#bAcct.out .lbl{display:none}#bAcct.out .ico{display:block}#bAcct.out{padding:5px 6px}.menu .phoneOnly{display:block!important}}
 @media (max-width:420px){#brand{display:none}}
 @media (max-width:379px){#top .seg button{padding:6px 5px;font-size:12px}#bImport,#bExport{font-size:12px}#top{gap:4px}}
 #save i{width:7px;height:7px;border-radius:50%;background:var(--good)}
@@ -383,7 +383,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 #modal.studio #modalBox .mFoot{position:sticky;bottom:-18px;background:var(--panel);margin:12px -20px -18px;padding:12px 20px;border-top:1px solid var(--line);z-index:2}
 .csvPv{max-height:58vh;overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:8px}.csvPv .t{font-size:12px;white-space:nowrap}
 @media (max-width:760px){#modal.studio{flex-direction:column;align-items:stretch}#modal.studio #stRail{width:auto;height:auto;display:flex;overflow-x:auto;white-space:nowrap;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:6px}.stH,.stTitle{display:none}.stI{width:auto;border-left:0;border-bottom:3px solid transparent;padding:6px 10px}.stI.on{border-bottom-color:var(--accent)}#modal.studio #modalBox{width:auto!important;height:auto;max-height:80vh;border-radius:0 0 12px 12px}}
-#kbHint{position:fixed;left:50%;transform:translateX(-50%);top:72px;z-index:90;background:var(--panel);color:var(--ink);border:1.5px solid var(--accent);border-radius:10px;padding:7px 12px;font-size:12.5px;box-shadow:var(--shadow);max-width:min(860px,94vw);line-height:1.6}body.kbOn #page ::selection{background:#9ec5fe}#kbHint kbd{font:600 11px/1 var(--sans,inherit);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 4px;background:var(--bg)}
+#kbHint{position:absolute;left:14px;bottom:14px;z-index:90;display:flex;align-items:center;gap:10px;background:var(--panel);color:var(--ink);border:1.5px solid var(--accent);border-radius:10px;padding:5px 6px 5px 12px;font-size:12.5px;box-shadow:var(--shadow)}body.kbOn #page ::selection{background:#9ec5fe}#kbHint kbd{font:600 11px/1 var(--sans,inherit);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 4px;background:var(--bg)}
 ::highlight(sdPending){background-color:#9ec5fe;color:inherit}.pendFb{position:absolute;background:#9ec5fe;opacity:.55;pointer-events:none;z-index:1;border-radius:2px}
 .pmList{display:flex;flex-direction:column;gap:4px}.pmRow{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;text-align:left;background:var(--panel);border:1.5px solid var(--line);border-radius:8px;padding:6px 9px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;width:100%}.pmRow span{font-weight:700;font-size:12.5px}.pmRow small{flex-basis:100%;font-size:12px;color:var(--ink)}.pmSug{display:inline-flex;align-items:center;gap:2px}.pmSug>button:first-child{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
 .pmLoc{border-bottom:1px solid var(--line);padding:8px 0}.pmLocH{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}.pmLocH .btn{margin-left:auto}.pmLine{display:flex;gap:6px;align-items:center;margin:3px 0}.pmLine .pmRow{flex:1}.pmLine select{width:auto}.pmOver{max-height:62vh;overflow:auto}.pmLoc .chips,.cat .chips{display:flex;flex-wrap:wrap;gap:6px}.sdWarn{border:1.5px solid #c92a2a;border-radius:8px;padding:6px 9px;font-size:13px;color:#1d2024;margin:4px 0 8px}.sdWarn b{color:#c92a2a}
@@ -435,7 +435,7 @@ body.shareView #side,body.shareView #dock,body.shareView #bDraw,body.shareView #
   .el.t-h::after{position:static;display:inline;transform:none;margin-left:.8em}}
 #top>*{flex-shrink:0}#top .sp{flex:1 1 0;min-width:0}
 #titleWrap{flex:0 0 auto;max-width:none;min-width:0}#title{max-width:300px;text-overflow:ellipsis}#stats{flex:0 0 auto}.nyuChip{flex:none}
-#top.f1 #stats,#top.f2 #save span,#top.f3 #bAcct .nm,#top.f4 #brand span,#top.f6 #bExport .lbl,#top.f7 #bLib .lbl,#top.f8 #bRedo,#top.f10 #title,#top.f11 #nyuChip,#top.f12 #bUndo,#top.f13 #save,#top.f14 #gearWrap{display:none!important}body:has(#top.f14) .menu .phoneOnly,body:has(#top.f14) .phoneOnly{display:block!important}
+#top.f1 #stats,#top.f2 #save span,#top.f3 #bAcct .nm,#top.f4 #brand span,#top.f6 #bExport .lbl,#top.f7 #bLib .lbl,#top.f8 #bRedo,#top.f10 #title,#top.f11 #nyuChip,#top.f13 #save,#top.f14 #gearWrap{display:none!important}body:has(#top.f14) .menu .phoneOnly,body:has(#top.f14) .phoneOnly{display:block!important}
 #top.f3 #bAcct.on{padding:4px}#top.f5 #title{max-width:150px}#top.f6 #bExport,#top.f7 #bLib{padding-left:8px;padding-right:8px}#top.f9 .cf.cfF{display:none}#top.f9 .cf.cfS{display:inline}
 .ln b{position:absolute;left:0;width:0;border-left:2px solid var(--lc);opacity:.7;pointer-events:auto;cursor:pointer}
 .ln b::before{content:"";position:absolute;top:0;bottom:0;left:-9px;width:16px}
@@ -595,6 +595,11 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
 .hdMods{margin-top:6px;flex-wrap:wrap;display:flex;gap:6px;align-items:center}.hdAdd{width:180px;flex:none;padding:4px 8px;font-size:12px}
 .hdAsk{outline:2px solid #bd5103;outline-offset:-1px}.hdDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#bd5103;margin-right:5px;vertical-align:1px}
 .scGo{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.scGo button{font-family:var(--mono);font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer}.scGo button:hover{border-color:#bd5103;color:#bd5103}
+/* Prompt 1: the color row on ⇧H, Breakdown headers that stay visible, a keyboard focus ring for rows and names */
+.dkDots.pick{outline:1.5px solid var(--accent);outline-offset:4px;border-radius:16px}.dkDots.pick .dot.kb{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+#reportWrap .tblWrap table.t th{position:relative;z-index:2}#reportWrap table.t.stuck thead th{box-shadow:0 1px 0 var(--line)}
+[role="button"][tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#kbHint b{font-weight:600}
 </style>
 </head>
 <body>
@@ -623,7 +628,7 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
     <div class="seg" id="views"><button data-v="script" class="on">Script</button><button data-v="report">Breakdown</button></div>
     <div id="stats"></div><span class="sp"></span>
     <button id="save" type="button" title="Saving and backups"><i></i><span>Starting…</span></button>
-    <button class="ib" id="bUndo" title="Undo (Ctrl/⌘ Z)" aria-label="Undo" disabled><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5 3.5 9l4 4"/><path d="M4 9h7.5a5 5 0 0 1 0 10H9"/></svg></button><button class="ib" id="bRedo" title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo" disabled><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 5 4 4-4 4"/><path d="M16 9H8.5a5 5 0 0 0 0 10H11"/></svg></button>
+    <button class="ib" id="bUndo" title="Undo (⌘Z)" aria-label="Undo" disabled><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5 3.5 9l4 4"/><path d="M4 9h7.5a5 5 0 0 1 0 10H9"/></svg></button><button class="ib" id="bRedo" title="Redo (⇧⌘Z)" aria-label="Redo" disabled><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 5 4 4-4 4"/><path d="M16 9H8.5a5 5 0 0 0 0 10H11"/></svg></button>
     <button class="btn" id="bAcct" type="button" hidden></button>
     <div class="menuWrap"><button class="btn pri" id="bImport" data-menu="importMenu">Import ▾</button>
       <div class="menu" id="importMenu">
@@ -636,6 +641,8 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
       <div class="menu" id="gearMenu">
         <div class="mh">This script</div>
         <button data-m="nyu" class="nyuItem tgl">NYU Tisch features<small>Special-scenes chart and NYU levels on breakdowns. Off: a general safety checklist instead.</small></button>
+        <div class="mh">My Defaults</div>
+        <button data-m="nyuMine" class="nyuMine tgl" aria-pressed="false">NYU For New Imports</button>
         <div class="mh">Markup</div>
         <button data-m="cats">Tag categories…</button>
         <button data-m="ntypes">Note types…</button>
@@ -766,8 +773,8 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
 <div id="toast"></div>
 <input type="file" id="fileIn" accept=".pdf,.fdx,.fountain,.spmd,.txt,.json,application/pdf" hidden>
 <script src="pdf.min.js"></script>
-<script src="cf-account.js?v=6"></script>
-<script src="slug.js?v=1"></script>
+<script src="cf-account.js?v=7"></script>
+<script src="slug.js?v=2"></script>
 <script>
 /* ============================================================
    Parsing: text / Fountain, Final Draft (.fdx), PDF
@@ -906,7 +913,7 @@ const vis=a=>a.k==='cut'?true:a.k==='tag'?!S.tagsHidden:a.k==='tx'&&a.ly==='*'?t
 const HLN=['Yellow','Green','Pink','Blue'];
 let S=null,SC=[],elSc=[],byEl={},cur=0,elNode=[],heads=[];
 applyCats();
-const V=Object.assign({view:'script',tab:'scene',nav:true,side:true,narrow:null,z:1,noteFilter:'notes'},(()=>{try{return JSON.parse(localStorage.getItem('sdesk.ui'))||{};}catch(e){return {};}})());
+const V=Object.assign({view:'script',tab:'scene',nav:true,side:true,narrow:null,z:1,noteFilter:'notes'},(()=>{try{return JSON.parse(localStorage.getItem('sdesk.ui'))||{};}catch(e){return {};}})());V.view='script';uiPanels(V);
 V.view='script';V.narrow=null;
 function saveUI(){try{localStorage.setItem('sdesk.ui',JSON.stringify({inkTool:V.inkTool||'pen',notesAll:!!V.notesAll,tab:V.tab,nav:V.nav,side:V.side,z:V.z,noteFilter:V.noteFilter,recent:V.recent||[],dkMore:!!V.dkMore}));}catch(e){}}
 function fmt8(e){e=Math.max(0,Math.round(e));const p=Math.floor(e/8),r=e%8;return r?(p?p+' ':'')+r+'/8':String(p);}
@@ -989,13 +996,32 @@ function elHTML(i){const e=S.els[i];if(isOmit(e))return `<div class="el t-a om" 
   if(beatAt[i])pre=beatAt[i].map(b=>`<div class="beat" data-b="${b.id}"><span>${esc(b.label)}</span></div>`).join('')+pre;
   if(RA.has(i)||RC.has(i)){if(revStyle()==='full')cls+=RA.has(i)?' rv-add':' rv-chg';else pre+=`<div class="rvStar m-${S.unhead[i]?'a':e.t}" title="${RA.has(i)?'New in this draft':'Rewritten in this draft'}" aria-hidden="true"></div>`;}
   return pre+`<div class="el ${cls}" data-i="${i}"${at}>${segHTML(i)}</div>`+(TX[i]?txHTML(TX[i]):'');}
-function renderScript(){const E=S.els;const parts=[];let pg=E.length?E[0].pg:1;E.forEach((e,i)=>{if(e.pg!==pg){pg=e.pg;parts.push(`<div class="pb" data-pg="${esc(pgL(pg))}"${S.lock&&S.pgCol&&S.pgCol[pg]?` data-rc="${esc(revName(S.pgCol[pg]))}" style="--rc:${revHex(S.pgCol[pg])}"`:''}></div>`);}parts.push(elHTML(i));});
-  const p=$('#page');p.innerHTML=parts.join('')||'<div class="el t-a">Import a script to begin.</div>';elNode=[];p.querySelectorAll('.el[data-i]').forEach(n=>elNode[+n.dataset.i]=n);heads=SC.map((s,k)=>document.getElementById('sc'+k)||elNode[s.i]);p.style.setProperty('--z',V.z);if(typeof renderLines==='function')renderLines();}
-function refreshEls(a,b){for(let i=a;i<=b;i++){const n=elNode[i];if(n)n.innerHTML=segHTML(i);}}
-function refreshHeads(){SC.forEach((s,k)=>{const n=heads[k];if(n){n.dataset.e8=fmt8(s.e8);n.dataset.num=s.num;}});}
-function goEl(i,flash){setView('script');const n=elNode[i];if(!n)return;n.scrollIntoView({block:S.els[i].t==='h'?'start':'center'});if(flash){n.classList.remove('flash');void n.offsetWidth;n.classList.add('flash');}}
+function renderScript(){const E=S.els;const ch=[];let pg=E.length?E[0].pg:1;E.forEach((e,i)=>{let pre='';if(e.pg!==pg){pg=e.pg;pre=`<div class="pb" data-pg="${esc(pgL(pg))}"${S.lock&&S.pgCol&&S.pgCol[pg]?` data-rc="${esc(revName(S.pgCol[pg]))}" style="--rc:${revHex(S.pgCol[pg])}"`:''}></div>`;}ch.push(['e'+i,pre+elHTML(i)]);});
+  pagePaint(ch);}
+/* The page redraws only what changed (SV50). Each paragraph, with its page break, beat and split lines, is one piece; a piece is
+   replaced only when its markup changed. A piece holding a typing cursor is never replaced while the cursor is in it (U16). */
+let PAGE={keys:null,html:new Map(),nodes:new Map(),stale:new Set(),ver:0};
+function pageFull(p,ch){p.innerHTML=ch.map(([k,h])=>`<!--${k}-->`+h).join('')||'<div class="el t-a">Import a script to begin.</div>';PAGE.keys=ch.map(c=>c[0]);PAGE.html=new Map(ch);PAGE.nodes=new Map();PAGE.stale.clear();
+  let list=null;for(const n of [...p.childNodes]){if(n.nodeType===8){list=[];PAGE.nodes.set(n.nodeValue,list);continue;}if(list)list.push(n);}PAGE.ver++;}
+function pageHoldsCursor(nodes){const ae=document.activeElement;if(ae&&ae!==document.body&&(ae.isContentEditable||/INPUT|TEXTAREA/.test(ae.tagName))&&nodes.some(n=>n.contains&&n.contains(ae)))return true;
+  const sel=window.getSelection&&window.getSelection();const an=sel&&sel.anchorNode;if(an&&sel.isCollapsed){const el=an.nodeType===1?an:an.parentElement;if(el&&el.isContentEditable&&nodes.some(n=>n.contains&&n.contains(an)))return true;}return false;}
+function pagePaint(ch){const p=$('#page');p.style.setProperty('--z',V.z);p.querySelectorAll('.mnote.inl').forEach(n=>n.remove());
+  const same=PAGE.keys&&PAGE.keys.length===ch.length&&ch.every((c,j)=>c[0]===PAGE.keys[j])&&p.contains((PAGE.nodes.get(PAGE.keys[0])||[])[0]||null);
+  if(!same||!ch.length){pageFull(p,ch);}
+  else{const tpl=document.createElement('template');let moved=false;
+    for(const [k,h] of ch){if(PAGE.html.get(k)===h&&!PAGE.stale.has(k))continue;const old=PAGE.nodes.get(k)||[];if(pageHoldsCursor(old)){PAGE.stale.add(k);continue;}
+      const anchor=old[0];if(!anchor||!anchor.parentNode){pageFull(p,ch);moved=true;break;}const oh=old.reduce((t,n)=>t+(n.offsetHeight||0),0);tpl.innerHTML=h;const fresh=[...tpl.content.childNodes];
+      fresh.forEach(n=>anchor.parentNode.insertBefore(n,anchor));old.forEach(n=>n.remove());PAGE.nodes.set(k,fresh);PAGE.html.set(k,h);PAGE.stale.delete(k);
+      if(fresh.reduce((t,n)=>t+(n.offsetHeight||0),0)!==oh)moved=true;}
+    if(moved)PAGE.ver++;}
+  elNode=[];p.querySelectorAll('.el[data-i]').forEach(n=>elNode[+n.dataset.i]=n);heads=SC.map((s,k)=>document.getElementById('sc'+k)||elNode[s.i]);if(typeof renderLines==='function')renderLines();}
+// a piece that kept its old look because a cursor was in it catches up once the cursor leaves
+document.addEventListener('focusout',e=>{if(PAGE.stale.size&&e.target.closest&&e.target.closest('#page'))setTimeout(()=>{if(PAGE.stale.size&&S)renderScript();},0);});
+function refreshEls(a,b){for(let i=a;i<=b;i++){const n=elNode[i];if(n){n.innerHTML=segHTML(i);PAGE.stale.add('e'+i);}}}
+function refreshHeads(){SC.forEach((s,k)=>{const n=heads[k];if(n&&(n.dataset.e8!==fmt8(s.e8)||n.dataset.num!==s.num)){n.dataset.e8=fmt8(s.e8);n.dataset.num=s.num;PAGE.stale.add('e'+s.i);}});}
+function goEl(i,flash){setView('script');VIEW_REST=null;const n=elNode[i];if(!n)return;n.scrollIntoView({block:S.els[i].t==='h'?'start':'center'});if(flash){n.classList.remove('flash');void n.offsetWidth;n.classList.add('flash');}}
 function setCur(k,scroll){if(k<0||k>=SC.length)return;const ch=k!==cur;cur=k;document.querySelectorAll('.sRow.cur').forEach(n=>n.classList.remove('cur'));const row=document.querySelector(`.sRow[data-k="${k}"]`);if(row){row.classList.add('cur');if(!scroll&&V.nav&&!V.narrow)row.scrollIntoView({block:'nearest'});}
-  if(scroll){spyHold=Date.now()+900;spyLock=true;setView('script');if(heads[k])heads[k].scrollIntoView({block:'start'});}if(ch&&V.tab==='scene'){const ae=document.activeElement;const typing=$('#panel').contains(ae)&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);if(!typing)renderSide();}}
+  if(scroll){spyHold=Date.now()+900;spyLock=true;setView('script');VIEW_REST=null;if(heads[k])heads[k].scrollIntoView({block:'start'});}if(ch&&V.tab==='scene'){const ae=document.activeElement;const typing=$('#panel').contains(ae)&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);if(!typing)renderSide();else V.sidePend=true;}}
 let spyT=0,spyHold=0,spyLock=false;['wheel','touchstart','mousedown','keydown'].forEach(t=>$('#scriptWrap').addEventListener(t,()=>{spyLock=false},{passive:true}));
 $('#scriptWrap').addEventListener('scroll',()=>{if(spyT||spyLock||Date.now()<spyHold)return;spyT=requestAnimationFrame(()=>{spyT=0;if(!heads.length)return;const y=$('#scriptWrap').scrollTop-$('#page').offsetTop+110;let lo=0,hi=heads.length-1,k=0;while(lo<=hi){const m=(lo+hi)>>1;if(heads[m].offsetTop<=y){k=m;lo=m+1;}else hi=m-1;}if(k!==cur)setCur(k,false);});},{passive:true});
 
@@ -1148,7 +1174,31 @@ function panelNotes(){const f=V.noteFilter,tf=NTM[V.noteTy]?V.noteTy:'all';const
   return h+list.map(a=>{const s=annoScene(a);return `<div class="nItem" data-go="${a.id}"><div class="m">${a.k==='hl'?`<span class="sw" style="background:var(--hl${a.c})"></span>`:tchip(tyOf(a))}<span>${s?'Sc '+esc(s.num):'Front'} · p.${S.els[a.s[0]].pg}</span>${LY.length>1?`<span style="margin-left:auto">${esc(LYM[lyOf(a)].name)}</span>`:''}</div><div class="q">“${esc(a.q)}”</div>${a.k==='note'?`<div class="t">${esc(a.x)||'<span style="color:var(--dim)">Empty note</span>'}</div>`:''}</div>`;}).join('')+'</div>';}
 function panelEls(){const all=allEls();const cats=CATS.filter(([c])=>all[c]&&all[c].size);if(!cats.length)return `<div class="pSub">No elements yet. Tag words in the script, or add elements on the Scene tab. Speaking characters are listed as cast automatically once a script is imported.</div>`;
   return `<div class="pSub">Every element in the script and the scenes it appears in. Click a name to rename it, merge it with another that means the same thing, or remove it everywhere. <button class="btn sm" data-act="cats">Edit categories</button></div>`+cats.map(([c,n])=>{const rows=[...all[c].values()].sort((a,b)=>b.scenes.length-a.scenes.length||a.name.localeCompare(b.name));return `<div class="cat" style="--tc:${CAT[c].color}"><h4><i></i>${esc(n)} <span>${rows.length}</span></h4>${rows.map(o=>`<div class="eRow2"><div class="eTop"><b data-el="${c}|${esc(keyOf(o.name))}">${esc(o.name)}${mergedInto(c,keyOf(o.name)).length?` <small style="font-weight:500">+${mergedInto(c,keyOf(o.name)).length} merged</small>`:''}</b><span>${o.scenes.length} scene${o.scenes.length===1?'':'s'}</span></div><div class="eSc">${o.scenes.map(n=>esc(n)).join(', ')}</div></div>`).join('')}</div>`;}).join('');}
-function renderSide(){if(!S)return;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab));if(!V.side)return;const p=$('#panel');const st=p.scrollTop;p.innerHTML=V.tab==='scene'?panelScene():V.tab==='notes'?panelNotes():V.tab==='story'?panelStory():panelEls();p.scrollTop=st;}
+// the side panel updates in place (BD42, SV51): only what changed is touched, so the cursor stays in its field and Tab moves on in
+// reading order. A new scene or a new tab opens at its top; a redraw of the same scene keeps its scroll (BD43).
+function renderSide(){if(!S)return;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab));if(!V.side)return;const p=$('#panel');
+  const key=V.tab+'|'+(V.tab==='scene'&&SC[cur]?SC[cur].key:'');const html=V.tab==='scene'?panelScene():V.tab==='notes'?panelNotes():V.tab==='story'?panelStory():panelEls();
+  if(p.dataset.sk!==key){p.innerHTML=html;p.dataset.sk=key;p.scrollTop=0;}else{const st=p.scrollTop;morph(p,html);if(p.scrollTop!==st)p.scrollTop=st;}V.sidePend=false;}
+/* morph: bring a live element's children in line with new markup, keeping every node that can stay (focus, caret, scroll, open state) */
+function morph(el,html){const t=document.createElement('template');t.innerHTML=html;morphKids(el,t.content);}
+function morphKids(a,b){const B=[...b.childNodes];for(let i=0;i<B.length;i++){const nb=B[i],na=a.childNodes[i];if(!na){a.appendChild(nb);continue;}if(morphSame(na,nb))morphNode(na,nb);else a.replaceChild(nb,na);}
+  while(a.childNodes.length>B.length)a.removeChild(a.lastChild);}
+function morphSame(x,y){if(x.nodeType!==y.nodeType)return false;if(x.nodeType!==1)return true;if(x.tagName!==y.tagName||(x.id||'')!==(y.id||''))return false;
+  if(x.tagName==='INPUT'&&x.type!==y.type)return false;for(const k of ['k','i','t','act','id','go','el','hd','sf','f']){const d='data-'+k;if((x.getAttribute(d)||'')!==(y.getAttribute(d)||''))return false;}return true;}
+function morphNode(x,y){if(x.nodeType!==1){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue;return;}
+  for(const at of [...x.attributes])if(!y.hasAttribute(at.name)&&at.name!=='tabindex'&&at.name!=='role')x.removeAttribute(at.name);
+  for(const at of [...y.attributes])if(x.getAttribute(at.name)!==at.value)x.setAttribute(at.name,at.value);
+  const tg=x.tagName;const busy=document.activeElement===x&&x._typing;
+  if(tg==='INPUT'){if(x.type==='checkbox'||x.type==='radio'){if(x.checked!==y.hasAttribute('checked'))x.checked=y.hasAttribute('checked');}else if(!busy){const v=y.getAttribute('value')||'';if(x.value!==v)x.value=v;}return;}
+  if(tg==='TEXTAREA'){if(!busy&&x.value!==y.value)x.value=y.value;return;}
+  if(tg==='SELECT'){morphKids(x,y);const o=[...y.options].find(o=>o.hasAttribute('selected'));const v=o?o.value:(y.options[0]?y.options[0].value:'');if(x.value!==v)x.value=v;return;}
+  if(tg==='DETAILS'){if(x.open!==y.hasAttribute('open'))x.open=y.hasAttribute('open');}
+  morphKids(x,y);}
+// typing in a field marks it busy until the entry is committed (change, Return) or the field is left
+document.addEventListener('input',e=>{const t=e.target;if(t&&/INPUT|TEXTAREA/.test(t.tagName))t._typing=true;},true);
+document.addEventListener('change',e=>{if(e.target)e.target._typing=false;},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target)e.target._typing=false;},true);
+document.addEventListener('focusout',e=>{const t=e.target;if(t)t._typing=false;if(V.sidePend&&t&&t.closest&&t.closest('#panel'))setTimeout(()=>{const ae=document.activeElement;if(V.sidePend&&!($('#panel').contains(ae)&&ae._typing))renderSide();},0);});
 function renderReport(){if(V.view!=='report')return;const tot=sceneTotal();const sum=f=>SC.filter(f).reduce((t,s)=>t+s.e8,0),cnt=f=>SC.filter(f).length;const isInt=s=>/^INT$/.test(s.ie),isExt=s=>/^EXT$/.test(s.ie),night=s=>/NIGHT|EVENING|DUSK|MIDNIGHT/i.test(s.tod),day=s=>!night(s)&&/DAY|MORNING|AFTERNOON|DAWN|NOON/i.test(s.tod);
   const pages=S.els.length?S.els[S.els.length-1].pg:0;const all=allEls();const elCount=Object.values(all).reduce((t,m)=>t+m.size,0);
   const tile=(l,v,sub)=>`<div class="tile"><small>${l}</small><b>${v}</b><span>${sub||''}</span></div>`;
@@ -1161,7 +1211,11 @@ function renderReport(){if(V.view!=='report')return;const tot=sceneTotal();const
    <div class="tblWrap"><table class="t"><thead><tr><th>I/E</th><th>Set</th><th>Scenes</th><th>Count</th><th>Length</th></tr></thead><tbody>${[...locs.values()].sort((a,b)=>b.e-a.e).map(o=>`<tr data-k="${SC.findIndex(s=>s.num===o.sc[0])}"><td class="n">${esc(o.ie)}</td><td>${esc(o.set)}</td><td class="n" style="white-space:normal">${esc(o.sc.join(', '))}</td><td class="n">${o.sc.length}</td><td class="n">${fmt8(o.e)}</td></tr>`).join('')}</tbody></table></div>
    <h2 class="rh">Elements <button class="btn sm" data-m="csvEls">Download CSV</button></h2>
    <div class="tblWrap"><table class="t"><thead><tr><th>Category</th><th>Element</th><th>Scenes</th><th>Count</th></tr></thead><tbody>${CATS.map(([c,n])=>all[c]?[...all[c].values()].sort((a,b)=>b.scenes.length-a.scenes.length).map(o=>`<tr data-k="${SC.findIndex(s=>s.num===o.scenes[0])}"><td><span class="chip" style="--tc:${CAT[c].color};padding:1px 8px 1px 6px"><i></i>${esc(n)}</span></td><td>${esc(o.name)}</td><td class="n" style="white-space:normal">${esc(o.scenes.join(', '))}</td><td class="n">${o.scenes.length}</td></tr>`).join(''):'').join('')||'<tr><td colspan="4">Nothing tagged yet.</td></tr>'}</tbody></table></div>`;prodReport();}
-function setView(v){if(V.view===v)return;V.view=v;document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#scriptWrap').hidden=v!=='script';$('#reportWrap').hidden=v!=='report';$('#zoom').hidden=v!=='script';if(v==='report'){hideDock();renderReport();}}
+// each view keeps its own place: leaving one and coming back returns to exactly where it was (SV47, BD54)
+const VIEW_Y={script:0,report:0};let VIEW_REST=null;
+function viewBox(v){return v==='report'?$('#reportWrap'):$('#scriptWrap');}
+function setView(v){if(V.view===v)return;const was=V.view;VIEW_Y[was]=viewBox(was).scrollTop;V.view=v;document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#scriptWrap').hidden=v!=='script';$('#reportWrap').hidden=v!=='report';$('#zoom').hidden=v!=='script';if(v==='report'){hideDock();try{if(KB.on)kbStop();}catch(e){}renderReport();}
+  const box=viewBox(v),y=VIEW_Y[v];if(v==='script'){spyHold=Date.now()+600;}box.scrollTop=y;VIEW_REST=v;requestAnimationFrame(()=>{if(V.view===v&&VIEW_REST===v&&box.scrollTop===0&&y>0)box.scrollTop=y;if(v==='report')bdSticky();});}
 function applyUI(){const b=document.body;b.classList.toggle('noNav',!V.nav);b.classList.toggle('noSide',!V.side);b.classList.toggle('narrow',!!V.narrow);$('#bNav').classList.toggle('on',V.nav);$('#bSide').classList.toggle('on',V.side);saveUI();}
 function onResize(){const nar=window.innerWidth<980;if(nar!==V.narrow){const first=V.narrow===null;V.narrow=nar;if(nar){V.nav=false;V.side=false;}else if(!first){V.nav=true;V.side=true;}applyUI();if(V.side)renderSide();}}
 function renderAll(keepScroll){const w=$('#scriptWrap');const st=w.scrollTop;computeScenes();reindex();renderScript();renderNav();renderSide();renderStats();renderReport();renderExBar();if(keepScroll)w.scrollTop=st;else w.scrollTop=0;}
@@ -1218,7 +1272,7 @@ dock.addEventListener('click',e=>{dockTouch=Date.now();const b=e.target.closest(
   if(d==='close'){hideDock();return;}
   if(d==='more'){V.dkMore=!V.dkMore;saveUI();showSelDock();return;}
   if(d==='cats'){openCats();return;}
-  if(d==='hl'&&curSel){addAnno({k:'hl',c:+b.dataset.c});window.getSelection().removeAllRanges();hideDock();return;}
+  if(d==='hl'&&curSel){V.lastHl=+b.dataset.c;saveUI();addAnno({k:'hl',c:+b.dataset.c});window.getSelection().removeAllRanges();hideDock();return;}
   if(d==='beat'&&curSel){let i=curSel.s[0];while(i>0&&(S.els[i].t==='d'||S.els[i].t==='p'))i--;window.getSelection().removeAllRanges();hideDock();beatDialog(null,i);return;}
   if(d==='scene'&&curSel){let i=curSel.s[0];const E=S.els;const text=curSel.full.replace(' … ',' ').replace(/\s+/g,' ').trim();const whole=i===curSel.t[0]&&text.length>=E[i].x.replace(/\s+/g,' ').trim().length-2;while(i>0&&(E[i].t==='d'||E[i].t==='p'))i--;window.getSelection().removeAllRanges();hideDock();
     if(S.unhead[i]){pushUndo();delete S.unhead[i];renderAll(true);setCur(elSc[i],false);scheduleSave();toast('Scene heading restored');return;}
@@ -1321,26 +1375,66 @@ $('#title').addEventListener('input',e=>{S.title=e.target.value;sizeTitle();sche
 /* ============================================================
    Undo
    ============================================================ */
+/* Undo is each person's own (O24, SV6). A step records only what changed (before and after), not a copy of everything (SV50).
+   A teammate's change lands in the data at once and leaves your history alone; a step their later change makes impossible is
+   skipped, never applied over their work. Settings are not Undo steps. */
 let undoStack=[];
 let redoStack=[];
-const snapState=()=>JSON.stringify({permits:S.permits||{},permitNo:S.permitNo||{},spotNo:S.spotNo||{},ink:S.ink||[],an:S.an,sc:S.sc,splits:S.splits,unhead:S.unhead,gn:S.gn,beats:S.beats,setups:S.setups,lost:S.lost,alias:S.alias,renLog:S.renLog||[],gRen:S.gRen||{},notCast:S.notCast,locNeeds:S.locNeeds,bdEdit:S.bdEdit,minors:S.minors,clear:S.clear,clearNo:S.clearNo,nyu:S.nyu});
-function undoBtns(){$('#bUndo').disabled=!undoStack.length;$('#bRedo').disabled=!redoStack.length;}
-function pushUndo(){undoStack.push(snapState());if(undoStack.length>60)undoStack.shift();redoStack=[];undoBtns();}
-function restoreState(j){const o=JSON.parse(j);S.permits=o.permits||{};S.permitNo=o.permitNo||{};S.an=o.an;S.ink=o.ink||[];S.spotNo=o.spotNo||{};SUGC=null;S.sc=o.sc;S.splits=o.splits||{};S.unhead=o.unhead||{};S.gn=o.gn||[];S.beats=o.beats||[];S.setups=o.setups||[];S.lost=o.lost||[];S.alias=o.alias||{};S.notCast=o.notCast||{};S.minors=o.minors||S.minors||{};S.clear=o.clear||{};S.clearNo=o.clearNo||{};S.locNeeds=o.locNeeds||{};S.bdEdit=o.bdEdit||S.bdEdit||{};if('nyu' in o)S.nyu=o.nyu;hideDock();renderAll(true);scheduleSave();}
-function undo(){if(!undoStack.length)return;redoStack.push(snapState());restoreState(undoStack.pop());undoBtns();}
-function redo(){if(!redoStack.length)return;undoStack.push(snapState());restoreState(redoStack.pop());undoBtns();}
+const U_KEYS=['permits','permitNo','spotNo','ink','an','sc','splits','unhead','gn','beats','setups','lost','alias','renLog','gRen','notCast','locNeeds','bdEdit','minors','clear','clearNo','nyu'];
+const U_ARR={ink:1,an:1,gn:1,beats:1,setups:1,lost:1,renLog:1};
+let U_BASE=null,U_OPEN=false;
+// drawn strokes are never edited in place (a change makes a new stroke), so each one's text is worked out once
+const U_INKJ=new WeakMap();const uInkJ=x=>{let j=U_INKJ.get(x);if(j==null){j=JSON.stringify(x);U_INKJ.set(x,j);}return j;};
+// one key's state: 'o' an object by its fields, 'a' a list by item id, 'w' the whole value
+function uKey(k){const v=S[k];if(v&&typeof v==='object'){
+    if(Array.isArray(v)){if(U_ARR[k]&&v.every(x=>x&&typeof x.id==='string')){const ids=v.map(x=>x.id);if(new Set(ids).size===ids.length)return {mode:'a',m:new Map(v.map(x=>[x.id,k==='ink'?uInkJ(x):JSON.stringify(x)])),ord:ids.join('\u0001')};}}
+    else return {mode:'o',m:new Map(Object.keys(v).map(f=>[f,JSON.stringify(v[f])]))};}
+  return {mode:'w',w:v===undefined?null:JSON.stringify(v)};}
+const uWhole=o=>o.mode==='w'?o.w:o.mode==='o'?'{'+[...o.m].map(([f,j])=>JSON.stringify(f)+':'+j).join(',')+'}':'['+o.ord.split('\u0001').filter(Boolean).map(id=>o.m.get(id)).join(',')+']';
+function uSnap(){const b={};U_KEYS.forEach(k=>b[k]=uKey(k));return b;}
+function uDiff(A,B){const step={};let any=false;
+  U_KEYS.forEach(k=>{const a=A[k],b=B[k];if(a.mode!==b.mode||a.mode==='w'){const x=uWhole(a),y=uWhole(b);if(x!==y){step[k]={w:[x,y]};any=true;}return;}
+    const d=[];const keys=new Set([...a.m.keys(),...b.m.keys()]);keys.forEach(f=>{const x=a.m.has(f)?a.m.get(f):null,y=b.m.has(f)?b.m.get(f):null;if(x!==y)d.push([f,x,y]);});
+    const ord=a.mode==='a'&&a.ord!==b.ord?[a.ord,b.ord]:null;if(d.length||ord){step[k]={mode:a.mode,d,ord};any=true;}});
+  return any?step:null;}
+// finish the step that is open: compare with where it started
+function uCommit(){if(!S)return;if(!U_BASE){U_BASE=uSnap();U_OPEN=false;return;}if(!U_OPEN)return;const now=uSnap();const st=uDiff(U_BASE,now);U_BASE=now;U_OPEN=false;if(st){undoStack.push(st);if(undoStack.length>100)undoStack.shift();}}
+function uRebase(){if(S)U_BASE=uSnap();}
+function undoBtns(){$('#bUndo').disabled=!(undoStack.length||U_OPEN);$('#bRedo').disabled=!redoStack.length;}
+function pushUndo(){if(!S)return;uCommit();if(!U_BASE)U_BASE=uSnap();U_OPEN=true;redoStack=[];undoBtns();setTimeout(()=>{uCommit();undoBtns();},0);}
+// does the data still read the way this step left it (or found it)?
+function uFits(st,side){return Object.entries(st).every(([k,c])=>{const cur=uKey(k);if(c.w)return uWhole(cur)===c.w[side];if(cur.mode!==c.mode)return false;
+  if(c.ord&&cur.ord!==c.ord[side])return false;return c.d.every(([f,x,y])=>(cur.m.has(f)?cur.m.get(f):null)===(side?y:x));});}
+function uApply(st,side){Object.entries(st).forEach(([k,c])=>{if(c.w){const j=c.w[side];S[k]=j==null?undefined:JSON.parse(j);return;}
+    if(c.mode==='o'){const o=S[k]&&typeof S[k]==='object'?S[k]:(S[k]={});c.d.forEach(([f,x,y])=>{const j=side?y:x;if(j==null)delete o[f];else o[f]=JSON.parse(j);});return;}
+    const by=new Map((S[k]||[]).map(x=>[x.id,x]));c.d.forEach(([f,x,y])=>{const j=side?y:x;if(j==null)by.delete(f);else by.set(f,JSON.parse(j));});
+    const ord=c.ord?c.ord[side].split('\u0001').filter(Boolean):(S[k]||[]).map(x=>x.id).concat(c.d.map(r=>r[0]).filter(f=>!(S[k]||[]).some(x=>x.id===f)));
+    S[k]=ord.map(id=>by.get(id)).filter(Boolean);});
+  ['permits','permitNo','spotNo','sc','splits','unhead','alias','gRen','notCast','minors','clear','clearNo','locNeeds','bdEdit'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={};});
+  ['ink','an','gn','beats','setups','lost','renLog'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[];});}
+function restoreState(st,side){uApply(st,side);SUGC=null;hideDock();renderAll(true);scheduleSave();if(U_BASE)Object.keys(st).forEach(k=>U_BASE[k]=uKey(k));else U_BASE=uSnap();}
+function undo(){if(!S||$('#modal').classList.contains('open'))return;uCommit();let skipped=0;
+  while(undoStack.length){const st=undoStack.pop();if(!uFits(st,1)){skipped++;continue;}restoreState(st,0);redoStack.push(st);break;}
+  if(skipped)toast(skipped===1?'Skipped one change a teammate has since edited':`Skipped ${skipped} changes teammates have since edited`,4000);undoBtns();}
+function redo(){if(!S||$('#modal').classList.contains('open'))return;uCommit();let skipped=0;
+  while(redoStack.length){const st=redoStack.pop();if(!uFits(st,0)){skipped++;continue;}restoreState(st,1);undoStack.push(st);break;}
+  if(skipped)toast(skipped===1?'Skipped one change a teammate has since edited':`Skipped ${skipped} changes teammates have since edited`,4000);undoBtns();}
 $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
-document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if(e.key==='Escape'){if($('#modal').classList.contains('open'))closeModal();else if(typing)document.activeElement.blur();else hideDock();closeMenus();return;}
-  if((e.metaKey||e.ctrlKey)&&!typing&&(e.key.toLowerCase()==='y'||(e.key.toLowerCase()==='z'&&e.shiftKey))){e.preventDefault();redo();return;}
-  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&!typing){e.preventDefault();undo();}});
+// Escape closes the nearest thing open; ⌘Z and ⇧⌘Z are Undo and Redo, and do nothing while a dialog is open (K6, K7, K9)
+document.addEventListener('keydown',e=>{const ae=document.activeElement;const typing=!!ae&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);
+  if(e.key==='Escape'){if(!$('#welcome').hidden)return;if($('#modal').classList.contains('open')){if(MODAL_ESC){e.preventDefault();MODAL_ESC();}else closeModal();return;}
+    const sp=$('#sugPop');if(sp&&!sp.hidden){sp.hidden=true;return;}const lp=$('#lyPop');if(lp&&!lp.hidden){lp.hidden=true;return;}
+    if(typing)ae.blur();else hideDock();closeMenus();return;}
+  if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.code==='KeyZ'){if(typing)return;e.preventDefault();if($('#modal').classList.contains('open')||!$('#welcome').hidden)return;if(e.shiftKey)redo();else undo();}});
 
 /* ============================================================
    Modal, toast, files
    ============================================================ */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gosc]');if(!b)return;e.preventDefault();e.stopPropagation();const k=+b.dataset.gosc;if(!SC[k])return;closeModal();spyLock=true;V.tab='scene';if(!V.narrow&&!V.side){V.side=true;applyUI();}goEl(SC[k].i,true);setCur(k,false);renderSide();setTimeout(()=>{if(cur!==k){setCur(k,false);renderSide();}},350);},true);
-function openModal(html,wide){const mb=$('#modalBox');mb.onclick=null;mb.oninput=null;mb.onchange=null;mb.style.width=wide?'min(820px,100%)':'';mb.innerHTML=html;$('#modal').classList.add('open');}
+let MODAL_ESC=null;
+function openModal(html,wide){MODAL_ESC=null;const mb=$('#modalBox');mb.onclick=null;mb.oninput=null;mb.onchange=null;mb.style.width=wide?'min(820px,100%)':'';mb.innerHTML=html;$('#modal').classList.add('open');}
 function closeModal(){if(typeof importMode!=='undefined')importMode=null;$('#modal').classList.remove('open');}
-$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]'))closeModal();});
+$('#modal').addEventListener('click',e=>{if(e.target.closest('[data-close]')||(e.target.id==='modal'&&!MODAL_ESC))closeModal();});
 let toastT;function toast(t,ms){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),ms||2600);}
 function showText(title,txt){openModal(`<h3>${esc(title)}</h3><textarea class="in" style="height:300px;font:12px var(--mono)" readonly>${esc(txt)}</textarea><div class="mFoot"><button class="btn pri" data-close>Close</button></div>`);}
 function copyText(txt,msg){if(!txt){toast('Nothing to copy yet');return;}navigator.clipboard.writeText(txt).then(()=>toast(msg||'Copied'),()=>showText('Copy this text',txt));}
@@ -1387,7 +1481,7 @@ function openExportHub(){const it=(m,t,d)=>`<button class="hubItem" data-m="${m}
     <div><h4>Shoot</h4>${it('sides','Sides','PDF of a day’s scenes')}${it('link','Send to the Shot Plot','Scenes, sides and shots')}${it('csvSetups','Shot list','CSV')}</div>
     <div><h4>Post</h4>${it('editor','Editor’s package','Lined script, facing pages, takes log')}</div>
     <div><h4>Notes &amp; markup</h4>${it('annotated','Annotated script','PDF with your highlights and notes')}${it('notes','Notes summary','By page, scene or type')}</div>
-    ${phone?`<div><h4>This script</h4>${it('newDraft','Import a new draft')}${it('revReport','Changes in this draft')}${it('compare','Compare with the earlier draft')}${it('backup','Download a backup','JSON')}</div><div><h4>Settings</h4>${it('nyu','NYU Tisch features: '+(NYU()?'on':'off'))}${it('cats','Tag categories')}${it('ntypes','Note types')}${it('layers','Layers')}${it('theme','Light or dark mode')}${it('help','How it works')}</div>`:''}
+    ${phone?`<div><h4>This script</h4>${it('newDraft','Import a new draft')}${it('revReport','Changes in this draft')}${it('compare','Compare with the earlier draft')}${it('backup','Download a backup','JSON')}</div><div><h4>Settings</h4>${it('nyu','NYU Tisch features: '+(NYU()?'on':'off'))}${it('nyuMine','NYU For New Imports: '+(nyuMine()?'On':'Off'))}${it('cats','Tag categories')}${it('ntypes','Note types')}${it('layers','Layers')}${it('theme','Light or dark mode')}${it('help','How it works')}</div>`:''}
   </div><div class="mFoot"><button class="btn" data-close>Close</button></div>`,true);
   $('#modalBox').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;closeModal();menuAct(b.dataset.m);};}
 $('#bExport').onclick=openExportHub;
@@ -1403,7 +1497,8 @@ function openHelp(){openModal(`<h3>How it works</h3><div style="line-height:1.6"
  <p><b>Line the script.</b> Highlight exactly what one shot covers and choose <b>Line as a shot</b>. A labeled line runs down the script from the first word you highlighted to the last. The Scene tab lists each scene’s shots and tells you what has no coverage yet.</p>
  <p><b>Shoot day.</b> <b>More → Make sides</b> lets you tick the scenes for a shoot day and download the sides (no shot lines, optionally as a half-size booklet) and, separately, a lined script with a ruled notes column. Each has its own cover you can switch off. The sides are a PDF of just those pages, with the other scenes crossed out. Days are saved so you can come back to them.</p>
  <p><b>Import.</b> Bring in a PDF, a Final Draft file (.fdx), a Fountain file, or pasted text. Scenes are found from their INT./EXT. headings and each one is measured in eighths of a page.</p>
- <p><b>Keyboard selection.</b> Press <b>Option+K</b> (Alt+K on Windows) to put a word cursor in the script. Arrows move by word and line, <b>Option+↑↓</b> by block, <b>Cmd+←→</b> to the start or end of the line, <b>Cmd+↑↓</b> to the start or end of the scene. Hold <b>Shift</b> to extend, press <b>A</b> for the whole block, then <b>1</b>–<b>4</b> to highlight, <b>T</b> to tag, <b>N</b> for a note or <b>L</b> for a shot. <b>Esc</b> or a click ends it.</p>
+ <p><b>Keys.</b> With words selected: <b>H</b> highlights in the last color used, <b>⇧H</b> opens the colors (<b>←</b> <b>→</b> to pick, <b>Return</b> to apply, <b>Esc</b> to close them), <b>N</b> writes a note, <b>L</b> lines a shot and <b>T</b> tags. In the script: <b>⌥↑</b> and <b>⌥↓</b> go to the previous or next scene, <b>⇧N</b> shows or hides all notes, <b>P</b> turns the pen on or off. Anywhere: <b>⌘Z</b> undoes your own last change, <b>⇧⌘Z</b> redoes it, <b>⌘P</b> opens Print &amp; Export (<b>↑</b> <b>↓</b> move through the list, <b>Return</b> opens one, <b>←</b> <b>→</b> turn the preview pages), <b>Esc</b> closes what’s open. Letter keys never act while you’re typing.</p>
+ <p><b>Keyboard Selection.</b> <b>⌥K</b> puts a word cursor in the script. Arrows move by word and line, <b>⌥↑</b> <b>⌥↓</b> by block, <b>⌘←</b> <b>⌘→</b> to the start or end of the line, <b>⌘↑</b> <b>⌘↓</b> to the start or end of the scene. Hold <b>⇧</b> to extend and press <b>A</b> for the whole block, then <b>H</b>, <b>T</b>, <b>N</b> or <b>L</b>. <b>Esc</b>, <b>Done</b> or a click ends it.</p>
  <p><b>Mark up.</b> Select any words in the script. A bar appears with highlight colors, <b>Add note</b>, and the breakdown categories. Click a marked passage to edit or remove it.</p>
  <p><b>Tag elements.</b> Tagging a word adds that element to the scene’s breakdown sheet. After the first tag you can review every other place the same word appears and tick only the ones that mean the same thing. Each tag can also be renamed, moved to another category or removed on its own. Characters who speak are listed as cast automatically.</p>
  <p><b>Break down.</b> The <b>Scene</b> tab is the breakdown sheet for the scene you are reading: length, synopsis and elements. The <b>Breakdown</b> view lists every scene, location and element, and exports to CSV.</p>
@@ -1425,7 +1520,7 @@ function openImport(){if(typeof importMode!=='undefined')importMode=null;IMPORT_
   <button class="nyuTgl ${IMPORT_NYU?'on':''}" id="imNyu" type="button" aria-pressed="${IMPORT_NYU}"><span class="sw"></span><span><b>NYU Tisch production</b><small>Adds the NYU special-scenes chart and levels to the breakdown. You can change it later in Settings.</small></span></button>
   <div class="pSub">The script opens as a new entry in <b>My scripts</b>; the one you have open stays saved. A scanned PDF (page images) has no text to read, so use a text-based PDF or the original file.</div>
   <div class="mFoot"><button class="btn" id="useSample">Open the example</button><button class="btn" data-close>Cancel</button><button class="btn pri" id="pasteGo">Import pasted text</button></div>`);
-  $('#imNyu').onclick=()=>{IMPORT_NYU=!IMPORT_NYU;$('#imNyu').classList.toggle('on',IMPORT_NYU);$('#imNyu').setAttribute('aria-pressed',IMPORT_NYU);try{localStorage.setItem('sdesk.nyuDefault',IMPORT_NYU?'1':'0');}catch(e){}};
+  $('#imNyu').onclick=()=>{IMPORT_NYU=!IMPORT_NYU;$('#imNyu').classList.toggle('on',IMPORT_NYU);$('#imNyu').setAttribute('aria-pressed',IMPORT_NYU);};
   $('#pickFile').onclick=()=>$('#fileIn').click();$('#useSample').onclick=()=>{loadSample();closeModal();};
   $('#pasteGo').onclick=()=>{const t=$('#pasteIn').value;if(t.trim().length<20){toast('Paste the script text first');return;}finishImport(parseText(t),'Pasted script');};
   const d=$('#drop');d.ondragover=e=>{e.preventDefault();d.classList.add('over');};d.ondragleave=()=>d.classList.remove('over');d.ondrop=e=>{e.preventDefault();d.classList.remove('over');const f=e.dataTransfer.files[0];if(f)handleFile(f);};}
@@ -1442,7 +1537,7 @@ async function handleFile(f){const name=f.name||'script';const ext=(name.split('
 function finishImport(res,fallback){if(typeof importMode!=='undefined'&&importMode){finishDraft(res);return;}if(!res.els.length){toast('No script text was found in that file.',5000);return;}
   setScript({v:1,id:'s'+uid(),title:res.title||fallback,updated:Date.now(),R:res.R||54,els:res.els,sc:{},an:[],chunks:0,nyu:nyuDefault()},false);closeModal();scheduleSave();
   const pages=S.els[S.els.length-1].pg;toast(SC.length?`Imported ${pages} page${pages===1?'':'s'} and ${SC.length} scene${SC.length===1?'':'s'}`:'Imported, but no scene headings were found. Headings must start with INT. or EXT.',5000);}
-function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{};S.unhead=S.unhead||{};S.gn=S.gn||[];S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.lyHidden=S.lyHidden||{};S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.days=S.days||[];S.lost=S.lost||[];S.alias=S.alias||{};S.notCast=S.notCast||{};S.minors=S.minors||{};S.clear=S.clear||{};S.clearNo=S.clearNo||{};S.locNeeds=S.locNeeds||{};S.permits=S.permits||{};S.permitNo=S.permitNo||{};S.credit=S.credit||'';S.shareOpt=S.shareOpt||null;S.bdEdit=S.bdEdit||{};applyCats(S.cats||LS.get('sdesk.cats'));applyLists();S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
+function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{};S.unhead=S.unhead||{};S.gn=S.gn||[];S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.lyHidden=S.lyHidden||{};S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.days=S.days||[];S.lost=S.lost||[];S.alias=S.alias||{};S.notCast=S.notCast||{};S.minors=S.minors||{};S.clear=S.clear||{};S.clearNo=S.clearNo||{};S.locNeeds=S.locNeeds||{};S.permits=S.permits||{};S.permitNo=S.permitNo||{};S.credit=S.credit||'';S.shareOpt=S.shareOpt||null;S.bdEdit=S.bdEdit||{};applyCats(S.cats||LS.get('sdesk.cats'));applyLists();S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];U_BASE=null;U_OPEN=false;$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
 
 /* ============================================================
    Saving: this browser first, then the viewer's own account space
@@ -1573,8 +1668,8 @@ const ACCT_FB=!(window.claude&&window.claude.use)&&!!window.CFAccount;let ACCT_U
 function CW(p){p.catch(()=>{});return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'pending'}),10000))]);}
 async function startAccount(){if(!ACCT_FB||acctStarted)return;acctStarted=true;
   try{await CFAccount.onChange(async u=>{
-      if(u){hideWelcome();if(ACCT_UID!==u.uid){ACCT_UID=u.uid;LS.set('sdesk.acct',1);LS.set('cf.acct',1);COL=CFAccount.collection('scriptdesk');await connectAccount(true);}}
-      else{ACCT_UID=null;COL=null;refreshSave();}
+      if(u){hideWelcome();if(ACCT_UID!==u.uid){ACCT_UID=u.uid;LS.set('sdesk.acct',1);LS.set('cf.acct',1);COL=CFAccount.collection('scriptdesk');prefConnect(u.uid);await connectAccount(true);}}
+      else{ACCT_UID=null;COL=null;prefDisconnect();refreshSave();}
       if(stoOpen())openStorage();});}
   catch(e){acctStarted=false;throw e;}}
 async function pushLocal(id){const st=LS.get('sdesk.a.'+id),body=LS.get('sdesk.b.'+id);if(!st||!body||!COL)return false;const str=JSON.stringify(body);const n=Math.ceil(str.length/180000);const ps=[];
@@ -1603,7 +1698,7 @@ function hideWelcome(){const w=$('#welcome');if(w&&!w.hidden){w.hidden=true;}}
 $('#welcome').addEventListener('click',async e=>{const w=$('#welcome');const t=e.target.closest('[data-wl]');
   if(t){const m=t.dataset.wl;if(m==='skip'){LS.set('sdesk.welcomed',1);hideWelcome();return;}w.classList.toggle('up',m==='up');const f=w.querySelector(m==='up'?'#acNewName':'#acEmail');if(f)f.focus();const pw=w.querySelector('#acPw');if(pw)pw.autocomplete=m==='up'?'new-password':'current-password';w.querySelector('#acErr').textContent='';return;}
   const ac=e.target.closest('[data-ac]');if(ac){ac.disabled=true;await acctAct(ac.dataset.ac,w);ac.disabled=false;}});
-$('#welcome').addEventListener('keydown',e=>{if(e.key==='Enter'&&/^(acEmail|acPw|acNewName)$/.test(e.target.id)){e.preventDefault();acctAct($('#welcome').classList.contains('up')?'create':'signin',$('#welcome'));}if(e.key==='Escape'){LS.set('sdesk.welcomed',1);hideWelcome();}});
+$('#welcome').addEventListener('keydown',e=>{if(e.key==='Enter'&&/^(acEmail|acPw|acNewName)$/.test(e.target.id)){e.preventDefault();acctAct($('#welcome').classList.contains('up')?'create':'signin',$('#welcome'));}});
 const stoOpen=()=>$('#modal').classList.contains('open')&&!!$('#modalBox [data-sto]');
 function acctHTML(){
   if(!ACCT_FB)return `<div class="stoBox"><h4>Your account</h4><p>${COL?'Your scripts save to your account.':'Saved in this browser.'}</p></div>`;
@@ -1662,7 +1757,7 @@ function renderLayers(){const p=$('#lyPop');if(p.hidden)return;const act=activeL
    <div class="lyRow"><label><input type="checkbox" data-lv="__rev" ${S.revHidden?'':'checked'}><i style="background:#2f9e44"></i><span>Revision marks</span></label></div>${S.revHidden?'':`<div class="lyRow" style="padding-left:22px"><select class="in" data-rvs="1" style="width:100%" aria-label="How revisions show">${[['words','* in margin + changed words'],['stars','* in margin only'],['full','Whole paragraphs tinted']].map(([v,l])=>`<option value="${v}" ${revStyle()===v?'selected':''}>${l}</option>`).join('')}</select></div>`}`:''}
    <div class="pSub" style="margin:8px 0 6px">New notes and highlights go on the layer marked “Writing here”. Untick a layer to hide it.</div><button class="btn sm" data-le="1">Edit layers…</button>`;}
 $('#bLayers').onclick=e=>{e.stopPropagation();const p=$('#lyPop');p.hidden=!p.hidden;renderLayers();};
-document.addEventListener('click',e=>{if(!e.target.closest('#lyPop')&&!e.target.closest('#bLayers'))$('#lyPop').hidden=true;});
+document.addEventListener('click',e=>{if(!e.target.closest('#lyPop')&&!e.target.closest('#bLayers')&&!(typeof lyPinned==='function'&&lyPinned()))$('#lyPop').hidden=true;});
 $('#lyPop').addEventListener('change',e=>{if(e.target.dataset.rvs){S.revStyle=e.target.value;renderAll(true);renderLayers();scheduleSave();return;}const id=e.target.dataset.lv;if(!id)return;if(id==='__rev'){S.revHidden=!e.target.checked;renderAll(true);renderLayers();scheduleSave();return;}if(id==='__lines'){S.linesHidden=!e.target.checked;renderLines();scheduleSave();return;}if(id==='__sug'){S.sugHidden=!e.target.checked;SUGC=null;renderAll(true);renderLayers();scheduleSave();return;}if(id==='__tags')S.tagsHidden=!e.target.checked;else{if(e.target.checked)delete S.lyHidden[id];else S.lyHidden[id]=1;}hideDock();renderAll(true);renderLayers();scheduleSave();});
 $('#lyPop').addEventListener('click',e=>{const a=e.target.closest('[data-la]');if(a){S.lyActive=a.dataset.la;delete S.lyHidden[S.lyActive];renderAll(true);renderLayers();scheduleSave();return;}if(e.target.closest('[data-le]')){$('#lyPop').hidden=true;openLayers();}});
 
@@ -1737,7 +1832,7 @@ function snip(i,fromEnd){const x=S.els[i].x;return fromEnd?(x.length>46?'…'+x.
 
 /* ---- coverage lines drawn through the script ---- */
 function renderLines(){const pg=$('#page');if(!pg||!S)return;let host=document.getElementById('lines');if(!host){host=document.createElement('div');host.id='lines';pg.appendChild(host);}
-  if(!S.setups.length||S.linesHidden){host.innerHTML='';host.classList.remove('act');if(typeof drawShotHL==='function')drawShotHL();return;}
+  if(!S.setups.length||S.linesHidden){host.innerHTML='';host._h='';host.classList.remove('act');if(typeof drawShotHL==='function')drawShotHL();return;}
   const fs=parseFloat(getComputedStyle(pg).fontSize)||15,tagH=fs*.68*1.55+3;const tagR=(parseFloat(getComputedStyle(host).getPropertyValue('--tagR'))||3.4)*fs;
   // measure every setup, then pack them into as few lanes as possible (a lane is reused once the line above it has ended)
   const L=[];S.setups.forEach(u=>{const n0=elNode[u.e0],n1=elNode[u.e1];if(!n0||!n1)return;const p0=suO0(u)>0?elPoint(u.e0,suO0(u),false):null,p1=u.o1!=null&&suO1(u)<S.els[u.e1].x.length?elPoint(u.e1,suO1(u),true):null;
@@ -1755,7 +1850,7 @@ function renderLines(){const pg=$('#page');if(!pg||!S)return;let host=document.g
     const act=V.shot===u.id;o.x=xOf(o);let tTop=o.top-2;const xp=parseFloat(o.x)||0;for(let g=0;g<6;g++){const hit=placed.find(q=>Math.abs(q.x-xp)<tagW&&Math.abs(q.t-tTop)<tagH);if(!hit)break;tTop=hit.t-tagH-1;}placed.push({x:xp,t:tTop});
     h+=`<div class="ln ${u.shot?'shot':''}${act?' act':''}" data-su="${u.id}" style="top:${o.top}px;height:${Math.max(8,o.bot-o.top)}px;left:${o.x};--lc:${col}"><i class="cap"></i>${segs.map(g=>`<b class="${g.off?'off':''}" style="top:${g.a}px;height:${Math.max(4,g.b-g.a)}px" title="${act?'Click to switch on or off camera':'Click to show shot '+esc(u.label)}"></b>`).join('')}</div>`
      +`<button class="lnTag${V.shot===u.id?' act':''}" data-su="${u.id}" style="top:${tTop}px;left:${o.x};transform:translate(-50%,-100%);--lc:${col}" title="${esc(u.label+(specTxt(u)?' · '+specTxt(u):'')+(u.desc?' · '+u.desc:''))}">${esc(u.label)}${u.shot?' ✓':''}</button>`;});
-  host.innerHTML=h;host.classList.toggle('act',!!(V.shot&&shotById(V.shot)));drawShotHL();}
+  if(host._h!==h){host.innerHTML=h;host._h=h;}host.classList.toggle('act',!!(V.shot&&shotById(V.shot)));drawShotHL();}
 let lineRO=0;if(window.ResizeObserver)new ResizeObserver(()=>{cancelAnimationFrame(lineRO);lineRO=requestAnimationFrame(renderLines);}).observe($('#page'));if(window.ResizeObserver)new ResizeObserver(()=>{cancelAnimationFrame(lineRO);lineRO=requestAnimationFrame(renderLines);}).observe($('#scriptWrap'));
 $('#page').addEventListener('click',e=>{const t=e.target.closest('.lnTag');if(!t)return;e.stopPropagation();if(V.shot===t.dataset.su)clearShot();else activateShot(t.dataset.su);},true);
 function setupDialog(u,range){const isNew=!u;if(isNew){const k=elSc[range.e0];if(k<0){toast('That text comes before the first scene heading');return;}u={id:'u'+uid(),label:nextSetupLabel(k),desc:'',e0:range.e0,e1:range.e1,o0:range.o0||0,o1:range.o1==null?null:range.o1,shot:false};}
@@ -2306,7 +2401,7 @@ const apprTxt=l=>l===3?'Risk Mgmt (after PA review) · submit 10+ business days 
 
 /* ---- NYU Tisch features, per script: the special-scenes chart and NYU levels when on, a general safety checklist when off ---- */
 const NYU=()=>!!S&&S.nyu!==false;
-function setNyu(on){if(!S)return;pushUndo();S.nyu=!!on;try{localStorage.setItem('sdesk.nyuDefault',on?'1':'0');}catch(e){}syncNyuItems();renderAll(true);scheduleSave();toast(on?'NYU Tisch features on for this script':'NYU Tisch features off for this script. Safety flags use the general checklist.',4500);}
+function setNyu(on){if(!S)return;pushUndo();S.nyu=!!on;syncNyuItems();renderAll(true);scheduleSave();toast(on?'NYU Tisch features on for this script':'NYU Tisch features off for this script. Safety flags use the general checklist.',4500);}
 function syncNyuItems(){document.querySelectorAll('.nyuItem').forEach(b=>{b.classList.toggle('on',NYU());if(!b.classList.contains('tgl'))b.textContent='NYU Tisch features: '+(NYU()?'on':'off');});}
 const nyuDefault=()=>{try{return localStorage.getItem('sdesk.nyuDefault')==='1';}catch(e){return false;}};
 // general safety checklist (no levels, no approval rules)
@@ -2630,7 +2725,7 @@ function sheetPastes(){const CN=castNumbers();const cid=o=>CN.num.get(keyOf(o.na
 function openSheetCopy(){const P=sheetPastes();let wb='';
   const body=P.map((p,i)=>{const head=p.wb!==wb?`<h4 style="margin:14px 0 6px">${esc(p.wb)}</h4>`:'';wb=p.wb;
     return `${head}<div class="cpRow"><div style="flex:1;min-width:0"><b>${esc(p.tab)}</b> ▸ cell <b class="mono">${esc(p.cell)}</b> <span class="pSub" style="margin:0">· ${p.rows.length} row${p.rows.length===1?'':'s'}</span><div class="pSub" style="margin:2px 0 0">${esc(p.cols)}${p.note?'. '+esc(p.note):''}</div></div><button class="btn sm${p.rows.length?'':' '}" data-cp="${i}" ${p.rows.length?'':'disabled'}>Copy</button></div>`;}).join('');
-  openModal(`<h3>Copy for your sheets</h3><div class="pSub">Each button copies rows with no header. Click the cell named, paste (⌘/Ctrl V), and the rows fill in to the right and down. Each copy covers typing columns only, so the formulas in your templates stay untouched. Cast numbers match the breakdown sheets: most scenes first.</div>
+  openModal(`<h3>Copy for your sheets</h3><div class="pSub">Each button copies rows with no header. Click the cell named, paste (⌘V), and the rows fill in to the right and down. Each copy covers typing columns only, so the formulas in your templates stay untouched. Cast numbers match the breakdown sheets: most scenes first.</div>
     <div style="max-height:60vh;overflow:auto">${body}</div><div class="mFoot"><button class="btn pri" data-close>Done</button></div>`,'wide');
   $('#modalBox').onclick=e=>{const b=e.target.closest('[data-cp]');if(b){const p=P[+b.dataset.cp];copyText(toTSV(p.rows),`Copied ${p.rows.length} row${p.rows.length===1?'':'s'}. Paste at ${p.tab} ▸ ${p.cell}`);b.textContent='Copied ✓';return;}if(e.target.closest('[data-close]'))closeModal();};}
 {const _ma=menuAct;menuAct=function(m){if(m==='sheetCopy'){openSheetCopy();return;}return _ma(m);};}
@@ -2786,9 +2881,11 @@ pgEl.addEventListener('click',e=>{const c=e.target.closest('.mnote');if(c){e.sto
 pgEl.addEventListener('change',e=>{const c=e.target.closest('.mnote');if(!c)return;const a=S.an.find(x=>x.id===c.dataset.mn);if(!a)return;pushUndo();
   if(e.target.matches('[data-mty]')){a.ty=e.target.value;V.lastTy=a.ty;saveUI();}else{a.ly=e.target.value;delete S.lyHidden[a.ly];}reindex();light(a.s[0],a.t[0]);scheduleSave();renderMargin();renderSide();});
 // keys while text is selected: N note, L shot, 1–4 highlight, T tag
-document.addEventListener('keydown',e=>{if(dockMode!=='sel'||!curSel||e.metaKey||e.ctrlKey||e.altKey)return;const ae=document.activeElement;if(ae&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable))return;
+document.addEventListener('keydown',e=>{if(dockMode!=='sel'||!curSel||e.metaKey||e.ctrlKey||e.altKey||!keysFree()||$('#modal').classList.contains('open'))return;if(HLP.on)return;
   const k=e.key.toLowerCase();const click=q=>{const b=$('#dock '+q);if(b){e.preventDefault();b.click();}};
-  if(k==='n')click('[data-d="note"]');else if(k==='l')click('[data-d="setup"]');else if(/^[1-4]$/.test(k))click(`[data-d="hl"][data-c="${+k-1}"]`);else if(k==='t'){e.preventDefault();const t=$('#dkTag');if(t)t.focus();}});
+  if(e.code==='KeyH'){e.preventDefault();if(e.shiftKey)hlPickOpen();else click(`[data-d="hl"][data-c="${hlLast()}"]`);return;}
+  if(e.shiftKey)return;
+  if(k==='n')click('[data-d="note"]');else if(k==='l')click('[data-d="setup"]');else if(k==='t'){e.preventDefault();const t=$('#dkTag');if(t)t.focus();}});
 // type to pick a tag category
 document.addEventListener('input',e=>{if(e.target.id!=='dkTag')return;const q=e.target.value.trim().toLowerCase();const L=$('#dkTagList');const m=q?CATS.filter(([c,n])=>n.toLowerCase().includes(q)):CATS;
   L.hidden=false;L.innerHTML=m.map(([c,n],i)=>`<button class="chip${i===0&&q?' first':''}" data-d="tag" data-cat="${c}" style="--tc:${CAT[c].color}"><i></i>${esc(n)}</button>`).join('')||'<span class="pSub">No category by that name. Add one under More ▸ Edit categories.</span>';});
@@ -2936,10 +3033,18 @@ function inkColor(st){const l=LY.find(x=>x[0]===st.ly);return l?l[2]:'#1f2328';}
 function inkPath(pts){if(!pts.length)return '';if(pts.length===1){const [x,y]=pts[0];return `M${x} ${y}l.01 0`;}let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1];d+=` Q${x0} ${y0} ${(x0+x1)/2} ${(y0+y1)/2}`;}const L=pts[pts.length-1];return d+` L${L[0]} ${L[1]}`;}
 function inkHost(){const pg=$('#page');let h=document.getElementById('ink');if(!h&&pg){h=document.createElementNS('http://www.w3.org/2000/svg','svg');h.id='ink';pg.insertBefore(h,pg.firstChild);}return h;}
 function inkPx(st,fs){const n=elNode[st.e];if(!n)return null;const top=n.offsetTop;return st.pts.map(([x,y])=>[+(x*fs).toFixed(1),+(top+y*fs).toFixed(1)]);}
-function renderInk(){if(!S)return;const h=inkHost();if(!h)return;const pg=$('#page');const fs=parseFloat(getComputedStyle(pg).fontSize)||15;let out='';
-  (S.ink||[]).forEach(st=>{if(S.lyHidden&&S.lyHidden[st.ly])return;const p=inkPx(st,fs);if(!p)return;const w=(st.w||INK_W[st.tool]||INK_W.pen)*fs;
-    out+=`<path class="${st.tool==='hl'?'hl':'pn'}" d="${inkPath(p)}" stroke="${inkColor(st)}" stroke-width="${w.toFixed(2)}"/>`;});
-  h.innerHTML=out+'<g id="inkLive"></g>';}
+// ink redraws stroke by stroke: a stroke whose place, size and color are unchanged keeps its drawn path (SV50)
+let INKD={host:null,m:new Map()};
+function renderInk(){if(!S)return;const h=inkHost();if(!h)return;const pg=$('#page');const fs=parseFloat(getComputedStyle(pg).fontSize)||15;
+  if(INKD.host!==h){INKD={host:h,m:new Map()};h.innerHTML='<g id="inkLive"></g>';}let live=h.querySelector('#inkLive');if(!live){h.insertAdjacentHTML('beforeend','<g id="inkLive"></g>');live=h.querySelector('#inkLive');}
+  const want=new Set();let prev=null;
+  (S.ink||[]).forEach((st,j)=>{if(S.lyHidden&&S.lyHidden[st.ly])return;const n=elNode[st.e];if(!n)return;const id=st.id||('@'+j);want.add(id);
+    const col=inkColor(st),w=((st.w||INK_W[st.tool]||INK_W.pen)*fs).toFixed(2),sig=fs+'|'+n.offsetTop+'|'+st.tool+'|'+w+'|'+col;let o=INKD.m.get(id);
+    if(!o||o.sig!==sig||o.pts!==st.pts){const d=inkPath(inkPx(st,fs));if(!o){const el=document.createElementNS('http://www.w3.org/2000/svg','path');o={el};INKD.m.set(id,o);}
+      o.el.setAttribute('class',st.tool==='hl'?'hl':'pn');o.el.setAttribute('d',d);o.el.setAttribute('stroke',col);o.el.setAttribute('stroke-width',w);o.sig=sig;o.pts=st.pts;}
+    const after=prev?prev.nextSibling:h.firstChild;if(o.el!==after)h.insertBefore(o.el,after||live);prev=o.el;});
+  for(const [id,o] of INKD.m)if(!want.has(id)){o.el.remove();INKD.m.delete(id);}
+  if(live.nextSibling||live.parentNode!==h)h.appendChild(live);}
 {const _rs=renderScript;renderScript=function(){_rs.apply(this,arguments);renderInk();};}
 {const _d=drawShotHL;drawShotHL=function(){_d.apply(this,arguments);renderInk();};}
 // the ink bar
@@ -2995,8 +3100,8 @@ pgEl.addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&t.touchType===
 pgEl.addEventListener('touchmove',e=>{const t=e.touches[0];if(t&&t.touchType==='stylus')e.preventDefault();},{passive:false});
 // the Draw button and P
 $('#bDraw').addEventListener('click',()=>{setPen(!V.pen);if(V.pen)toast('Drawing · press P or Done to stop');});
-document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const ae=document.activeElement;if(ae&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable))return;if($('#modal').classList.contains('open'))return;
-  if(e.key==='p'||e.key==='P'){if(dockMode==='sel'&&curSel)return;e.preventDefault();setPen(!V.pen);}else if(e.key==='Escape'&&V.pen){setPen(false);}});
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||!keysFree())return;if($('#modal').classList.contains('open'))return;
+  if(e.code==='KeyP'&&!e.shiftKey){if(V.view!=='script'||(dockMode==='sel'&&curSel))return;e.preventDefault();setPen(!V.pen);}else if(e.key==='Escape'&&V.pen){setPen(false);}});
 setPen(false);
 
 /* ============================================================
@@ -3403,7 +3508,7 @@ const ST_OPEN={annotated:()=>openAnnotated(),notes:()=>openSummary(),revReport:(
 // after an export opens: its rail name as the title and the one-line description under it, then a preview where it makes a PDF
 const ST_PV={annotated:()=>annotatedPDF(anOpts()),bdPDF:()=>breakdownPDF(bdOpts()),dood:()=>{const cats=[...document.querySelectorAll('[data-dc]')].filter(c=>c.checked).map(c=>c.dataset.dc);return cats.length&&(S.days||[]).some(d=>(d.keys||[]).length)?doodPDF({cats}):null;},clearances:()=>clAll().length?clPDF():null};
 function stDecorate(){if(!stCur||stCur==='sides'||stCur==='dayLined')return;const mb=$('#modalBox');const m=STM[stCur];const h=mb.querySelector('h3');if(h&&!mb.querySelector('.bdRev'))h.textContent=m.n;const p=mb.querySelector('h3 + .pSub');if(p&&!p.dataset.st&&!mb.querySelector('.bdRev')){p.dataset.st=1;p.textContent=m.d;}}
-function openStudio(id){if(!S||!S.els||!S.els.length){toast('Import a script first');return;}if(!ST_OPEN[id]||(id==='revReport'&&!S.rev))id=V.stLast&&ST_OPEN[V.stLast]?V.stLast:'annotated';stCur=id;V.stLast=id;try{localStorage.setItem('sdesk.ui',JSON.stringify(V));}catch(e){}
+function openStudio(id){if(!S||!S.els||!S.els.length){toast('Import a script first');return;}if(!ST_OPEN[id]||(id==='revReport'&&!S.rev))id=V.stLast&&ST_OPEN[V.stLast]?V.stLast:'annotated';stCur=id;V.stLast=id;saveUI();
   const md=$('#modal');let r=$('#stRail');if(!r){r=document.createElement('nav');r.id='stRail';r.setAttribute('aria-label','Exports');md.insertBefore(r,$('#modalBox'));r.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b)openStudio(b.dataset.st);});}
   const sc=r.scrollTop;r.innerHTML=`<div class="stTitle">Print &amp; Export</div>`+stRailHTML();r.scrollTop=sc;md.classList.add('studio');
   stOpening=true;try{ST_OPEN[id]();}finally{stOpening=false;}if(!md.classList.contains('open')){md.classList.remove('studio');return;}
@@ -3461,16 +3566,16 @@ function kbStart(){if(!S||V.view!=='script'||!S.els.length)return;let p=null;con
   if(!p){for(let i=0;i<S.els.length;i++){const n=elNode[i];if(!n||!kbWords(i).length)continue;const r=n.getBoundingClientRect();if(r.bottom>100){p=[i,0];break;}}KB.a=p;}
   if(!p)return;KB.on=true;KB.h=p;document.body.classList.add('kbOn');kbHint(true);kbApply();}
 function kbStop(){KB.on=false;document.body.classList.remove('kbOn');kbHint(false);}
-function kbHint(on){let h=$('#kbHint');if(!on){if(h)h.remove();return;}if(!h){h=document.createElement('div');h.id='kbHint';h.setAttribute('role','status');document.body.appendChild(h);}
-  h.innerHTML=`<b>Keyboard selection</b> · arrows move · <kbd>⇧</kbd> extends · <kbd>⌥</kbd>↑↓ block · <kbd>⌘</kbd>←→ line · <kbd>⌘</kbd>↑↓ scene · <kbd>A</kbd> whole block · <kbd>1</kbd>–<kbd>4</kbd> <kbd>T</kbd> <kbd>N</kbd> <kbd>L</kbd> act · <kbd>esc</kbd> done`;}
+function kbHint(on){let h=$('#kbHint');if(!on){if(h)h.remove();return;}if(!h){h=document.createElement('div');h.id='kbHint';h.setAttribute('role','status');$('#main').appendChild(h);}
+  h.innerHTML=`<b>Keyboard Selection</b><button class="btn sm" id="kbDone">Done</button>`;h.querySelector('#kbDone').onclick=()=>{kbStop();window.getSelection().removeAllRanges();hideDock();};}
 document.addEventListener('keydown',e=>{const ae=document.activeElement;const typing=ae&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);
-  if(e.altKey&&!e.metaKey&&!e.ctrlKey&&e.code==='KeyK'&&!typing){if($('#modal').classList.contains('open'))return;e.preventDefault();e.stopPropagation();if(KB.on)kbStop();else kbStart();return;}
-  if(!KB.on||typing||$('#modal').classList.contains('open'))return;
+  if(e.altKey&&!e.metaKey&&!e.ctrlKey&&e.code==='KeyK'&&!typing){if($('#modal').classList.contains('open')||V.view!=='script'||!keysFree())return;e.preventDefault();e.stopPropagation();if(KB.on)kbStop();else kbStart();return;}
+  if(!KB.on||typing||$('#modal').classList.contains('open')||HLP.on)return;
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();kbStop();window.getSelection().removeAllRanges();hideDock();return;}
   const cmd=e.metaKey||e.ctrlKey;let p=null;
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const d=e.key==='ArrowRight'?1:-1;if(cmd){const l=kbLine(KB.h);p=d>0?l[l.length-1]:l[0];}else p=kbStep(KB.h,d);}
   else if(e.key==='ArrowUp'||e.key==='ArrowDown'){const d=e.key==='ArrowDown'?1:-1;p=cmd?kbScene(KB.h,d):e.altKey?kbBlock(KB.h,d):kbVert(KB.h,d);}
-  else if((e.key==='a'||e.key==='A')&&!cmd&&!e.altKey){e.preventDefault();e.stopPropagation();const i=KB.h[0];KB.a=[i,0];KB.h=[i,kbWords(i).length-1];kbApply();return;}
+  else if(e.code==='KeyA'&&!cmd&&!e.altKey&&!e.shiftKey&&keysFree()){e.preventDefault();e.stopPropagation();const i=KB.h[0];KB.a=[i,0];KB.h=[i,kbWords(i).length-1];kbApply();return;}
   if(!p)return;e.preventDefault();e.stopPropagation();KB.h=p;if(!e.shiftKey)KB.a=p;kbApply();},true);
 // a click or a switch away from the script ends keyboard selection
 document.addEventListener('pointerdown',e=>{if(KB.on&&!e.target.closest('#dock,#kbHint'))kbStop();},true);
@@ -3760,6 +3865,7 @@ async function dfReview(res,label){const locked=!!S.lock&&!DF_UNLOCK,unlock=DF_U
     openModal(`<h3>${locked?esc(revName((S.lock.col||0)+1))+' revision':unlock?'Unlock: '+esc(label):esc(label)} · review before ${locked?'publishing':'applying'}</h3>
      <div class="dfSteps">${steps.map((n,i)=>`<button class="${i===step?'on':''}" data-step="${i}">${i+1} ${esc(n)}</button>`).join('')}</div>${body}
      <div class="mFoot"><button class="btn" id="dfCancel">Cancel</button>${step?'<button class="btn" id="dfBack">Back</button>':''}${step<steps.length-1?'<button class="btn pri" id="dfNext">Next</button>':`<button class="btn pri" id="dfGo">${locked?'Publish '+esc(revName((S.lock.col||0)+1)):'Apply'}</button>`}</div>`,true);
+    MODAL_ESC=()=>{if(step>0){step--;draw();}};
     const mb=$('#modalBox');
     mb.onchange=e=>{const t=e.target;if(t.id==='dfOnly'){onlyCheck=t.checked;draw();return;}
       if(t.dataset.fm||t.dataset.fx){const f=Object.assign(mapOf(),force||{});if(t.dataset.fm)f[t.dataset.fm]=+t.value;else{const a=extra[t.dataset.fx];a[+t.dataset.q]=+t.value;if(+t.value<0)a.splice(+t.dataset.q,1);if(!a.length)delete extra[t.dataset.fx];}
@@ -3842,7 +3948,7 @@ function dfSeenSync(){if(!S)return;const now={};S.setups.forEach(u=>now[u.id]=u.
     Object.keys(now).forEach(id=>{if(!(id in was)){const L=S.shotLog||[];for(let i=L.length-1;i>=0;i--){if(L[i].kind==='cut'&&L[i].id===id){L.splice(i,1);ch=true;break;}}}});if(ch)scheduleSave();}
   DF_SEEN={id:S.id,m:now};}
 {const _a=afterSetups;afterSetups=function(){_a.apply(this,arguments);dfSeenSync();};}
-{const _r=restoreState;restoreState=function(j){_r(j);dfSeenSync();};}
+{const _r=restoreState;restoreState=function(){_r.apply(this,arguments);dfSeenSync();};}
 {const _s=setScript;setScript=function(o,saved){_s(o,saved);DF_SEEN=null;dfSeenSync();};}
 function openShotHist(){const L=(S.shotLog||[]).slice().reverse();const kind={cut:'Cut',merge:'Merged',split:'Split'};
   openModal(`<h3>Shot history</h3><div class="pSub">Shots cut, merged and split, in every draft and revision. The Shot Plot uses this to flag setups when you import again, so a setup never points at a shot that no longer exists.</div>
@@ -4015,9 +4121,9 @@ function pjApply(){if(!S||!inPJ()||PJ.loading)return;const changed=[...PJ.applyQ
     if(r===last)continue;touched=true;if(l!==last&&l!==r&&r!==null){const v=PJ.docs.get(p);who=(v&&v.byN)||'Someone on the team';}
     if(r===null)PJ.last.delete(p);else PJ.last.set(p,r);}
   if(!touched)return;
-  // another person's change can't be undone from here
-  undoStack=[];redoStack=[];$('#bUndo').disabled=true;$('#bRedo').disabled=true;
-  const o=pjAssemble(M,S);PJ_PERS.forEach(k=>{if(k in S)o[k]=S[k];});pjAdopt(o);
+  // a teammate's change lands at once; your own Undo history stays (SV6)
+  uCommit();
+  const o=pjAssemble(M,S);PJ_PERS.forEach(k=>{if(k in S)o[k]=S[k];});pjAdopt(o);uRebase();undoBtns();
   if(who)toast(`${who} changed this at the same moment, so their version is showing.`,6000);}
 function pjWatch(ref,isDoc){const off=ref.onSnapshot(snap=>{const paths=[];
     if(isDoc){const p=ref.path;if(snap.exists)PJ.docs.set(p,pjDec(p,snap.data()));else PJ.docs.delete(p);paths.push(p);}
@@ -4305,7 +4411,7 @@ renderLayers=function(){const p=$('#lyPop');renderLyLabel();if(p.hidden)return;c
    <div class="lySRow lyShow"><span class="lyLbl">Show</span>${CAN.seeBd?`<label><input type="checkbox" data-lv="__tags" ${S.tagsHidden?'':'checked'}> Tags</label><label><input type="checkbox" data-lv="__sug" ${S.sugHidden?'':'checked'}> Suggestions</label><label><input type="checkbox" data-lv="__lines" ${S.linesHidden?'':'checked'}> Coverage lines</label>`:''}${S.rev?`<label><input type="checkbox" data-lv="__rev" ${S.revHidden?'':'checked'}> Revision marks</label>${S.revHidden?'':`<select class="in" data-rvs="1" aria-label="How revisions show">${[['words','* and changed words'],['stars','* in margin only'],['full','Whole paragraphs tinted']].map(([v,l])=>`<option value="${v}" ${revStyle()===v?'selected':''}>${l}</option>`).join('')}</select>`}`:''}
     ${inPJ()?'':'<button class="btn sm" data-le="1">Edit layers…</button>'}</div>
    ${ord==='shoot'&&!(S.days||[]).some(d=>(d.keys||[]).length)?'<div class="pSub" style="margin:6px 0 0">Shooting order follows your shoot days. Add scenes to a day (Breakdown ▸ Days) to use it.</div>':''}`;};
-document.addEventListener('click',e=>{if(lyPinned()&&S&&S.els&&S.els.length&&!e.target.closest('#modal')){const p=$('#lyPop');if(p.hidden){p.hidden=false;renderLayers();}}else renderLyLabel();});
+document.addEventListener('click',()=>renderLyLabel());
 $('#lyPop').addEventListener('click',e=>{if(e.target.closest('[data-la]')){if(inPJ()){const L=pjLayer(activeLy());if(L&&L.order&&L.order!==lyOrder()){LS.set('sdesk.order.'+(PJ.id||S.id),L.order);renderAll(true);}}renderLyLabel();return;}
   const t=e.target;
   if(t.closest('[data-lclean]')){const all=LY.every(([id])=>S.lyHidden[id]);LY.forEach(([id])=>{if(all)delete S.lyHidden[id];else S.lyHidden[id]=1;});hideDock();renderAll(true);renderLayers();scheduleSave();return;}
@@ -4320,11 +4426,11 @@ $('#lyPop').addEventListener('click',e=>{if(e.target.closest('[data-la]')){if(in
 
 /* ---- shooting order: scenes grouped by shoot day ---- */
 {const _rs=renderScript;renderScript=function(){if(lyOrder()!=='shoot'||!S||!(S.days||[]).some(d=>(d.keys||[]).length))return _rs.apply(this,arguments);
-  const parts=[],seen=new Set(),byKey={};SC.forEach((s,k)=>byKey[s.key]=k);const block=k=>{const s=SC[k];for(let i=s.i;i<=s.end;i++)parts.push(elHTML(i));seen.add(k);};
-  const head=(t,ks)=>parts.push(`<div class="dayHd"><b>${esc(t)}</b><span>${ks.length} scene${ks.length===1?'':'s'} · ${fmt8(ks.reduce((a,k)=>a+SC[k].e8,0))} pages</span></div>`);
-  S.days.forEach((d,di)=>{const ks=(d.keys||[]).map(x=>byKey[x]).filter(x=>x!=null&&!seen.has(x));if(!ks.length)return;head(d.label||'Day '+(di+1),ks);ks.forEach(block);});
-  const rest=SC.map((s,k)=>k).filter(k=>!seen.has(k));if(rest.length){head('Not scheduled',rest);rest.forEach(block);}
-  const p=$('#page');p.innerHTML=parts.join('');elNode=[];p.querySelectorAll('.el[data-i]').forEach(n=>elNode[+n.dataset.i]=n);heads=SC.map((s,k)=>document.getElementById('sc'+k)||elNode[s.i]);p.style.setProperty('--z',V.z);if(typeof renderLines==='function')renderLines();};}
+  const parts=[],seen=new Set(),byKey={};SC.forEach((s,k)=>byKey[s.key]=k);const block=k=>{const s=SC[k];for(let i=s.i;i<=s.end;i++)parts.push(['e'+i,elHTML(i)]);seen.add(k);};
+  const head=(t,ks,id)=>parts.push(['d'+id,`<div class="dayHd"><b>${esc(t)}</b><span>${ks.length} scene${ks.length===1?'':'s'} · ${fmt8(ks.reduce((a,k)=>a+SC[k].e8,0))} pages</span></div>`]);
+  S.days.forEach((d,di)=>{const ks=(d.keys||[]).map(x=>byKey[x]).filter(x=>x!=null&&!seen.has(x));if(!ks.length)return;head(d.label||'Day '+(di+1),ks,di);ks.forEach(block);});
+  const rest=SC.map((s,k)=>k).filter(k=>!seen.has(k));if(rest.length){head('Not scheduled',rest,'r');rest.forEach(block);}
+  pagePaint(parts);};}
 
 /* ---- creating and changing layers (owners) ---- */
 function openLayerDlg(lid){const L=lid?pjLayer(lid):null;let tpl=L?(L.tpl||''):'';const mem=Object.entries(PJ.doc.members||{}).filter(([u])=>(PJ.doc.memberIds||[]).includes(u)&&!(PJ.doc.owners||[]).includes(u));
@@ -4771,6 +4877,149 @@ window.addEventListener('resize',onResize);onResize();applyUI();if(SHARE_ID)boot
 if('serviceWorker' in navigator&&!(window.claude&&window.claude.use)&&/^(https:|http:\/\/localhost)/.test(location.href))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 window.addEventListener('offline',()=>{if(COL&&!saving)setSave('nb','Offline · saving on this device, syncs when you’re back online');});
 window.addEventListener('online',()=>{if(COL){connectTry=0;if(!LIST_OK)connectAccount(ACCT_FB);else if(dirty)doSave();else setSave('ok','Saved to your account');}});
+/* ============================================================
+   Prompt 1 (Dec 21): one Mac key set, settings that follow the account,
+   pages that hold still. Built once here for every screen.
+   ============================================================ */
+// K12, U17: every one-letter key goes through this one check. Letters never act while a typing cursor is in a field or in the script.
+function keysFree(){const ae=document.activeElement;if(ae&&ae!==document.body&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable))return false;
+  const sel=window.getSelection&&window.getSelection();const an=sel&&sel.anchorNode;if(an){const el=an.nodeType===1?an:an.parentElement;if(el&&el.isContentEditable)return false;}
+  const w=$('#welcome');return !w||w.hidden;}
+// K10, K11, U14: M is kept for the Markup Mode switch and Q for marking a cue in the stage Prompt Book; nothing is bound to them.
+const KEYS_RESERVED=['KeyM','KeyQ'];
+
+/* ---- highlight keys: H uses the last color, ⇧H opens the colors (K1, K2) ---- */
+var HLP={on:false,c:0};
+function hlLast(){const c=+V.lastHl;return Number.isInteger(c)&&c>=0&&c<HLN.length?c:0;}
+function hlPickOpen(){const d=$('#dock .dkDots');if(!d)return;HLP.on=true;HLP.c=hlLast();d.classList.add('pick');hlPickPaint();}
+function hlPickPaint(){document.querySelectorAll('#dock .dkDots .dot').forEach((b,i)=>{b.classList.toggle('kb',i===HLP.c);if(i===HLP.c)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');});}
+function hlPickClose(){HLP.on=false;const d=$('#dock .dkDots');if(d)d.classList.remove('pick');document.querySelectorAll('#dock .dot.kb').forEach(b=>{b.classList.remove('kb');b.removeAttribute('aria-current');});}
+document.addEventListener('keydown',e=>{if(!HLP.on)return;if(dockMode!=='sel'||$('#dock').hidden||!$('#dock .dkDots.pick')){hlPickClose();return;}
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();HLP.c=(HLP.c+(e.key==='ArrowRight'?1:-1)+HLN.length)%HLN.length;hlPickPaint();}
+  else if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();const b=$(`#dock [data-d="hl"][data-c="${HLP.c}"]`);hlPickClose();if(b)b.click();}
+  else if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();hlPickClose();}
+  else if(!/^(Shift|Meta|Alt|Control|CapsLock)$/.test(e.key)){hlPickClose();}},true);
+new MutationObserver(()=>{if(HLP.on&&!$('#dock .dkDots.pick'))HLP.on=false;}).observe($('#dock'),{childList:true});
+
+/* ---- keys that work anywhere in the app ---- */
+document.addEventListener('keydown',e=>{const md=$('#modal');const modal=md.classList.contains('open');const wl=$('#welcome');if(wl&&!wl.hidden)return;
+  // ⌘P opens Print & Export instead of printing the app screen (PE60)
+  if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.code==='KeyP'){e.preventDefault();if(modal&&md.classList.contains('studio'))return;if(modal)closeModal();if(S&&S.els&&S.els.length)openExportHub();return;}
+  if(e.metaKey||e.ctrlKey)return;
+  // in Print & Export: ← → turn the preview pages, ↑ ↓ move through the rail, Return opens the item (PE60)
+  if(modal&&md.classList.contains('studio')&&!e.altKey&&!e.shiftKey){if(!keysFree())return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const b=$(e.key==='ArrowLeft'?'#sdPrevB':'#sdNextB');if(b){e.preventDefault();b.click();}return;}
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){const items=[...document.querySelectorAll('#stRail .stI')];if(!items.length)return;e.preventDefault();let i=items.indexOf(document.activeElement);if(i<0)i=Math.max(0,items.findIndex(b=>b.classList.contains('on')));else i+=e.key==='ArrowDown'?1:-1;
+      i=Math.max(0,Math.min(items.length-1,i));items[i].focus();items[i].scrollIntoView({block:'nearest'});return;}
+    return;}
+  if(modal||!S||!keysFree())return;
+  const sel=dockMode==='sel'&&curSel;
+  // ⌥↑ ⌥↓: previous or next scene, in the Script view with nothing selected (K4); keyboard selection keeps them for blocks
+  if(e.altKey&&!e.shiftKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){if(V.view!=='script'||KB.on||sel||!SC.length)return;e.preventDefault();const k=Math.max(0,Math.min(SC.length-1,cur+(e.key==='ArrowDown'?1:-1)));if(k!==cur)setCur(k,true);else if(heads[k])heads[k].scrollIntoView({block:'start'});return;}
+  // ⇧N: show or hide all notes (K5)
+  if(e.shiftKey&&!e.altKey&&e.code==='KeyN'){if(V.view!=='script')return;e.preventDefault();const b=$('#bNotesAll');if(b)b.click();return;}});
+
+/* ---- every clickable row, name and label can be reached with Tab and opened with Return (BD41) ---- */
+const KB_SEL='span[data-el],b[data-el],.nItem[data-go],.bRow[data-bgo],tr[data-cgo],tr[data-k],th[data-cvu],td.cvC[data-cvc],.cvF span[data-cvgo]';
+function kbify(root){if(!root)return;root.querySelectorAll(KB_SEL).forEach(n=>{if(/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(n.tagName))return;if(!n.hasAttribute('tabindex'))n.setAttribute('tabindex','0');if(!n.hasAttribute('role'))n.setAttribute('role','button');});}
+{let q=0;const roots=['#panel','#reportWrap','#modalBox'];const mo=new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;roots.forEach(r=>kbify($(r)));});});roots.forEach(r=>{const n=$(r);if(n)mo.observe(n,{childList:true,subtree:true});});}
+document.addEventListener('keydown',e=>{const t=e.target;if((e.key!=='Enter'&&e.key!==' ')||!t||!t.getAttribute||t.getAttribute('role')!=='button'||/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;e.preventDefault();t.click();});
+
+/* ---- the suggested-tag pop-up moves with its words as the page scrolls (SV14) ---- */
+let SUG_AT=null;
+document.addEventListener('click',e=>{const sp=e.target.closest&&e.target.closest('#page .sug');if(!sp)return;const r=sp.getBoundingClientRect();SUG_AT={key:sp.dataset.sug,dx:e.clientX-r.left};setTimeout(sugFollow,0);},true);
+function sugFollow(){const p=$('#sugPop');if(!p||p.hidden||!SUG_AT)return;const a=document.querySelector(`#page .sug[data-sug="${SUG_AT.key}"]`);if(!a){p.hidden=true;return;}const r=a.getBoundingClientRect();const w=300;
+  p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+SUG_AT.dx-w/2))+'px';p.style.top=(r.bottom+8)+'px';}
+$('#scriptWrap').addEventListener('scroll',()=>requestAnimationFrame(sugFollow),{passive:true});
+
+/* ---- a dialog that steps (the draft review) goes back a step on Escape and closes only by Cancel (AS42) ---- */
+// (MODAL_ESC is set by the dialog itself; the backdrop never closes it)
+
+/* ---- a dialog rebuilt in place keeps its scroll and focus (PE30) ---- */
+function mdPath(n,root){const p=[];while(n&&n!==root){const par=n.parentElement;if(!par)return null;p.unshift([...par.children].indexOf(n));n=par;}return p.join('.');}
+function mdKey(n,root){return n.id?'#'+n.id:(n.dataset&&n.dataset.st?'st:'+n.dataset.st:mdPath(n,root));}
+function mdFind(k,root){if(k[0]==='#')return root.querySelector(k)||document.getElementById(k.slice(1));if(k.startsWith('st:'))return root.querySelector(`[data-st="${k.slice(3)}"]`);let n=root;for(const i of k.split('.').filter(x=>x!=='')){n=n&&n.children[+i];}return n;}
+function mdCapture(){const md=$('#modal');if(!md.classList.contains('open'))return null;const mb=$('#modalBox');const h=mb.querySelector('h3');const sc=[];
+  [mb,...mb.querySelectorAll('*')].forEach(n=>{if(n.scrollTop>0)sc.push([n===mb?'':mdKey(n,mb),n.scrollTop]);});const ae=document.activeElement;
+  return {h:h?h.textContent:'',sc,f:ae&&mb.contains(ae)&&ae!==mb?mdKey(ae,mb):null,rail:$('#stRail')?$('#stRail').scrollTop:0};}
+function mdRestore(c){if(!c)return;const mb=$('#modalBox');const h=mb.querySelector('h3');if((h?h.textContent:'')!==c.h)return;
+  const go=()=>{c.sc.forEach(([k,y])=>{const n=k===''?mb:mdFind(k,mb);if(n&&n.scrollTop!==y)n.scrollTop=y;});if(c.f){const f=mdFind(c.f,mb);if(f&&document.activeElement!==f&&f.focus)f.focus({preventScroll:true});}};go();requestAnimationFrame(go);}
+{const _om=openModal;openModal=function(){const c=mdCapture();const r=_om.apply(this,arguments);mdRestore(c);return r;};}
+{const _os=openStudio;openStudio=function(){const inRail=!!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#stRail'));const r=_os.apply(this,arguments);if(inRail){const on=$('#stRail .stI.on');if(on)on.focus({preventScroll:true});}return r;};}
+
+/* ---- the Breakdown view: its scroll survives a redraw, and table headers stay at the top of a long table (BD53, BD54) ---- */
+function bdSticky(){const w=$('#reportWrap');if(!w||w.hidden)return;const top=w.getBoundingClientRect().top;
+  w.querySelectorAll('.tblWrap > table.t').forEach(t=>{const hd=t.tHead;if(!hd)return;const r=t.getBoundingClientRect();const hh=hd.offsetHeight;const dy=Math.round(Math.max(0,Math.min(top-r.top,r.height-hh-30)));
+    const v=dy>0?`translateY(${dy}px)`:'';hd.querySelectorAll('th').forEach(th=>{if(th.style.transform!==v)th.style.transform=v;});t.classList.toggle('stuck',dy>0);});}
+{let q=0;$('#reportWrap').addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;bdSticky();});},{passive:true});window.addEventListener('resize',()=>requestAnimationFrame(bdSticky));}
+{const _rr=renderReport;renderReport=function(){const w=$('#reportWrap');const y=w.scrollTop;const r=_rr.apply(this,arguments);if(V.view==='report'){if(w.scrollTop!==y)w.scrollTop=y;bdSticky();}return r;};}
+
+/* ============================================================
+   Settings follow the account (I22, U3, AS65, PE47, AS51, BD21)
+   Signed in, every setting below saves to the account and follows the person to every browser, the iPad and the
+   installed app. Signed out, it saves in this browser and moves into the account the first time they sign in.
+   Settings are never Undo steps.
+   ============================================================ */
+const PREF_RX=/^sdesk\.(nyuDefault|cats|ntypes|layers|theme|ui|sec|wm|wm\.name\..+|order\..+|pinLy|pjp\..+|seen\..+|pjmap|welcomed|fmt)$/;
+const PREF={uid:null,doc:null,unsub:null,q:{},t:0,mute:false,act:0,first:true};
+const prefEnc=k=>k.replace(/\./g,'~'),prefDec=k=>k.replace(/~/g,'.');
+['pointerdown','keydown','touchstart'].forEach(t=>document.addEventListener(t,()=>{PREF.act=Date.now();},true));
+const prefByHand=()=>(navigator.userActivation&&navigator.userActivation.isActive)||Date.now()-PREF.act<2500;
+{const set=Storage.prototype.setItem,del=Storage.prototype.removeItem;
+  Storage.prototype.setItem=function(k,v){let was=null;const mine=this===window.localStorage&&!PREF.mute&&PREF_RX.test(k);if(mine)try{was=this.getItem(k);}catch(e){}set.call(this,k,v);if(mine&&was!==String(v))prefTouch(k);};
+  Storage.prototype.removeItem=function(k){const mine=this===window.localStorage&&!PREF.mute&&PREF_RX.test(k)&&this.getItem(k)!=null;del.call(this,k);if(mine)prefTouch(k);};}
+function prefRaw(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function prefLocal(k,v){PREF.mute=true;try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}PREF.mute=false;}
+function prefTouch(k){if(!prefByHand()&&!PREF.uid)return;
+  if(!PREF.uid||!PREF.doc){const d=LS.get('sdesk.prefDirty')||{};d[k]=Date.now();LS.set('sdesk.prefDirty',d);return;}
+  if(!prefByHand()&&/^sdesk\.(ui|theme|cats|ntypes|layers|nyuDefault|wm|pinLy)$/.test(k))return;
+  PREF.q[k]=prefRaw(k);clearTimeout(PREF.t);PREF.t=setTimeout(prefFlush,500);}
+async function prefFlush(){const q=PREF.q;PREF.q={};const ks=Object.keys(q);if(!ks.length||!PREF.doc)return;const v={},t={};const now=Date.now();ks.forEach(k=>{v[prefEnc(k)]=q[k];t[prefEnc(k)]=now;});
+  PREF.sent=Object.assign(PREF.sent||{},Object.fromEntries(ks.map(k=>[k,q[k]])));
+  try{await CW(PREF.doc.set({kind:'p',v,t},{merge:true}));}catch(e){if(!(e&&e.code==='pending'))Object.assign(PREF.q,q);}}
+window.addEventListener('pagehide',()=>{if(Object.keys(PREF.q).length)prefFlush();});
+// on signing in: what was changed here while signed out moves into the account; everything else comes from the account
+async function prefConnect(uid){if(PREF.uid===uid)return;prefDisconnect();if(!COL)return;PREF.uid=uid;PREF.doc=COL.doc('prefs');PREF.first=true;
+  let d=null;try{const snap=await Promise.race([PREF.doc.get(),new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),15000))]);d=snap.exists?snap.data():null;}catch(e){}
+  if(PREF.uid!==uid)return;const acc=d&&d.v?d.v:{};const dirty=LS.get('sdesk.prefDirty')||{};const up={},upT={};const now=Date.now();
+  Object.keys(dirty).forEach(k=>{up[prefEnc(k)]=prefRaw(k);upT[prefEnc(k)]=now;});
+  const got=[];Object.entries(acc).forEach(([ek,val])=>{const k=prefDec(ek);if(k in dirty||!PREF_RX.test(k))return;if(prefRaw(k)!==val){prefLocal(k,val);got.push(k);}});
+  const pay={kind:'p'};if(Object.keys(up).length){pay.v=up;pay.t=upT;}if(!d||!d.fmt)pay.fmt='film';
+  if(pay.v||pay.fmt){try{await CW(PREF.doc.set(pay,{merge:true}));LS.del('sdesk.prefDirty');}catch(e){if(e&&e.code==='pending')LS.del('sdesk.prefDirty');}}else LS.del('sdesk.prefDirty');
+  prefApply(got,true);
+  PREF.unsub=PREF.doc.onSnapshot(s=>{if(!s.exists||PREF.uid!==uid)return;const v=(s.data()||{}).v||{};const ch=[];
+    Object.entries(v).forEach(([ek,val])=>{const k=prefDec(ek);if(!PREF_RX.test(k)||k in PREF.q)return;if(prefRaw(k)!==val){prefLocal(k,val);ch.push(k);}});if(ch.length)prefApply(ch,false);},()=>{});}
+function prefDisconnect(){if(PREF.unsub)try{PREF.unsub();}catch(e){}PREF.unsub=null;if(Object.keys(PREF.q).length)prefFlush();PREF.uid=null;PREF.doc=null;}
+// a setting that arrived from the account takes effect here
+const UI_LIVE=['recent','lastHl','inkTool','dkMore','noteFilter','stLast'];
+function prefApply(keys,initial){if(!keys.length)return;let all=false;
+  keys.forEach(k=>{
+    if(k==='sdesk.theme'){const t=prefRaw(k);if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;}
+    else if(k==='sdesk.ui'){let o={};try{o=JSON.parse(prefRaw(k))||{};}catch(e){}
+      if(initial){['inkTool','notesAll','tab','z','noteFilter','recent','dkMore','lastHl','stLast'].forEach(f=>{if(f in o)V[f]=o[f];});uiPanels(o);applyUI();all=true;}
+      else UI_LIVE.forEach(f=>{if(f in o)V[f]=o[f];});}
+    else if(k.startsWith('sdesk.order.')&&S&&(k==='sdesk.order.'+(PJ.id||S.id)))all=true;
+    else if(k.startsWith('sdesk.seen.')){try{nwPaint();}catch(e){}}
+    else if(k==='sdesk.pinLy'){try{renderLayers();}catch(e){}}
+    else if(k==='sdesk.sec'&&S&&!(document.activeElement&&$('#panel').contains(document.activeElement)))renderSide();});
+  if(all&&S){renderAll(true);try{const b=$('#bNotesAll');if(b)b.classList.toggle('on',!!V.notesAll);}catch(e){}}}
+// panels open or closed are kept apart for a wide screen and a phone, so a phone never closes the panels on a laptop
+function uiPanels(o){const p=o&&o.panels;if(!p)return;const f=window.innerWidth<980?p.n:p.w;if(f){V.nav=!!f.nav;V.side=!!f.side;}}
+{const _su=saveUI;saveUI=function(){let o={};try{o=JSON.parse(prefRaw('sdesk.ui'))||{};}catch(e){}const panels=o.panels||{};panels[V.narrow?'n':'w']={nav:!!V.nav,side:!!V.side};
+  try{localStorage.setItem('sdesk.ui',JSON.stringify({inkTool:V.inkTool||'pen',notesAll:!!V.notesAll,tab:V.tab,nav:V.nav,side:V.side,z:V.z,noteFilter:V.noteFilter,recent:V.recent||[],dkMore:!!V.dkMore,lastHl:hlLast(),stLast:V.stLast||'',panels}));}catch(e){}};}
+// Sections open or closed are remembered in the account (Design Language · Sections). A section is <details data-sec="id">;
+// it opens as secOpen(id, its default) says, and opening or closing it saves.
+function secOpen(id,def){const m=LS.get('sdesk.sec')||{};return id in m?!!m[id]:!!def;}
+function secSet(id,open){const m=LS.get('sdesk.sec')||{};if(!!m[id]===!!open&&id in m)return;m[id]=open?1:0;LS.set('sdesk.sec',m);}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.tagName==='DETAILS'&&d.dataset&&d.dataset.sec&&prefByHand())secSet(d.dataset.sec,d.open);},true);
+// NYU is per script. "My Default" for new imports is its own setting (AS24, BD20).
+const nyuMine=()=>prefRaw('sdesk.nyuDefault')==='1';
+function setNyuMine(on){try{localStorage.setItem('sdesk.nyuDefault',on?'1':'0');}catch(e){}syncNyuMine();}
+function syncNyuMine(){document.querySelectorAll('.nyuMine').forEach(b=>{b.classList.toggle('on',nyuMine());b.setAttribute('aria-pressed',nyuMine());});}
+{const _ma=menuAct;menuAct=function(m){if(m==='nyuMine'){setNyuMine(!nyuMine());return;}return _ma.apply(this,arguments);};}
+syncNyuMine();
+
+
 </script>
 </body>
 </html>

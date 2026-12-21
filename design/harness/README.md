@@ -1,0 +1,39 @@
+# Script Desk test harness (cloud workspace)
+
+Never touches a live account. Every page gets `window.CF_ACCOUNT_TEST = {auth:'http://127.0.0.1:9099', firestore:'127.0.0.1:8080'}`
+before any app code runs, and `cf-account.js` then talks only to the Firebase emulators.
+
+## Set up
+```
+mkdir -p /home/claude/harness && cp -r design/harness/* /home/claude/harness/ && cd /home/claude/harness
+npm init -y && npm i firebase-tools@13 playwright-core      # firebase-tools 13 runs on Java 21
+cp /home/claude/the-grove/firestore.rules firestore.rules    # the one merged rule set (Script Desk + The Grove)
+python3 gen.py                                               # sample scripts into samples/
+bash up.sh                                                   # emulators (auth 9099, firestore 8080), Script Desk on :8001, The Grove on :8000
+```
+Chrome is `/usr/bin/google-chrome`. `W` and `HH` set the window (`W=390 HH=844` is a phone, `W=1024 HH=1366` an iPad).
+
+## Accounts
+Tests make fresh emulator accounts as they go (`signUp` in `lib.mjs`): an Owner (Arsh Dhillon) and, for team tests, an Editor
+(Max Reyes) added to the project through the emulator's admin access. `lib.mjs` also has `signIn`, `importText`, `selectWords`.
+
+## Samples (`gen.py`)
+- `low-tide-motel.fountain`: film; an intercut at scene 4, a montage heading at 9, a flashback, a minor (Teddy, 12) and a prop revolver.
+- `low-tide-motel-blue.fountain`: its Blue revision: cuts scene 6, adds 7A, changes 13.
+- `long-haul.fountain`: about 110 pages, for speed (`perf.mjs` adds 3,330 drawn strokes and 260 highlights).
+The audit's own samples (sd-audit/samples, with Harbor Line, Corner Booth and The Lighthouse Keepers) go in `samples/` too when available.
+
+## Tests (Prompt 1, Dec 21 2026)
+`./reg.sh` runs all of them at 1440, 1280, 390 and iPad size and prints one line each.
+- `keys.mjs`: every key in the K list from the page, the pop-up, the tag box, a note, a Scene tab field, a dialog, the Breakdown view
+  and the welcome screen; the color row; ⌥K's label and Done; the suggested-tag pop-up; Layers and its pin.
+- `keys2.mjs`: Tab after a Scene tab change (BD42), scroll rules (BD43, SV51), Tab and Return on rows and names (BD41),
+  ⌘P and the rail (PE60), a rebuilt dialog holding still (PE30), the draft review's Escape (AS42).
+- `scroll.mjs`: Script / Breakdown keeping their places (SV47, BD54), sticky table headers (BD53), the page redrawing only
+  what changed and matching a full redraw (SV50), the line with a typing cursor (U16).
+- `settings.mjs`: settings following the account to a second browser, a phone and back, live while both are open; signed out,
+  then signing in; NYU per script vs My Default (AS24, BD20).
+- `undo-team.mjs`: two signed-in teammates on one script: each Undo is their own, a conflicting step is skipped (O24, SV6).
+- `ink.mjs`: the pen at iPad size; `blank.mjs`: a script with no headings and the example; `twice.mjs`: every control touched,
+  twice, leave and re-enter, refresh; `topbar.mjs`: Undo reachable at every width; `offline.mjs`: the offline copy (AS21) on
+  `localhost:8002`; `perf.mjs`: timings on the 110-page script.

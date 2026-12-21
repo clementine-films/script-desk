@@ -5,7 +5,7 @@
   'use strict';
   const CONFIG={apiKey:'AIzaSyDtNT9Q4UJkQZ-zFT4a7c4qH8-5_hdH-PI',authDomain:'clementine-films.firebaseapp.com',projectId:'clementine-films',
     storageBucket:'clementine-films.firebasestorage.app',messagingSenderId:'432116261995',appId:'1:432116261995:web:66838f33117e83ddc73d2e'};
-  const TEST=window.CF_ACCOUNT_TEST||null; // testing only: {auth:'http://127.0.0.1:9099', db:fakeDb}
+  const TEST=window.CF_ACCOUNT_TEST||null; // testing only: {auth:'http://127.0.0.1:9099', firestore:'127.0.0.1:8080'} or {db:fakeDb}
   const here=(document.currentScript&&document.currentScript.src)||location.href;
   const url=f=>new URL('vendor/'+f,here).href;
   const load=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('load'));document.head.appendChild(s);});
@@ -22,6 +22,7 @@
       try{await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}catch(e){}
       if(TEST&&TEST.db)db=TEST.db;
       else{db=firebase.firestore();
+        if(TEST&&TEST.firestore){const [h,pt]=String(TEST.firestore).split(':');db.useEmulator(h,+pt);}
         // Safari often stalls on Firestore's default streaming connection; plain long polling is reliable there
         try{if(SAFARI)db.settings({experimentalForceLongPolling:true,merge:true});}catch(e){}
         try{await db.enablePersistence({synchronizeTabs:true});}catch(e){/* private window or another tab owns it: works online only */}}
