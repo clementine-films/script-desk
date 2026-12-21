@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: reg.sh  — every Prompt 1 test at laptop, small laptop, phone and iPad sizes
 mkdir -p log
-run(){ n=$1;w=$2;h=$3; L=log/$n-$w.txt; W=$w HH=$h OUT=out$w timeout 700 node $n.mjs > $L 2>&1 </dev/null; echo "$n $w: $(grep -E 'TOTAL' $L | tail -1)"; grep -E '^FAIL|PAGE ERR|Error:' $L | head -5; }
+run(){ n=$1;w=$2;h=$3; L=log/$n-$w.txt; W=$w HH=$h OUT=out$w timeout 900 node $n.mjs > $L 2>&1 </dev/null; echo "$n $w: $(grep -E 'TOTAL' $L | tail -1)"; grep -E '^FAIL|PAGE ERR|Error:' $L | head -5; }
 run keys 1440 900; run keys 1280 800
 run keys2 1440 900; run keys2 1280 800; run keys2 390 844
 run scroll 1440 900; run scroll 1280 800; run scroll 390 844
@@ -14,3 +14,4 @@ run words 1440 900; run words 1280 800; run words 390 844
 run fails 1440 900; run fails 390 844
 run splits 1440 900; run splits 1280 800; run splits 390 844
 run icno 1440 900
+run p4 1440 900; run p4 1280 800; run p4 1024 768; run p4 500 844; run p4 390 844

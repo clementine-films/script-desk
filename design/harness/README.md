@@ -57,3 +57,13 @@ for shots across parts.
   shot letters across parts (14A, 14B, 14C) and the same in The Grove; needs and permits kept through a set rename; a typed part
   number holding; counts once; stable ids through a refresh and a new draft.
 - `words.mjs` now also opens the scene's ⋯ menu and both kinds of Edit Split.
+
+## Tests (Prompt 4, Dec 21 2026)
+`lib.mjs` has `goView`, `goExport` and `goSet`, which use the bar on a laptop and the ☰ menu on a phone.
+- `p4.mjs` (1440, 1280, 1024, 500, 390): the bar's controls and their order; no sideways scroll at any text size with panels open and
+  closed; the draft chip's menu; the phone menu; the edge tabs; one sign-in screen from the welcome, the account button, the account
+  dialog, Share and an invite link; the account name (button, tooltip, screen reader, saving as typed, none yet); My Scripts empty,
+  with three scripts of three drafts, search, delete, team projects; the kept example, and one kept before the fix; Linked Folder
+  hidden where it can't work; read-only links.
+- Google sign-in: the trip out to Google from the installed app runs for real. The return leg needs `apis.google.com`, which this
+  workspace can't reach, so its two outcomes are played by hand. The live round trip on an iPad is not covered.

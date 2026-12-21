@@ -1,5 +1,5 @@
 // Prompt 3: splits, parts, intercuts, montages and scene headings (Dec 21 2026)
-import { browser, ctx, open, wait, ok, done, shot, importText, selectWords, W } from './lib.mjs';
+import { browser, ctx, open, wait, ok, done, shot, importText, selectWords, W, goView } from './lib.mjs';
 import fs from 'fs';
 const b = await browser(); const c = await ctx(b); let p = await open(c);
 const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -22,16 +22,16 @@ ok('the right cast in each part (LV3: Theo O.S. in the kitchen, June on the phon
 const parts8 = a.e8 + b2.e8;
 const nav = await ev(() => [...document.querySelectorAll('#sceneList .sRow .n')].map(x => x.textContent));
 ok('both parts in the scene list', nav.includes('4 pt 1') && nav.includes('4 pt 2'));
-await p.click('#views [data-v="report"]'); await wait(p, 400);
+await goView(p, 'report'); await wait(p, 400);
 const bdRows = await ev(() => [...document.querySelectorAll('#reportWrap table.t')[0].querySelectorAll('tbody tr td:first-child')].map(x => x.textContent));
 const locTxt = await ev(() => document.querySelectorAll('#reportWrap table.t')[1].textContent);
 ok('both parts are rows of their own in the Breakdown view', bdRows.includes('4 pt 1') && bdRows.includes('4 pt 2'));
 ok('both parts in the Locations table', /ROOM 9.*4 pt 2|4 pt 2/.test(locTxt) && locTxt.includes('4 pt 1'));
 const tiles = await ev(() => [...document.querySelectorAll('#reportWrap .tile')].map(t => t.textContent));
-ok('Scenes tile counts scenes once (14)', tiles[0].includes('14'), tiles[0]);
+ok('the scene list header counts scenes once (14)', (await ev(() => $('#navCount').textContent)).startsWith('14 ·'));
 await shot(p, 'p3-breakdown');
-await p.click('#views [data-v="script"]'); await wait(p, 300);
-ok('top bar counts scenes once', (await ev(() => $('#stats').textContent)).includes('14 scenes'));
+await goView(p, 'script'); await wait(p, 300);
+ok('top bar counts scenes once', (await ev(() => $('#navCount').textContent)).startsWith('14 ·'));
 // a prop tagged on a Room 9 line belongs to 4 pt 2 (Elements)
 await ev(() => { const i = S.els.findIndex(e => e.x.startsWith('June sits on the bed')); const x = S.els[i].x; const s0 = x.indexOf('bed'); S.an.push({ id: 'a' + uid(), k: 'tag', cat: 'props', name: 'Bed', s: [i, s0], t: [i, s0 + 3], q: 'bed' }); renderAll(true); });
 ok('Elements: a tag on a Room 9 line goes to 4 pt 2', await ev(() => { const all = allEls(); const o = all.props && all.props.get('bed'); return !!o && o.scenes.join() === '4 pt 2' && o.n === 1; }));
@@ -166,7 +166,7 @@ await p.fill('#panel #fNum', '12X'); await p.keyboard.press('Tab'); await wait(p
 ok('a number typed on a part holds (BD7)', await ev(() => SC.some(s => s.num === '12X') && [...document.querySelectorAll('#sceneList .sRow .n')].some(x => x.textContent === '12X')));
 // counts before and after a split
 const cnt0 = await ev(() => nScenes());
-ok('counts stay at 14 scenes with every split', cnt0 === 14 && (await ev(() => $('#stats').textContent)).includes('14 scenes'));
+ok('counts stay at 14 scenes with every split', cnt0 === 14 && (await ev(() => $('#navCount').textContent)).startsWith('14 ·'));
 // ---------- stable ids survive a refresh and a new draft
 const sids0 = await ev(() => SC.map(s => [s.key, s.sid]));
 await wait(p, 1500); await ev(() => doSave()); await wait(p, 800);

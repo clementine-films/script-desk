@@ -28,6 +28,9 @@
         try{await db.enablePersistence({synchronizeTabs:true});}catch(e){/* private window or another tab owns it: works online only */}}
       return true;})().catch(e=>{ready=null;throw e;});
     return ready;}
+  const get=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k);}catch(e){}};
+  const standalone=()=>navigator.standalone===true||['standalone','fullscreen','minimal-ui'].some(m=>window.matchMedia&&matchMedia('(display-mode: '+m+')').matches);
+  let back=null;
   const MSG={
     'auth/invalid-email':'That email address doesn’t look right.',
     'auth/missing-password':'Enter your password.',
@@ -52,7 +55,14 @@
     init,friendly,
     async onChange(cb){await init();return auth.onAuthStateChanged(cb);},
     user:()=>auth?auth.currentUser:null,
-    async google(hint){await init();const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters(hint?{prompt:'select_account',login_hint:hint}:{prompt:'select_account'});return auth.signInWithPopup(p);},
+    async google(hint){await init();const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters(hint?{prompt:'select_account',login_hint:hint}:{prompt:'select_account'});
+      // the app on a Home Screen or in a Dock has no tab to open a window from, so it goes to Google and comes back;
+      // if a browser wouldn't hand that sign-in back once, this device uses the window from then on
+      if(standalone()&&!get('cf.gPopup')){set('cf.gBack',Date.now());await auth.signInWithRedirect(p);return new Promise(()=>{});}
+      const r=await auth.signInWithPopup(p);return r;},
+    returning(){const t=+get('cf.gBack')||0;return !!t&&Date.now()-t<15*60e3;},
+    // back from Google: true when the sign-in came through
+    async returned(){if(back)return back;back=(async()=>{await init();let ok=false;try{const r=await Promise.race([auth.getRedirectResult(),new Promise(s=>setTimeout(()=>s(null),12000))]);ok=!!(r&&r.user)||!!auth.currentUser;}catch(e){console.error('account',e);}set('cf.gBack','');if(!ok)set('cf.gPopup','1');return ok;})();return back;},
     // the database itself, for team projects (projects/{id}/...)
     db:()=>db,
     arrayUnion:v=>(TEST&&TEST.db)?{__union:v}:firebase.firestore.FieldValue.arrayUnion(...v),
@@ -60,7 +70,7 @@
     async signIn(email,pw){await init();return auth.signInWithEmailAndPassword(String(email).trim(),pw);},
     async create(email,pw,name){await init();if(String(pw||'').length<8)throw {code:'auth/weak-password'};const r=await auth.createUserWithEmailAndPassword(String(email).trim(),pw);name=String(name||'').trim();if(name)try{await r.user.updateProfile({displayName:name.slice(0,60)});}catch(e){}try{await r.user.sendEmailVerification();}catch(e){}return r;},
     // the name shown on the account (instead of the email)
-    async setName(name){await init();const u=auth.currentUser;if(!u)return;await u.updateProfile({displayName:String(name||'').trim().slice(0,60)||null});},
+    async setName(name){await init();const u=auth.currentUser;if(!u)return;await u.updateProfile({displayName:String(name||'').trim().slice(0,60)});},
     async resend(){await init();if(auth.currentUser)await auth.currentUser.sendEmailVerification();},
     async reset(email){await init();return auth.sendPasswordResetEmail(String(email).trim());},
     async signOut(){await init();return auth.signOut();},

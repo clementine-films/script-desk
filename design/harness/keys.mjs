@@ -1,5 +1,5 @@
 // Prompt 1 · the key set, from every kind of control. Mouse first, then keys.
-import { browser, ctx, open, importText, wait, ok, done, shot, OUT } from './lib.mjs';
+import { browser, ctx, open, importText, wait, ok, done, shot, OUT, goView } from './lib.mjs';
 import fs from 'fs';
 const b = await browser(); const c = await ctx(b); const p = await open(c);
 await importText(p, 'low-tide-motel.fountain', 'Low Tide Motel');
@@ -83,10 +83,10 @@ ok('SV25: tooltips read ⌘Z and ⇧⌘Z', await ev(() => $('#bUndo').title === 
 // --- P in Script view, not in Breakdown (K8, BD69); ⌥K the same
 await p.keyboard.press('p'); await wait(p, 200); ok('K8: P turns the pen on in the Script view', await ev(() => !!V.pen));
 await p.keyboard.press('p'); await wait(p, 200); ok('K8: P turns it off again', await ev(() => !V.pen));
-await p.click('#views [data-v="report"]'); await wait(p, 400);
+await goView(p, 'report'); await wait(p, 400);
 await p.keyboard.press('p'); await wait(p, 200); ok('BD69: P does nothing in the Breakdown view', await ev(() => !V.pen));
 await p.keyboard.press('Alt+k'); await wait(p, 200); ok('BD69: ⌥K does nothing in the Breakdown view', await ev(() => !KB.on));
-await p.click('#views [data-v="script"]'); await wait(p, 400);
+await goView(p, 'script'); await wait(p, 400);
 // --- K4 ⌥↑ ⌥↓
 await ev(() => setCur(2, true)); await wait(p, 600);
 await p.keyboard.press('Alt+ArrowDown'); await wait(p, 600); ok('K4: ⌥↓ goes to the next scene', (await ev(() => cur)) === 3, String(await ev(() => cur)));

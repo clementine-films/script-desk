@@ -36,9 +36,9 @@ async function run(theme, w, h) {
   for (const t of ['scene', 'notes', 'els', 'story']) { await p.evaluate(t => { V.tab = t; renderSide(); }, t); await wait(p, 250); await audit(p, tag + ' tab ' + t); await shot(p, `${theme}-tab-${t}`); }
   // scene 4, the intercut, on the Scene tab
   await p.evaluate(() => { setCur(3, true); V.tab = 'scene'; renderSide(); }); await wait(p, 300); await audit(p, tag + ' scene 4');
-  for (const m of ['scriptMenu', 'gearMenu', 'importMenu']) { await p.evaluate(m => { const b = document.querySelector(`[data-menu="${m}"]`); if (b) b.click(); }, m); await wait(p, 200); await audit(p, tag + ' menu ' + m); await p.keyboard.press('Escape'); await wait(p, 150); await p.evaluate(() => document.body.click()); }
+  for (const m of ['scriptMenu', 'acctMenu', 'phMenu']) { await p.evaluate(m => { const b = document.querySelector(`[data-menu="${m}"]`); if (b) b.click(); }, m); await wait(p, 200); await p.evaluate(() => document.querySelectorAll('#phMenu details').forEach(d => d.open = true)); await audit(p, tag + ' menu ' + m); await p.keyboard.press('Escape'); await wait(p, 150); await p.evaluate(() => document.body.click()); }
   const acts = ['drafts', 'lockT', 'trend', 'shotHist', 'share', 'cats', 'ntypes', 'layers', 'help', 'importNew', 'newDraft'];
-  for (const m of acts) { await p.evaluate(m => { try { menuAct(m); } catch (e) { console.log('act ' + m + ' ' + e.message); } }, m); await wait(p, 700); await audit(p, tag + ' act ' + m); if (m === 'help' || m === 'cats') await shot(p, `${theme}-${m}`); await p.evaluate(() => { try { closeModal(); } catch (e) { } }); await wait(p, 150); }
+  for (const m of acts) { await p.evaluate(m => { try { menuAct(m); } catch (e) { console.log('act ' + m + ' ' + e.message); } }, m); await wait(p, 700); await audit(p, tag + ' act ' + m); if (m === 'help' || m === 'cats') await shot(p, `${theme}-${m}`); await p.evaluate(() => { try { closeModal(); hideWelcome(); } catch (e) { } }); await wait(p, 150); }
   for (const id of ['annotated', 'notes', 'report', 'trend', 'bdPDF', 'dood', 'locs', 'clearances', 'csvSetups', 'csvScenes', 'csvEls', 'sheetCopy', 'sides', 'dayLined', 'link', 'editor']) {
     await p.evaluate(id => { try { openStudio(id); } catch (e) { console.log('studio ' + id + ' ' + e.message); } }, id); await wait(p, 900); await audit(p, tag + ' export ' + id); if (['sheetCopy', 'report', 'sides'].includes(id)) await shot(p, `${theme}-export-${id}`); }
   await p.evaluate(() => closeModal());
@@ -49,8 +49,8 @@ async function run(theme, w, h) {
   await p.evaluate(() => { document.querySelector('[data-act="addRisk"]')?.click(); }); await wait(p, 300); await audit(p, tag + ' risk'); await shot(p, `${theme}-risk`); await p.evaluate(() => closeModal());
   await p.evaluate(() => { beatDialog(null, SC[2].i); }); await wait(p, 200); await audit(p, tag + ' beat'); await p.evaluate(() => closeModal());
   // breakdown view
-  await p.evaluate(() => { document.querySelector('#views [data-v="report"]').click(); }); await wait(p, 600); await audit(p, tag + ' breakdown view'); await shot(p, `${theme}-breakdown`);
-  await p.evaluate(() => { document.querySelector('#views [data-v="script"]').click(); }); await wait(p, 400);
+  await p.evaluate(() => { document.querySelector('.vseg [data-v="report"]').click(); }); await wait(p, 600); await audit(p, tag + ' breakdown view'); await shot(p, `${theme}-breakdown`);
+  await p.evaluate(() => { document.querySelector('.vseg [data-v="script"]').click(); }); await wait(p, 400);
   // selection pop-up and an unmatched tag name
   const i = await p.evaluate(() => S.els.findIndex(e => e.t === 'a' && e.x.length > 30));
   await selectWords(p, i, 0, 8); await audit(p, tag + ' popup');

@@ -1,5 +1,5 @@
 // Prompt 1 · settings follow the account (I22, U3, AS65, AS24, BD20, BD21, PE47, AS51)
-import { browser, ctx, open, importText, wait, ok, done, shot, signUp, signIn } from './lib.mjs';
+import { browser, ctx, open, importText, wait, ok, done, shot, signUp, signIn, goSet } from './lib.mjs';
 const b = await browser();
 const email = `set${Date.now()}@test.dev`;
 // --- browser A (laptop), signed in
@@ -7,10 +7,10 @@ const cA = await ctx(b, { w: 1440, h: 900 }); const A = await open(cA);
 await signUp(A, email, 'Arsh Dhillon');
 await importText(A, 'low-tide-motel.fountain', 'Low Tide Motel');
 const evA = (f, a) => A.evaluate(f, a);
-const gear = async (m) => { await A.click('#bGear'); await wait(A, 200); await A.click(`#gearMenu [data-m="${m}"]`); await wait(A, 300); };
+const gear = async (m) => { await goSet(A, m); await wait(A, 300); };
 const themeA0 = await evA(() => document.documentElement.dataset.theme || '');
 await gear('theme'); const themeA = await evA(() => document.documentElement.dataset.theme);
-await gear('nyuMine'); ok('My Default: NYU For New Imports switches on', await evA(() => localStorage.getItem('sdesk.nyuDefault') === '1' && $('#gearMenu .nyuMine').classList.contains('on')));
+await gear('nyuMine'); ok('My Default: NYU For New Imports switches on', await evA(() => localStorage.getItem('sdesk.nyuDefault') === '1' && $('#acctMenu .nyuMine').classList.contains('on')));
 await A.click('#zIn'); await A.click('#zIn'); await wait(A, 200); const zA = await evA(() => V.z);
 await A.click('#tabs [data-t="els"]'); await wait(A, 200);
 await A.click('#bLayers'); await wait(A, 200); await A.click('#lyPop [data-lpin]'); await wait(A, 200); await A.keyboard.press('Escape');
@@ -60,9 +60,9 @@ await A.keyboard.press('Escape');
 // --- signed out, then signing in moves the setting into the account
 const cC = await ctx(b, { w: 1440, h: 900 }); const C = await open(cC);
 const evC = (f, a) => C.evaluate(f, a);
-await C.click('#bGear'); await wait(C, 200); await C.click('#gearMenu [data-m="theme"]'); await wait(C, 300);
+await goSet(C, 'theme'); await wait(C, 300);
 const tC = await evC(() => document.documentElement.dataset.theme);
-await C.click('#bGear'); await wait(C, 200); await C.click('#gearMenu [data-m="nyuMine"]'); await wait(C, 300);
+await goSet(C, 'nyuMine'); await wait(C, 300);
 ok('signed out: the setting saves in this browser', await evC(() => localStorage.getItem('sdesk.theme') && (LS.get('sdesk.prefDirty') || {})['sdesk.theme']));
 const email2 = `out${Date.now()}@test.dev`; await signUp(C, email2, 'Max Reyes'); await wait(C, 2500);
 const acc2 = await evC(async () => (await CFAccount.collection('scriptdesk').doc('prefs').get()).data());
@@ -73,5 +73,5 @@ ok('a fresh browser signing in takes the account settings', (await D.evaluate(()
 // refresh keeps them
 await D.reload(); await D.waitForFunction(() => { try { return !!S; } catch (e) { return false; } }); await wait(D, 2500);
 ok('refresh: settings still there', (await D.evaluate(() => document.documentElement.dataset.theme)) === tC);
-{const u0 = await evA(() => { uCommit(); return undoStack.length; }); await gear('theme'); await A.click('#zIn'); await wait(A, 300); ok('settings are not Undo steps', (await evA(() => { uCommit(); return undoStack.length; })) === u0);}
+{const u0 = await evA(() => { uCommit(); return undoStack.length; }); await gear('theme'); await A.click('#zOut'); await wait(A, 300); ok('settings are not Undo steps', (await evA(() => { uCommit(); return undoStack.length; })) === u0);}
 await b.close(); done();

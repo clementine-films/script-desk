@@ -1,5 +1,5 @@
 // Prompt 1 · BD41 (Tab/Return), BD42 (panel fields keep focus), AS42 (draft review Escape), PE60 (⌘P), PE30 (rebuilds hold still)
-import { browser, ctx, open, importText, wait, ok, done, shot, W } from './lib.mjs';
+import { browser, ctx, open, importText, wait, ok, done, shot, W, goView } from './lib.mjs';
 import fs from 'fs';
 const b = await browser(); const c = await ctx(b); const p = await open(c);
 await importText(p, 'low-tide-motel.fountain', 'Low Tide Motel');
@@ -44,7 +44,7 @@ ok('BD41: Elements tab names are focusable', await ev(() => { const n = $('#pane
 await p.click('#tabs [data-t="story"]'); await wait(p, 300);
 ok('BD41: Story character rows are focusable', await ev(() => { const n = $('#panel tr[data-cgo]'); return !n || n.getAttribute('tabindex') === '0'; }));
 await p.click('#tabs [data-t="scene"]'); await wait(p, 200);
-await p.click('#views [data-v="report"]'); await wait(p, 400);
+await goView(p, 'report'); await wait(p, 400);
 ok('BD41: every Breakdown table row is focusable', await ev(() => [...document.querySelectorAll('#reportWrap tr[data-k]')].every(r => r.getAttribute('tabindex') === '0' && r.getAttribute('role') === 'button')));
 await ev(() => document.querySelectorAll('#reportWrap tr[data-k]')[5].focus()); await p.keyboard.press('Enter'); await wait(p, 600);
 ok('BD41: Return on a Breakdown row opens its scene in the script', await ev(() => V.view === 'script' && cur === 5));
