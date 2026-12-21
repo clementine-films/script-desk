@@ -13,3 +13,4 @@ run offline 1280 800
 run words 1440 900; run words 1280 800; run words 390 844
 run fails 1440 900; run fails 390 844
 run splits 1440 900; run splits 1280 800; run splits 390 844
+run icno 1440 900

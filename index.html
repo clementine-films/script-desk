@@ -1202,7 +1202,7 @@ function scMenuItems(s){const it=[];const st=S.sc[s.key]||{};const g=scGroup(s);
   if(isPart(s)&&!s.ico)it.push(['scJoin','Join With Part Above']);
   if(!s.ico&&!s.split&&!s.carve&&(S.els[s.i].t==='h'||s.manual))it.push(['scUnhead','Not A Scene Heading']);
   if(g.some(madeSplit)){it.push(['scEditSplit','Edit Split']);it.push(['scRemoveSplit','Remove Split']);}
-  const host=s.ico?SC.find(x=>x.key===s.icOf):s;if(host&&!host.icK&&(S.sc[host.key]||{}).icOff&&icKind(host))it.push(['scIcSplit','Split By Set']);
+  const host=s.ico?SC.find(x=>x.key===s.icOf):s;if(host&&!host.icK&&((S.sc[host.key]||{}).icOff||(S.sc[host.key]||{}).icNo)&&icKind(host))it.push(['scIcSplit','Split By Set']);
   if(!s.ico&&beatsOf(s)&&!g.some(x=>x.carve&&(S.splits[x.i]||{}).mon))it.push(['scBreakUp','Break Up Montage']);
   return it;}
 // a part's own heading: an intercut's sets and the parts carved out are built from their heading parts
