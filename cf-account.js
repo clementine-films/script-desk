@@ -42,12 +42,12 @@
     'auth/popup-blocked':'The browser blocked the Google window. Allow pop-ups for this site and try again.',
     'auth/popup-closed-by-user':'',
     'auth/cancelled-popup-request':'',
-    'auth/unauthorized-domain':'This web address isn’t allowed to sign in yet. Add it under Authentication → Settings → Authorized domains in Firebase.',
-    'auth/operation-not-allowed':'That way of signing in is turned off in Firebase.',
+    'auth/unauthorized-domain':'Signing In Isn’t Available On This Address',
+    'auth/operation-not-allowed':'That Way Of Signing In Isn’t Available',
     'auth/account-exists-with-different-credential':'That email already has an account that signs in a different way. Use email and password, or the method you used before.',
-    'permission-denied':'Your account storage refused the save. The Firestore security rules may not be published yet.',
+    'permission-denied':'Couldn’t Save To Your Account',
     'load':'The sign-in tools didn’t load. Check your connection and try again.'};
-  const friendly=e=>{const c=(e&&(e.code||e.message))||'';return c in MSG?MSG[c]:'Something went wrong signing in'+(c?' ('+c+')':'')+'.';};
+  const friendly=e=>{const c=(e&&(e.code||e.message))||'';if(c)console.error('account',e);return c in MSG?MSG[c]:'Couldn’t Sign In';};
   window.CFAccount={
     init,friendly,
     async onChange(cb){await init();return auth.onAuthStateChanged(cb);},

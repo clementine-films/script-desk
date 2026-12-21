@@ -37,3 +37,10 @@ The audit's own samples (sd-audit/samples, with Harbor Line, Corner Booth and Th
 - `ink.mjs`: the pen at iPad size; `blank.mjs`: a script with no headings and the example; `twice.mjs`: every control touched,
   twice, leave and re-enter, refresh; `topbar.mjs`: Undo reachable at every width; `offline.mjs`: the offline copy (AS21) on
   `localhost:8002`; `perf.mjs`: timings on the 110-page script.
+
+## Tests (Prompt 2, Dec 21 2026)
+- `words.mjs`: opens every tab, menu, dialog, export and the Breakdown view in light and dark (and Share signed in), and fails on any
+  lowercase word in a title, button, tab, label or column, and on any gray or faded text. Writes `words-tc.txt`, `words-gray.txt`
+  and `words-sub.txt` (sentences left on screen, to read over). Also checks an unmatched tag name offers Add “Name” As A Category.
+- `fails.mjs`: the example banner (Hide holds after reload), Length refusing junk and Use Measured, a Commenter's plain values,
+  and forced failures: save refused (Couldn’t Save To Your Account + Backup), share refused, delete refused.

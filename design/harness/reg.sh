@@ -10,3 +10,5 @@ run blank 1440 900; run blank 390 844
 run settings 1440 900; run undo-team 1440 900; run ink 1024 1366
 run topbar 390 844; run topbar 1280 800
 run offline 1280 800
+run words 1440 900; run words 1280 800; run words 390 844
+run fails 1440 900; run fails 390 844

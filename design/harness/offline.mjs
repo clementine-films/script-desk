@@ -23,7 +23,7 @@ await p.reload(); await p.waitForTimeout(1500);
 ok('AS21: after an update to slug.js, the new copy runs on the next load', await p.evaluate(() => window.SLUG_MARK === 2));
 // a new version tag is a different file
 const keys = await p.evaluate(async () => { const c = await caches.open((await caches.keys())[0]); return (await c.keys()).map(r => r.url.replace(location.origin, '')); });
-ok('AS21: stored copies keep their version tags', keys.includes('/cf-account.js?v=7') && keys.includes('/slug.js?v=2'), keys.filter(k => /js\?v/.test(k)).join(','));
+ok('AS21: stored copies keep their version tags', keys.includes('/cf-account.js?v=' + (fs.readFileSync('/home/claude/script-desk/index.html','utf8').match(/cf-account.js\?v=(\d+)/)||[])[1]) && keys.includes('/slug.js?v=2'), keys.filter(k => /js\?v/.test(k)).join(','));
 // offline: still opens, from the stored copy of the same versioned files
 await c.setOffline(true); await p.reload(); await p.waitForFunction(() => { try { return !!S && !!document.querySelector('#page .el'); } catch (e) { return false; } }, null, { timeout: 20000 });
 ok('offline: the app still opens', await p.evaluate(() => !!document.querySelector('#page .el')));
