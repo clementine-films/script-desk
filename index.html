@@ -2385,10 +2385,10 @@ function linkData(scope,withText){const IE={'INT':'INT.','EXT':'EXT.','INT/EXT':
     setupsIn(k).forEach(u=>{const a=Math.max(u.e0,s.i),b=Math.min(u.e1,s.end);o.setups.push({id:u.id,label:u.label,desc:u.desc||specTxt(u,true),sz:u.sz||'',ang:u.ang||'',mv:u.mv||'',lens:u.lens||'',grp:u.grp||0,shot:!!u.shot,pages:fmt8(setupE8(u)),s:off[a]?off[a][0]+(a===u.e0?suO0(u):0):0,e:off[b]?(b===u.e1?off[b][0]+suO1(u):off[b][1]):0});});scenes.push(o);});
   /* Location needs per set (Dec 14): The Grove offers them on that set's location in the Producer's Brief and reads them in Scouting.
      Both tools can add, reword and remove (see linkPull); ed = reworded here at, gEd = the newest Grove edit taken in. */
-  const needs=[];{const sk=new Set();SC.forEach((s,k)=>{if(!pick(s,k)||/^OMITTED$/i.test(String(s.slug).trim()))return;const key=setKey(s);if(!key||sk.has(key))return;sk.add(key);const L=needsOf(s);if(L.length)needs.push({set:s.set,L:L.map(n=>({id:n.id,x:n.x,q:n.q||'',sc:n.sc,ed:n.ed||0,gEd:n.gEd||0}))});});}
+  const needs=[];{const sk=new Set();SC.forEach((s,k)=>{if(!pick(s,k)||/^OMITTED$/i.test(String(s.slug).trim()))return;const key=setKey(s);if(!key||sk.has(key))return;sk.add(key);const L=needsOf(s);if(L.length)needs.push({set:s.set,sk:key,L:L.map(n=>({id:n.id,x:n.x,q:n.q||'',sc:n.sc,ed:n.ed||0,gEd:n.gEd||0}))});});}
   /* Permits (Dec 16 audit: they never reached The Grove): per location, the permits added here (with their status) and the
      ones its scenes still suggest. The Grove keeps the record in Clearances › Permits; a change made there comes back (o.pm). */
-  const permits=[];{const ks=new Set(scenes.map(x=>x.key.split('~')[0]));pmLocs().forEach(L=>{if(!L.scenes.some(x=>ks.has(x.key)))return;const P=permitsOf(L.key);const sg=pmSuggest(L.key);if(!P.length&&!sg.length)return;
+  const permits=[];{const ks=new Set(scenes.map(x=>x.key));pmLocs().forEach(L=>{if(!L.scenes.some(x=>ks.has(x.key)))return;const P=permitsOf(L.key);const sg=pmSuggest(L.key);if(!P.length&&!sg.length)return;
     permits.push({loc:L.name,key:L.key,sets:[...new Set(L.scenes.map(x=>x.set).filter(Boolean))],scenes:L.scenes.map(x=>x.num),
       L:P.map(p=>({id:p.id,type:p.type,name:pmName(p),by:p.by||'',status:p.status||'Not started',from:p.from||'',to:p.to||'',contact:p.contact||'',note:p.note||'',ed:p.ed||0})),need:sg.map(([t,why])=>({type:t,name:PMT[t]||t,why}))});});}
   /* renames made here (Dec 16, P10): The Grove renames its cast member or element in place (keeping its number, actor, details and every link) */
@@ -3414,11 +3414,11 @@ async function linkPull(id){try{if(!COL||!S||S.id!==id||S.sample||S.example)retu
   const X=new Set((o.x||[]).map(x=>String(x).split('~')[0]));if(X.size)SC.forEach(s=>{const st=S.sc[s.key];if(!st)return;for(const f of ['risk','safe'])if((st[f]||[]).some(x=>X.has(x.id))){st[f]=st[f].filter(x=>!X.has(x.id));ch=true;}});
   /* Location needs from The Grove (Dec 14): n = [{set,id,x,ed}] added or reworded there, nx = ids removed there.
      Same ids both ways. The newer wording wins; one removed here stays removed (S.gGone). */
-  {const bySet={};SC.forEach(s=>{const k=setKey(s);if(k&&!bySet[k])bySet[k]=s;});S.locNeeds=S.locNeeds||{};
+  {const bySet={},byName={};SC.forEach(s=>{const k=setKey(s);if(k&&!bySet[k])bySet[k]=s;const n=keyOf(s.set||'');if(n&&!byName[n])byName[n]=s;});S.locNeeds=S.locNeeds||{};
     const find=id=>{for(const k in S.locNeeds){const n=(S.locNeeds[k]||[]).find(z=>z.id===id);if(n)return n;}return null;};
     for(const t of (Array.isArray(o.n)?o.n:[])){if(!t||!t.id||gone.has(t.id))continue;const x=String(t.x||'').replace(/\s+/g,' ').trim();if(!x)continue;const cur=find(t.id);
       if(cur){if((t.ed||0)>(cur.gEd||0)){if((t.ed||0)>(cur.ed||0))cur.x=x.length>80?x.slice(0,79)+'…':x;cur.gEd=t.ed||0;ch=true;}continue;}
-      const s=bySet[keyOf(t.set||'')];if(!s)continue;const k=setKey(s);(S.locNeeds[k]||(S.locNeeds[k]=[])).push({id:t.id,x:x.length>80?x.slice(0,79)+'…':x,sc:s.num,q:'',gEd:t.ed||0});ch=true;}
+      const s=(t.sk&&bySet[t.sk])||bySet[keyOf(t.set||'')]||byName[keyOf(t.set||'')];if(!s)continue;const k=setKey(s);(S.locNeeds[k]||(S.locNeeds[k]=[])).push({id:t.id,x:x.length>80?x.slice(0,79)+'…':x,sc:s.num,q:'',gEd:t.ed||0});ch=true;}
     const NX=new Set(Array.isArray(o.nx)?o.nx:[]);if(NX.size)for(const k in S.locNeeds){const L=S.locNeeds[k]||[];if(L.some(n=>NX.has(n.id))){S.locNeeds[k]=L.filter(n=>!NX.has(n.id));ch=true;}}}
   /* clearances worked on in The Grove (cl = {item:{status,ed}}, item = its words in lower case): the newer status wins */
   {const ck=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();for(const k in (o.cl||{})){const g=o.cl[k]||{};for(const sk in (S.clear||{}))for(const c of (S.clear[sk]||[])){if(ck(c.x)!==k||(g.ed||0)<=Math.max(c.ed||0,c.gEd||0))continue;if(g.status&&g.status!==c.status){c.status=g.status;ch=true;}c.gEd=g.ed;}}}
