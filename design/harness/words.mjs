@@ -69,6 +69,11 @@ async function run(theme, w, h) {
   await p.evaluate(() => { try { pmDialog(locKeyOf(SC[3]), null, 'street'); } catch (e) { console.log('pm ' + e.message); } }); await wait(p, 300); await audit(p, tag + ' permit'); await p.evaluate(() => closeModal());
   await p.evaluate(() => { S.nyu = false; renderAll(true); safeDialog(SC[3], null, null); }); await wait(p, 300); await audit(p, tag + ' safety'); await p.evaluate(() => { closeModal(); V.tab = 'scene'; renderSide(); }); await wait(p, 200); await audit(p, tag + ' scene NYU off'); await p.evaluate(() => { S.nyu = true; renderAll(true); });
   await p.evaluate(() => { const s = SC.find(x => /MONTAGE/i.test(x.slug)) || SC[8]; try { monDialog(s); } catch (e) { console.log('mon ' + e.message); } }); await wait(p, 300); await audit(p, tag + ' montage'); await p.evaluate(() => closeModal());
+  // Prompt 3: the scene's ⋯ menu and Edit Split, on an intercut's part and on a scene split into parts
+  await p.evaluate(() => { const k = SC.findIndex(x => x.icK); setCur(k, true); V.tab = 'scene'; if (!V.side) { V.side = true; if (V.narrow) V.nav = false; applyUI(); } renderSide(); }); await wait(p, 300);
+  await p.click('#panel [data-act="scMenu"]'); await wait(p, 200); await audit(p, tag + ' scene menu');
+  await p.click('#scMenu [data-act="scEditSplit"]'); await wait(p, 300); await audit(p, tag + ' edit split (intercut)'); await shot(p, `${theme}-editsplit`); await p.evaluate(() => closeModal());
+  await p.evaluate(() => { const s = SC.find(x => x.num === '9'); const i = s.i + 1; pushUndo(); S.splits[i] = 1; renderAll(true); lineSplitDialog(SC.find(x => x.num === '9 pt 1').grp); }); await wait(p, 300); await audit(p, tag + ' edit split (parts)'); await p.evaluate(() => closeModal());
   await p.evaluate(() => $('#bLayers').click()); await wait(p, 300); await audit(p, tag + ' layers popover'); await shot(p, `${theme}-layers`); await p.evaluate(() => $('#bLayers').click());
   await shot(p, `${theme}-page`);
   await c.close();

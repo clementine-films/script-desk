@@ -44,3 +44,16 @@ The audit's own samples (sd-audit/samples, with Harbor Line, Corner Booth and Th
   and `words-sub.txt` (sentences left on screen, to read over). Also checks an unmatched tag name offers Add “Name” As A Category.
 - `fails.mjs`: the example banner (Hide holds after reload), Length refusing junk and Use Measured, a Commenter's plain values,
   and forced failures: save refused (Couldn’t Save To Your Account + Backup), share refused, delete refused.
+
+## Tests (Prompt 3, Dec 21 2026)
+`low-tide-motel-num.fountain` (new in `gen.py`): the audit's numbered shape: the intercut at 4 (Kitchen / Room 9: Mara, Theo
+O.S., June on the phone), a numbered montage heading at 9 with four times of day, two unnumbered headings inside 12, and 14
+for shots across parts.
+- `splits.mjs` (1440, 1280, 390): the intercut splitting on import into parts with their own sets, cast and eighths that add up
+  to the unsplit length, both parts in the scene list, Breakdown, Locations, Elements, Sides, the scene CSV and what goes to
+  The Grove; Edit Split (cast and lines), Remove Split, Split By Set, Intercut ×, each with Undo; the montage as its own scene
+  with its times of day, Keep Whole, Break Up Montage from the ⋯ menu; Mark As Scene Heading (parts, never letters; the selected
+  line inside dialogue; nothing renumbers in an unnumbered script); Join and Not A Scene Heading carrying everything, Undo exact;
+  shot letters across parts (14A, 14B, 14C) and the same in The Grove; needs and permits kept through a set rename; a typed part
+  number holding; counts once; stable ids through a refresh and a new draft.
+- `words.mjs` now also opens the scene's ⋯ menu and both kinds of Edit Split.

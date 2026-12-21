@@ -142,3 +142,152 @@ for k in range(1,178):
         else:
             out.append(random.choice(names));out.append(sent(random.randint(6,22)));out.append('')
 open('samples/long-haul.fountain','w').write('\n'.join(out))
+
+# Low Tide Motel, numbered, the audit's shape (Prompt 3): intercut at 4 (Kitchen / Room 9, Mara, Theo, June),
+# a numbered montage heading at 9 with four times of day, 12 and 14 for marking, joining and shots
+LTN='''Title: Low Tide Motel (Numbered)
+
+1 EXT. LOW TIDE MOTEL - PARKING LOT - NIGHT 1
+
+Rain on a flickering VACANCY sign. JUNE PARRISH (40s) kills the engine of a dented station wagon.
+
+JUNE
+One night. That's all.
+
+2 INT. LOW TIDE MOTEL - OFFICE - CONTINUOUS 2
+
+TEDDY (12) does homework behind the desk.
+
+TEDDY
+I can do the card.
+
+3 INT. ROOM 9 - NIGHT 3
+
+June drops her bag and slides a REVOLVER under the pillow.
+
+4 INT. MOTEL KITCHEN - NIGHT 4
+
+MARA (60s) scrubs a pot at the big sink. The wall phone rings. She wipes her hands and answers.
+
+MARA
+Kitchen.
+
+THEO (O.S.)
+Who is it, Ma?
+
+INTERCUT WITH: INT. ROOM 9 - NIGHT
+
+June sits on the bed in Room 9, phone to her ear, watching the door.
+
+JUNE (ON PHONE)
+Is there anything still hot down there?
+
+MARA
+Soup. I'll send the boy up.
+
+In the kitchen, Mara covers the receiver and turns to the pantry.
+
+MARA
+Theo! Room nine.
+
+THEO (O.S.)
+Coming.
+
+In Room 9, June hangs up and checks the window again.
+
+5 EXT. MOTEL POOL - NIGHT 5
+
+The pool is drained, full of leaves. Teddy throws pebbles into the deep end.
+
+TEDDY
+You're not on vacation.
+
+JUNE
+No.
+
+6 INT. ROOM 9 - LATER 6
+
+June can't sleep. She turns the revolver over in her hands.
+
+7 INT. DINER - MORNING 7
+
+A waitress pours coffee. June reads a newspaper with a photo of Marcus on page three.
+
+8 EXT. BEACH - DAY - FLASHBACK 8
+
+Younger June and MARCUS walk barefoot at the tide line, laughing. He gives her a shell.
+
+MARCUS
+Keep it. For luck.
+
+9 MONTAGE - JUNE PREPARES 9
+
+-- At dawn, June cuts her hair in the motel mirror.
+-- In the afternoon, June buys a map at the gas station.
+-- At dusk, Teddy watches her load the station wagon.
+-- That night, June cleans the revolver on the bed.
+
+10 INT. LOW TIDE MOTEL - OFFICE - DAY 10
+
+Teddy slides her key back across the desk.
+
+TEDDY
+You can stay another night.
+
+11 EXT. HIGHWAY - DAY 11
+
+The station wagon heads north. In the rearview, a black sedan.
+
+12 INT. STATION WAGON - MOVING - DAY 12
+
+June watches the sedan in the mirror. She reaches into the glove box for the revolver.
+
+JUNE
+Not today.
+
+EXT. ROADSIDE - CONTINUOUS
+
+She pulls onto the gravel shoulder. The sedan slows behind her.
+
+INT. SEDAN - CONTINUOUS
+
+Marcus kills the engine and watches her.
+
+MARCUS
+Come on, June.
+
+13 EXT. GAS STATION - DAY 13
+
+The sedan pulls in behind her. Marcus gets out. June stands at the pump.
+
+MARCUS
+Come home.
+
+JUNE
+I am home.
+
+14 INT. MOTEL KITCHEN - DUSK 14
+
+Mara sets out three bowls. Theo carries in bread.
+
+THEO
+She's back.
+
+MARA
+Then set a fourth.
+
+June comes through the back door, soaked. She sits. Nobody asks.
+
+JUNE
+Thank you.
+
+Theo slides the bread toward her. Mara ladles soup.
+
+MARA
+Eat first. Then talk.
+
+Outside, the sedan's headlights sweep the window and move on.
+
+FADE OUT.
+'''
+open('samples/low-tide-motel-num.fountain','w').write(LTN)
