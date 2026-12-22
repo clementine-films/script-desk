@@ -892,8 +892,9 @@ const uid=()=>Math.random().toString(36).slice(2,9);
    no place in the standard and takes a violet beside the Props purple. */
 const BASE_CATS=[['cast','Cast','#d92d20'],['dayplayers','Featured Extras','#e0ac00'],['extras','Background','#2f9e44'],['stunts','Stunts','#f08c00'],['props','Props','#7048e8'],['wardrobe','Wardrobe','#1d2024'],['makeup','Makeup & Hair','#1d2024'],['setdress','Set Dressing','#a83bc4'],['vehicles','Vehicles','#e64980'],['animals','Animals','#e64980'],['sfx','Special Effects','#1971c2'],['vfx','Visual Effects','#1971c2'],['sound','Sound & Music','#a0522d'],['equip','Special Equipment','#1d2024'],['misc','Production Notes','#1d2024']];
 const TCASE=t=>String(t).replace(/(^|[\s(“"/·&-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
-// Featured Extras were called Day Players until Dec 22; The Grove still keeps them by that name, so it is what the link says
-const wireCat=c=>c==='cast'?'cast':c==='dayplayers'?'Day Players':(CATS.find(y=>y[0]===c)||[c,c])[1];
+// The category's name on the link. Featured Extras went out as "Day Players" until The Grove kept them by this name too (Dec 22); both are read coming back (unwireCat)
+const unwireCat=c=>c==='cast'?'cast':/^(day players?|featured extras?)$/i.test(String(c||'').trim())?'dayplayers':((CATS.find(y=>y[1]===c)||[])[0]);
+const wireCat=c=>c==='cast'?'cast':c==='dayplayers'?'Featured Extras':(CATS.find(y=>y[0]===c)||[c,c])[1];
 const CAT_WAS={dayplayers:'#fa5252',animals:'#5c940d',wardrobe:'#0c8599',makeup:'#c2255c',equip:'#495057',misc:'#868e96',setdress:'#8a6d3b',vfx:'#12b886'};// the old standard colors move over; a color picked by hand stays
 let CATS=BASE_CATS.map(c=>c.slice()),CAT={};
 function applyCats(list){CATS=(list&&list.length?list:BASE_CATS).map(c=>{c=c.slice();c[1]=TCASE(c[1]);if(c[0]==='dayplayers'&&/^day players?$/i.test(c[1].trim()))c[1]='Featured Extras';if(CAT_WAS[c[0]]===String(c[2]).toLowerCase())c[2]=BASE_CATS.find(b=>b[0]===c[0])[2];return c;});const used=new Set();if(S){S.an.forEach(a=>{if(a.k==='tag')used.add(a.cat);});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(x=>used.add(x.cat)));}
@@ -1417,12 +1418,12 @@ function elSync(){if(!V.elOpen)return;elStepBar();const n=$('#panel .elSt');cons
 {const _au=applyUI;applyUI=function(){const r=_au.apply(this,arguments);if(S)elStepBar();return r;};}
 {const _sv=setView;setView=function(){const r=_sv.apply(this,arguments);if(S)elStepBar();return r;};}
 /* A character moves between Cast and Day Players whole: every tag, in every scene, in this draft and later ones (BD26, BD27, SV55). */
-function charMove(k,to){const n=SDAY.get(k)||(allEls().cast&&allEls().cast.get(k)||{}).name||k.toUpperCase();const from=SDAY.has(k)?'dayplayers':'cast';if(from===to)return;S.dayP=S.dayP||{};
+function charMove(k,to,at){const n=SDAY.get(k)||(allEls().cast&&allEls().cast.get(k)||{}).name||k.toUpperCase();const from=SDAY.has(k)?'dayplayers':'cast';if(from===to)return;S.dayP=S.dayP||{};
   Object.keys(S.dayP).forEach(q=>{if(q===k||keyOf(canon('cast',S.dayP[q]))===k)delete S.dayP[q];});if(to==='dayplayers')S.dayP[k]=n;if(S.notCast)delete S.notCast[k];
   const mv=x=>{if(isChar(x.cat)&&elKeyOf(x)===k)x.cat=to;};S.an.forEach(a=>{if(a.k==='tag')mv(a);});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(mv));
-  renNote(from,to,n,n);}
+  renNote(from,to,n,n,at);}
 // what The Grove follows: a rename or a move, by name (P10)
-function renNote(c,nc,from,to){const cn=wireCat;S.renLog=(S.renLog||[]).concat([{c:cn(c),tc:cn(nc),from,to,at:Date.now()}]).slice(-300);}
+function renNote(c,nc,from,to,at){const cn=wireCat;S.renLog=(S.renLog||[]).concat([{c:cn(c),tc:cn(nc),from,to,at:at||Date.now()}]).slice(-300);}
 const elDone=ck=>{V.elOpen=ck;SUGC=null;const id=()=>{const a=document.activeElement;return a&&$('#panel').contains(a)?a.id:'';};
   // redraw after the focus has moved on (Tab), then give it back to the same field
   setTimeout(()=>{const f=id();renderAll(true);scheduleSave();if(f&&!id()){const n=document.getElementById(f);if(n)n.focus({preventScroll:true});}},0);};
@@ -3744,7 +3745,10 @@ async function linkPull(id){try{if(!COL||!S||S.id!==id||S.sample||S.example)retu
   for(const id in (o.pm||{})){const g=o.pm[id]||{};let p=null;for(const k in (S.permits||{})){p=(S.permits[k]||[]).find(x=>x.id===id);if(p)break;}if(!p||(g.ed||0)<=Math.max(p.ed||0,p.gEd||0))continue;
     for(const f of ['status','by','from','to','contact','note'])if(g[f]!=null&&g[f]!==p[f]){p[f]=g[f];ch=true;}p.gEd=g.ed;}
   /* a cast member or element renamed in The Grove (Dec 16, P10): ren = [{c, from, to, at}]; renamed here the same way as the element dialog does */
-  for(const r of (Array.isArray(o.ren)?o.ren:[])){if(!r||!r.from||!r.to||keyOf(r.from)===keyOf(r.to))continue;const ck=r.c==='cast'?'cast':r.c==='Day Players'?'dayplayers':((CATS.find(y=>y[1]===r.c)||[])[0]);if(!ck)continue;S.gRen=S.gRen||{};const rk=ck+'|'+keyOf(r.from)+'|'+(r.at||0);if(S.gRen[rk])continue;S.gRen[rk]=1;
+  for(const r of (Array.isArray(o.ren)?o.ren:[])){if(!r||!r.from||!r.to)continue;const ck=unwireCat(r.c),tk=r.tc?unwireCat(r.tc):ck;if(!ck)continue;
+    // moved between Cast and Featured Extras there (Hired As, in Casting): the same move here, once, as of when it was made there
+    if(isChar(ck)&&isChar(tk)&&tk!==ck){S.gRen=S.gRen||{};const k=keyOf(canon('cast',r.to)),mk='mv|'+tk+'|'+k+'|'+(r.at||0);if(S.gRen[mk])continue;S.gRen[mk]=1;const E=allEls(),was=SDAY.has(k)?'dayplayers':'cast';if(was!==tk&&(SDAY.has(k)||(E.cast&&E.cast.has(k)))){charMove(k,tk,r.at);ch=true;}continue;}
+    if(keyOf(r.from)===keyOf(r.to))continue;S.gRen=S.gRen||{};const rk=ck+'|'+keyOf(r.from)+'|'+(r.at||0);if(S.gRen[rk])continue;S.gRen[rk]=1;
     const k=keyOf(r.from),nn=r.to;let hit=false;S.an.forEach(a=>{if(a.k==='tag'&&(isChar(ck)?isChar(a.cat):a.cat===ck)&&keyOf(a.name)===k){a.name=nn;hit=true;}});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(x=>{if((isChar(ck)?isChar(x.cat):x.cat===ck)&&keyOf(x.name)===k){x.name=nn;hit=true;}}));
     if(isChar(ck)){if(S.dayP&&S.dayP[k]){delete S.dayP[k];S.dayP[keyOf(nn)]=nn;}S.alias=S.alias||{};S.alias['cast|'+k]={to:nn,from:r.from};kidMove(k,keyOf(nn));hit=true;}else if(ck==='extras')kidMove(k,keyOf(nn));
     if(hit)ch=true;}
