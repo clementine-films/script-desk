@@ -53,7 +53,9 @@ async function run(theme, w, h) {
   await p.evaluate(() => { document.querySelector('.vseg [data-v="script"]').click(); }); await wait(p, 400);
   // selection pop-up and an unmatched tag name
   const i = await p.evaluate(() => S.els.findIndex(e => e.t === 'a' && e.x.length > 30));
+  await p.evaluate(() => { if (V.narrow) { V.side = false; V.nav = false; applyUI(); } }); await wait(p, 200);
   await selectWords(p, i, 0, 8); await audit(p, tag + ' popup');
+  for (const q of ['more', 'hl', 'tag']) { await p.click(`#dock [data-p="${q}"]`); await wait(p, 200); await audit(p, tag + ' popup ' + q); }
   await p.evaluate(() => { const t = $('#dkTag'); if (t) { t.focus(); t.value = 'zzqx'; t.dispatchEvent(new Event('input', { bubbles: true })); } }); await wait(p, 200);
   const nm = await p.evaluate(() => ($('#dkTagList') || {}).innerText || ''); ok(`${tag} unmatched tag offers Add As A Category`, /Add “Zzqx” As A Category/.test(nm), nm);
   await p.evaluate(() => { const b = $('#dkTagList [data-d="tagNew"]'); if (b) b.click(); }); await wait(p, 400);

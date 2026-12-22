@@ -15,3 +15,4 @@ run fails 1440 900; run fails 390 844
 run splits 1440 900; run splits 1280 800; run splits 390 844
 run icno 1440 900
 run p4 1440 900; run p4 1280 800; run p4 1024 768; run p4 500 844; run p4 390 844
+run p5 1440 900; run p5 1280 800; run p5 1024 768; run p5 390 844; run p5ink 1024 1366; run p5team 1440 900

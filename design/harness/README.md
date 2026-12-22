@@ -67,3 +67,13 @@ for shots across parts.
   hidden where it can't work; read-only links.
 - Google sign-in: the trip out to Google from the installed app runs for real. The return leg needs `apis.google.com`, which this
   workspace can't reach, so its two outcomes are played by hand. The live round trip on an iPad is not covered.
+
+## Tests (Prompt 5, Dec 21 2026)
+- `p5.mjs` (1440, 1280, 1024, 390): the selection pop-up near the top, middle and bottom with each pane open (one row, never over the words
+  or the view bar); note, shot, tag and highlight from it twice; a note, a highlight and a tag on the same words, recolored, opened and
+  removed from the card; where a note opens (beside its words, the Notes tab with both panels open, zoomed in far, on a phone), All Notes,
+  zoom with three cards open; the view bar and Layers; Script Order / Shooting Order in the scene list; spotted tags one place at a time;
+  the shot card, Continuity Notes and Range; the eighths clear of the revision mark; old text boxes as notes. At 1440 also: takes read
+  from a linked production's take log, and a Commenter's keys and pop-up.
+- `p5ink.mjs` (iPad size): circling words across lines and paragraphs, Keep The Circle, the ink bar folding away.
+- `p5team.mjs`: old text boxes in a team project, saved as notes only by who may change them; notes on a read-only link at three sizes.

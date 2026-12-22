@@ -28,7 +28,7 @@ await p.keyboard.press('Meta+z'); await wait(p, 300);
 const redoBefore = await ev(() => redoStack.length); await p.keyboard.press('Meta+y'); await wait(p, 200);
 ok('K6: ⌘Y does nothing', (await ev(() => redoStack.length)) === redoBefore && (await hls()).length === 0);
 // mouse picks green, then H uses green
-await dbl(act[1]); await p.click('#dock [data-d="hl"][data-c="1"]'); await wait(p, 300);
+await dbl(act[1]); await p.click('#dock [data-p="hl"]'); await wait(p, 150); await p.click('#dock .dkDots [data-c="1"]'); await wait(p, 300);
 ok('mouse: green highlight', (await hls()).includes(1));
 await dbl(act[2]); await p.keyboard.press('h'); await wait(p, 300);
 ok('K1: H now uses the last color used (green)', (await hls()).filter(x => x === 1).length === 2, JSON.stringify(await hls()));

@@ -9,7 +9,7 @@ const goKey = async key => { await ev(k => { const i = SC.findIndex(x => x.key =
 const menu = async act => { await p.click('#panel [data-act="scMenu"]'); await wait(p, 150); await p.click(`#scMenu [data-act="${act}"]`); await wait(p, 300); };
 const undo = async () => { await p.keyboard.press('Meta+z'); await wait(p, 350); };
 const selW = async (i, a, z) => { await ev(() => { if (V.narrow && V.side) { V.side = false; applyUI(); } }); await wait(p, 150); await selectWords(p, i, a, z); };
-const markHead = async () => { await wait(p, 250); if (await ev(() => { const r = document.querySelector('#dock .dkMore'); return !r || r.hidden; })) { await p.click('#dock [data-d="more"]'); await wait(p, 200); } await p.click('#dock [data-d="scene"]'); await wait(p, 350); };
+const markHead = async () => { await wait(p, 250); if (await ev(() => { const r = document.querySelector('#dock .dkMore'); return !r || r.hidden; })) { await p.click('#dock [data-p="more"]'); await wait(p, 200); } await p.click('#dock [data-d="scene"]'); await wait(p, 350); };
 const keyAt = (x) => ev(x => { const i = S.els.findIndex(e => e.x.startsWith(x)); return i; }, x);
 
 await importText(p, 'low-tide-motel-num.fountain', 'Low Tide Motel');
