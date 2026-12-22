@@ -20,7 +20,7 @@ ok('BD42: second change, focus still moves on', r.inP && r.sday === '3', JSON.st
 await p.click('#fSyn'); await p.keyboard.type('June arrives at the motel'); await p.keyboard.press('Tab'); await wait(p, 300);
 ok('BD42: synopsis saved and focus kept in the panel', await ev(() => SC[cur].syn === 'June arrives at the motel' && $('#panel').contains(document.activeElement)));
 // --- BD43: a new scene opens at its top; the same scene keeps its scroll
-await ev(() => { $('#panel').scrollTop = 400; }); const keep = await ev(() => { renderAll(true); return $('#panel').scrollTop; });
+await ev(() => { document.querySelectorAll('#panel details.sec').forEach(d => { d.open = true; secSet(d.dataset.sec, true); }); renderSide(); $('#panel').scrollTop = 400; }); const keep = await ev(() => { renderAll(true); return $('#panel').scrollTop; });
 ok('BD43: a redraw of the same scene keeps the panel scroll', keep > 300, String(keep));
 await ev(() => setCur(cur + 1, true)); await wait(p, 400);
 ok('BD43: a new scene opens at its top', (await ev(() => $('#panel').scrollTop)) === 0);
@@ -38,7 +38,7 @@ else console.log('n/a  SV51 catch-up: on a phone the panel covers the script, so
 await ev(() => { setCur(3, true); }); await wait(p, 400);
 const el = await ev(() => { const n = $('#panel span[data-el],#panel b[data-el]'); return n ? { tab: n.getAttribute('tabindex'), role: n.getAttribute('role') } : null; });
 ok('BD41: element names on the Scene tab are focusable buttons', el && el.tab === '0' && el.role === 'button', JSON.stringify(el));
-if (el) { await ev(() => $('#panel span[data-el],#panel b[data-el]').focus()); await p.keyboard.press('Enter'); await wait(p, 300); ok('BD41: Return opens the element', await ev(() => $('#modal').classList.contains('open'))); await p.keyboard.press('Escape'); await wait(p, 200); }
+if (el) { await ev(() => $('#panel span[data-el],#panel b[data-el]').focus()); await p.keyboard.press('Enter'); await wait(p, 300); ok('BD41: Return on a character opens its menu, the first item ready', await ev(() => $('#chMenu').classList.contains('open') && document.activeElement.dataset.ch === 'open')); await p.keyboard.press('Enter'); await wait(p, 300); ok('BD41: Return opens it in Elements', await ev(() => V.tab === 'els' && !!$('#elName'))); await p.keyboard.press('Escape'); await wait(p, 200); }
 await p.click('#tabs [data-t="els"]'); await wait(p, 300);
 ok('BD41: Elements tab names are focusable', await ev(() => { const n = $('#panel [data-el]'); return !!n && (n.tagName === 'BUTTON' || n.getAttribute('tabindex') === '0'); }));
 await p.click('#tabs [data-t="story"]'); await wait(p, 300);

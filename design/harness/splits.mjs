@@ -24,7 +24,7 @@ const nav = await ev(() => [...document.querySelectorAll('#sceneList .sRow .n')]
 ok('both parts in the scene list', nav.includes('4 pt 1') && nav.includes('4 pt 2'));
 await goView(p, 'report'); await wait(p, 400);
 const bdRows = await ev(() => [...document.querySelectorAll('#reportWrap table.t')[0].querySelectorAll('tbody tr td:first-child')].map(x => x.textContent));
-const locTxt = await ev(() => document.querySelectorAll('#reportWrap table.t')[1].textContent);
+await p.click('[data-bt="loc"]'); await wait(p, 200); const locTxt = await ev(() => document.querySelector('#bdBody table.t').textContent); await p.click('[data-bt="sc"]'); await wait(p, 200);
 ok('both parts are rows of their own in the Breakdown view', bdRows.includes('4 pt 1') && bdRows.includes('4 pt 2'));
 ok('both parts in the Locations table', /ROOM 9.*4 pt 2|4 pt 2/.test(locTxt) && locTxt.includes('4 pt 1'));
 const tiles = await ev(() => [...document.querySelectorAll('#reportWrap .tile')].map(t => t.textContent));
@@ -131,7 +131,7 @@ await ev(k => { const s = SC.find(x => x.key === k); createShot({ e0: s.i + 1, e
 const before = await ev(k => ({ st: JSON.stringify(S.sc[k]), above: JSON.stringify(S.sc[SC.find(x => x.base === '12' && x.pt === 2).key] || {}), shots: S.setups.map(u => u.label).sort().join() }), part.key);
 const aboveKey = await ev(() => SC.find(x => x.base === '12' && x.pt === 2).key);
 await goKey(part.key); await menu('scJoin');
-const after = await ev(k => { const st = S.sc[k] || {}; return { syn: st.syn, sday: st.sday, status: st.status, day: st.dayNote, risk: (st.risk || []).length, gn: S.gn.filter(n => n.key === k).length, cl: (S.clear[k] || []).length, shots: S.setups.map(u => u.label).sort().join(), was: (st.sidWas || []).length }; }, aboveKey);
+const after = await ev(k => { const st = S.sc[k] || {}; return { syn: st.syn, sday: st.sday, status: st.status, day: st.dayNote, risk: flagsOf(st).length, gn: S.gn.filter(n => n.key === k).length, cl: (S.clear[k] || []).length, shots: S.setups.map(u => u.label).sort().join(), was: (st.sidWas || []).length }; }, aboveKey);
 ok('Join: synopsis, Script Day, status and Changed On The Day land in the scene above', /Marcus waits/.test(after.syn || '') && after.sday === '4' && after.status === 'shot' && /Line cut/.test(after.day || ''), JSON.stringify(after));
 ok('Join: note, clearance, special scene flag land in the scene above', after.gn === 1 && after.cl === 1 && after.risk === 1, JSON.stringify(after));
 ok('Join: shots keep their letters', after.shots === before.shots, after.shots + ' vs ' + before.shots);

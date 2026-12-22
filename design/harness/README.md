@@ -77,3 +77,17 @@ for shots across parts.
   from a linked production's take log, and a Commenter's keys and pop-up.
 - `p5ink.mjs` (iPad size): circling words across lines and paragraphs, Keep The Circle, the ink bar folding away.
 - `p5team.mjs`: old text boxes in a team project, saved as notes only by who may change them; notes on a read-only link at three sizes.
+
+## Tests (Prompt 6, Dec 21 2026)
+New samples: `day-player.fountain` and its Blue revision (a one-scene Waitress who appears again without lines, two spellings of one
+mother, a sign, an acronym and words in capitals for the synopses).
+- `p6.mjs` (1440, 1280, 1024, 390): the Scene tab's sections (order, what is open, values on the closed lines, every section twice, a
+  refresh and a second device); Permits, Approvals, Clearances added, edited, removed and undone, the Print & Export lists as previews
+  whose rows open the scene's section, items held in The Grove read-only; one list of safety flags across the NYU switch, Flag… opening
+  on what was spotted, Cancel leaving it; Day Players spotted, moved, undone, minors, in the next draft; Elements (sections, scene links,
+  previous and next, renaming, category, merging, the tag card's link, Separate This One, stepping on a phone); the Breakdown view's four
+  tabs, search, every filter, strip colors; synopses; a script with no scenes; the standard breakdown colors and marks on the page, in
+  dark and in the PDFs.
+- `p6team.mjs`: a linked production in the emulator taking the copy, answering, and unlinked; Day Players and flags in a team project,
+  an Editor's rename, a Commenter reading and stepping without changing anything.
+- An element now opens in Elements (`openElement`), not a dialog, and each Breakdown tab is drawn on its own (`[data-bt]`).

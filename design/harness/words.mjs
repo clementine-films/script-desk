@@ -39,17 +39,17 @@ async function run(theme, w, h) {
   for (const m of ['scriptMenu', 'acctMenu', 'phMenu']) { await p.evaluate(m => { const b = document.querySelector(`[data-menu="${m}"]`); if (b) b.click(); }, m); await wait(p, 200); await p.evaluate(() => document.querySelectorAll('#phMenu details').forEach(d => d.open = true)); await audit(p, tag + ' menu ' + m); await p.keyboard.press('Escape'); await wait(p, 150); await p.evaluate(() => document.body.click()); }
   const acts = ['drafts', 'lockT', 'trend', 'shotHist', 'share', 'cats', 'ntypes', 'layers', 'help', 'importNew', 'newDraft'];
   for (const m of acts) { await p.evaluate(m => { try { menuAct(m); } catch (e) { console.log('act ' + m + ' ' + e.message); } }, m); await wait(p, 700); await audit(p, tag + ' act ' + m); if (m === 'help' || m === 'cats') await shot(p, `${theme}-${m}`); await p.evaluate(() => { try { closeModal(); hideWelcome(); } catch (e) { } }); await wait(p, 150); }
-  for (const id of ['annotated', 'notes', 'report', 'trend', 'bdPDF', 'dood', 'locs', 'clearances', 'csvSetups', 'csvScenes', 'csvEls', 'sheetCopy', 'sides', 'dayLined', 'link', 'editor']) {
+  for (const id of ['annotated', 'notes', 'report', 'trend', 'bdPDF', 'locs', 'clearances', 'permits', 'csvSetups', 'csvScenes', 'csvEls', 'sheetCopy', 'sides', 'dayLined', 'link', 'editor']) {
     await p.evaluate(id => { try { openStudio(id); } catch (e) { console.log('studio ' + id + ' ' + e.message); } }, id); await wait(p, 900); await audit(p, tag + ' export ' + id); if (['sheetCopy', 'report', 'sides'].includes(id)) await shot(p, `${theme}-export-${id}`); }
   await p.evaluate(() => closeModal());
   await p.evaluate(() => openStorage()); await wait(p, 700); await audit(p, tag + ' storage'); await shot(p, `${theme}-storage`); await p.evaluate(() => closeModal());
   await p.evaluate(() => openLibrary()); await wait(p, 900); await audit(p, tag + ' library'); await shot(p, `${theme}-library`); await p.evaluate(() => closeModal());
-  await p.evaluate(() => { const o = allEls(); const k = [...o.cast.keys()][0]; elementDialog('cast', k); }); await wait(p, 300); await audit(p, tag + ' element'); await p.evaluate(() => closeModal());
-  await p.evaluate(() => { const o = allEls(); const c = Object.keys(o).find(c => c !== 'cast' && o[c].size); if (c) elementDialog(c, [...o[c].keys()][0]); }); await wait(p, 300); await audit(p, tag + ' element2'); await p.evaluate(() => closeModal());
+  await p.evaluate(() => { const o = allEls(); const k = [...o.cast.keys()][0]; openElement('cast|' + k); }); await wait(p, 300); await audit(p, tag + ' element');
+  await p.evaluate(() => { const o = allEls(); const c = Object.keys(o).find(c => c !== 'cast' && o[c].size); if (c) openElement(c + '|' + [...o[c].keys()][0]); }); await wait(p, 300); await audit(p, tag + ' element2'); await p.evaluate(() => { V.tab = 'scene'; renderSide(); document.querySelectorAll('#panel details').forEach(d => d.open = true); }); await wait(p, 200); await audit(p, tag + ' scene sections');
   await p.evaluate(() => { document.querySelector('[data-act="addRisk"]')?.click(); }); await wait(p, 300); await audit(p, tag + ' risk'); await shot(p, `${theme}-risk`); await p.evaluate(() => closeModal());
   await p.evaluate(() => { beatDialog(null, SC[2].i); }); await wait(p, 200); await audit(p, tag + ' beat'); await p.evaluate(() => closeModal());
   // breakdown view
-  await p.evaluate(() => { document.querySelector('.vseg [data-v="report"]').click(); }); await wait(p, 600); await audit(p, tag + ' breakdown view'); await shot(p, `${theme}-breakdown`);
+  await p.evaluate(() => { document.querySelector('.vseg [data-v="report"]').click(); }); await wait(p, 600); await audit(p, tag + ' breakdown view'); for (const t of ['loc', 'els', 'shoot', 'sc']) { await p.evaluate(t => document.querySelector(`[data-bt="${t}"]`).click(), t); await wait(p, 200); await audit(p, tag + ' breakdown ' + t); } await shot(p, `${theme}-breakdown`);
   await p.evaluate(() => { document.querySelector('.vseg [data-v="script"]').click(); }); await wait(p, 400);
   // selection pop-up and an unmatched tag name
   const i = await p.evaluate(() => S.els.findIndex(e => e.t === 'a' && e.x.length > 30));
