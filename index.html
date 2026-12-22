@@ -97,13 +97,13 @@
   --sans:Lato,system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'EB Garamond',Garamond,Georgia,serif;--mono:'Courier Prime','Courier New',Courier,monospace;--script:'Courier Prime','Courier New',Courier,monospace;
   --shadow:0 1px 2px rgba(20,30,50,.08),0 8px 24px rgba(20,30,50,.10);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--plum:#b574c8;
   --bg:#121417;--panel:#1a1d21;--panel2:#22262b;--line:#30353c;--ink:#e4e7eb;--sub:#e4e7eb;--dim:#e4e7eb;--dimLine:#aab2bb;
   --paper:#1e2126;--paperInk:#e2e2dc;--accent:#f0935a;--accentInk:#1d0f05;--accentSoft:#3b2314;--pgA:#7da2ff;--pgASoft:#1f2b4a;--brand:#f3e9d7;
   --good:#5fd08a;--warn:#f0a94a;--bad:#ff7b72;--note:#ff9d5c;
   --rvA:rgba(95,208,138,.16);--rvC:rgba(240,169,74,.20);--rvD:rgba(255,123,114,.18);--hl0:rgba(255,214,10,.30);--hl1:rgba(92,214,120,.28);--hl2:rgba(255,120,170,.30);--hl3:rgba(90,170,255,.30);
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.45);}}
-:root[data-theme="dark"]{color-scheme:dark;
+:root[data-theme="dark"]{color-scheme:dark;--plum:#b574c8;
   --bg:#121417;--panel:#1a1d21;--panel2:#22262b;--line:#30353c;--ink:#e4e7eb;--sub:#e4e7eb;--dim:#e4e7eb;--dimLine:#aab2bb;
   --paper:#1e2126;--paperInk:#e2e2dc;--accent:#f0935a;--accentInk:#1d0f05;--accentSoft:#3b2314;--pgA:#7da2ff;--pgASoft:#1f2b4a;--brand:#f3e9d7;
   --good:#5fd08a;--warn:#f0a94a;--bad:#ff7b72;--note:#ff9d5c;
@@ -890,7 +890,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
    don't speak, Featured Extras among them. Visual Effects is the Special Effects blue with a V in a diamond beside the words. Four are marks, not colors: Wardrobe is circled, Makeup & Hair has an asterisk, Special Equipment is
    boxed and Production Notes are underlined (MARK, catSty), on the page, in every list and in the PDFs. Set Dressing has
    no place in the standard and takes a violet beside the Props purple. */
-const BASE_CATS=[['cast','Cast','#d92d20'],['dayplayers','Featured Extras','#e0ac00'],['extras','Background','#2f9e44'],['stunts','Stunts','#f08c00'],['props','Props','#7048e8'],['wardrobe','Wardrobe','#1d2024'],['makeup','Makeup & Hair','#1d2024'],['setdress','Set Dressing','#a83bc4'],['vehicles','Vehicles','#e64980'],['animals','Animals','#0c9c96'],['sfx','Special Effects','#1971c2'],['vfx','Visual Effects','#1971c2'],['sound','Sound & Music','#a0522d'],['equip','Special Equipment','#1d2024'],['misc','Production Notes','#1d2024']];
+const BASE_CATS=[['cast','Cast','#d92d20'],['dayplayers','Featured Extras','#e0ac00'],['extras','Background','#2f9e44'],['stunts','Stunts','#f08c00'],['props','Props','#7048e8'],['wardrobe','Wardrobe','#1d2024'],['makeup','Makeup & Hair','#1d2024'],['setdress','Set Dressing','#6b1f7a'],['vehicles','Vehicles','#e64980'],['animals','Animals','#0c9c96'],['sfx','Special Effects','#1971c2'],['vfx','Visual Effects','#1971c2'],['sound','Sound & Music','#a0522d'],['equip','Special Equipment','#1d2024'],['misc','Production Notes','#1d2024']];
 const TCASE=t=>String(t).replace(/(^|[\s(“"/·&-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
 // The category's name on the link. Featured Extras went out as "Day Players" until The Grove kept them by this name too (Dec 22); both are read coming back (unwireCat)
 const unwireCat=c=>c==='cast'?'cast':/^(day players?|featured extras?)$/i.test(String(c||'').trim())?'dayplayers':((CATS.find(y=>y[1]===c)||[])[0]);
@@ -900,14 +900,14 @@ const CAT_COLORS=['#232f7a','#a9cf1c','#7b1039','#6d6a16','#7d8c9b','#d3b684','#
 const labOf=h=>{const v=[1,3,5].map(i=>parseInt(String(h).slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:Math.pow((x+.055)/1.055,2.4)),f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;const x=f((.4124*v[0]+.3576*v[1]+.1805*v[2])/.9505),y=f(.2126*v[0]+.7152*v[1]+.0722*v[2]),z=f((.0193*v[0]+.1192*v[1]+.9505*v[2])/1.089);return [116*y-16,500*(x-y),200*(y-z)];};
 const stdLike=h=>{const a=labOf(h);return BASE_CATS.find(b=>{const c=labOf(b[2]);return Math.hypot(a[0]-c[0],a[1]-c[1],a[2]-c[2])<20;})||null;};
 const freeCol=list=>CAT_COLORS.find(col=>!list.some(c=>String(c[2]).toLowerCase()===col))||CAT_COLORS[list.length%CAT_COLORS.length];
-const CAT_WAS={dayplayers:'#fa5252',animals:'#5c940d #e64980',wardrobe:'#0c8599',makeup:'#c2255c',equip:'#495057',misc:'#868e96',setdress:'#8a6d3b',vfx:'#12b886'};// the old standard colors move over; a color picked by hand stays
+const CAT_WAS={dayplayers:'#fa5252',animals:'#5c940d #e64980',wardrobe:'#0c8599',makeup:'#c2255c',equip:'#495057',misc:'#868e96',setdress:'#8a6d3b #a83bc4',vfx:'#12b886'};// the old standard colors move over; a color picked by hand stays
 let CATS=BASE_CATS.map(c=>c.slice()),CAT={};
 function applyCats(list){CATS=(list&&list.length?list:BASE_CATS).map(c=>{c=c.slice();c[1]=TCASE(c[1]);if(c[0]==='dayplayers'&&/^day players?$/i.test(c[1].trim()))c[1]='Featured Extras';if((CAT_WAS[c[0]]||'').split(' ').includes(String(c[2]).toLowerCase()))c[2]=BASE_CATS.find(b=>b[0]===c[0])[2];return c;});CATS.forEach(c=>{if(!BASE_CATS.some(b=>b[0]===c[0])&&stdLike(c[2]))c[2]=freeCol(CATS);});const used=new Set();if(S){S.an.forEach(a=>{if(a.k==='tag')used.add(a.cat);});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(x=>used.add(x.cat)));}
   used.forEach(id=>{if(!CATS.some(c=>c[0]===id)){const b=BASE_CATS.find(c=>c[0]===id);CATS.push(b?b.slice():[id,'Other','#868e96']);}});if(!CATS.some(c=>c[0]==='cast'))CATS.unshift(BASE_CATS[0].slice());if(!CATS.some(c=>c[0]==='dayplayers'))CATS.splice(CATS.findIndex(c=>c[0]==='cast')+1,0,BASE_CATS[1].slice());
   CAT=Object.fromEntries(CATS.map(c=>[c[0],{id:c[0],name:c[1],color:c[2]}]));}
 const MARK={wardrobe:'c',makeup:'s',equip:'b',misc:'u',vfx:'v'};
 const DIA=q=>`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0L20 10L10 20L0 10Z' fill='${encodeURIComponent(q)}'/%3E%3Cpath d='M6.3 6.6L10 13.6L13.7 6.6' fill='none' stroke='%23fff' stroke-width='2.3'/%3E%3C/svg%3E") center/contain no-repeat`;
-const catInk=c=>{const x=CAT[c];const h=x?x.color:'#7048e8';return MARK[c]&&String(h).toLowerCase()==='#1d2024'?'var(--ink)':h;};
+const catInk=c=>{const x=CAT[c];const h=x?x.color:'#7048e8';return MARK[c]&&String(h).toLowerCase()==='#1d2024'?'var(--ink)':String(h).toLowerCase()==='#6b1f7a'?'var(--plum,#6b1f7a)':h;};// plum is lifted on the dark page so it still shows
 const STAR_M='url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2010%2010%27%3E%3Cpath%20d=%27M5%200v10M.7%202.5l8.6%205M9.3%202.5L.7%207.5%27%20stroke=%27%23000%27%20stroke-width=%271.7%27/%3E%3C/svg%3E) center/contain no-repeat';
 // the style a category's swatch and chips take: its color, or its mark
 function catSty(c){const q=catInk(c),k=MARK[c];return `--tc:${q}`+(k==='c'?`;--tb:transparent;--tr:50%;--ts:inset 0 0 0 1.6px ${q}`:k==='b'?`;--tb:transparent;--tr:1px;--ts:inset 0 0 0 1.6px ${q}`:k==='s'?`;--tb:${q};--tm:${STAR_M};--tz:1.4`:k==='u'?`;--tb:linear-gradient(${q},${q}) left bottom/100% 2.5px no-repeat;--tr:0`:k==='v'?`;--tb:${DIA(q).replace(/"/g,'&quot;')};--tr:0;--tz:1.45`:'');}
