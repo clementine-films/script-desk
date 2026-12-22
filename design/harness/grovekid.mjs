@@ -1,0 +1,21 @@
+// The real Grove (:8000, the-grove checked out beside) reading a child marked in Script Desk: People gets the minor, Permits gets the
+// child's work permit on a production that isn't NYU, and what's done there comes back.
+import { chromium } from 'playwright-core'; import { ok, done, OUT, importText, wait, open } from './lib.mjs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }); const c = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+await c.addInitScript(() => { window.CF_ACCOUNT_TEST = { auth: 'http://127.0.0.1:9099', fs: true, firestore: '127.0.0.1:8080' }; });
+await c.route(/fonts\.googleapis|fonts\.gstatic|www\.google\.com|firebaseio\.com|tile\.openstreetmap|arcgisonline|nominatim|open-meteo/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+const email = `kid${Date.now()}@example.com`; const A = await open(c); await A.evaluate(async e => { await CFAccount.create(e, 'testtest1', 'Arsh Dhillon'); }, email); await A.reload(); await A.waitForFunction(() => window.CFAccount && typeof setScript === 'function'); await wait(A, 4000);
+await importText(A, 'day-player.fountain', 'The Long Shift'); await A.evaluate(() => { S.nyu = false; setMinor('ray', true); setMinor('waitress', true); S.permits['minor~ray'] = [{ id: 'pmR', type: 'work', status: 'Applied', by: 'State Labor Department', ed: Date.now() }]; renderAll(true); scheduleSave(); }); await wait(A, 2500);
+const sid = await A.evaluate(() => S.id); await A.evaluate(() => linkPush(S.id)); await wait(A, 1500);
+const G = await c.newPage(); G.setDefaultTimeout(60000); const gw = ms => G.waitForTimeout(ms); const until = async (f, ms = 40000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await f()) return true; } catch (x) {} await gw(500); } return false; };
+await G.goto('http://127.0.0.1:8000/'); await G.waitForFunction(() => window.CFAccount); await G.evaluate(async e => { await CFAccount.signIn(e, 'testtest1'); }, email); await G.reload(); await G.waitForFunction(() => window.GroveHome && window.GroveShell); await gw(2500);
+await G.evaluate(() => GroveShell.newProduction()); await gw(1200); await G.evaluate(() => GroveShell.np('title', 'Kid Test')); await G.evaluate(() => GroveShell.npCreate()); await G.waitForFunction(() => GroveShell.handle() && GroveShell.handle().doc && GroveShell.handle().doc.title === 'Kid Test'); await gw(2500);
+await G.evaluate(() => GroveShell.tool('sched')); await gw(2500); await G.evaluate(id => GroveBoard.sdLink(GroveBoard.handle(), id), sid);
+ok('The Grove takes the script in', await until(() => G.evaluate(() => !!S['6']))); console.log('NYU production:', await G.evaluate(() => GroveShell.isNYU()));
+ok('the child is a minor in The Grove’s cast', await until(() => G.evaluate(() => Object.values(CAST).some(c => /RAY/i.test(c.ch) && c.minor)), 15000), await G.evaluate(() => JSON.stringify(Object.values(CAST).map(c => [c.ch, c.minor]))));
+await G.evaluate(() => GroveShell.tool('clear', 'Permits')); await gw(1800); const row = G.locator('tr.r', { hasText: 'Child Work Permit' });
+ok('the permit is on its Permits page, with the child and the status', await row.count() === 1 && /RAY/.test(await row.textContent()) && /Applied/.test(await row.textContent()), await row.allTextContents().then(x => x.join()));
+await G.evaluate(() => document.querySelectorAll('.cl details').forEach(d => { d.open = true; })); await gw(300); const sug = G.locator('.cl-sr', { hasText: 'Child Work Permit' }); ok('the other child’s is suggested there', await sug.count() === 1 && /WAITRESS/.test(await sug.textContent())); await G.screenshot({ path: OUT + '/grove-kid.png' });
+await sug.locator('button', { hasText: 'Add' }).click(); await gw(600); await row.first().click(); await gw(500); await G.locator('.clp .steps button', { hasText: 'Approved' }).click(); await gw(3500);
+ok('approved and added there, both back in Script Desk', await until(async () => { await A.evaluate(() => linkPull(S.id)); await wait(A, 500); return A.evaluate(() => [...pmShown('minor~ray'), ...pmShown('minor~waitress')].length === 2 && [...pmShown('minor~ray'), ...pmShown('minor~waitress')].some(p => p.status === 'Approved')); }, 30000), await A.evaluate(() => JSON.stringify(S.permits)));
+await b.close(); done();

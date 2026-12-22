@@ -91,3 +91,10 @@ mother, a sign, an acronym and words in capitals for the synopses).
 - `p6team.mjs`: a linked production in the emulator taking the copy, answering, and unlinked; Day Players and flags in a team project,
   an Editor's rename, a Commenter reading and stepping without changing anything.
 - An element now opens in Elements (`openElement`), not a dialog, and each Breakdown tab is drawn on its own (`[data-bt]`).
+
+Later the same day (Arsh Dhillon's answers), 48 runs in all:
+- `minors.mjs` (1440, 1280, 390): Minor on the tag card, the chip menu and Elements for Cast, Day Players and Background; one work permit
+  per child on every script (NYU on and off), in each of their scenes, in the lists, after a rename, in the next draft and after a refresh.
+- `grovekid.mjs`: the real Grove on :8000 (the-grove cloned beside, see up.sh) on a production that isn't NYU: the child is a minor in its
+  cast, the permit is on its Permits page, and what's added or approved there comes back.
+- A speaking part is Cast (red): Script Desk no longer suggests Day Player. Visual Effects is a V in a blue diamond.

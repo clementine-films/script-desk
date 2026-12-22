@@ -17,3 +17,4 @@ run icno 1440 900
 run p4 1440 900; run p4 1280 800; run p4 1024 768; run p4 500 844; run p4 390 844
 run p5 1440 900; run p5 1280 800; run p5 1024 768; run p5 390 844; run p5ink 1024 1366; run p5team 1440 900
 run p6 1440 900; run p6 1280 800; run p6 1024 768; run p6 390 844; run p6team 1440 900
+run minors 1440 900; run minors 1280 800; run minors 390 844; run grovekid 1440 900

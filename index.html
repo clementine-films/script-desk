@@ -136,9 +136,9 @@ b.mono{font-family:var(--mono)}
 .bdAct{margin:0 0 8px}.pill.tod{border-color:rgba(0,0,0,.25);font-family:var(--sans);font-weight:700;margin:0 2px 2px 0}.bdMod{white-space:nowrap}.bdSet{min-width:120px}#bdBody table.t th{white-space:normal;padding:7px;letter-spacing:.04em}#bdBody table.t td{padding:7px}.bdEls:not(:empty){min-width:130px}.bdEl{font-size:12px;line-height:1.45}.bdEl i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--tc);margin-right:5px}.bdSyn{min-width:260px}.bdSyn .synSug{margin-top:0}.tile span b.mono{display:inline;font:700 12px var(--mono)}.bdSc{line-height:1.45}
 .bdS{margin-bottom:8px}.bdS>summary{font-size:14px!important;padding:8px 0!important}#panel .chT .chDay td{font-weight:700;cursor:default;background:var(--panel2)}
 body.pjRc #panel .spotS,body.pjRv #panel .spotS{display:none!important}
-#side .chip i,#main .chip i,#side .cat h4 i,#side .scT i,.spGrp>b i,.dkEl i,.bdEl i,.bdBlk label i{background:var(--tb,var(--tc))!important;border-radius:var(--tr,2px)!important;box-shadow:var(--ts,none);-webkit-mask:var(--tm,none);mask:var(--tm,none)}
+#side .chip i,#main .chip i,#side .cat h4 i,#side .scT i,.spGrp>b i,.dkEl i,.bdEl i,.bdBlk label i{background:var(--tb,var(--tc))!important;border-radius:var(--tr,2px)!important;box-shadow:var(--ts,none);-webkit-mask:var(--tm,none);mask:var(--tm,none);transform:scale(var(--tz,1))}
 #page .tg.mkc,#page .tg.mkb{border-bottom-color:transparent;border-radius:99em;box-shadow:0 0 0 .1em var(--tc);-webkit-box-decoration-break:clone;box-decoration-break:clone}#page .tg.mkb{border-radius:.08em}#page .tg.mkc:not(.hl),#page .tg.mkb:not(.hl),#page .tg.mks:not(.hl),#page .tg.mku:not(.hl){background:none}
-#page .tg.mks{border-bottom-color:transparent;position:relative}#page .tg.mk0::before{content:'*';position:absolute;left:-.62em;top:-.1em;font-weight:700;color:var(--tc)}#page .tg.mku{border-bottom-width:.12em}
+#page .tg.mks{border-bottom-color:transparent;position:relative}#page .tg.mk0::before{content:'*';position:absolute;left:-.62em;top:-.1em;font-weight:700;color:var(--tc)}#page .tg.mku{border-bottom-width:.12em}#page .tg.mkv{position:relative}#page .tg.mkv0::before{content:'';position:absolute;left:-.78em;top:-.12em;width:.92em;height:.92em;background:var(--dia)}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:13px/1.45 var(--sans);overflow:hidden;-webkit-text-size-adjust:100%}
@@ -886,25 +886,28 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
 /* The industry's breakdown colors (Arsh Dhillon, Dec 21): Cast red, Background green, Stunts orange, Props purple, Vehicles and Animals
-   pink, Special Effects blue, Sound & Music brown. Day Players take yellow, the standard's color for single performers kept apart from
-   both cast and background. Four are marks, not colors: Wardrobe is circled, Makeup & Hair has an asterisk, Special Equipment is
-   boxed and Production Notes are underlined (MARK, catSty), on the page, in every list and in the PDFs. Set Dressing and Visual
-   Effects have no place in the standard and keep a color of their own. */
-const BASE_CATS=[['cast','Cast','#d92d20'],['dayplayers','Day Players','#e0ac00'],['extras','Background','#2f9e44'],['stunts','Stunts','#f08c00'],['props','Props','#7048e8'],['wardrobe','Wardrobe','#1d2024'],['makeup','Makeup & Hair','#1d2024'],['setdress','Set Dressing','#8a6d3b'],['vehicles','Vehicles','#e64980'],['animals','Animals','#e64980'],['sfx','Special Effects','#1971c2'],['vfx','Visual Effects','#12b886'],['sound','Sound & Music','#a0522d'],['equip','Special Equipment','#1d2024'],['misc','Production Notes','#1d2024']];
+   pink, Special Effects blue, Sound & Music brown. Red is anyone who speaks, a principal, or a critical action; yellow is for people who
+   don't speak, Day Players among them. Visual Effects is the Special Effects blue with a V in a diamond beside the words. Four are marks, not colors: Wardrobe is circled, Makeup & Hair has an asterisk, Special Equipment is
+   boxed and Production Notes are underlined (MARK, catSty), on the page, in every list and in the PDFs. Set Dressing has
+   no place in the standard and takes a violet beside the Props purple. */
+const BASE_CATS=[['cast','Cast','#d92d20'],['dayplayers','Day Players','#e0ac00'],['extras','Background','#2f9e44'],['stunts','Stunts','#f08c00'],['props','Props','#7048e8'],['wardrobe','Wardrobe','#1d2024'],['makeup','Makeup & Hair','#1d2024'],['setdress','Set Dressing','#a83bc4'],['vehicles','Vehicles','#e64980'],['animals','Animals','#e64980'],['sfx','Special Effects','#1971c2'],['vfx','Visual Effects','#1971c2'],['sound','Sound & Music','#a0522d'],['equip','Special Equipment','#1d2024'],['misc','Production Notes','#1d2024']];
 const TCASE=t=>String(t).replace(/(^|[\s(“"/·&-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
-const CAT_WAS={dayplayers:'#fa5252',animals:'#5c940d',wardrobe:'#0c8599',makeup:'#c2255c',equip:'#495057',misc:'#868e96'};// the old standard colors move over; a color picked by hand stays
+const CAT_WAS={dayplayers:'#fa5252',animals:'#5c940d',wardrobe:'#0c8599',makeup:'#c2255c',equip:'#495057',misc:'#868e96',setdress:'#8a6d3b',vfx:'#12b886'};// the old standard colors move over; a color picked by hand stays
 let CATS=BASE_CATS.map(c=>c.slice()),CAT={};
 function applyCats(list){CATS=(list&&list.length?list:BASE_CATS).map(c=>{c=c.slice();c[1]=TCASE(c[1]);if(CAT_WAS[c[0]]===String(c[2]).toLowerCase())c[2]=BASE_CATS.find(b=>b[0]===c[0])[2];return c;});const used=new Set();if(S){S.an.forEach(a=>{if(a.k==='tag')used.add(a.cat);});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(x=>used.add(x.cat)));}
   used.forEach(id=>{if(!CATS.some(c=>c[0]===id)){const b=BASE_CATS.find(c=>c[0]===id);CATS.push(b?b.slice():[id,'Other','#868e96']);}});if(!CATS.some(c=>c[0]==='cast'))CATS.unshift(BASE_CATS[0].slice());if(!CATS.some(c=>c[0]==='dayplayers'))CATS.splice(CATS.findIndex(c=>c[0]==='cast')+1,0,BASE_CATS[1].slice());
   CAT=Object.fromEntries(CATS.map(c=>[c[0],{id:c[0],name:c[1],color:c[2]}]));}
-const MARK={wardrobe:'c',makeup:'s',equip:'b',misc:'u'};
+const MARK={wardrobe:'c',makeup:'s',equip:'b',misc:'u',vfx:'v'};
+const DIA=q=>`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0L20 10L10 20L0 10Z' fill='${encodeURIComponent(q)}'/%3E%3Cpath d='M6.3 6.6L10 13.6L13.7 6.6' fill='none' stroke='%23fff' stroke-width='2.3'/%3E%3C/svg%3E") center/contain no-repeat`;
 const catInk=c=>{const x=CAT[c];const h=x?x.color:'#7048e8';return MARK[c]&&String(h).toLowerCase()==='#1d2024'?'var(--ink)':h;};
 const STAR_M='url(data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2010%2010%27%3E%3Cpath%20d=%27M5%200v10M.7%202.5l8.6%205M9.3%202.5L.7%207.5%27%20stroke=%27%23000%27%20stroke-width=%271.9%27/%3E%3C/svg%3E) center/contain no-repeat';
 // the style a category's swatch and chips take: its color, or its mark
-function catSty(c){const q=catInk(c),k=MARK[c];return `--tc:${q}`+(k==='c'?`;--tb:transparent;--tr:50%;--ts:inset 0 0 0 1.6px ${q}`:k==='b'?`;--tb:transparent;--tr:1px;--ts:inset 0 0 0 1.6px ${q}`:k==='s'?`;--tb:${q};--tm:${STAR_M}`:k==='u'?`;--tb:linear-gradient(${q},${q}) left bottom/100% 2.5px no-repeat;--tr:0`:'');}
+function catSty(c){const q=catInk(c),k=MARK[c];return `--tc:${q}`+(k==='c'?`;--tb:transparent;--tr:50%;--ts:inset 0 0 0 1.6px ${q}`:k==='b'?`;--tb:transparent;--tr:1px;--ts:inset 0 0 0 1.6px ${q}`:k==='s'?`;--tb:${q};--tm:${STAR_M}`:k==='u'?`;--tb:linear-gradient(${q},${q}) left bottom/100% 2.5px no-repeat;--tr:0`:k==='v'?`;--tb:${DIA(q).replace(/"/g,'&quot;')};--tr:0;--tz:1.45`:'');}
+// the V in a diamond, centered at x, y
+function pdfDia(doc,x,y,h,c){doc.setFillColor(c[0],c[1],c[2]);doc.triangle(x-h,y,x+h,y,x,y-h,'F');doc.triangle(x-h,y,x+h,y,x,y+h,'F');doc.setDrawColor(255,255,255);doc.setLineWidth(h*.24);doc.line(x-h*.37,y-h*.34,x,y+h*.36);doc.line(x,y+h*.36,x+h*.37,y-h*.34);doc.setDrawColor(c[0],c[1],c[2]);}
 // the same in a PDF, in a square of side s at x, y
 function pdfMark(doc,c,color,x,y,s){const [r,g,b]=rgbOf(color||'#868e96');const k=MARK[c];if(!k){doc.setFillColor(r,g,b);doc.rect(x,y,s,s,'F');return;}doc.setDrawColor(r,g,b);doc.setLineWidth(s/6);const h=s/2;
-  if(k==='c')doc.circle(x+h,y+h,h*.9,'S');else if(k==='b')doc.rect(x+s*.08,y+s*.08,s*.84,s*.84,'S');else if(k==='u')doc.line(x,y+s,x+s,y+s);else{doc.line(x+h,y,x+h,y+s);doc.line(x+s*.07,y+s*.25,x+s*.93,y+s*.75);doc.line(x+s*.93,y+s*.25,x+s*.07,y+s*.75);}}
+  if(k==='v')pdfDia(doc,x+h,y+h,h*1.35,[r,g,b]);else if(k==='c')doc.circle(x+h,y+h,h*.9,'S');else if(k==='b')doc.rect(x+s*.08,y+s*.08,s*.84,s*.84,'S');else if(k==='u')doc.line(x,y+s,x+s,y+s);else{doc.line(x+h,y,x+h,y+s);doc.line(x+s*.07,y+s*.25,x+s*.93,y+s*.75);doc.line(x+s*.93,y+s*.25,x+s*.07,y+s*.75);}}
 const CAT_COLORS=['#e8590c','#2b8a3e','#1864ab','#862e9c','#a61e4d','#5f3dc4','#087f5b','#e67700','#364fc7','#c92a2a'];
 function listEditor(o){let list=o.list.map(c=>c.slice());
   const draw=focusLast=>{openModal(`<h3>${o.title}</h3>
@@ -1094,7 +1097,7 @@ let RW={};const revStyle=()=>S&&S.revStyle||'words';
 function segHTML(i){const e=S.els[i],list=(byEl[i]||[]).concat((RC.has(i)&&RW[i]||[]).map(([s,t])=>({k:'rvw',id:'',s:[i,s],t:[i,t]})));if(!list.length)return esc(e.x);const L=e.x.length;const rs=list.map(a=>({a,s:a.s[0]<i?0:Math.min(L,a.s[1]),t:a.t[0]>i?L:Math.min(L,a.t[1])})).filter(r=>r.t>r.s);if(!rs.length)return esc(e.x);
   const cuts=[...new Set([0,L].concat(...rs.map(r=>[r.s,r.t])))].sort((a,b)=>a-b);let h='';
   for(let k=0;k<cuts.length-1;k++){const a=cuts[k],b=cuts[k+1];const txt=esc(e.x.slice(a,b));const act=rs.filter(r=>r.s<=a&&r.t>=b);if(!act.length){h+=txt;continue;}
-    let cls='',st='';const hl=act.filter(r=>r.a.k==='hl').pop();if(hl)cls+=' hl hc'+hl.a.c;const tg=act.filter(r=>r.a.k==='tag').pop();if(tg){const tc=catOf(tg.a),mk=MARK[tc];cls+=' tg'+(mk?' mk'+mk+(mk==='s'&&tg.s===a?' mk0':''):'');st=` style="--tc:${catInk(tc)}"`;}
+    let cls='',st='';const hl=act.filter(r=>r.a.k==='hl').pop();if(hl)cls+=' hl hc'+hl.a.c;const tg=act.filter(r=>r.a.k==='tag').pop();if(tg){const tc=catOf(tg.a),mk=MARK[tc];cls+=' tg'+(mk?' mk'+mk+(mk&&'sv'.includes(mk)&&tg.s===a?(mk==='v'?' mkv0':' mk0'):''):'');st=` style="--tc:${catInk(tc)}${mk==='v'?';--dia:'+DIA(catInk(tc)).replace(/"/g,'&quot;'):''}"`;}
     if(act.some(r=>r.a.k==='cut'))cls+=' dcut';if(act.some(r=>r.a.k==='rvw'))cls+=' rvw';const ids=act.filter(r=>r.a.id).map(r=>r.a.id);if(!ids.length&&cls.trim()==='rvw'){h+=`<span class="rvw">${txt}</span>`;continue;}
     const nt=act.filter(r=>r.a.k==='note');if(nt.length){cls+=' nt';if(nt.some(r=>r.t===b&&r.a.t[0]===i))cls+=' nend';const nc=noteColor(nt[nt.length-1].a);st=st?st.replace(' style="',` style="--ntc:${nc};`):` style="--ntc:${nc}"`;}
     h+=`<span class="${cls.trim()}"${st} data-a="${ids.join(',')}">${txt}</span>`;}
@@ -1158,9 +1161,16 @@ function renderNav(){const q=($('#navQ').value||'').toLowerCase();const G=sceneG
   $('#sceneList').innerHTML=G.map(g=>(g.t?`<div class="sDay">${esc(g.t)}<span>${ord8(g.ks)}</span></div>`:'')+g.rows.map(({s,k})=>`<button class="sRow ${k===cur?'cur':''}" data-k="${k}"><span class="n">${esc(numTxt(s))}</span><span class="s">${esc((s.ie?s.ie+'. ':'')+s.set)}<small>${s.split&&!s.ret?'continues · ':''}${s.ask?'<i class="hdDot" title="No time of day in the heading"></i>':''}${esc(todShow(s))}${(s.mods||[]).length?' · '+esc(s.mods.map(GroveSlug.modLabel).join(' · ')):''}${s.syn?' · '+esc(s.syn.slice(0,60)):''}</small></span><span class="e">${(S.sc[s.key]||{}).status==='shot'?'✓ ':''}${fmt8(s.e8)}</span></button>`).join('')).join('')||`<div class="pSub" style="padding:10px">${SC.length?'No Matches':'0 Scenes'}</div>`;}
 // a montage kept whole shows every time of day its beats have (LV1)
 const todShow=s=>s.tods&&s.tods.length>1?s.tods.join(' · '):(s.todR||'');
-const isMinor=n=>!!(S.minors&&S.minors[keyOf(n)]);
+/* Minors: a child can be Cast, a Day Player or Background, marked where they are tagged (the tag card), on their chip or in Elements.
+   Each one has a work permit of their own, on every script, NYU or not: it belongs to the child, not to a location, so it is kept
+   under 'minor~<key>' in S.permits and shows in every scene the child is in. In a team it is stored with Minors' Details. */
+const kidCat=c=>isChar(c)||c==='extras';const isMinor=n=>!!(S.minors&&S.minors[keyOf(n)]);
+const minMay=()=>CAN.edit&&sensOf('min')==='e';
+const kidsIn=s=>{const m=new Map();sceneChars(s).concat(sceneEls(s,'extras')).forEach(o=>{if(isMinor(o.name))m.set(keyOf(o.name),o.name);});return [...m].map(([k,n])=>({k,n}));};
+function setMinor(k,on){S.minors=S.minors||{};if(on)S.minors[k]=true;else delete S.minors[k];}
+function kidMove(k,nk){if(!S.minors||!S.minors[k]||k===nk)return;S.minors[nk]=true;delete S.minors[k];const a='minor~'+k,b='minor~'+nk;if(S.permits&&S.permits[a]){if(!permitsOf(b).some(p=>!p.no))S.permits[b]=S.permits[a];delete S.permits[a];}}
 const sdayOf=s=>((S.sc[s.key]||{}).sday)||'';
-function chipHTML(cat,o,k){return `<span class="chip ${o.auto&&!o.tagged?'auto':''}" style="${catSty(cat)}" ><i></i><span data-el="${cat}|${esc(keyOf(o.name))}" style="cursor:pointer" ${isChar(cat)?'aria-haspopup="menu"':'title="Open In Elements"'}>${esc(o.name)}</span>${isChar(cat)&&isMinor(o.name)?'<b class="minTag" title="Minor (Under 18)">Minor</b>':''}${`<button class="x" data-rm="${cat}|${esc(keyOf(o.name))}" aria-label="Remove ${esc(o.name)}">×</button>`}</span>`;}
+function chipHTML(cat,o,k){return `<span class="chip ${o.auto&&!o.tagged?'auto':''}" style="${catSty(cat)}" ><i></i><span data-el="${cat}|${esc(keyOf(o.name))}" style="cursor:pointer" ${kidCat(cat)?'aria-haspopup="menu"':'title="Open In Elements"'}>${esc(o.name)}</span>${kidCat(cat)&&isMinor(o.name)?'<b class="minTag" title="Minor (Under 18)">Minor</b>':''}${`<button class="x" data-rm="${cat}|${esc(keyOf(o.name))}" aria-label="Remove ${esc(o.name)}">×</button>`}</span>`;}
 /* Joining a part, un-heading a scene or removing a split keeps everything (BD10, O19): elements, notes, clearances, special
    scenes and safety flags, needs, coverage and shots (shots keep their letters) move into the scene above; its synopsis and
    Changed On The Day are joined, not dropped. The part's own id is kept on the scene above (sidWas), so The Grove can follow it.
@@ -1383,14 +1393,14 @@ function elEditHTML(c,k,o){const others=[...allEls()[c].values()].filter(x=>keyO
   return `<div class="elEd"><div class="elSt">${elStepHTML(o)}</div>
    <div class="f"><label for="elName">Name</label><input class="in" id="elName" value="${esc(o.name)}" maxlength="60"></div>
    <div class="f"><label for="elCat">Category</label><select class="in" id="elCat">${CATS.map(([cc,n])=>`<option value="${cc}" ${cc===c?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
-   ${isChar(c)?`<label class="chk"><input type="checkbox" id="elMinor" ${isMinor(o.name)?'checked':''}> Minor (Under 18)</label>`:''}
+   ${kidCat(c)&&minMay()?`<label class="chk"><input type="checkbox" id="elMinor" ${isMinor(o.name)?'checked':''}> Minor (Under 18)</label>`:''}
    ${others.length?`<div class="f"><label for="elInto">Merge Into</label><select class="in" id="elInto"><option value=""></option>${others.map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('')}</select></div>`:''}
    ${mg.length?`<div class="scSub">Merged With</div>${mg.map(m=>`<div class="eRow"><b style="cursor:default">${esc(m.from)}</b><button class="btn sm" data-unmerge="${esc(m.q)}">Separate</button></div>`).join('')}`:''}
    <button class="btn sm danger" id="elDel">${isChar(c)?'Not A Character':'Remove Everywhere'}</button></div>`;}
 function panelEls(){const all=allEls();const first=['cast','dayplayers','extras'];const cats=first.map(id=>CATS.find(c=>c[0]===id)).concat(CATS.filter(c=>!first.includes(c[0]))).filter(c=>c&&all[c[0]]&&all[c[0]].size);if(!cats.length)return '<div class="pSub">0 Elements</div>';
   return cats.map(([c,n])=>{const rows=[...all[c].values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name));
     return `<details class="sec scs elS" data-sec="el.${esc(c)}" ${secOpen('el.'+c,first.includes(c))?'open':''}><summary><span class="scT"><i style="${catSty(c)}"></i>${esc(n)}</span><span class="scV keep">${mono(rows.length)}</span></summary><div class="scB">${rows.map(o=>{const k=keyOf(o.name),ck=c+'|'+k,op=V.elOpen===ck,mg=mergedInto(c,k).length;
-      return `<div class="eRow2${op?' on':''}"><div class="eTop"><b data-el="${esc(ck)}" aria-expanded="${op}">${esc(o.name)}${mg?` <small style="font-weight:500">+${mono(mg)} Merged</small>`:''}</b>${isChar(c)&&isMinor(o.name)?'<b class="minTag">Minor</b>':''}<span>${nOf(o.n,'Scene')}</span></div><div class="eSc">${o.ks.map(scLink).join('')}</div>${op?elEditHTML(c,k,o):''}</div>`;}).join('')}</div></details>`;}).join('');}
+      return `<div class="eRow2${op?' on':''}"><div class="eTop"><b data-el="${esc(ck)}" aria-expanded="${op}">${esc(o.name)}${mg?` <small style="font-weight:500">+${mono(mg)} Merged</small>`:''}</b>${kidCat(c)&&isMinor(o.name)?'<b class="minTag">Minor</b>':''}<span>${nOf(o.n,'Scene')}</span></div><div class="eSc">${o.ks.map(scLink).join('')}</div>${op?elEditHTML(c,k,o):''}</div>`;}).join('')}</div></details>`;}).join('');}
 // open an element in Elements, from anywhere: a chip, a tag's card, the Breakdown view
 function openElement(ck,focus){const x=elGet(ck);if(!x)return;V.elOpen=ck;V.elStep=false;secSet('el.'+x.c,true);V.tab='els';V.side=true;if(V.narrow)V.nav=false;applyUI();renderSide();elStepBar();
   const r=[...document.querySelectorAll('#panel [data-el]')].find(b=>b.dataset.el===ck);if(r)r.closest('.eRow2').scrollIntoView({block:'nearest'});if(focus){const f=$('#elName');if(f){f.focus();f.select();}}}
@@ -1418,21 +1428,22 @@ function elRename(x,v){const {c,k,o}=x;const n=cleanName(v,c);if(!n||n===o.name)
   const hit=y=>(isChar(c)?isChar(y.cat):y.cat===c)&&elKeyOf(y)===k;S.an.forEach(a=>{if(a.k==='tag'&&hit(a))a.name=n;});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(y=>{if(hit(y))y.name=n;}));
   renNote(c,c,o.name,n);const ac=aliasCat(c);
   if(nk!==k){Object.entries(S.alias).forEach(([q,a])=>{if((q.startsWith(ac+'|')||q.startsWith(c+'|'))&&keyOf(a.to)===k)a.to=n;});if(isChar(c))S.alias[ac+'|'+k]={to:n,from:o.name};delete S.alias[ac+'|'+nk];
-    if(isChar(c)){if(S.minors&&S.minors[k]){S.minors[nk]=true;delete S.minors[k];}if(S.dayP&&c==='dayplayers'){Object.keys(S.dayP).forEach(q=>{if(q===k)delete S.dayP[q];});S.dayP[nk]=n;}}}
+    if(kidCat(c))kidMove(k,nk);
+    if(isChar(c)){if(S.dayP&&c==='dayplayers'){Object.keys(S.dayP).forEach(q=>{if(q===k)delete S.dayP[q];});S.dayP[nk]=n;}}}
   else if(S.dayP&&S.dayP[k])S.dayP[k]=n;
   elDone(c+'|'+nk);return true;}
 function elRecat(x,nc){const {c,k,o}=x;if(nc===c)return;pushUndo();
   if(isChar(c)&&isChar(nc)){charMove(k,nc);secSet('el.'+nc,true);elDone(nc+'|'+k);return;}
   const hit=y=>(isChar(c)?isChar(y.cat):y.cat===c)&&elKeyOf(y)===k;const nm=isChar(nc)?o.name.toUpperCase():o.name;
-  if(isChar(c)){const auto=SC.filter(z=>z.autoCast.has(k)||(z.autoDay&&z.autoDay.has(k)));if(auto.length){S.notCast[k]=o.name;auto.forEach(z=>{const st=scState(z);(st.els||(st.els=[])).push({cat:nc,name:nm});});}if(S.dayP)delete S.dayP[k];if(S.minors)delete S.minors[k];}
+  if(isChar(c)){const auto=SC.filter(z=>z.autoCast.has(k)||(z.autoDay&&z.autoDay.has(k)));if(auto.length){S.notCast[k]=o.name;auto.forEach(z=>{const st=scState(z);(st.els||(st.els=[])).push({cat:nc,name:nm});});}if(S.dayP)delete S.dayP[k];}if(!kidCat(nc)&&S.minors)delete S.minors[k];
   S.an.forEach(a=>{if(a.k==='tag'&&hit(a)){a.cat=nc;a.name=nm;}});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(y=>{if(hit(y)){y.cat=nc;y.name=nm;}}));
   if(nc==='dayplayers')S.dayP[k]=nm;if(isChar(nc))delete S.notCast[k];
   renNote(c,nc,o.name,nm);Object.entries(S.alias).forEach(([q,a])=>{if(q.startsWith(aliasCat(c)+'|')&&keyOf(a.to)===k)delete S.alias[q];});secSet('el.'+nc,true);elDone(nc+'|'+k);}
 $('#panel').addEventListener('change',e=>{const t=e.target;if(!/^el(Name|Cat|Minor|Into)$/.test(t.id||''))return;e.stopPropagation();const x=elGet(V.elOpen);if(!x||!CAN.edit)return;
   if(t.id==='elName'){if(!elRename(x,t.value))t.value=x.o.name;}
   else if(t.id==='elCat')elRecat(x,t.value);
-  else if(t.id==='elMinor'){pushUndo();S.minors=S.minors||{};if(t.checked)S.minors[x.k]=true;else delete S.minors[x.k];elDone(V.elOpen);}
-  else if(t.id==='elInto'&&t.value){pushUndo();const ac=aliasCat(x.c);S.alias[ac+'|'+x.k]={to:t.value,from:x.o.name};delete S.alias[ac+'|'+keyOf(t.value)];if(S.dayP)delete S.dayP[x.k];elDone(x.c+'|'+keyOf(canon(x.c,t.value)));}},true);
+  else if(t.id==='elMinor'){pushUndo();setMinor(x.k,t.checked);elDone(V.elOpen);}
+  else if(t.id==='elInto'&&t.value){pushUndo();if(kidCat(x.c))kidMove(x.k,keyOf(canon(x.c,t.value)));const ac=aliasCat(x.c);S.alias[ac+'|'+x.k]={to:t.value,from:x.o.name};delete S.alias[ac+'|'+keyOf(t.value)];if(S.dayP)delete S.dayP[x.k];elDone(x.c+'|'+keyOf(canon(x.c,t.value)));}},true);
 $('#panel').addEventListener('keydown',e=>{if(e.target.id==='elName'&&e.key==='Enter'){e.preventDefault();e.target.blur();}
   if(e.key==='Escape'&&V.tab==='els'&&V.elOpen&&e.target.closest&&e.target.closest('.elEd')){e.preventDefault();e.stopPropagation();if(e.target.id==='elName'){const x=elGet(V.elOpen);if(x)e.target.value=x.o.name;}const ck=V.elOpen;V.elOpen=null;renderSide();const b=[...document.querySelectorAll('#panel [data-el]')].find(n=>n.dataset.el===ck);if(b)b.focus();}});
 $('#panel').addEventListener('click',e=>{const g=e.target.closest('[data-ego]');if(g){e.stopPropagation();elJump(+g.dataset.ego);return;}
@@ -1442,8 +1453,8 @@ $('#panel').addEventListener('click',e=>{const g=e.target.closest('[data-ego]');
     if(!isChar(c))Object.entries(S.alias).forEach(([q,a])=>{if(q.startsWith(c+'|')&&keyOf(a.to)===k)delete S.alias[q];});elDone(null);}},true);
 // a character's chip in a scene: its own small menu (SV55)
 function chMenu(ck,at){const x=elGet(ck);if(!x)return;let m=$('#chMenu');if(!m){m=document.createElement('div');m.id='chMenu';m.className='menu';m.setAttribute('role','menu');document.body.appendChild(m);
-    m.addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;const y=elGet(m.dataset.ck);closeMenus();if(!y)return;const a=b.dataset.ch;if(a==='open'){openElement(m.dataset.ck);return;}pushUndo();if(a==='move')charMove(y.k,y.c==='cast'?'dayplayers':'cast');else{S.minors=S.minors||{};if(S.minors[y.k])delete S.minors[y.k];else S.minors[y.k]=true;}SUGC=null;renderAll(true);scheduleSave();});}
-  m.dataset.ck=ck;const mi=isMinor(x.o.name);m.innerHTML=`<button role="menuitem" data-ch="open">Open In Elements</button><button role="menuitem" data-ch="move">${x.c==='cast'?'Move To Day Players':'Move To Cast'}</button><button role="menuitemcheckbox" aria-checked="${mi}" class="tgl${mi?' on':''}" data-ch="minor">Minor (Under 18)</button>`;
+    m.addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(!b)return;const y=elGet(m.dataset.ck);closeMenus();if(!y)return;const a=b.dataset.ch;if(a==='open'){openElement(m.dataset.ck);return;}pushUndo();if(a==='move')charMove(y.k,y.c==='cast'?'dayplayers':'cast');else setMinor(y.k,!isMinor(y.k));SUGC=null;renderAll(true);scheduleSave();});}
+  m.dataset.ck=ck;const mi=isMinor(x.o.name);m.innerHTML=`<button role="menuitem" data-ch="open">Open In Elements</button>${isChar(x.c)?`<button role="menuitem" data-ch="move">${x.c==='cast'?'Move To Day Players':'Move To Cast'}</button>`:''}${minMay()?`<button role="menuitemcheckbox" aria-checked="${mi}" class="tgl${mi?' on':''}" data-ch="minor">Minor (Under 18)</button>`:''}`;
   closeMenus();m.classList.add('open');const r=at.getBoundingClientRect();m.style.right='auto';m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.left))+'px';const below=r.bottom+4;m.style.top=(below+m.offsetHeight>innerHeight-8?Math.max(8,r.top-m.offsetHeight-4):below)+'px';}
 $('#panel').addEventListener('scroll',()=>{const m=$('#chMenu');if(m)m.classList.remove('open');},{passive:true});
 // the side panel updates in place (BD42, SV51): only what changed is touched, so the cursor stays in its field and Tab moves on in
@@ -1498,7 +1509,7 @@ function bdBodyHTML(){const T=bdTab(),f=bdF(),q=(f.q||'').trim().toLowerCase();c
   if(T==='sc'){const rows=ks.filter(k=>{const s=SC[k];return bdHas(q,s.num,s.slug,s.set,s.syn,...(s.mods||[]).map(GroveSlug.modLabel),...CATS.flatMap(([c])=>sceneEls(s,c).map(o=>o.name)));});
     const cell=s=>CATS.filter(([c])=>!isChar(c)).map(([c,n])=>{const l=sceneEls(s,c);return l.length?`<div class="bdEl" style="${catSty(c)}"><i></i><b>${esc(n)}</b> ${esc(l.map(o=>o.name).join(', '))}</div>`:'';}).join('');
     const nSyn=SC.filter(s=>{const g=!s.syn&&synSug(s);return g&&(S.sc[s.key]||{}).synRej!==g;}).length;
-    return `${nSyn?`<div class="bdAct"><button class="btn sm" data-synall="1">Accept All ${mono(nSyn)} Spotted Synops${nSyn===1?'is':'es'}</button></div>`:''}`+tw(`<thead><tr><th>Sc</th><th>I/E</th><th>Set</th><th>Time</th><th>Length</th><th>Cast</th><th>Day Players</th><th>Elements</th><th>Script Day</th><th>Status</th><th>Synopsis</th><th>Pg</th></tr></thead><tbody>${rows.map(k=>{const s=SC[k];return `<tr data-k="${k}"><td class="n"><b>${esc(s.num)}</b></td><td class="n">${esc(s.ie)}</td><td class="bdSet">${esc(s.set)}${(s.mods||[]).map(m=>` <span class="bdMod">· ${esc(GroveSlug.modLabel(m))}</span>`).join('')}</td><td>${timesOf(s).map(x=>todPill(s.ie,x)).join(' ')}</td><td class="n">${fmt8(s.e8)}</td><td>${esc(sceneCast(s).map(o=>o.name).join(', '))}</td><td>${esc(sceneDay(s).map(o=>o.name).join(', '))}</td><td class="bdEls">${cell(s)}</td><td class="n">${esc(sdayOf(s))}</td><td>${stOf(s)?esc((STATUS.find(x=>x[0]===stOf(s))||['',''])[1]):''}</td><td class="bdSyn">${s.syn?esc(s.syn):(()=>{const g=synSug(s),st=S.sc[s.key]||{};return g&&st.synRej!==g?`<span class="synSug"><button data-syn="${k}|acc" title="Use This">✦ ${esc(g)}</button><button data-syn="${k}|rej" title="Reject" aria-label="Reject">×</button></span>`:'';})()}</td><td class="n">${s.pg}</td></tr>`;}).join('')||bdNil(12,anyF)}</tbody>`);}
+    return `${nSyn?`<div class="bdAct"><button class="btn sm" data-synall="1">Accept All ${mono(nSyn)} Spotted Synops${nSyn===1?'is':'es'}</button></div>`:''}`+tw(`<thead><tr><th>Sc</th><th>I/E</th><th>Set</th><th>Synopsis</th><th>Time</th><th>Length</th><th>Cast</th><th>Day Players</th><th>Elements</th><th>Script Day</th><th>Status</th><th>Pg</th></tr></thead><tbody>${rows.map(k=>{const s=SC[k];return `<tr data-k="${k}"><td class="n"><b>${esc(s.num)}</b></td><td class="n">${esc(s.ie)}</td><td class="bdSet">${esc(s.set)}${(s.mods||[]).map(m=>` <span class="bdMod">· ${esc(GroveSlug.modLabel(m))}</span>`).join('')}</td><td class="bdSyn">${s.syn?esc(s.syn):(()=>{const g=synSug(s),st=S.sc[s.key]||{};return g&&st.synRej!==g?`<span class="synSug"><button data-syn="${k}|acc" title="Use This">✦ ${esc(g)}</button><button data-syn="${k}|rej" title="Reject" aria-label="Reject">×</button></span>`:'';})()}</td><td>${timesOf(s).map(x=>todPill(s.ie,x)).join(' ')}</td><td class="n">${fmt8(s.e8)}</td><td>${esc(sceneCast(s).map(o=>o.name).join(', '))}</td><td>${esc(sceneDay(s).map(o=>o.name).join(', '))}</td><td class="bdEls">${cell(s)}</td><td class="n">${esc(sdayOf(s))}</td><td>${stOf(s)?esc((STATUS.find(x=>x[0]===stOf(s))||['',''])[1]):''}</td><td class="n">${s.pg}</td></tr>`;}).join('')||bdNil(12,anyF)}</tbody>`);}
   if(T==='loc'){const m=new Map();ks.forEach(k=>{const s=SC[k];const id=(s.ie+'|'+s.set).toLowerCase();const o=m.get(id)||{ie:s.ie,set:s.set,ks:[],g:new Set(),e:0,t:new Set()};o.ks.push(k);o.g.add(s.grp||s.key);o.e+=s.e8;timesOf(s).forEach(x=>x&&o.t.add(x));m.set(id,o);});const L=[...m.values()].filter(o=>bdHas(q,o.ie,o.set)).sort((a,b)=>b.e-a.e);
     return tw(`<thead><tr><th>I/E</th><th>Set</th><th>Time</th><th>Scenes</th><th>Count</th><th>Length</th></tr></thead><tbody>${L.map(o=>`<tr><td class="n">${esc(o.ie)}</td><td class="bdSet">${esc(o.set)}</td><td>${[...o.t].map(x=>todPill(o.ie,x)).join(' ')}</td><td class="bdSc">${bdLinks(o.ks)}</td><td class="n">${o.g.size}</td><td class="n">${fmt8(o.e)}</td></tr>`).join('')||bdNil(6,anyF)}</tbody>`);}
   if(T==='els'){const on=new Set(ks);const all=allEls();const L=CATS.filter(([c])=>all[c]&&(!f.cat||f.cat===c)).flatMap(([c,n])=>[...all[c].values()].map(o=>({c,n,o,ks:o.ks.filter(k=>on.has(k))})).filter(x=>x.ks.length&&bdHas(q,x.o.name,n)).sort((a,b)=>b.ks.length-a.ks.length||a.o.name.localeCompare(b.o.name)));
@@ -1581,7 +1592,7 @@ function openCard(ids,focus){const list=ids.map(id=>S.an.find(a=>a.id===id)).fil
     else if(a.k==='cut')body=`<div class="dkRow"><textarea class="in" data-nf="${a.id}" rows="2" placeholder="Why it was cut, or what was said instead" aria-label="Note about the cut">${esc(a.x||'')}</textarea></div>`;
     else if(!ed)body=`<div class="dkRow"><button class="dkEl" data-d="toEl" data-id="${a.id}" title="Open In Elements" style="${catSty(catOf(a))}"><i></i><span>${esc(canon(a.cat,a.name))}</span></button></div>`;
     else{const m=findMatches(a).length;const c=catOf(a),k=elKeyOf(a);const same=S.an.filter(b=>b.k==='tag'&&catOf(b)===c&&elKeyOf(b)===k).length+Object.values(S.sc).reduce((t,st)=>t+(st.els||[]).filter(x=>catOf(x)===c&&elKeyOf(x)===k).length,0);
-      body=`<div class="dkRow"><button class="dkEl" data-d="toEl" data-id="${a.id}" title="Open In Elements" style="${catSty(c)}"><i></i><span>${esc(canon(a.cat,a.name))}</span></button><select class="in" data-tc="${a.id}" style="flex:0 0 150px;margin-left:auto" aria-label="Category">${CATS.map(([cc,nm])=>`<option value="${cc}" ${cc===c?'selected':''}>${esc(nm)}</option>`).join('')}</select></div>${m||same>1?`<div class="dkRow" style="flex-wrap:wrap">${m?`<button class="btn sm" data-d="tagall" data-id="${a.id}">Review ${m} Other Place${m===1?'':'s'} This Word Appears…</button>`:''}${same>1?`<button class="btn sm" data-d="sepOne" data-id="${a.id}">Separate This One</button>`:''}</div>`:''}`;}
+      body=`<div class="dkRow"><button class="dkEl" data-d="toEl" data-id="${a.id}" title="Open In Elements" style="${catSty(c)}"><i></i><span>${esc(canon(a.cat,a.name))}</span></button><select class="in" data-tc="${a.id}" style="flex:0 0 150px;margin-left:auto" aria-label="Category">${CATS.map(([cc,nm])=>`<option value="${cc}" ${cc===c?'selected':''}>${esc(nm)}</option>`).join('')}</select></div>${kidCat(c)&&minMay()?`<div class="dkRow"><label class="chk" style="margin:0"><input type="checkbox" data-min="${esc(k)}" ${S.minors&&S.minors[k]?'checked':''}> Minor (Under 18)</label></div>`:''}${m||same>1?`<div class="dkRow" style="flex-wrap:wrap">${m?`<button class="btn sm" data-d="tagall" data-id="${a.id}">Review ${m} Other Place${m===1?'':'s'} This Word Appears…</button>`:''}${same>1?`<button class="btn sm" data-d="sepOne" data-id="${a.id}">Separate This One</button>`:''}</div>`:''}`;}
     return `<div class="dkRow"${n?' style="border-top:1px solid var(--line);padding-top:8px"':''}><span class="lab">${a.k==='hl'?'Highlight':a.k==='cut'?'Cut On The Day':'Tag'}</span><span class="dkQ">“${esc(a.q)}”</span>${markMay(a)?`<button class="btn sm danger" data-d="del" data-id="${a.id}">Remove</button>`:''}${n?'':closeBtn}</div>${a.flag?`<div class="dkRow"><span class="pill rvC">${S.lock&&S.lock.col?'changed in '+esc(revName(S.lock.col)):'text changed'}</span><span class="dkQ">was “${esc(a.was||'')}”</span><button class="btn sm" data-d="ack" data-id="${a.id}">Looks Right</button></div>`:''}${body}`;}).join('');placeDock();
   if(focus){const f=d.querySelector('textarea,input');if(f)setTimeout(()=>{f.focus();if(f.select&&f.tagName==='INPUT')f.select();},30);}}
 function reviewMatches(a){const ms=findMatches(a);if(!ms.length)return;const word=annoText(a);
@@ -1634,6 +1645,7 @@ dock.addEventListener('click',e=>{dockTouch=Date.now();const b=e.target.closest(
     pushUndo();a.name=n;hideDock();renderAll(true);scheduleSave();openElement(catOf(a)+'|'+elKeyOf(a),true);return;}});
 dock.addEventListener('input',e=>{const t=e.target;if(t.dataset.nf){const a=S.an.find(x=>x.id===t.dataset.nf);if(a){if(!t._u){pushUndo();t._u=1;}a.x=t.value;scheduleSave();}}});
 dock.addEventListener('change',e=>{const t=e.target;if(t.dataset.nf){if(V.tab==='notes')renderSide();return;}
+  if(t.dataset.min!=null){if(!minMay())return;pushUndo();setMinor(t.dataset.min,t.checked);SUGC=null;renderAll(true);scheduleSave();return;}
   if(t.dataset.ly){const n=S.an.find(x=>x.id===t.dataset.ly);if(!n)return;pushUndo();n.ly=t.value;reindex();light(n.s[0],n.t[0]);if(!vis(n))hideDock();scheduleSave();return;}
   const id=t.dataset.tc;const a=id&&S.an.find(x=>x.id===id);if(!a)return;pushUndo();const c=catOf(a);if(isChar(c)&&isChar(t.value)){charMove(elKeyOf(a),t.value);renderAll(true);}else{a.cat=t.value;if(isChar(t.value))a.name=a.name.toUpperCase();if(t.value==='cast'&&SDAY.has(elKeyOf(a))===false&&S.notCast)delete S.notCast[elKeyOf(a)];light(a.s[0],a.t[0]);}scheduleSave();openCard(cardIds);});
 $('#page').addEventListener('click',e=>{const sel=window.getSelection();if(sel&&!sel.isCollapsed)return;const bt=e.target.closest('.beat');if(bt){const b=S.beats.find(x=>x.id===bt.dataset.b);if(b)beatDialog(b);return;}const sp=e.target.closest('[data-a]');if(sp){openCard(sp.dataset.a.split(','),false);return;}if(dockMode==='card')hideDock();const h=e.target.closest('.t-h');if(h)setCur(elSc[+h.dataset.i],false);const sp2=e.target.closest('.split');if(sp2)setCur(+sp2.dataset.k,false);});
@@ -1666,7 +1678,7 @@ $('#panel').addEventListener('click',e=>{const s=SC[cur];
   const hx=e.target.closest('[data-hdx]');if(hx&&s){const m=(s.mods||[])[+hx.dataset.hdx];const host=s.ico?SC.find(x=>x.key===s.icOf):s;
     if(/^(INTERCUT|SPLIT SCREEN|INTERCUT · PHONE)$/.test(m||'')&&host&&host.icK){pushUndo();scGroup(host).filter(x=>x.key===host.key||x.icOf===host.key).forEach(x=>{const st=scState(x);st.hd=Object.assign({},st.hd||{},{mods:(x.mods||[]).filter(z=>!/^(INTERCUT|SPLIT SCREEN|INTERCUT · PHONE)$/.test(z)),ed:Date.now()});});carryIc(host);icOff(scState(host));afterScEdit(host.key);return;}
     pushUndo();hdSet(s,'modx',hx.dataset.hdx);renderAll(true);scheduleSave();return;}
-  const el=e.target.closest('[data-el]');if(el){const ck=el.dataset.el;if(V.tab==='els'){V.elOpen=V.elOpen===ck?null:ck;V.elStep=false;renderSide();}else if(isChar(ck.split('|')[0])&&CAN.edit){e.stopPropagation();chMenu(ck,el);if(e.detail===0){const f=$('#chMenu button');if(f)f.focus();}}else openElement(ck);return;}
+  const el=e.target.closest('[data-el]');if(el){const ck=el.dataset.el;if(V.tab==='els'){V.elOpen=V.elOpen===ck?null:ck;V.elStep=false;renderSide();}else if(kidCat(ck.split('|')[0])&&CAN.edit){e.stopPropagation();chMenu(ck,el);if(e.detail===0){const f=$('#chMenu button');if(f)f.focus();}}else openElement(ck);return;}
   const uc=e.target.closest('[data-uncast]');if(uc&&s){const [kind,k]=uc.dataset.uncast.split('|');pushUndo();if(kind==='sc'){const st=scState(s);if(st.noCast)delete st.noCast[k];}else delete S.notCast[k];renderAll(true);scheduleSave();return;}
   const rm=e.target.closest('[data-rm]');if(rm&&s){const [c,k]=rm.dataset.rm.split('|');pushUndo();const st=scState(s);const au=isChar(c)&&(s.autoCast.get(k)||s.autoDay.get(k));if(au){(st.noCast||(st.noCast={}))[k]=au;renderAll(true);}const hit=x=>(isChar(c)?isChar(x.cat):x.cat===c)&&elKeyOf(x)===k;if(st.els)st.els=st.els.filter(x=>!hit(x));const before=S.an.length;S.an=S.an.filter(a=>!(a.k==='tag'&&hit(a)&&elSc[a.s[0]]===cur));if(S.an.length!==before){reindex();light(s.i,s.end);}else light();scheduleSave();return;}
   const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
@@ -2056,8 +2068,7 @@ function unCap(t){const names=charWords(),cw=caseWords();
       const o=cw.get(b.toLowerCase());return (names.has(b)&&!role)||(intro&&(nw===1||!cw.has(b.toLowerCase())))||/^(MR|MRS|MS|DR|JR|SR)$/.test(b)||(o&&o[0]>o[1])?nameCase(w):w.toLowerCase();}).join('');
     return /(^|[.!?…]["”’)]*\s+)$/.test(before)?out[0].toUpperCase()+out.slice(1):out;});}
 function synSug(s){const E=S.els;if(!E||s.i==null)return '';const acts=[];for(const i of s.L||[]){const e=E[i];if(e&&e.t==='a'&&e.x&&e.x.trim()&&!/^\s*(INTERCUT|SPLIT ?SCREEN|END (OF )?(MONTAGE|INTERCUT))\b/.test(e.x))acts.push(e.x.trim().replace(/^[-–—•*]+\s*/,''))}
- const tc=w=>w.split(/([ \-'])/).map(x=>x.length>1?x[0]+x.slice(1).toLowerCase():x).join('');
- if(!acts.length){const c=sceneCast(s).map(o=>tc(o.name));if(!c.length)return '';return c.length===1?`${c[0]} speaks.`:`${c.slice(0,-1).join(', ')} and ${c.at(-1)} talk.`}
+ if(!acts.length){const c=sceneCast(s).map(o=>nameCase(o.name));if(!c.length)return '';return c.length===1?`${c[0]} speaks.`:`${c.slice(0,-1).join(', ')} and ${c.at(-1)} talk.`}
  let t=acts.join(' ').replace(/\s+/g,' ').trim();
  t=unCap(t).replace(/\s*\((?:[^()]*\d[^()]*)\)/g,'');
  const se=(t.match(/[^.!?]+[.!?]+["”’)]?/g)||[t]).map(x=>x.trim());const names=sceneCast(s).map(o=>o.name.split(' ')[0].toLowerCase()).filter(n=>n.length>1);let k=se.slice(0,3).findIndex(x=>names.some(n=>new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(x)));if(k<0)k=0;let out=se[k];if(out.split(' ').length<6&&se[k+1])out+=' '+se[k+1];
@@ -2624,16 +2635,16 @@ function sceneLinkText(s){const E=S.els;let t='';const off={};const a0=s.r0??s.i
    the others are key~2, key~3. Every scene and part carries sid, its stable id (SH15), and sids, the ids of parts joined into it. */
 function linkData(scope,withText){const IE={'INT':'INT.','EXT':'EXT.','INT/EXT':'INT./EXT.','EXT/INT':'INT./EXT.','EST':'EXT.'};let pick;
   if(scope==='all')pick=()=>true;else if(scope.startsWith('day:')){const d=S.days.find(x=>x.id===scope.slice(4));const ks=new Set(d?d.keys:[]);pick=s=>ks.has(s.key);}else pick=(s,k)=>S.setups.some(u=>elSc[u.e0]===k);
-  const scenes=[];SC.forEach((s,k)=>{if(!pick(s,k)||/^OMITTED$/i.test(String(s.slug).trim()))return;const {t,off}=sceneLinkText(s);const st1=S.sc[s.key]||{};const ofS=s.of&&SC.find(x=>x.key===s.of);const o={key:s.key,sid:s.sid,sids:(st1.sidWas||[]).slice(),num:s.num,ie:IE[s.ie]||'',loc:s.set,tod:s.todR||'',rel:s.rel||'',mods:(s.mods||[]).slice(),inh:!!s.inh,ask:!!s.ask,sday:st1.sday||'',hdEd:(st1.hd&&st1.hd.ed)||0,of:s.pt?s.base:'',base:s.base||s.num,pt:s.pt||0,pts:s.pts||0,part:s.icK?s.icK:s.carve?((S.splits[s.i]||{}).mon?'beat':'own'):s.ret?'back':s.split?'part':(s.cont||s.own)?'head':s.pt?'first':'',tods:(s.tods||[]).slice(),minors:sceneChars(s).filter(c=>isMinor(c.name)).map(c=>c.name),slug:s.slug,syn:s.syn||'',pages:fmt8(s.e8),cast:sceneCast(s).map(c=>c.name),status:stOf(s),setups:[],pg:String(s.pg??''),pgEnd:String(((S.els[s.end]||{}).pg)??s.pg??''),bd:CATS.filter(([c])=>c!=='cast').map(([c,n])=>[n,sceneEls(s,c).map(x=>x.name)]).filter(x=>x[1].length)};Object.assign(o,flagsOut(S.sc[s.key]));{const cl=((S.clear||{})[s.key]||[]).map(c=>({id:c.id,x:c.x,type:c.type,plan:c.plan,status:c.status,note:c.note||''}));if(cl.length)o.cl=cl;}if(withText){o.text=t;const br=[];let last=null;for(let i=s.r0??s.i;i<=s.end;i++){const pg=(S.els[i]||{}).pg;if(off[i]&&pg!=null&&pg!==last){br.push([off[i][0],String(pg)]);last=pg;}}o.pgBreaks=br;}
+  const scenes=[];SC.forEach((s,k)=>{if(!pick(s,k)||/^OMITTED$/i.test(String(s.slug).trim()))return;const {t,off}=sceneLinkText(s);const st1=S.sc[s.key]||{};const ofS=s.of&&SC.find(x=>x.key===s.of);const o={key:s.key,sid:s.sid,sids:(st1.sidWas||[]).slice(),num:s.num,ie:IE[s.ie]||'',loc:s.set,tod:s.todR||'',rel:s.rel||'',mods:(s.mods||[]).slice(),inh:!!s.inh,ask:!!s.ask,sday:st1.sday||'',hdEd:(st1.hd&&st1.hd.ed)||0,of:s.pt?s.base:'',base:s.base||s.num,pt:s.pt||0,pts:s.pts||0,part:s.icK?s.icK:s.carve?((S.splits[s.i]||{}).mon?'beat':'own'):s.ret?'back':s.split?'part':(s.cont||s.own)?'head':s.pt?'first':'',tods:(s.tods||[]).slice(),minors:minorsIn(s),slug:s.slug,syn:s.syn||'',pages:fmt8(s.e8),cast:sceneCast(s).map(c=>c.name),status:stOf(s),setups:[],pg:String(s.pg??''),pgEnd:String(((S.els[s.end]||{}).pg)??s.pg??''),bd:CATS.filter(([c])=>c!=='cast').map(([c,n])=>[n,sceneEls(s,c).map(x=>x.name)]).filter(x=>x[1].length)};Object.assign(o,flagsOut(S.sc[s.key]));{const cl=((S.clear||{})[s.key]||[]).map(c=>({id:c.id,x:c.x,type:c.type,plan:c.plan,status:c.status,note:c.note||''}));if(cl.length)o.cl=cl;}if(withText){o.text=t;const br=[];let last=null;for(let i=s.r0??s.i;i<=s.end;i++){const pg=(S.els[i]||{}).pg;if(off[i]&&pg!=null&&pg!==last){br.push([off[i][0],String(pg)]);last=pg;}}o.pgBreaks=br;}
     setupsIn(k).forEach(u=>{const a=Math.max(u.e0,s.i),b=Math.min(u.e1,s.end);o.setups.push({id:u.id,label:u.label,desc:u.desc||specTxt(u,true),sz:u.sz||'',ang:u.ang||'',mv:u.mv||'',lens:u.lens||'',grp:u.grp||0,shot:!!u.shot,pages:fmt8(setupE8(u)),s:off[a]?off[a][0]+(a===u.e0?suO0(u):0):0,e:off[b]?(b===u.e1?off[b][0]+suO1(u):off[b][1]):0});});scenes.push(o);});
   /* Location needs per set (Dec 14): The Grove offers them on that set's location in the Producer's Brief and reads them in Scouting.
      Both tools can add, reword and remove (see linkPull); ed = reworded here at, gEd = the newest Grove edit taken in. */
   const needs=[];{const sk=new Set();SC.forEach((s,k)=>{if(!pick(s,k)||/^OMITTED$/i.test(String(s.slug).trim()))return;const key=setKey(s);if(!key||sk.has(key))return;sk.add(key);const L=needsOf(s);if(L.length)needs.push({set:s.set,sk:key,L:L.map(n=>({id:n.id,x:n.x,q:n.q||'',sc:n.sc,ed:n.ed||0,gEd:n.gEd||0}))});});}
   /* Permits (Dec 16 audit: they never reached The Grove): per location, the permits added here (with their status) and the
      ones its scenes still suggest. The Grove keeps the record in Clearances › Permits; a change made there comes back (o.pm). */
-  const permits=[];{const ks=new Set(scenes.map(x=>x.key));pmLocs().forEach(L=>{if(!L.scenes.some(x=>ks.has(x.key)))return;const P=permitsOf(L.key);const sg=pmSuggest(L.key);if(!P.length&&!sg.length)return;
+  const permits=[];{const ks=new Set(scenes.map(x=>x.key));pmAll().forEach(L=>{if(!L.scenes.some(x=>ks.has(x.key)))return;const P=permitsOf(L.key).filter(p=>!p.no);const ty=x=>x==='work'?'other':x;const sg=pmSuggest(L.key);if(!P.length&&!sg.length)return;
     permits.push({loc:L.name,key:L.key,sets:[...new Set(L.scenes.map(x=>x.set).filter(Boolean))],scenes:L.scenes.map(x=>x.num),
-      L:P.map(p=>({id:p.id,type:p.type,name:pmName(p),by:p.by||'',status:p.status||'Not started',from:p.from||'',to:p.to||'',contact:p.contact||'',note:p.note||'',ed:p.ed||0})),need:sg.map(([t,why])=>({type:t,name:PMT[t]||t,why}))});});}
+      L:P.map(p=>({id:p.id,type:ty(p.type),name:pmName(p),by:p.by||'',status:p.status||'Not started',from:p.from||'',to:p.to||'',contact:p.contact||'',note:p.note||'',ed:p.ed||0})),need:sg.map(([t,why])=>({type:ty(t),name:PMT[t]||t,why}))});});}
   /* renames made here (Dec 16, P10): The Grove renames its cast member or element in place (keeping its number, actor, details and every link) */
   const ren=[];{const cn=x=>x==='cast'?'cast':(CATS.find(y=>y[0]===x)||[x,x])[1];for(const [q,a] of Object.entries(S.alias||{})){const i=q.indexOf('|');const c=q.slice(0,i);if(a&&a.from&&a.to&&keyOf(a.from)!==keyOf(a.to))ren.push({c:cn(c),tc:cn(c),from:a.from,to:canon(c,a.to),at:0});}for(const r of (S.renLog||[]))ren.push(r);}
   return {kind:'scriptdesk-link',v:1,ren,permits,nyu:NYU(),title:S.title,draft:S.draft||'',credit:S.credit||'',shareOpt:S.shareOpt||null,exported:new Date().toISOString(),scenes,ids:S.setups.map(u=>u.id),shotLog:S.shotLog||[],needs,needsGone:(S.gGone||[]).slice(-300)};}
@@ -2679,7 +2690,7 @@ function annotatedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new j
       o.lines.forEach((ln,j)=>{if(o.e.t==='tr')doc.text(ln.text,X(PX.tr),Y(o.row+j),{align:'right'});else doc.text(ln.text,bx,Y(o.row+j));});
       if(start){doc.setFont('courier','normal');doc.setFontSize(o.e.t==='h'?12*SCL:8);doc.text(pdfSafe(start.num),X(96),Y(o.row),{align:'right'});}
       if(RVS.has(o.i)){doc.setFont('courier','bold');doc.setFontSize(11);doc.setTextColor(194,65,12);doc.text('*',NX-15,Y(o.row)+1);doc.setTextColor(0);}
-      tags.forEach(a=>{if(a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);const tc=catOf(a),mk=MARK[tc];const c=rgbOf((CAT[tc]||{}).color||'#868e96');doc.setDrawColor(c[0],c[1],c[2]);doc.setLineWidth(1.1);let j0=1;o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(!sp)return;const y=Y(o.row+j);if(mk==='c')doc.roundedRect(sp[0]-1.5,y-8.4,sp[1]-sp[0]+3,11,5,5,'S');else if(mk==='b')doc.rect(sp[0]-1.5,y-8.4,sp[1]-sp[0]+3,11,'S');else if(mk==='s'){if(j0){const x=sp[0]-3.6,m=y-5.4;doc.line(x,m-2.6,x,m+2.6);doc.line(x-2.2,m-1.3,x+2.2,m+1.3);doc.line(x+2.2,m-1.3,x-2.2,m+1.3);}}else doc.line(sp[0],y+2.2,sp[1],y+2.2);j0=0;});});
+      tags.forEach(a=>{if(a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);const tc=catOf(a),mk=MARK[tc];const c=rgbOf((CAT[tc]||{}).color||'#868e96');doc.setDrawColor(c[0],c[1],c[2]);doc.setLineWidth(1.1);let j0=1;o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(!sp)return;const y=Y(o.row+j);if(mk==='c')doc.roundedRect(sp[0]-1.5,y-8.4,sp[1]-sp[0]+3,11,5,5,'S');else if(mk==='b')doc.rect(sp[0]-1.5,y-8.4,sp[1]-sp[0]+3,11,'S');else if(mk==='s'){if(j0){const x=sp[0]-3.6,m=y-5.4;doc.line(x,m-2.6,x,m+2.6);doc.line(x-2.2,m-1.3,x+2.2,m+1.3);doc.line(x+2.2,m-1.3,x-2.2,m+1.3);}}else{doc.line(sp[0],y+2.2,sp[1],y+2.2);if(mk==='v'&&j0){pdfDia(doc,sp[0]-3.8,y-3.6,5,c);doc.setLineWidth(1.1);}}j0=0;});});
       cuts.forEach(a=>{if(a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);doc.setDrawColor(200,40,40);doc.setLineWidth(.9);o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(sp)doc.line(sp[0]-1,Y(o.row+j)-2.6,sp[1]+1,Y(o.row+j)-2.6);});});
       scNotes(o.i).forEach(n=>boxes.push({y:Y(o.row),ty:tyOf(n),x:n.x.trim(),sc:start?start.num:''}));
       marks.forEach(a=>{if(a.k!=='note'||a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);const nc=rgbOf(anNoteHex(a));doc.setDrawColor(nc[0],nc[1],nc[2]);doc.setLineWidth(.8);doc.setLineDashPattern([1.4,1.4],0);let lastSp=null,lastJ=0;o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(sp){doc.line(sp[0],Y(o.row+j)+2.2,sp[1],Y(o.row+j)+2.2);lastSp=sp;lastJ=j;}});doc.setLineDashPattern([],0);
@@ -2892,7 +2903,7 @@ setInterval(()=>{if(window.CFAccount&&CFAccount.user&&CFAccount.user())palLoad()
 function stripColor(ie,tod){const P=palNow();const pick=(v,list)=>{v=String(v||'').toUpperCase().replace(/\./g,'').replace(/\s*\/\s*/g,'/').trim();if(v==='EST')v='EXT';if(v==='EXT/INT'||v==='I/E')v='INT/EXT';if(list.includes(v))return v;const t=v.split('/');for(let i=t.length-1;i>=0;i--)if(list.includes(t[i]))return t[i];return 'Other';};
   const c=P.cell[pick(ie,P.cols)+'|'+pick(tod,P.rows)];return (c&&c.bg)||'#ffffff';}
 /* what each scene's sheet says: built from tags, or the user's saved edits for that scene */
-function bdAuto(s,opt,CN){const blocks=CATS.map(([c,n])=>{let items=sceneEls(s,c).map(o=>o.name);if(c==='cast')items=sceneCast(s).map(o=>({n:CN.num.get(keyOf(o.name))||99,t:o.name+(isMinor(o.name)?' (minor)':'')})).sort((a,b)=>a.n-b.n).map(o=>`${o.n}  ${o.t}`);if(c==='dayplayers')items=sceneDay(s).map(o=>o.name+(isMinor(o.name)?' (minor)':''));return {n,items,color:CAT[c].color,c};}).filter(b=>b.items.length||b.c==='cast'||(opt&&opt.empty));
+function bdAuto(s,opt,CN){const blocks=CATS.map(([c,n])=>{let items=sceneEls(s,c).map(o=>o.name);if(c==='cast')items=sceneCast(s).map(o=>({n:CN.num.get(keyOf(o.name))||99,t:o.name+(isMinor(o.name)?' (minor)':'')})).sort((a,b)=>a.n-b.n).map(o=>`${o.n}  ${o.t}`);if(c==='dayplayers'||c==='extras')items=sceneEls(s,c).map(o=>o.name+(isMinor(o.name)?' (minor)':''));return {n,items,color:CAT[c].color,c};}).filter(b=>b.items.length||b.c==='cast'||(opt&&opt.empty));
   const N=needsOf(s);if(!opt||opt.needs!==false)if(N.length)blocks.push({n:'Location needs',items:N.map(n=>n.x),color:'#8a6d3b',c:'_needs'});
   const R2=riskOf(s);const lv=sceneLevel(s);const risk=(!opt||opt.risk!==false)&&R2.length?(NYU()?R2.map(r=>{const it=riskItem(r);return `${it.lvl===23?'L2–3':'L'+it.lvl}  ${it.catFull||it.cat} · ${it.short}${r.note?'. Plan: '+r.note:''}`;}).concat(['Approval: '+apprTxt(lv)]):R2.map(r=>`${SAFEM[r.cat]||r.cat}${r.note?' · '+r.note:''}`)):[];
   const gn=(S.gn||[]).filter(n=>n.scope==='scene'&&n.key===s.key&&n.x&&n.x.trim()).map(n=>n.x.trim());const tx=S.an.filter(a=>a.k==='note'&&a.sc&&(a.x||'').trim()&&elSc[a.s[0]]===SC.indexOf(s)).map(a=>a.x.trim());
@@ -3027,7 +3038,7 @@ function dnSched(s){const t=String(todFor(s)||'').toUpperCase();if(!t)return '';
   for(const [re,v] of [[/LATE AFTERNOON/,'LATE AFTERNOON'],[/AFTERNOON/,'AFTERNOON'],[/MORNING/,'MORNING'],[/SUNRISE/,'SUNRISE'],[/DAWN/,'DAWN'],[/SUNSET/,'SUNSET'],[/DUSK|EVENING/,'DUSK'],[/MAGIC/,'MAGIC HOUR'],[/NIGHT/,'NIGHT'],[/DREAM/,''],[/DAY/,'DAY']])if(re.test(t))return v;return t;}
 function dnBreakdown(s){const t=String(todFor(s)||'').toUpperCase();if(!t)return '';
   for(const [re,v] of [[/DREAM/,'DREAM'],[/LATE AFTERNOON/,'LATE AFTERNOON'],[/AFTERNOON/,'AFTERNOON'],[/MORNING/,'MORNING'],[/SUNRISE|DAWN/,'SUNRISE/DAWN'],[/SUNSET|DUSK|MAGIC/,'SUNSET/DUSK/MAGIC HOUR'],[/EVENING/,'EVENING'],[/NIGHT/,'NIGHT'],[/DAY/,'DAY']])if(re.test(t))return v;return t;}
-const minorsIn=s=>sceneChars(s).filter(o=>isMinor(o.name)).map(o=>o.name);
+const minorsIn=s=>kidsIn(s).map(o=>o.n);
 const riskShort=(s,cats)=>riskOf(s).filter(r=>!cats||cats.includes(r.cat)).map(r=>{const it=riskItem(r);return it.cat+': '+it.short;});
 function levelTxt(s){const R2=riskOf(s);if(!R2.length)return '';if(!NYU())return 'Safety: '+R2.map(r=>SAFEM[r.cat]||r.cat).filter((v,i,a)=>a.indexOf(v)===i).join(', ');const lv=sceneLevel(s);const tbd=R2.some(r=>riskItem(r).lvl===23);return `Level ${lv}${tbd&&lv<3?'–3 (TBD)':''} · ${lv===3?'RM':'PA'}: ${R2.map(r=>riskItem(r).cat).filter((v,i,a)=>a.indexOf(v)===i).join(', ')}`;}
 const sceneNotes=s=>(S.gn||[]).filter(n=>n.scope==='scene'&&n.key===s.key&&n.x&&n.x.trim()).map(n=>n.x.trim().replace(/\s+/g,' '));
@@ -3140,12 +3151,12 @@ const inGrove=x=>!!(S.gLk&&x&&(x.gEd||(S.gIn||{})[x.id]));
 const ST_TONE={'Open':'o','Not started':'o','Requested':'p','Applied':'p','Cleared':'g','Approved':'g','Replaced':'b','Denied':'r','Not needed':'n'};
 const stBadge=v=>`<span class="stB st-${ST_TONE[v]||'o'}">${esc(TCASE(v))}</span>`;
 // Permits, Approvals, Clearances (O2, O3): the one place Script Desk adds and edits them
-function pacPart(s){const k=locKeyOf(s);const P=pmShown(k),L=clList(s);const sg=pmSuggest(k),cs=clSuggest(s);const loc=pmLocs().find(o=>o.key===k);
+function pacPart(s){const k=locKeyOf(s);const P=pmShown(k),L=clList(s);const sg=pmSuggest(k),cs=clSuggest(s);const kids=sensOf('min')==='h'?[]:kidsIn(s).map(o=>({q:'minor~'+o.k,n:o.n.toUpperCase()}));const kP=kids.flatMap(o=>pmShown(o.q).map(p=>({p,o}))),kS=minMay()?kids.filter(o=>pmSuggest(o.q).length):[];const loc=pmLocs().find(o=>o.key===k);
   const grp=g=>P.filter(p=>PMG[p.type]===g);
-  const row=p=>`<button class="pacRow" data-pm="${p.id}"><b>${esc(TCASE(pmName(p)))}</b>${stBadge(p.status||'Not started')}${p.by?`<small>${esc(p.by)}</small>`:''}</button>`;
-  return {n:P.length+L.length,html:`<div class="scSub">${esc(loc?loc.name:'')}</div>${PM_GROUPS.map(([g])=>{const x=grp(g);return x.length?`<div class="pacH">${esc(TCASE(g==='Location agreement'?'Location Agreements':g))}</div>${x.map(row).join('')}`:'';}).join('')}
+  const row=(p,who)=>`<button class="pacRow" data-pm="${p.id}"><b>${esc(TCASE(pmName(p)))}${who?' · '+esc(who):''}</b>${stBadge(p.status||'Not started')}${p.by?`<small>${esc(p.by)}</small>`:''}</button>`;
+  return {n:P.length+kP.length+L.length,html:`<div class="scSub">${esc(loc?loc.name:'')}</div>${PM_GROUPS.map(([g])=>{const x=grp(g).map(p=>row(p)).concat(g==='Permits'?kP.map(({p,o})=>row(p,o.n)):[]);return x.length?`<div class="pacH">${esc(TCASE(g==='Location agreement'?'Location Agreements':g))}</div>${x.join('')}`:'';}).join('')}
     <div class="scBtns"><button class="btn sm" data-act="addPm">Add A Permit Or Approval</button></div>
-    ${sg.length?`<div class="spotLbl">Spotted</div><div class="chips">${sg.map(([t,why])=>`<span class="chip sugChip pmSug"><button data-pmadd="${t}" title="Because Of ${esc(TCASE(why))}">✓ ${esc(TCASE(PMT[t]))}</button><button class="x" data-pmno="${t}" aria-label="Dismiss ${esc(TCASE(PMT[t]))}">×</button></span>`).join('')}</div>`:''}
+    ${sg.length||kS.length?`<div class="spotLbl">Spotted</div><div class="chips">${kS.map(o=>`<span class="chip sugChip pmSug"><button data-pmadd="work" data-pmk="${esc(o.q)}">✓ Child Work Permit · ${esc(o.n)}</button><button class="x" data-pmno="work" data-pmk="${esc(o.q)}" aria-label="Dismiss Child Work Permit · ${esc(o.n)}">×</button></span>`).join('')}${sg.map(([t,why])=>`<span class="chip sugChip pmSug"><button data-pmadd="${t}" title="Because Of ${esc(TCASE(why))}">✓ ${esc(TCASE(PMT[t]))}</button><button class="x" data-pmno="${t}" aria-label="Dismiss ${esc(TCASE(PMT[t]))}">×</button></span>`).join('')}</div>`:''}
     <div class="pacH pacC">Clearances</div>${L.map(c=>`<button class="pacRow" data-cl="${c.id}"><b>${esc(c.x)}</b>${stBadge(c.status)}<small>${esc(TCASE(c.type))} · ${esc(TCASE(c.plan))}</small></button>`).join('')}
     <div class="scAdd"><input class="in" id="clIn" aria-label="Clearance"><button class="btn sm" data-act="addClear">Add</button></div>
     ${cs.length?`<div class="spotLbl">Spotted</div><div class="chips">${cs.map(g=>`<span class="chip sugChip clSug"><button class="clAdd" data-sugcl="${esc(g.x)}" data-sugty="${esc(g.type)}" data-sugq="${esc(g.q)}" title="${esc(g.q.length>140?g.q.slice(0,139)+'…':g.q)}">✓ <small>${esc(TCASE(g.type))}</small> ${esc(g.x)}</button><button class="x" data-nocl="${esc(g.x)}" aria-label="Dismiss ${esc(g.x)}">×</button></span>`).join('')}</div>`:''}`};}
@@ -3547,9 +3558,7 @@ function spCastWords(){const w=new Set();S.els.forEach(e=>{if(e.t==='c'){const n
 function spGuess(x,known){const k=keyOf(x);for(const [c,m] of Object.entries(known))if(m.has(k))return c;const last=x.split(' ').pop();for(const [c,re] of Object.entries(SP_WORDS))if(re.test(x)||re.test(last))return c;return 'props';}
 function sugBuild(){SUGC={byEl:{},byScene:{}};if(!S)return SUGC;S.spotNo=S.spotNo||{};const cast=spCastWords();const known=allEls();delete known.cast;const skip=spSkip();
   const tagged=(i,a,b)=>S.an.some(x=>x.k==='tag'&&x.s[0]<=i&&x.t[0]>=i&&!(x.t[0]===i&&x.t[1]<=a)&&!(x.s[0]===i&&x.s[1]>=b));
-  // speaking characters in one scene only: spotted as Day Players (SV55)
-  const inN=new Map();SC.forEach(s=>s.autoCast.forEach((n,k)=>{const x=inN.get(k)||inN.set(k,new Set()).get(k);x.add(s.grp||s.key);}));const many=nScenes()>2;
-  SC.forEach((s,k)=>{const tags=[],seen=new Map();const haz=[];const hseen=new Set();const FG=flagsOf(S.sc[s.key]);const dp=many?[...s.autoCast].filter(([c])=>inN.get(c).size===1&&!S.spotNo['dp|'+c]).map(([c,n])=>({k:c,name:n,key:'dp|'+c})):[];
+  SC.forEach((s,k)=>{const tags=[],seen=new Map();const haz=[];const hseen=new Set();const FG=flagsOf(S.sc[s.key]);
     for(let i=s.i;i<=s.end;i++){const e=S.els[i];if(!e)continue;
       if(e.t==='a'){const nth={};let lh='';const re=/\b[A-Z][A-Z0-9'’&.-]*[A-Z0-9](?:\s+[A-Z][A-Z0-9'’&.-]*[A-Z0-9])*\b/g;let m;
         while((m=re.exec(e.x))){const words=m[0].split(/\s+/);const stop=w=>SP_STOP.has(w)||SP_STOP.has(w.replace(/[.']/g,''));
@@ -3564,10 +3573,10 @@ function sugBuild(){SUGC={byEl:{},byScene:{}};if(!S)return SUGC;S.spotNo=S.spotN
       if(e.t==='a'||e.t==='h'||e.t==='p'){SP_HAZ.forEach(([cat,re])=>{if(hseen.has(cat))return;const m=e.x.match(re);if(!m)return;const key='h|'+s.key+'|'+cat;if(S.spotNo[key])return;if(FG.some(r=>genOf(r)===cat))return;hseen.add(cat);haz.push({cat,word:m[0],q:e.x,key});});}}
     if(/\bEXT\b/.test(s.slug)&&/\bNIGHT\b/.test(s.slug)&&!hseen.has('night')){const key='h|'+s.key+'|night';if(!S.spotNo[key]&&!FG.some(r=>genOf(r)==='night'))haz.push({cat:'night',word:'EXT. NIGHT',q:s.slug,key});}
     if(/\bMOVING\b/.test(s.slug)&&!hseen.has('vehicles')){const key='h|'+s.key+'|vehicles';if(!S.spotNo[key]&&!FG.some(r=>genOf(r)==='vehicles'))haz.push({cat:'vehicles',word:'MOVING',q:s.slug,key});}
-    SUGC.byScene[k]={tags,haz,dp};});
+    SUGC.byScene[k]={tags,haz};});
   return SUGC;}
 function sugAt(i){if(!S||S.sugHidden)return [];if(!SUGC)sugBuild();return SUGC.byEl[i]||[];}
-function sugScene(k){if(!SUGC)sugBuild();return SUGC.byScene[k]||{tags:[],haz:[],dp:[]};}
+function sugScene(k){if(!SUGC)sugBuild();return SUGC.byScene[k]||{tags:[],haz:[]};}
 // dashed underline on the page
 {const _seg=segHTML;segHTML=function(i){const sg=sugAt(i);if(!sg.length)return _seg(i);const e=S.els[i];const L=e.x.length;
   // only where nothing else is marked, so suggestions never fight real markup
@@ -3590,9 +3599,9 @@ function sugPop(o,x,y){if(!CAN.edit)return;const more=sugIn(elSc[o.i],o.w);let p
 document.addEventListener('click',e=>{const sp=e.target.closest&&e.target.closest('#page .sug');const p=$('#sugPop');if(!sp){if(p&&!p.hidden&&!e.target.closest('#sugPop'))p.hidden=true;return;}const sel=window.getSelection();if(sel&&!sel.isCollapsed)return;
   const [i,s,t]=sp.dataset.sug.split(':').map(Number);const o=sugFind(i,s,t);if(!o)return;e.stopPropagation();hideDock();sugPop(o,e.clientX,e.clientY);},true);
 // scene panel section: everything Script Desk spotted in this scene that is still waiting (tags, Day Players, conditions, safety flags)
-function spotPart(s){const k=SC.indexOf(s);const {tags,haz,dp}=S.sugHidden?{tags:[],haz:[],dp:[]}:sugScene(k);const cx=cxSug(s);const n=tags.length+haz.length+dp.length+cx.length;if(!n)return {n:0,html:''};
+function spotPart(s){const k=SC.indexOf(s);const {tags,haz}=S.sugHidden?{tags:[],haz:[]}:sugScene(k);const cx=cxSug(s);const n=tags.length+haz.length+cx.length;if(!n)return {n:0,html:''};
   const by={};tags.forEach(o=>(by[o.cat]||(by[o.cat]=[])).push(o));const col=catInk;const lab=c=>`<b style="${catSty(c)}"><i></i>${esc(CAT[c]?CAT[c].name:c)}</b>`;
-  return {n,html:`${dp.length?`<div class="spGrp">${lab('dayplayers')}${dp.map(o=>`<span class="spChip" style="--tc:${col('dayplayers')}"><span>${esc(o.name)}</span><button data-act="spDay" data-id="${esc(o.k)}" title="Move To Day Players" aria-label="Move ${esc(o.name)} To Day Players">✓</button><button data-act="spNo" data-sk="${esc(o.key)}" title="Not This" aria-label="Dismiss ${esc(o.name)}">×</button></span>`).join('')}</div>`:''}
+  return {n,html:`
    ${Object.entries(by).map(([c,arr])=>`<div class="spGrp">${lab(c)}${arr.map(o=>`<span class="spChip" style="--tc:${col(c)}"><button class="spGo" data-act="spGo" data-sk="${esc(o.key)}" data-k="${k}">${esc(o.text)}${o.n>1?` <b class="mono">×${o.n}</b>`:''}</button><button data-act="spOk" data-sk="${esc(o.key)}" data-k="${k}" title="Tag It" aria-label="Tag ${esc(o.text)}">✓</button><button data-act="spNo" data-sk="${esc(o.key)}" title="Not This" aria-label="Dismiss ${esc(o.text)}">×</button></span>`).join('')}</div>`).join('')}
    ${tags.reduce((t,o)=>t+o.n,0)>1?`<button class="btn sm" data-act="spAll" data-k="${k}">Tag All In Scene <b class="mono">${tags.reduce((t,o)=>t+o.n,0)}</b></button>`:''}
    ${cx.map(c=>`<div class="sgRow"><span>${esc(c.lab)} <small>${esc(c.kind==='el'?c.sub:c.sub2)}</small></span><button class="btn sm pri" data-act="sgCx" data-id="${esc(c.id)}">Add</button><button class="btn sm" data-act="sgCxNo" data-id="${esc(c.id)}">No</button></div>`).join('')}
@@ -3603,7 +3612,6 @@ function spotPart(s){const k=SC.indexOf(s);const {tags,haz,dp}=S.sugHidden?{tags
   if(act==='spNo'){dismissSug([b.dataset.sk]);return true;}
   if(act==='spAll'){const k=+b.dataset.k;acceptSug(sugIn(k));return true;}
   if(act==='spFlag'){const k=+b.dataset.k;const h=sugScene(k).haz.find(x=>x.key===b.dataset.sk);if(h)riskDialog(SC[k],null,h.q,hazPre(h),()=>{S.spotNo=S.spotNo||{};S.spotNo[h.key]=1;SUGC=null;});return true;}
-  if(act==='spDay'){pushUndo();charMove(b.dataset.id,'dayplayers');SUGC=null;renderAll(true);scheduleSave();return true;}
   return _pa(act,b);};}
 
 /* ============================================================
@@ -3727,16 +3735,16 @@ async function linkPull(id){try{if(!COL||!S||S.id!==id||S.sample||S.example)retu
   if(Array.isArray(o.mn)){S.minors=S.minors||{};S.minorsG=S.minorsG||{};const want=new Set(o.mn.map(n=>keyOf(n)));
     want.forEach(k=>{if(!S.minors[k]){S.minors[k]=true;S.minorsG[k]=1;ch=true;}});Object.keys(S.minorsG).forEach(k=>{if(!want.has(k)){delete S.minorsG[k];delete S.minors[k];ch=true;}});}
   /* permits added in The Grove from this script's suggestions (pmAdd) and suggestions turned down there (pmNo) */
-  for(const a of (Array.isArray(o.pmAdd)?o.pmAdd:[])){if(!a||!a.key||!a.type)continue;S.permits=S.permits||{};const L=S.permits[a.key]||(S.permits[a.key]=[]);if(L.some(p=>p.type===a.type))continue;
+  for(const a of (Array.isArray(o.pmAdd)?o.pmAdd:[])){if(!a||!a.key||!a.type)continue;S.permits=S.permits||{};if(isKidK(a.key)){a.type='work';if(permitsOf(a.key).some(p=>p.no))S.permits[a.key]=[];}const L=S.permits[a.key]||(S.permits[a.key]=[]);if(L.some(p=>p.type===a.type))continue;
     L.push({id:'p'+uid(),type:a.type,name:a.type==='other'?a.name||'':'',by:a.by||'',status:a.status||'Not started',from:'',to:'',contact:'',note:'',gEd:a.ed||0});ch=true;}
-  for(const kt of (Array.isArray(o.pmNo)?o.pmNo:[])){const [k,t]=String(kt).split('|');if(!k||!t)continue;S.permitNo=S.permitNo||{};const L=S.permitNo[k]||(S.permitNo[k]=[]);if(!L.includes(t)&&!permitsOf(k).some(p=>p.type===t)){L.push(t);ch=true;}}
+  for(const kt of (Array.isArray(o.pmNo)?o.pmNo:[])){const [k,t]=String(kt).split('|');if(!k||!t)continue;if(isKidK(k)){if(!permitsOf(k).length){S.permits[k]=[{id:'p'+uid(),type:'work',no:1}];ch=true;}continue;}S.permitNo=S.permitNo||{};const L=S.permitNo[k]||(S.permitNo[k]=[]);if(!L.includes(t)&&!permitsOf(k).some(p=>p.type===t)){L.push(t);ch=true;}}
   /* permits changed in The Grove: pm = {permitId:{status,by,from,to,contact,ed}}; the newer edit wins */
   for(const id in (o.pm||{})){const g=o.pm[id]||{};let p=null;for(const k in (S.permits||{})){p=(S.permits[k]||[]).find(x=>x.id===id);if(p)break;}if(!p||(g.ed||0)<=Math.max(p.ed||0,p.gEd||0))continue;
     for(const f of ['status','by','from','to','contact','note'])if(g[f]!=null&&g[f]!==p[f]){p[f]=g[f];ch=true;}p.gEd=g.ed;}
   /* a cast member or element renamed in The Grove (Dec 16, P10): ren = [{c, from, to, at}]; renamed here the same way as the element dialog does */
   for(const r of (Array.isArray(o.ren)?o.ren:[])){if(!r||!r.from||!r.to||keyOf(r.from)===keyOf(r.to))continue;const ck=r.c==='cast'?'cast':((CATS.find(y=>y[1]===r.c)||[])[0]);if(!ck)continue;S.gRen=S.gRen||{};const rk=ck+'|'+keyOf(r.from)+'|'+(r.at||0);if(S.gRen[rk])continue;S.gRen[rk]=1;
     const k=keyOf(r.from),nn=r.to;let hit=false;S.an.forEach(a=>{if(a.k==='tag'&&(isChar(ck)?isChar(a.cat):a.cat===ck)&&keyOf(a.name)===k){a.name=nn;hit=true;}});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(x=>{if((isChar(ck)?isChar(x.cat):x.cat===ck)&&keyOf(x.name)===k){x.name=nn;hit=true;}}));
-    if(isChar(ck)){if(S.dayP&&S.dayP[k]){delete S.dayP[k];S.dayP[keyOf(nn)]=nn;}S.alias=S.alias||{};S.alias['cast|'+k]={to:nn,from:r.from};if(S.minors&&S.minors[k]){S.minors[keyOf(nn)]=true;delete S.minors[k];}hit=true;}
+    if(isChar(ck)){if(S.dayP&&S.dayP[k]){delete S.dayP[k];S.dayP[keyOf(nn)]=nn;}S.alias=S.alias||{};S.alias['cast|'+k]={to:nn,from:r.from};kidMove(k,keyOf(nn));hit=true;}else if(ck==='extras')kidMove(k,keyOf(nn));
     if(hit)ch=true;}
   if(o.sc&&o.sc.cell&&JSON.stringify(o.sc)!==JSON.stringify(PAL_PROD)){PAL_PROD=o.sc;ch=true;}else if(!o.sc&&PAL_PROD){PAL_PROD=null;ch=true;}
   /* scene headings corrected in The Grove (Dec 16): h = {sceneKey:{ie,set,tod,mods,sday,ed}}; the newer edit wins, same record both ways.
@@ -3785,7 +3793,7 @@ function rpData(o){const ppd=Math.max(.5,+o.ppd||3);const cap=ppd*8;const tot=sc
   SC.forEach(s=>{Object.entries(tagMap).forEach(([c,id])=>sceneEls(s,c).forEach(x=>add(id,s,x.name)));
     riskOf(s).forEach(r=>{const it=riskItem(r);const m={air:'vehicles',drones:'vehicles',animals:'animals',stunts:'stunts',fire:'fire',water:'water',weapons:'weapons',vehicles:'vehicles',heights:'heights',intimacy:'intimacy',sfxmu:'sfx',minors:'minors',public:'public',night:'night',haz:'heights',equip:'night',tools:'weapons'}[r.cat]||null;if(m)add(m,s,it.short||it.cat);});
     if(isNight(s.tod)&&isExt(s.ie))add('night',s,'');if(/\bMOVING\b/i.test(s.slug))add('vehicles',s,'moving');
-    sceneChars(s).forEach(c=>{if(isMinor(c.name))add('minors',s,c.name);});
+    kidsIn(s).forEach(c=>add('minors',s,c.n));
     clList(s).forEach(c=>{if(/Music|Artwork|Brand|Screen/.test(c.type||''))add('music',s,c.x);});});
   const extra=new Map();
   const drivers=Object.values(D).map(d=>{const k=RP_DRV[d.id];let days=0,pg=0;const why=new Set();d.scenes.forEach(z=>{const x=(k.per||0)+(k.pp||0)*z.s.e8/8/ppd;days+=x;pg+=z.s.e8;z.why.forEach(w=>why.add(w));extra.set(z.s.key,(extra.get(z.s.key)||0)+x);});
@@ -3884,12 +3892,12 @@ function reportPDF(o){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF(
   if(nyu){head('NYU Special Scenes',RISK_LBL);const flags=[];SC.forEach(s=>riskOf(s).forEach(r=>flags.push({s,it:riskItem(r)})));
     if(!flags.length)text('No special scenes flagged.');else{const lvl=projectLevel();text(`Highest level: ${lvlTxt(lvl)}. Approval: ${apprTxt(lvl)}.`,10,'bold');y+=6;
       table([{t:'Sc',w:34,b:1},{t:'Category',w:120,wrap:1},{t:'What',w:170,wrap:1},{t:'Level',w:56},{t:'Approval',w:R-L-380,wrap:1}],flags.sort((a,b)=>b.it.lvl-a.it.lvl||SC.indexOf(a.s)-SC.indexOf(b.s)).map(f=>[f.s.num,f.it.catFull||f.it.cat,f.it.short,lvlTxt(f.it.lvl),apprTxt(f.it.lvl)]));}
-    const mn=d.C.filter(c=>isMinor(c.name));if(mn.length){sec('Minors');table([{t:'Role',w:200,b:1},{t:'Scenes',w:60,r:1},{t:'Days',w:60,r:1},{t:'',w:R-L-320}],mn.map(c=>[c.name,c.n,c.days,'']));}}
+    const mn=d.C.concat(d.DPL).filter(c=>isMinor(c.name));if(mn.length){sec('Minors');table([{t:'Role',w:200,b:1},{t:'Scenes',w:60,r:1},{t:'Days',w:60,r:1},{t:'',w:R-L-320}],mn.map(c=>[c.name,c.n,c.days,'']));}}
   // ================= 5. Open items (optional, you choose what's on it)
   const op=o.open||{};if(op.on){const groups=[];
     if(op.cl!==false){const cl=clAll().filter(({c})=>!/Cleared|Replaced|Not needed/.test(c.status||'Open'));if(cl.length)groups.push(['Clearances not confirmed',cl.map(({s,c})=>[s.num,`${c.x}${c.type?' ('+c.type+')':''}`,c.status||'Open'])]);}
     if(op.bare!==false){const bare=SC.filter(s=>!['props','wardrobe','setdress','stunts','vehicles','extras','sfx','makeup','animals','vfx','sound','equip'].some(c=>sceneEls(s,c).length));if(bare.length)groups.push(['Scenes with no breakdown beyond cast',bare]);}
-    if(op.permits!==false&&typeof pmLocs==='function'){const rows=pmLocs().flatMap(o=>pmShown(o.key).filter(p=>!pmDone(p)).map(p=>['',`${o.name}: ${pmName(p)}${p.by?' ('+p.by+')':''}`,p.status||'Not started']));if(rows.length)groups.push(['Permits not yet approved',rows]);}
+    if(op.permits!==false&&typeof pmLocs==='function'){const rows=pmAll().flatMap(o=>pmShown(o.key).filter(p=>!pmDone(p)).map(p=>['',`${o.name}: ${pmName(p)}${p.by?' ('+p.by+')':''}`,p.status||'Not started']));if(rows.length)groups.push(['Permits not yet approved',rows]);}
     if(op.tod!==false){const nt=SC.filter(s=>!s.tod);if(nt.length)groups.push(['Scenes missing a time of day',nt]);}
     if(op.shots){const ns=SC.filter((s,k)=>!covShots(k).length);if(ns.length)groups.push(['Scenes with no shots lined',ns]);}
     const own=String(op.custom||'').split('\n').map(t=>t.trim()).filter(Boolean);
@@ -4046,17 +4054,21 @@ const PM_GROUPS=[['Permits',[['city','City Or County Film Permit'],['state','Sta
  ['Approvals',[['building','Building management or board approval'],['business','Business or shop permission'],['neighbors','Neighbor notification or sign-offs'],['school','School production approval'],['campus','Campus location or facilities booking']]],
  ['Insurance',[['coi','Certificate of insurance (COI)'],['ai','Additional insured endorsement']]],
  ['Location agreement',[['agreement','Location agreement or release']]]];
-const PMT={},PM_ORD={},PMG={};PM_GROUPS.forEach(([g,l])=>l.forEach(([id,n])=>{PMG[id]=g;PM_ORD[id]=Object.keys(PMT).length;PMT[id]=n}));
+const PMT={},PM_ORD={},PMG={};PM_GROUPS.forEach(([g,l])=>l.forEach(([id,n])=>{PMG[id]=g;PM_ORD[id]=Object.keys(PMT).length;PMT[id]=n}));PMT.work='Child Work Permit';PMG.work='Permits';PM_ORD.work=-1;
 const PM_STATUS=['Not started','Applied','Approved','Denied','Not needed'];
 const PM_COL={'Not started':'#1d2024','Applied':'#b35c00','Approved':'#2b8a3e','Denied':'#c92a2a','Not needed':'#1d2024'};
 const pmDone=p=>p.status==='Approved'||p.status==='Not needed';
 const locKeyOf=s=>((S.sc[s.key]||{}).locK)||keyOf(locOf(s.set)||'(no location)');
 function pmLocs(){const m=new Map();SC.forEach(s=>{const k=locKeyOf(s);const o=m.get(k)||{key:k,name:locOf(s.set)||'(no location)',scenes:[]};o.scenes.push(s);m.set(k,o);});return [...m.values()];}
+// every child marked as a minor, with the scenes they are in: their permits are listed like a location's
+function pmKids(){if(sensOf('min')==='h')return [];const m=new Map();SC.forEach(s=>kidsIn(s).forEach(o=>{const x=m.get(o.k)||{key:'minor~'+o.k,name:o.n.toUpperCase(),scenes:[],kid:1};x.scenes.push(s);m.set(o.k,x);}));return [...m.values()];}
+const pmAll=()=>pmKids().concat(pmLocs());const isKidK=k=>String(k).startsWith('minor~');
+const pmKeyOf=(id,k)=>permitsOf(k).some(p=>p.id===id)?k:Object.keys(S.permits||{}).find(q=>S.permits[q].some(p=>p.id===id));
 function permitsOf(k){S.permits=S.permits||{};return S.permits[k]||[];}
-function pmShown(k){return permitsOf(k).filter(p=>p.type in PMT).map((p,i)=>[p,i]).sort((a,b)=>PM_ORD[a[0].type]-PM_ORD[b[0].type]||a[1]-b[1]).map(x=>x[0]);}
+function pmShown(k){return permitsOf(k).filter(p=>p.type in PMT&&!p.no).map((p,i)=>[p,i]).sort((a,b)=>PM_ORD[a[0].type]-PM_ORD[b[0].type]||a[1]-b[1]).map(x=>x[0]);}
 const pmName=p=>p.type==='other'?(p.name||'Other'):(PMT[p.type]||p.type);
 // what the scenes at a location suggest: [type, why]
-function pmSuggest(k){const L=pmLocs().find(o=>o.key===k);if(!L)return [];const out=new Map();const add=(t,why)=>{if(!out.has(t))out.set(t,why);};const nm=[L.name,...L.scenes.map(s=>s.set||'')].join(' ').toUpperCase();
+function pmSuggest(k){if(isKidK(k))return permitsOf(k).length?[]:[['work','a minor']];const L=pmLocs().find(o=>o.key===k);if(!L)return [];const out=new Map();const add=(t,why)=>{if(!out.has(t))out.set(t,why);};const nm=[L.name,...L.scenes.map(s=>s.set||'')].join(' ').toUpperCase();
   const ext=L.scenes.some(s=>/^EXT|I\/E|INT.*EXT/i.test(s.ie||''));const int=L.scenes.some(s=>/^INT/i.test(s.ie||''));
   if(ext){add('city','exterior scenes');add('parking','exterior scenes');}
   if(/\bPARK\b|MEADOW|TERRACE|PLAYGROUND|GARDEN|FOUNTAIN/.test(nm))add('parks','a park');
@@ -4069,12 +4081,13 @@ function pmSuggest(k){const L=pmLocs().find(o=>o.key===k);if(!L)return [];const 
   L.scenes.forEach(s=>{riskOf(s).forEach(r=>{const c=r.cat;if(c==='weapons'||c==='tools')add('weapons','a weapon flagged in sc '+s.num);if(c==='fire')add('fire','fire flagged in sc '+s.num);if(c==='air'||c==='drones')add('drone','aircraft or drone in sc '+s.num);if(c==='stunts'||c==='animals'||c==='minors')add('specialty',riskItem(r).cat.toLowerCase()+' in sc '+s.num);if(c==='sfxmu'||c==='haz')add('hazard','effects in sc '+s.num);if(c==='vehicles'&&ext){add('street','vehicles in sc '+s.num);add('police','vehicles in sc '+s.num);}});
     if(sceneEls(s,'animals').length)add('specialty','animals in sc '+s.num);if(sceneChars(s).some(c=>isMinor(c.name)))add('specialty','a minor in sc '+s.num);});
   const have=new Set(permitsOf(k).map(p=>p.type));const no=new Set((S.permitNo||{})[k]||[]);return [...out.entries()].filter(([t])=>(t in PMT)&&!have.has(t)&&!no.has(t));}
-function pmDialog(k,p,type){const L=pmLocs().find(o=>o.key===k);const isNew=!p;
+function pmDialog(k,p,type){const L=pmAll().find(o=>o.key===k);const isNew=!p;
   if(p&&inGrove(p)){heldDialog(esc(TCASE(pmName(p))),`${esc(L?L.name:'')} · ${L&&L.scenes.length===1?'Scene':'Scenes'} ${mono(esc(L?L.scenes.map(s=>s.num).join(', '):''))}`,[['Status',stBadge(p.status||'Not started')],['Issued By',esc(p.by||'')],['Covers',esc([p.from,p.to].filter(Boolean).join(' to '))],['Contact',esc(p.contact||'')],['Note',esc(p.note||'')]]);return;}
-p=p||{type:type||'city',status:'Not started'};
-  const opts=PM_GROUPS.map(([g,l])=>`<optgroup label="${esc(TCASE(g))}">${l.map(([id,n])=>`<option value="${id}" ${p.type===id?'selected':''}>${esc(TCASE(n))}</option>`).join('')}</optgroup>`).join('');
-  openModal(`<h3>${isNew?'Add A Permit Or Approval':esc(TCASE(pmName(p)))}</h3><div class="pSub">${esc(L?L.name:'')} · Scenes ${L?L.scenes.map(s=>s.num).join(', '):''}</div>
-   <div class="f"><label for="pmType">Type</label><select class="in" id="pmType">${opts}</select></div>
+p=p||{type:type||'city',status:'Not started'};const kid=isKidK(k);
+  const more=isNew&&!kid&&minMay()&&SC[cur]?kidsIn(SC[cur]).filter(o=>!pmShown('minor~'+o.k).length):[];
+  const opts=PM_GROUPS.map(([g,l])=>`<optgroup label="${esc(TCASE(g))}">${l.map(([id,n])=>`<option value="${id}" ${p.type===id?'selected':''}>${esc(TCASE(n))}</option>`).join('')}</optgroup>`).join('')+(more.length?`<optgroup label="Child Work Permits">${more.map(o=>`<option value="work:${esc(o.k)}">${esc(o.n.toUpperCase())}</option>`).join('')}</optgroup>`:'');
+  openModal(`<h3>${kid?'Child Work Permit':isNew?'Add A Permit Or Approval':esc(TCASE(pmName(p)))}</h3><div class="pSub">${esc(L?L.name:'')} · Scenes ${L?L.scenes.map(s=>s.num).join(', '):''}</div>
+   ${kid?'':`<div class="f"><label for="pmType">Type</label><select class="in" id="pmType">${opts}</select></div>`}
    <div class="f" id="pmNameF" ${p.type==='other'?'':'hidden'}><label for="pmName">Name</label><input class="in" id="pmName" value="${esc(p.name||'')}"></div>
    <div class="f"><label for="pmBy">Issued By</label><input class="in" id="pmBy" value="${esc(p.by||'')}" placeholder="Agency or person"></div>
    <div class="f"><label for="pmStatus">Status</label><select class="in" id="pmStatus">${PM_STATUS.map(x=>`<option value="${x}" ${x===(p.status||'Not started')?'selected':''}>${TCASE(x)}</option>`).join('')}</select></div>
@@ -4084,18 +4097,19 @@ p=p||{type:type||'city',status:'Not started'};
    <div class="mFoot">${isNew?'':'<button class="btn danger" id="pmDel">Delete</button>'}<button class="btn" data-close>Cancel</button><button class="btn pri" id="pmSave">Save</button></div>`);
   const mb=$('#modalBox');mb.onchange=e=>{if(e.target.id==='pmType')$('#pmNameF').hidden=e.target.value!=='other';};
   mb.onclick=e=>{if(e.target.id==='pmDel'){pushUndo();S.permits[k]=permitsOf(k).filter(x=>x!==p);scheduleSave();renderAll(true);closeModal();return;}
-    if(e.target.id!=='pmSave')return;pushUndo();Object.assign(p,{type:$('#pmType').value,name:$('#pmName').value.trim(),by:$('#pmBy').value.trim(),status:$('#pmStatus').value,from:$('#pmFrom').value,to:$('#pmTo').value,contact:$('#pmContact').value.trim(),note:$('#pmNote').value.trim(),ed:Date.now()});
+    if(e.target.id!=='pmSave')return;let ty=kid?'work':$('#pmType').value;if(ty.startsWith('work:')){k='minor~'+ty.slice(5);ty='work';}pushUndo();if(isNew&&isKidK(k)&&S.permits)delete S.permits[k];Object.assign(p,{type:ty,name:$('#pmName').value.trim(),by:$('#pmBy').value.trim(),status:$('#pmStatus').value,from:$('#pmFrom').value,to:$('#pmTo').value,contact:$('#pmContact').value.trim(),note:$('#pmNote').value.trim(),ed:Date.now()});
     if(isNew){p.id='pm'+uid();S.permits=S.permits||{};(S.permits[k]||(S.permits[k]=[])).push(p);}scheduleSave();renderAll(true);closeModal();};}
 document.addEventListener('click',e=>{if(!S)return;const s=SC[cur];const t=e.target;if(!s||!t.closest('#panel'))return;const k=locKeyOf(s);
   if(t.closest('[data-act="addPm"]')){e.stopPropagation();pmDialog(k,null);return;}
-  const r=t.closest('[data-pm]');if(r){e.stopPropagation();const p=permitsOf(k).find(x=>x.id===r.dataset.pm);if(p)pmDialog(k,p);return;}
-  const a=t.closest('[data-pmadd]');if(a){e.stopPropagation();pmDialog(k,null,a.dataset.pmadd);return;}
-  const n=t.closest('[data-pmno]');if(n){e.stopPropagation();pushUndo();S.permitNo=S.permitNo||{};(S.permitNo[k]||(S.permitNo[k]=[])).push(n.dataset.pmno);scheduleSave();renderAll(true);}});
+  const r=t.closest('[data-pm]');if(r){e.stopPropagation();const q=pmKeyOf(r.dataset.pm,k);const p=permitsOf(q).find(x=>x.id===r.dataset.pm);if(p&&(!isKidK(q)||minMay()||inGrove(p)))pmDialog(q,p);return;}
+  const a=t.closest('[data-pmadd]');if(a){e.stopPropagation();pmDialog(a.dataset.pmk||k,null,a.dataset.pmadd);return;}
+  const n=t.closest('[data-pmno]');if(n&&n.dataset.pmk){e.stopPropagation();pushUndo();S.permits[n.dataset.pmk]=[{id:'pm'+uid(),type:'work',no:1}];scheduleSave();renderAll(true);return;}
+  if(n){e.stopPropagation();pushUndo();S.permitNo=S.permitNo||{};(S.permitNo[k]||(S.permitNo[k]=[])).push(n.dataset.pmno);scheduleSave();renderAll(true);}});
 // the permits list for Print & Export: every location, its permits and what's suggested
 function permitsPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF({unit:'pt',format:'letter'}));const L=40,R=572;let y=0,pg=0;const draft=`${S.title}${S.draft?' · '+S.draft:''}`;
   const head=()=>{pg++;if(pg>1)doc.addPage();doc.setTextColor(0);doc.setFont('garamond','bold');doc.setFontSize(12);doc.text(pdfSafe(S.title||'Untitled'),L,36);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(pdfSafe(`Permits${S.draft?' · '+S.draft:''} · ${new Date().toLocaleDateString()}`),R,36,{align:'right'});doc.setDrawColor(0);doc.setLineWidth(.8);doc.line(L,43,R,43);cfDraw(doc,26,767,8);doc.text(String(pg),R,770,{align:'right'});y=70;};
-  head();const locs=pmLocs();const all=locs.flatMap(o=>pmShown(o.key));const open=all.filter(p=>!pmDone(p)).length;
-  doc.setFont('garamond','bold');doc.setFontSize(20);doc.text('Permits',L,y);y+=16;doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pdfSafe(`${all.length} permit${all.length===1?'':'s'} across ${locs.length} location${locs.length===1?'':'s'} · ${open} not yet approved`),L,y);y+=22;
+  head();const locs=pmAll();const nL=locs.filter(o=>!o.kid).length;const all=locs.flatMap(o=>pmShown(o.key));const open=all.filter(p=>!pmDone(p)).length;
+  doc.setFont('garamond','bold');doc.setFontSize(20);doc.text('Permits',L,y);y+=16;doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pdfSafe(`${all.length} permit${all.length===1?'':'s'} across ${nL} location${nL===1?'':'s'} · ${open} not yet approved`),L,y);y+=22;
   const C=[['Permit',L,170],['Issued by',L+176,100],['Status',L+282,62],['Dates',L+350,80],['Contact and note',L+436,R-L-436]];
   locs.forEach(o=>{const P=pmShown(o.key),sg=pmSuggest(o.key);if(y>700)head();doc.setFont('garamond','bold');doc.setFontSize(13);doc.setTextColor(0);doc.text(pdfSafe(o.name),L,y);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(pdfSafe('Scenes '+o.scenes.map(s=>s.num).join(', ')),R,y,{align:'right'});y+=6;doc.setLineWidth(.8);doc.line(L,y,R,y);y+=12;
     if(P.length){doc.setFont('helvetica','bold');doc.setFontSize(7.8);C.forEach(([t,x])=>doc.text(t,x,y));y+=11;
@@ -4105,17 +4119,17 @@ function permitsPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF(
     if(sg.length){doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('Spotted, not added:',L,y+2);doc.setFont('helvetica','normal');const ls=doc.splitTextToSize(pdfSafe(sg.map(([t,w])=>`${PMT[t]} (${w})`).join(' · ')),R-L-104);doc.text(ls,L+104,y+2);y+=ls.length*10.5+4;}
     y+=14;});
   return doc.output('blob');}
-function pmCSV(){const q=csvq;return 'Location,Scenes,Permit,Issued by,Status,From,To,Contact,Note\n'+pmLocs().flatMap(o=>pmShown(o.key).map(p=>[o.name,o.scenes.map(s=>s.num).join(' '),pmName(p),p.by,p.status,p.from,p.to,p.contact,p.note].map(q).join(','))).join('\n');}
-function openPermits(){if(!SC.length){toast('Import A Script First');return;}const R=pmLocs().flatMap(o=>pmShown(o.key).map(p=>({o,p})));
-  openModal(`<h3>Permits</h3><div class="pSub"></div><div class="sdGrid"><div><div class="tblWrap pacT"><table class="t"><thead><tr><th>Location</th><th>Sc</th><th>Permit Or Approval</th><th>Status</th><th>Issued By</th></tr></thead><tbody>${R.map(({o,p})=>`<tr data-pmgo="${SC.indexOf(o.scenes[0])}"><td>${esc(o.name)}</td><td class="n" style="white-space:normal">${esc(o.scenes.map(s=>s.num).join(', '))}</td><td><b>${esc(TCASE(pmName(p)))}</b></td><td>${stBadge(p.status||'Not started')}</td><td>${esc(p.by||'')}</td></tr>`).join('')||'<tr class="nil"><td colspan="5">0 Permits</td></tr>'}</tbody></table></div></div>${pvPaneHTML()}</div>
+function pmCSV(){const q=csvq;return 'Location,Scenes,Permit,Issued by,Status,From,To,Contact,Note\n'+pmAll().flatMap(o=>pmShown(o.key).map(p=>[o.name,o.scenes.map(s=>s.num).join(' '),pmName(p),p.by,p.status,p.from,p.to,p.contact,p.note].map(q).join(','))).join('\n');}
+function openPermits(){if(!SC.length){toast('Import A Script First');return;}const R=pmAll().flatMap(o=>pmShown(o.key).map(p=>({o,p})));
+  openModal(`<h3>Permits</h3><div class="pSub"></div><div class="sdGrid"><div><div class="tblWrap pacT"><table class="t"><thead><tr><th>Location Or Child</th><th>Sc</th><th>Permit Or Approval</th><th>Status</th><th>Issued By</th></tr></thead><tbody>${R.map(({o,p})=>`<tr data-pmgo="${SC.indexOf(o.scenes[0])}"><td>${esc(o.name)}</td><td class="n" style="white-space:normal">${esc(o.scenes.map(s=>s.num).join(', '))}</td><td><b>${esc(TCASE(pmName(p)))}</b></td><td>${stBadge(p.status||'Not started')}</td><td>${esc(p.by||'')}</td></tr>`).join('')||'<tr class="nil"><td colspan="5">0 Permits</td></tr>'}</tbody></table></div></div>${pvPaneHTML()}</div>
    <div class="mFoot"><button class="btn" id="pmCsv">Download CSV</button><button class="btn" data-close>Close</button><button class="btn pri" id="pmPdf">Download PDF</button></div>`,true);
   if($('#modal').classList.contains('studio'))stDecorate();pvBind(()=>permitsPDF());
   $('#modalBox').onclick=async e=>{const r=e.target.closest('[data-pmgo]');if(r){goSec(+r.dataset.pmgo,'pac');return;}if(e.target.id==='pmCsv')saveFile(`${slug(S.title)}-permits.csv`,pmCSV());if(e.target.id==='pmPdf'&&(await needPDF()))saveFile(`${slug(S.title)}-permits.pdf`,permitsPDF());};}
 // Print & Export: Permits under Prep, after Clearances
 {const prep=STUDIO.find(x=>x[0]==='Prep')[1];const i=prep.findIndex(x=>x[0]==='clearances');prep.splice(i+1,0,['permits','Permits','Every location’s permits: who issues them, status and dates.']);STM.permits={g:'Prep',n:'Permits',d:'Every location’s permits: who issues them, status and dates.'};ST_OPEN.permits=()=>openPermits();}
 // shoot day: a warning when the day's locations have permits that aren't approved yet, or none entered where some are suggested
-function sdPmWarn(picked){if(typeof pmLocs!=='function'||!picked.length)return '';const ks=[...new Set(picked.map(locKeyOf))];const lines=[];
-  ks.forEach(k=>{const L=pmLocs().find(o=>o.key===k);if(!L)return;const P=pmShown(k);const open=P.filter(p=>!pmDone(p));if(open.length)lines.push(`${esc(L.name)}: ${open.map(p=>`${esc(pmName(p))} (${esc(TCASE(p.status||'Not started'))})`).join(', ')}`);else if(!P.length&&pmSuggest(k).length)lines.push(`${esc(L.name)}: no permits entered`);});
+function sdPmWarn(picked){if(typeof pmLocs!=='function'||!picked.length)return '';const ks=[...new Set(picked.map(locKeyOf))];const lines=[];const A=pmAll();A.forEach(o=>{if(o.kid&&o.scenes.some(s=>picked.includes(s)))ks.unshift(o.key);});
+  ks.forEach(k=>{const L=A.find(o=>o.key===k);if(!L)return;const P=pmShown(k);const open=P.filter(p=>!pmDone(p));if(open.length)lines.push(`${esc(L.name)}: ${open.map(p=>`${esc(pmName(p))} (${esc(TCASE(p.status||'Not started'))})`).join(', ')}`);else if(!P.length&&pmSuggest(k).length)lines.push(`${esc(L.name)}: no permits entered`);});
   return lines.length?`<div class="sdWarn"><b>Permits not approved yet</b><br>${lines.join('<br>')}</div>`:'';}
 
 /* ============================================================
@@ -4489,16 +4503,16 @@ function pjDocsOf(o,did,lmap){const D=pjD(did),P=pjP(),m=new Map();const cur=o==
   (o.setups||[]).forEach((u,i)=>m.set(`${D}/su/${u.id}`,Object.assign({},u,{o:i})));
   (o.days||[]).forEach((d,i)=>m.set(`${D}/dy/${d.id}`,Object.assign({},d,{o:i})));
   Object.entries(o.sc||{}).forEach(([k,v])=>m.set(`${D}/sc/${enc(k)}`,{k,v}));
-  const con={};Object.entries(o.permits||{}).forEach(([k,list])=>{m.set(`${D}/pm/${enc(k)}`,{k,v:(list||[]).map(p=>{const q=Object.assign({},p);if(q.contact)con[q.id]=q.contact;delete q.contact;return q;})});});
+  const con={};const kp={};Object.entries(o.permits||{}).forEach(([k,list])=>{const v=(list||[]).map(p=>{const q=Object.assign({},p);if(q.contact)con[q.id]=q.contact;delete q.contact;return q;});if(isKidK(k))kp[k]=v;else m.set(`${D}/pm/${enc(k)}`,{k,v});});
   Object.entries(o.clear||{}).forEach(([k,v])=>m.set(`${D}/cl/${enc(k)}`,{k,v}));
-  if(!inPJ()||sensOf('min')!=='h')m.set(`${D}/sens/min`,{v:o.minors||{}});
+  if(!inPJ()||sensOf('min')!=='h')m.set(`${D}/sens/min`,Object.assign({v:o.minors||{}},Object.keys(kp).length?{p:kp}:{}));
   if(!inPJ()||sensOf('con')!=='h')m.set(`${D}/sens/con`,{v:con});
   return m;}
 function pjMeta(o,cur){return pjMetaOf(o,cur);}
 // back from documents to a script
 function pjAssemble(M,base){const D=pjD(),P=pjP();const o=Object.assign({},base);o.an=[];o.gn=[];o.ink=[];o.rp=[];o.sc={};o.permits={};o.clear={};const su=[],dy=[];
   const meta=M.get(D);if(meta)Object.keys(meta).forEach(k=>{if(!PJ_PERS.includes(k))o[k]=meta[k];});
-  const con=(M.get(D+'/sens/con')||{}).v||{};o.minors=(M.get(D+'/sens/min')||{}).v||{};
+  const con=(M.get(D+'/sens/con')||{}).v||{};const mD=M.get(D+'/sens/min')||{};o.minors=mD.v||{};Object.entries(mD.p||{}).forEach(([k,v])=>{o.permits[k]=(v||[]).map(q=>Object.assign({},q,con[q.id]?{contact:con[q.id]}:{}));});
   const push=(kind,d)=>{(kind==='gn'?o.gn:kind==='ink'?o.ink:kind==='rp'?o.rp:o.an).push(d);};
   for(const [p,v] of M){if(!v)continue;
     if(p.startsWith(D+'/bd/'))push(v.kind||'an',Object.assign({},v.d));
