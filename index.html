@@ -74,10 +74,10 @@
 .mnote.inl{position:relative;margin:.5em 0 .3em 6em;max-width:30em;font-size:.86em;font-family:var(--sans)}
 .mnote.inl::before{display:none}.mnote.inl,.mnote.inl .in{font-size:13px}
 .nt.hot{border-radius:2px}
-/* the selection pop-up: one row beside the words (I8). Its left end is kept free for the Markup Mode switch (U15). */
+/* the selection pop-up: one row beside the words (I8). The slot at its left end holds the Markup Mode switch once it's built, and takes no room until then (U15). */
 .dkDots{display:inline-flex;gap:6px}
 #dock kbd{font:600 10px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;margin-left:4px;color:var(--ink);background:var(--panel2)}
-.dkMain{gap:4px!important;align-items:stretch!important}.dkSlot{flex:0 0 30px;height:28px}.dkSlot:not(:empty){flex-basis:auto}
+.dkMain{gap:4px!important;align-items:stretch!important}.dkSlot{flex:none}.dkSlot:empty{display:none}
 .dkB{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:5px 11px!important;font-weight:600;color:var(--ink)}.dkB[aria-expanded="true"]{border-color:var(--accent);background:var(--accentSoft)}.dkB svg{display:none}.dkB .dkDot{width:12px;height:12px;border-radius:50%;border:1px solid var(--dimLine);flex:none}
 .dkSplit{display:inline-flex}.dkSplit .dkB:first-child{border-radius:6px 0 0 6px}.dkSplit .dkB:last-child{border-radius:0 6px 6px 0;border-left:0;padding:5px 7px!important}
 .dkPane{width:0;min-width:100%;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.dkPane[hidden]{display:none}.dkPane .dkDots{gap:12px;margin:4px 6px}
@@ -1303,8 +1303,8 @@ function panelNotes(){const f=V.noteFilter,tf=NTM[V.noteTy]?V.noteTy:'all';const
    <div class="cat"><h4>Notes On The Page <span>${list.length||''}</span></h4>`;
   if(!list.length)return h+`</div>`;
   return h+list.map(a=>{if(a.k==='note'&&noteInTab(a))return noteCard(a,false,true);const s=annoScene(a);return `<div class="nItem" data-go="${a.id}"><div class="m">${a.k==='hl'?`<span class="sw" style="background:var(--hl${a.c})"></span>`:tchip(tyOf(a))}<span>${s?'Sc '+esc(s.num):'Front'} · p.${S.els[a.s[0]].pg}</span>${LY.length>1?`<span style="margin-left:auto">${esc(LYM[lyOf(a)].name)}</span>`:''}</div><div class="q">“${esc(a.q)}”</div>${a.k==='note'?`<div class="t">${esc(a.x)||'<span style="color:var(--dim)">Empty note</span>'}</div>`:''}</div>`;}).join('')+'</div>';}
-function panelEls(){const all=allEls();const cats=CATS.filter(([c])=>all[c]&&all[c].size);if(!cats.length)return `<div><button class="btn sm" data-act="cats">Edit Categories</button></div>`;
-  return `<div><button class="btn sm" data-act="cats">Edit Categories</button></div>`+cats.map(([c,n])=>{const rows=[...all[c].values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name));return `<div class="cat" style="--tc:${CAT[c].color}"><h4><i></i>${esc(n)} <span>${rows.length}</span></h4>${rows.map(o=>`<div class="eRow2"><div class="eTop"><b data-el="${c}|${esc(keyOf(o.name))}">${esc(o.name)}${mergedInto(c,keyOf(o.name)).length?` <small style="font-weight:500">+${mergedInto(c,keyOf(o.name)).length} merged</small>`:''}</b><span>${o.n} scene${o.n===1?'':'s'}</span></div><div class="eSc">${o.scenes.map(n=>esc(n)).join(', ')}</div></div>`).join('')}</div>`;}).join('');}
+function panelEls(){const all=allEls();const cats=CATS.filter(([c])=>all[c]&&all[c].size);if(!cats.length)return '<div class="pSub">0 Elements</div>';
+  return cats.map(([c,n])=>{const rows=[...all[c].values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name));return `<div class="cat" style="--tc:${CAT[c].color}"><h4><i></i>${esc(n)} <span>${rows.length}</span></h4>${rows.map(o=>`<div class="eRow2"><div class="eTop"><b data-el="${c}|${esc(keyOf(o.name))}">${esc(o.name)}${mergedInto(c,keyOf(o.name)).length?` <small style="font-weight:500">+${mergedInto(c,keyOf(o.name)).length} merged</small>`:''}</b><span>${o.n} scene${o.n===1?'':'s'}</span></div><div class="eSc">${o.scenes.map(n=>esc(n)).join(', ')}</div></div>`).join('')}</div>`;}).join('');}
 // the side panel updates in place (BD42, SV51): only what changed is touched, so the cursor stays in its field and Tab moves on in
 // reading order. A new scene or a new tab opens at its top; a redraw of the same scene keeps its scroll (BD43).
 function renderSide(){if(!S)return;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab));if(!V.side)return;const p=$('#panel');
