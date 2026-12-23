@@ -3,7 +3,7 @@ import { browser, ctx, open, wait, ok, done, shot, W, goView } from './lib.mjs';
 const b = await browser(); const c = await ctx(b); const p = await open(c);
 const ev = (f, a) => p.evaluate(f, a);
 const errs = []; p.on('pageerror', e => errs.push(e.message));
-await ev(() => finishImport(parseText('Just some words on a page with no headings at all.\n\nAnother paragraph of plain text here.'), 'Blank')); await wait(p, 600);
+await ev(() => makeScript(parseText('Just some words on a page with no headings at all.\n\nAnother paragraph of plain text here.'), 'Blank')); await wait(p, 600);
 ok('blank script open', await ev(() => S.els.length > 0 && SC.length === 0));
 for (const k of ['Alt+ArrowDown', 'Alt+ArrowUp', 'Shift+N', 'p', 'p', 'Alt+k', 'Escape', 'h', 'Shift+H', 'Meta+z', 'Meta+Shift+z']) { await p.keyboard.press(k); await wait(p, 150); }
 ok('every key on a blank script runs without an error', errs.length === 0, errs.join(' | '));

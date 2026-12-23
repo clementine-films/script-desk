@@ -41,7 +41,7 @@ export async function signIn(p, email) {
 }
 export async function importText(p, file, title) {
   const t = fs.readFileSync(new URL('./samples/' + file, import.meta.url), 'utf8');
-  await p.evaluate(([t, ti]) => { const r = parseText(t); finishImport(r, ti); }, [t, title || file]);
+  await p.evaluate(([t, ti]) => { const r = parseText(t); (typeof makeScript === 'function' ? (r, t) => makeScript(r, r.title || t) : finishImport)(r, ti); }, [t, title || file]);
   await wait(p, 600);
 }
 export async function shot(p, name) { await p.screenshot({ path: `${OUT}/${name}-${p.viewportSize().width}.png` }); }

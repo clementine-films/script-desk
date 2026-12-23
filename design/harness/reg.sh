@@ -19,3 +19,5 @@ run p5 1440 900; run p5 1280 800; run p5 1024 768; run p5 390 844; run p5ink 102
 run p6 1440 900; run p6 1280 800; run p6 1024 768; run p6 390 844; run p6team 1440 900
 run rings 1440 900; run rings 390 844
 run minors 1440 900; run minors 1280 800; run minors 390 844; run grovekid 1440 900
+run p7 1440 900; run p7 1280 800; run p7 1024 1366; run p7 390 844
+run slink 1440 900; run slink 390 844; run blink 1440 900; run blink 1280 800; run blink 390 844

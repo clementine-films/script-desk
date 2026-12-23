@@ -8,7 +8,7 @@ before any app code runs, and `cf-account.js` then talks only to the Firebase em
 mkdir -p /home/claude/harness && cp -r design/harness/* /home/claude/harness/ && cd /home/claude/harness
 npm init -y && npm i firebase-tools@13 playwright-core      # firebase-tools 13 runs on Java 21
 cp /home/claude/the-grove/firestore.rules firestore.rules    # the one merged rule set (Script Desk + The Grove)
-python3 gen.py                                               # sample scripts into samples/
+python3 gen.py && pip install reportlab && python3 gen7.py    # sample scripts into samples/ (gen7: TV, multi-cam, play, PDFs, FDX)
 bash up.sh                                                   # emulators (auth 9099, firestore 8080), Script Desk on :8001, The Grove on :8000
 ```
 Chrome is `/usr/bin/google-chrome`. `W` and `HH` set the window (`W=390 HH=844` is a phone, `W=1024 HH=1366` an iPad).
@@ -107,3 +107,15 @@ Later the same day (Arsh Dhillon's answers), 48 runs in all:
 - `offline.mjs` needs port 8002 free (stop Shot Plot first).
 - `rings.mjs` (Dec 22): circles, boxes and asterisks around tagged words: one shape per tag, no letter crossed, the same after zoom,
   leaving and returning, a redraw and a removed tag, and the annotated PDF. `samples/rings.fountain` holds the awkward cases.
+
+## Tests (Prompt 7, Dec 23 2026)
+`gen7.py` writes stand-ins for the audit's own samples (never reachable from a build session): Harbor Line 101 and 102 (Fountain, FDX, PDF),
+Corner Booth (double-spaced multi-cam), The Lighthouse Keepers (stage play, text and PDF), Low Tide Motel as FDX and PDF, `every-mark.fountain`,
+`shooting-script.pdf` (A12, 112AA, numbered CONTINUED lines), `dual`, `types.fdx`, and `long-road` (75 pages, FDX with stored pages and its PDF).
+- `p7.mjs` (1440, 1280, 1024x1366, 390): the review step from My Scripts (file, Change File, paste, Cancel, Escape, Enter, NYU twice, refresh), refused
+  files, every reading fix in each file type, dual dialogue and emphasis on the page (zoom, leave and return, refresh), sides and lined prints with
+  act lines, a new draft skipping the review, a film's THE END and a film with no dialogue reading as before.
+- `p7grove.mjs`: a TV episode, a multi-cam episode and dual dialogue into the real Grove (:8000), a team project and a read-only link.
+- `cmp7.mjs`: the version before on :8004 against this one: the same lines and eighths for film PDFs and FDXs; prints the FDX vs PDF page and
+  eighths comparison and writes `long-road-eighths.csv`.
+- `makeScript(res, title, nyu)` makes a script at once; `finishImport` opens the review step. `reg.sh` now also runs p7, slink and blink (`NEW=1`).

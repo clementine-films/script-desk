@@ -1,0 +1,24 @@
+// Prompt 7: TV, multi-cam and dual-dialogue scripts going into the real Grove (:8000), into a team project and onto a read-only link.
+import { chromium } from 'playwright-core'; import fs from 'fs'; import { ok, done, OUT, wait, open } from './lib.mjs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] }); const c = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+await c.addInitScript(() => { window.CF_ACCOUNT_TEST = { auth: 'http://127.0.0.1:9099', fs: true, firestore: '127.0.0.1:8080' }; });
+await c.route(/fonts\.googleapis|fonts\.gstatic|www\.google\.com|firebaseio\.com|tile\.openstreetmap|arcgisonline|nominatim|open-meteo/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+const email = `tv${Date.now()}@example.com`; const A = await open(c); await A.evaluate(async e => { await CFAccount.create(e, 'testtest1', 'Arsh Dhillon'); }, email); await A.reload(); await A.waitForFunction(() => window.CFAccount && typeof setScript === 'function'); await wait(A, 4000);
+const errs = []; const G = await c.newPage(); G.on('pageerror', e => errs.push(e.message)); G.setDefaultTimeout(60000); const gw = ms => G.waitForTimeout(ms); const until = async (f, ms = 40000) => { const t = Date.now(); while (Date.now() - t < ms) { try { if (await f()) return true; } catch (x) {} await gw(500); } return false; };
+await G.goto('http://127.0.0.1:8000/'); await G.waitForFunction(() => window.CFAccount); await G.evaluate(async e => { await CFAccount.signIn(e, 'testtest1'); }, email); await G.reload(); await G.waitForFunction(() => window.GroveHome && window.GroveShell); await gw(2500);
+for (const [f, n, cast] of [['harbor-line-101.fdx', 6, 'INSPECTOR BELL/NADIA/WES'], ['corner-booth.fdx', 3, 'DEV/MARGE/PATTY'], ['dual.fdx', 2, 'JUNE/MARA']]) {
+  await A.evaluate(([t]) => { const r = parseFDX(t); makeScript(r, r.title, false); }, [fs.readFileSync('samples/' + f, 'utf8')]); await wait(A, 2500); const sid = await A.evaluate(() => S.id); await A.evaluate(() => linkPush(S.id)); await wait(A, 1200);
+  await G.evaluate(() => GroveShell.newProduction()); await gw(1200); await G.evaluate(t => GroveShell.np('title', t), f); await G.evaluate(() => GroveShell.npCreate()); await G.waitForFunction(t => GroveShell.handle() && GroveShell.handle().doc && GroveShell.handle().doc.title === t, f); await gw(2500);
+  await G.evaluate(() => GroveShell.tool('sched')); await gw(2500); await G.evaluate(id => GroveBoard.sdLink(GroveBoard.handle(), id), sid);
+  ok(f + ': every scene arrives, no more', await until(() => G.evaluate(n => Object.keys(S).length === n, n)), await G.evaluate(() => Object.keys(S).join()));
+  const g = await G.evaluate(() => ({ cast: Object.values(CAST).map(x => x.ch.toUpperCase()).sort().join('/'), pg: Object.keys(S).map(k => S[k].pg ?? S[k].pages ?? S[k].e8), tx: Object.values(SCRIPTS).map(x => x.text).join('\n~~\n'), days: Object.values(S).map(s => s.sday || s.sd || s.scriptDay || '').join(), lines: Object.keys(SCRIPTS).map(k => GroveLined.lines(k).length) }));
+  ok(f + ': the cast is the characters, nothing else', g.cast === cast, g.cast); ok(f + ': no act line or marker in its scene text', !/^(ACT ONE|TEASER|TAG|SCENE [A-C]|END OF .*|COLD OPEN|THE END)$/m.test(g.tx), g.tx.slice(0, 500)); ok(f + ': its lined script reads the text', g.lines.every(x => x > 1), JSON.stringify(g.lines)); if (/dual/.test(f)) ok('dual dialogue arrives as two speeches, one after the other', /JUNE\nI told you[^\n]*\n\nMARA\n\(over her\)\nI did call him/.test(g.tx), g.tx); console.log('    ', f, JSON.stringify(g.pg), g.days); }
+ok('no errors in The Grove', !errs.length, errs.join(' | ')); await G.screenshot({ path: OUT + '/p7-grove.png' });
+// a team project, and back
+await A.evaluate(([t]) => { const r = parseFDX(t); makeScript(r, r.title, false); }, [fs.readFileSync('samples/harbor-line-101.fdx', 'utf8')]); await wait(A, 2500);
+const sig = () => A.evaluate(() => JSON.stringify([S.ep, S.epT, S.els.map(e => [e.t, e.f || 0]), SC.map(s => s.e8)])); const s0 = await sig();
+await A.evaluate(() => pjCreate()); await A.waitForFunction(() => inPJ() && !PJ.loading, null, { timeout: 30000 }); await wait(A, 2500); ok('a team project keeps the acts, episode and eighths', await sig() === s0, (await sig()).slice(0, 200));
+await A.reload(); await wait(A, 5000); ok('and after a refresh', await until(async () => (await sig()) === s0, 15000), (await sig()).slice(0, 200));
+// a read-only link's copy
+ok('a read-only link carries them', await A.evaluate(s0 => { const d = JSON.parse(shareSnapshot({ layers: [], rev: false })); const e = unpack(d.body); return JSON.stringify([d.ep, d.epT, e.map(x => [x.t, x.f || 0])]) === JSON.stringify(JSON.parse(s0).slice(0, 3)); }, s0));
+await b.close(); done();

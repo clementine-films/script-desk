@@ -53,7 +53,7 @@ ok('panels: a phone never closes the panels on a laptop', await A2.evaluate(() =
 const d0 = await evA(() => nyuDefault());
 await gear('nyu'); ok('BD20: NYU for this script changed', await evA(() => S.nyu === true || S.nyu === false));
 ok('AS24/BD20: the script switch leaves My Default alone', (await evA(() => nyuDefault())) === d0);
-await evA(() => openImport()); await wait(A, 200); const imOn = await evA(() => $('#imNyu').classList.contains('on'));
+await evA(() => openImport()); await A.fill('#pasteIn', 'INT. ROOM - DAY\n\nA test of the switch.'); await A.click('#pasteGo'); await wait(A, 200); const imOn = await evA(() => $('#imNyu').classList.contains('on'));
 ok('AS24: the import dialog starts from My Default', imOn === d0);
 await A.click('#imNyu'); await wait(A, 100); ok('AS24: flipping it in the import dialog leaves My Default alone', (await evA(() => nyuDefault())) === d0);
 await A.keyboard.press('Escape');
