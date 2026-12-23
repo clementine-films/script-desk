@@ -125,8 +125,8 @@ if (W === 1440) {
   ok('production made', await put('productions/' + pr, { [own]: { arrayValue: { values: [sv(uid)] } }, memberIds: { arrayValue: { values: [sv(uid)] } }, members: { mapValue: { fields: { [uid]: { mapValue: { fields: { r: sv('o') } } } } } } }));
   ok('take log written', await put(`productions/${pr}/rec/os~1`, { ar: sv('onset'), w: { arrayValue: { values: [sv('onset')] } }, t: sv('os'), x: { booleanValue: false }, n: { integerValue: '0' }, dj: sv(JSON.stringify({ takes: [{ id: 'a', sc, sh, n: 1, c: false, note: '' }, { id: 'b', sc, sh, n: 2, c: false, note: '' }] })), f: { mapValue: { fields: { 'takes/#ib/c|k1': sv('abc:true'), 'takes/#ic|k1': sv('abd:' + JSON.stringify({ id: 'c', sc, sh, n: 3, c: false })) } } } }));
   ok('link written', await put(`users/${uid}/scriptdesk/g_${sid}`, { kind: sv('g'), p: { mapValue: { fields: { [pr]: { booleanValue: true } } } } }));
-  await eA(id => takesWatch(id), sid); await wait(A, 2000);
-  ok('O9: the card shows The Grove’s takes, circled ones marked, read-only', await eA(() => { const t = [...document.querySelectorAll('.shotCard .tkChip')]; return t.map(x => x.textContent + (x.classList.contains('c') ? '*' : '')).join() === 'T1,T2*,T3' && t.every(x => x.tagName === 'SPAN'); }), await eA(() => JSON.stringify([...GTK.m]) + GTK.off.length)); await shot(A, 'p5-takes');
+  await eA(id => linkPull(id), sid); await wait(A, 2000);
+  ok('O9: the card shows The Grove’s takes, circled ones marked, read-only', await eA(() => { const t = [...document.querySelectorAll('.shotCard .tkChip')]; return t.map(x => x.textContent + (x.classList.contains('c') ? '*' : '')).join() === 'T1,T2*,T3' && t.every(x => x.tagName === 'SPAN'); }), await eA(() => JSON.stringify(GTK.L) + GTK.off.length)); await shot(A, 'p5-takes');
   ok('the takes log export reads the same takes', await eA(() => takesCSV().split('\n').filter(l => /,T[123],/.test(l) || /"?T[123]"?/.test(l)).length === 3));
   await eA(() => { document.activeElement.blur(); clearShot(); });
   // the Commenter

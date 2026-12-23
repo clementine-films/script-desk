@@ -482,6 +482,7 @@ body.shareView .edge{display:none}
 .ln b.off{border-left:0;left:-3px;width:7px;background:var(--lc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='8'%3E%3Cpath d='M1 0 6 4 1 8' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") 0 0/7px 8px repeat-y;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='8'%3E%3Cpath d='M1 0 6 4 1 8' fill='none' stroke='black' stroke-width='1.8'/%3E%3C/svg%3E") 0 0/7px 8px repeat-y}
 .ln i.cap{border-left-color:transparent}.ln.shot b{opacity:.35}
 #lines.act .lnTag:not(.act){background:var(--paper);color:var(--lc);box-shadow:inset 0 0 0 1px var(--lc)}#lines.act .ln:not(.act){opacity:.22}#lines.act .ln:not(.act) b{pointer-events:auto}
+.ln.sug b:not(.off){border-left-style:dashed}.lnTag.sug{background:var(--paper);color:var(--lc);box-shadow:none;outline:1.5px dashed var(--lc);outline-offset:-1.5px}#lines.act .lnTag.sug:not(.act){box-shadow:none}.sugL{border:1.5px dashed currentColor;border-radius:4px;padding:0 4px}.cvH.sug span{border:1.5px dashed var(--lc);border-radius:3px;padding:0 3px}.scNm{font:700 13px var(--mono)}.scRd{font:13px/1.45 var(--sans);margin-top:4px;overflow-wrap:anywhere}
 .ln.act b{opacity:1;border-left-width:3.5px;margin-left:-.75px}.ln.act b.off{border:0;width:9px;left:-4px;opacity:1}
 .lnTag.act{outline:2px solid var(--lc);outline-offset:2px;max-width:none}
 #shotHL{position:absolute;inset:0;pointer-events:none;z-index:0}
@@ -1313,7 +1314,7 @@ function panelScene(){const s=SC[cur];if(!s)return '';const st=S.sc[s.key]||{};c
   let nEl=0;const cats=CATS.map(([c,n])=>{const list=sceneEls(s,c);if(!isChar(c))nEl+=list.length;if(!list.length&&c!=='cast')return '';return `<div class="cat" style="${catSty(c)}"><h4><i></i>${esc(n)} <span>${list.length||''}</span></h4><div class="chips">${list.map(o=>chipHTML(c,o)).join('')}</div>${c==='cast'?castHiddenHTML(s):''}</div>`;}).join('');
   const nC=sceneCast(s).length,nD=sceneDay(s).length;
   const els=`${cats}<div class="addRow"><select class="in" id="addCat" aria-label="Category">${CATS.map(([c,n])=>`<option value="${c}" ${c==='props'?'selected':''}>${esc(n)}</option>`).join('')}</select><input class="in" id="addName" aria-label="Element Name"><button class="btn" data-act="addEl">Add</button></div>`;
-  const sp=spotPart(s);const k=cur;const sh=setupsIn(k),gap=uncovered(k);const gl=gnList('scene',s.key);const N=needsOf(s),nSug=needSuggestions(s);const R=riskOf(s),lv=sceneLevel(s);
+  const sp=spotPart(s);const k=cur;const sh=shotsIn(k),gap=uncovered(k);const gl=gnList('scene',s.key);const N=needsOf(s),nSug=needSuggestions(s);const R=riskOf(s),lv=sceneLevel(s);
   const status=`<div class="f"><label for="fStatus">Status</label><select class="in" id="fStatus" data-sf="status">${STATUS.map(([v,l])=>`<option value="${v}" ${stOf(s)===v?'selected':''}>${l}</option>`).join('')}</select></div>
    <div class="f"><label for="fDay">Changed On The Day</label><textarea class="in" id="fDay" data-sf="dayNote" rows="2" placeholder="What was cut, added or played differently when this was shot">${esc(st.dayNote||'')}</textarea></div>`;
   const notes=`${gl.map(gnRow).join('')}<div class="scBtns"><button class="btn sm" data-act="addSceneNote">Add A Note On This Scene</button><button class="btn sm" data-act="addSceneText" title="A Note Beside This Scene Heading">Note In The Margin</button></div>`;
@@ -1327,7 +1328,7 @@ function panelScene(){const s=SC[cur];if(!s)return '';const st=S.sc[s.key]||{};c
    +scSec('els','Cast And Elements',true,[nC?mono(nC)+' Cast':'',nD?nOf(nD,'Featured Extra'):'',nEl?nOf(nEl,'Element'):''].filter(Boolean).join(' · '),els)
    +scSec('spot','Spotted',true,`(${sp.n})`,sp.html,{hide:!sp.n,keep:1,cls:'spotS'})
    +scSec('stat','Shooting Status',false,(STATUS.find(x=>x[0]===stOf(s))||STATUS[0])[1],status)
-   +scSec('cov','Coverage',false,sh.length?nOf(sh.length,'Shot'):'',covPart(s,k,sh,gap))
+   +scSec('cov','Coverage',false,shotWord(sh),covPart(s,k,sh,gap))
    +scSec('notes','Notes',false,gl.length?mono(gl.length):'',notes)
    +scSec('needs','Location Needs',false,N.length?mono(N.length):'',needs)
    +scSec('pac','Permits, Approvals, Clearances',false,pac.n?mono(pac.n):'',pac.html)
@@ -2288,18 +2289,30 @@ function suO1(u){const e=S.els[u.e1];if(!e)return 0;return u.o1==null?e.x.length
 function setupE8(u){const E=S.els;const a=E[u.e0],b=E[u.e1];if(!a||!b)return 0;const fa=a.x.length?suO0(u)/a.x.length:0,fb=b.x.length?suO1(u)/b.x.length:1;return Math.max(1,Math.round((absRow(b)+b.n*fb-absRow(a)-a.n*fa)*8/(S.R||54)));}
 function elPoint(i,off,end){const host=elNode[i];if(!host)return null;const w=document.createTreeWalker(host,NodeFilter.SHOW_TEXT);let n,acc=0;while((n=w.nextNode())){const L=n.nodeValue.length;if(end?(off>acc&&off<=acc+L):(off>=acc&&off<acc+L)){const r=document.createRange();const o=off-acc;try{if(end){r.setStart(n,o-1);r.setEnd(n,o);}else{r.setStart(n,o);r.setEnd(n,o+1);}}catch(e){return null;}const rc=r.getClientRects();const q=rc.length?rc[end?rc.length-1:0]:null;const hb=host.getBoundingClientRect();if(!q||!q.height)return null;return {top:host.offsetTop+q.top-hb.top,bot:host.offsetTop+q.bottom-hb.top};}acc+=L;}return null;}
 function setupsIn(k){return S.setups.filter(u=>elSc[u.e0]===k).sort((a,b)=>a.e0-b.e0||a.e1-b.e1);}
-function uncovered(k){const s=SC[k];if(!s)return [];const out=[];for(let i=s.i;i<=s.end;i++){const t=S.els[i].t;if(t!=='a'&&t!=='d')continue;if(!S.setups.some(u=>u.e0<=i&&u.e1>=i))out.push(i);}return out;}
+/* On a script linked to The Grove its Shot List is the one home for shots (Dec 22): its shots (GSH, u.real) are shown here read-only,
+   and every shot lined here is a suggestion (isSug) until it's added there. One that was added shows once, as the real shot.
+   shotsAll = both, for the page and the coverage; shotsReal = what counts: totals, lists, the lined script. Not linked: S.setups. */
+const linkedG=()=>!!S&&!S.sample&&!S.example&&!!(S.gLk||GSH.team);
+const realShots=()=>S&&GSH.id===S.id?GSH.list:[];
+const isSug=u=>!!u&&!u.real&&linkedG();
+function shotsAll(){if(!linkedG())return S.setups;const R=realShots(),had=new Set(R.map(u=>u.sd).filter(Boolean));return R.concat(S.setups.filter(u=>!had.has(u.id)));}
+// (one with takes logged under it was shot, whatever the Shot List has since)
+const shotsReal=()=>linkedG()?shotsAll().filter(u=>u.real||takesOf(u).length):S.setups;
+function shotsIn(k){return shotsAll().filter(u=>elSc[u.e0]===k).sort((a,b)=>a.e0-b.e0||a.e1-b.e1);}
+// a real shot can be linked to several stretches of a scene (u.rg); the lines between them aren't in it
+const inShot=(u,i)=>u.e0<=i&&u.e1>=i&&!u.nl&&(!u.rg||u.rg.some(r=>r[0]<=i&&r[2]>=i));
+function uncovered(k){const s=SC[k];if(!s)return [];const out=[],A=shotsAll();for(let i=s.i;i<=s.end;i++){const t=S.els[i].t;if(t!=='a'&&t!=='d')continue;if(!A.some(u=>inShot(u,i)))out.push(i);}return out;}
 // a new shot takes its scene's next letter, across all the scene's parts (SV2, O20): 14A, 14B in part 1, 14C in part 2
-function nextSetupLabel(k){const s=SC[k];const b=s.base||s.num;const ks=new Set();SC.forEach((x,i)=>{if((x.grp||x.key)===(s.grp||s.key))ks.add(i);});const n=S.setups.filter(u=>ks.has(elSc[u.e0])).length;const used=new Set(S.setups.map(u=>u.label.toLowerCase()));const mk=j=>/[A-Za-z]$/.test(b)?b+'-'+(j+1):b+(j<26?String.fromCharCode(65+j):'Z'+(j-25));let j=n;while(used.has(mk(j).toLowerCase()))j++;return mk(j);}
+function nextSetupLabel(k){const s=SC[k];const b=s.base||s.num;const ks=new Set();SC.forEach((x,i)=>{if((x.grp||x.key)===(s.grp||s.key))ks.add(i);});const n=S.setups.filter(u=>ks.has(elSc[u.e0])).length;const used=new Set(S.setups.concat(linkedG()?realShots():[]).map(u=>u.label.toLowerCase()));const mk=j=>/[A-Za-z]$/.test(b)?b+'-'+(j+1):b+(j<26?String.fromCharCode(65+j):'Z'+(j-25));let j=n;while(used.has(mk(j).toLowerCase()))j++;return mk(j);}
 function snipAt(i,o,end){const x=S.els[i].x;if(end){const t=o==null?x:x.slice(0,o);return t.length>46?'…'+t.slice(-44):t;}const t=x.slice(o||0);return ((o||0)>0?'…':'')+(t.length>46?t.slice(0,44)+'…':t);}
 function snip(i,fromEnd){const x=S.els[i].x;return fromEnd?(x.length>46?'…'+x.slice(-44):x):(x.length>46?x.slice(0,44)+'…':x);}
 
 /* ---- coverage lines drawn through the script ---- */
 function renderLines(){const pg=$('#page');if(!pg||!S)return;let host=document.getElementById('lines');if(!host){host=document.createElement('div');host.id='lines';pg.appendChild(host);}
-  if(!S.setups.length||S.linesHidden){host.innerHTML='';host._h='';host.classList.remove('act');if(typeof drawShotHL==='function')drawShotHL();return;}
+  const ALL=shotsAll();if(!ALL.length||S.linesHidden){host.innerHTML='';host._h='';host.classList.remove('act');if(typeof drawShotHL==='function')drawShotHL();return;}
   const fs=parseFloat(getComputedStyle(pg).fontSize)||15,tagH=fs*.68*1.55+3;const tagR=(parseFloat(getComputedStyle(host).getPropertyValue('--tagR'))||3.4)*fs;
   // measure every setup, then pack them into as few lanes as possible (a lane is reused once the line above it has ended)
-  const L=[];S.setups.forEach(u=>{const n0=elNode[u.e0],n1=elNode[u.e1];if(!n0||!n1)return;const p0=suO0(u)>0?elPoint(u.e0,suO0(u),false):null,p1=u.o1!=null&&suO1(u)<S.els[u.e1].x.length?elPoint(u.e1,suO1(u),true):null;
+  const L=[];ALL.forEach(u=>{const n0=elNode[u.e0],n1=elNode[u.e1];if(!n0||!n1||u.nl)return;const p0=suO0(u)>0?elPoint(u.e0,suO0(u),false):null,p1=u.o1!=null&&suO1(u)<S.els[u.e1].x.length?elPoint(u.e1,suO1(u),true):null;
     const top=p0?p0.top-1:n0.offsetTop,bot=p1?p1.bot+1:n1.offsetTop+n1.offsetHeight;L.push({u,top,bot});});
   const laneOrder={};L.forEach(o=>{const k=elSc[o.u.e0];if(!laneOrder[k])laneOrder[k]=covShots(k);o.lane=Math.max(0,laneOrder[k].indexOf(o.u));o.k=k;});
   // lines live in the left margin (paper margin plus the grey beside it), master leftmost; only when there's no room do they run through the text
@@ -2308,17 +2321,17 @@ function renderLines(){const pg=$('#page');if(!pg||!S)return;let host=document.g
   const placed=[];const tagW=1.9*fs;
   // tags sit in the left margin, stacked so they never overlap; a faint rule leads to the line they belong to
   let last=-1e9,h='';
-  L.forEach((o,i)=>{const u=o.u;const col=LINE_COLS[Math.max(0,S.setups.indexOf(u))%LINE_COLS.length];SHOTCOL[u.id]=col;let ty=Math.max(o.top,last+3);last=ty+tagH;const cy=Math.min(Math.max(ty+tagH/2,o.top+2),o.bot-2);
-    const segs=[];for(let j=u.e0;j<=u.e1;j++){const n=elNode[j];if(!n)continue;const off=isOff(u,j);const a=Math.max(o.top,n.offsetTop)-o.top;const last2=segs[segs.length-1];if(last2&&last2.off===off){continue;}if(last2)last2.b=a;segs.push({off,a});}
+  L.forEach((o,i)=>{const u=o.u;const col=LINE_COLS[Math.max(0,ALL.indexOf(u))%LINE_COLS.length];SHOTCOL[u.id]=col;let ty=Math.max(o.top,last+3);last=ty+tagH;const cy=Math.min(Math.max(ty+tagH/2,o.top+2),o.bot-2);
+    const segs=[];for(let j=u.e0;j<=u.e1;j++){const n=elNode[j];if(!n)continue;const off=inShot(u,j)?isOff(u,j):2;const a=Math.max(o.top,n.offsetTop)-o.top;const last2=segs[segs.length-1];if(last2&&last2.off===off){continue;}if(last2)last2.b=a;segs.push({off,a});}
     if(segs.length){segs[0].a=0;segs[segs.length-1].b=Math.max(8,o.bot-o.top);}
     const act=V.shot===u.id;o.x=xOf(o);let tTop=o.top-2;const xp=parseFloat(o.x)||0;for(let g=0;g<6;g++){const hit=placed.find(q=>Math.abs(q.x-xp)<tagW&&Math.abs(q.t-tTop)<tagH);if(!hit)break;tTop=hit.t-tagH-1;}placed.push({x:xp,t:tTop});
-    h+=`<div class="ln ${u.shot?'shot':''}${act?' act':''}" data-su="${u.id}" style="top:${o.top}px;height:${Math.max(8,o.bot-o.top)}px;left:${o.x};--lc:${col}"><i class="cap"></i>${segs.map(g=>`<b class="${g.off?'off':''}" style="top:${g.a}px;height:${Math.max(4,g.b-g.a)}px" title="${act?'Click to switch on or off camera':'Click to show shot '+esc(u.label)}"></b>`).join('')}</div>`
-     +`<button class="lnTag${V.shot===u.id?' act':''}" data-su="${u.id}" style="top:${tTop}px;left:${o.x};transform:translate(-50%,-100%);--lc:${col}" title="${esc(u.label+(specTxt(u)?' · '+specTxt(u):'')+(u.desc?' · '+u.desc:''))}">${esc(u.label)}${u.shot?' ✓':''}</button>`;});
+    h+=`<div class="ln ${u.shot?'shot':''}${act?' act':''}${isSug(u)?' sug':''}" data-su="${u.id}" style="top:${o.top}px;height:${Math.max(8,o.bot-o.top)}px;left:${o.x};--lc:${col}"><i class="cap"></i>${segs.filter(g=>g.off!==2).map(g=>`<b class="${g.off?'off':''}" style="top:${g.a}px;height:${Math.max(4,g.b-g.a)}px" title="${u.real?'Shot '+esc(u.label):act?'Click to switch on or off camera':'Click to show shot '+esc(u.label)}"></b>`).join('')}</div>`
+     +`<button class="lnTag${V.shot===u.id?' act':''}${isSug(u)?' sug':''}" data-su="${u.id}" style="top:${tTop}px;left:${o.x};transform:translate(-50%,-100%);--lc:${col}" title="${esc((isSug(u)?'Suggested ':'')+u.label+(specTxt(u)?' · '+specTxt(u):'')+(u.desc?' · '+u.desc:''))}">${esc(u.label)}${u.shot?' ✓':''}</button>`;});
   if(host._h!==h){host.innerHTML=h;host._h=h;}host.classList.toggle('act',!!(V.shot&&shotById(V.shot)));drawShotHL();}
 let lineRO=0;if(window.ResizeObserver)new ResizeObserver(()=>{cancelAnimationFrame(lineRO);lineRO=requestAnimationFrame(renderLines);}).observe($('#page'));if(window.ResizeObserver)new ResizeObserver(()=>{cancelAnimationFrame(lineRO);lineRO=requestAnimationFrame(renderLines);}).observe($('#scriptWrap'));
 $('#page').addEventListener('click',e=>{const t=e.target.closest('.lnTag');if(!t)return;e.stopPropagation();if(V.shot===t.dataset.su)clearShot();else activateShot(t.dataset.su);},true);
 // a shot's exact range. Everything else about the shot is on its card.
-function setupDialog(u){if(!u||!CAN.edit)return;
+function setupDialog(u){if(!u||u.real||!CAN.edit)return;
   const draw=()=>{const s=SC[elSc[u.e0]],o0=u.o0||0,o1=u.o1==null?null:u.o1;openModal(`<h3>Shot ${esc(u.label)} · Range</h3>
     <div class="f"><label>Covers ${fmt8(setupE8(u))} Of A Page In Scene ${esc(s?s.num:'')}</label><div class="covBox"><div><span>From</span>${esc(snipAt(u.e0,o0,false))}</div><div><span>To</span>${esc(snipAt(u.e1,o1,true))}</div></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="suTop" ${s&&u.e0===s.i&&!o0?'disabled':''}>Start At The Top Of The Scene</button><button class="btn sm" id="suEnd" ${s&&u.e1===s.end&&o1==null?'disabled':''}>Run To The End Of The Scene</button></div></div>
@@ -2333,14 +2346,16 @@ function shotLabelAt(s,j){const b=s.base||s.num;return b+(j<26?String.fromCharCo
 // an automatic name: the scene number + letters, or an older automatic form (4A-1, 4BA) that moves to the new one
 function isAutoLabel(u,s){if(u.auto===false)return false;const n=String(s.base||s.num).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp('^'+n+'( pt \\d+)?([A-Z]?-\\d+|[A-Z]{1,2}|[A-Z]?Z\\d+)$').test(u.label);}
 function relabelShots(){const done=new Set();SC.forEach((s,k)=>{const g=s.grp||s.key;if(done.has(g))return;done.add(g);const ks=new Set();SC.forEach((x,i)=>{if((x.grp||x.key)===g)ks.add(i);});const list=S.setups.filter(u=>ks.has(elSc[u.e0]));if(!list.length)return;
-  const fixed=list.filter(u=>!isAutoLabel(u,s)||u.shot||takesOf(u).length);const used=new Set(fixed.map(u=>u.label.toLowerCase()));
+  const lk=linkedG();const fixed=list.filter(u=>!isAutoLabel(u,s)||u.shot||takesOf(u).length||lk&&!u.nw);const used=new Set(fixed.map(u=>u.label.toLowerCase()));if(lk)realShots().forEach(u=>{if(ks.has(elSc[u.e0]))used.add(u.label.toLowerCase());});
   const move=list.filter(u=>!fixed.includes(u)).sort((a,b)=>a.e0-b.e0||(a.o0||0)-(b.o0||0)||b.e1-a.e1||((b.o1==null?1e9:b.o1)-(a.o1==null?1e9:a.o1))||S.setups.indexOf(a)-S.setups.indexOf(b));
   let j=0;move.forEach(u=>{let l;while(used.has((l=shotLabelAt(s,j)).toLowerCase()))j++;u.label=l;used.add(l.toLowerCase());j++;});});}
 function afterSetups(){relabelShots();renderLines();if(V.shot){const c=$(`#page [data-sc="${V.shot}"]`);if(!c||!c.contains(document.activeElement))renderMargin();}renderSide();renderReport();scheduleSave();}
 
 /* ---- Scene tab + Breakdown additions ---- */
+// "3 Shots", or "2 Shots · 1 Suggested" on a script linked to The Grove
+const shotWord=L=>{const g=L.filter(isSug).length,n=L.length-g;return [n?nOf(n,'Shot'):'',g?mono(g)+' Suggested':''].filter(Boolean).join(' · ');};
 function covPart(s,k,list,gap){const cs=list.length?covStats(k):null;const w=cs?cs.wide+cs.offonly:0;
-  return `${list.length&&(gap.length||w)?`<div class="covLn">${gap.length?`<span>Not Covered <b class="mono">${gap.length}</b></span>`:''}${w?`<span>Wide Or Off Only <b class="mono">${w}</b></span>`:''}</div>`:''}${list.map(u=>`<div class="eRow"><b data-act="editSetup" data-su="${u.id}" style="font-family:var(--mono)">${esc(u.label)}</b><div style="min-width:0;overflow-wrap:anywhere">${esc([specTxt(u),u.desc].filter(Boolean).join(' · ')||'No Details')}</div><span>${fmt8(setupE8(u))}${takesOf(u).length?' · '+takesOf(u).filter(t=>t.c).length+'/'+takesOf(u).length+' Takes':''}${u.shot?' ✓':''}</span></div>`).join('')}
+  return `${list.length&&(gap.length||w)?`<div class="covLn">${gap.length?`<span>Not Covered <b class="mono">${gap.length}</b></span>`:''}${w?`<span>Wide Or Off Only <b class="mono">${w}</b></span>`:''}</div>`:''}${list.map(u=>`<div class="eRow"><b data-act="editSetup" data-su="${u.id}"${isSug(u)?' class="sugL"':''} style="font-family:var(--mono)">${esc(u.label)}</b><div style="min-width:0;overflow-wrap:anywhere">${esc([specTxt(u),u.desc].filter(Boolean).join(' · ')||'No Details')}</div><span>${isSug(u)?'Suggested · ':''}${u.nl?'No Lines':fmt8(setupE8(u))}${takesOf(u).length?' · '+takesOf(u).filter(t=>t.c).length+'/'+takesOf(u).length+' Takes':''}${u.shot?' ✓':''}</span></div>`).join('')}
     <div class="scBtns"><button class="btn sm" data-act="addSetupScene" data-k="${k}">Add A Shot For The Whole Scene</button>${list.length?`<button class="btn sm" data-act="cov" data-k="${k}">Coverage Grid</button>`:''}${list.length&&gap.length?`<button class="btn sm" data-act="gap">Show What’s Not Covered</button>`:''}</div>`;}
 function prodAct(act,b){const s=SC[cur];
   if(act==='editSetup'){if(V.narrow){V.side=false;applyUI();}activateShot(b.dataset.su);return true;}
@@ -2348,9 +2363,9 @@ function prodAct(act,b){const s=SC[cur];
   if(act==='cov'){openCoverage(b.dataset.k!=null?+b.dataset.k:cur);return true;}
   if(act==='gap'&&s){const g=uncovered(cur);if(g.length){goEl(g[0],true);if(V.narrow){V.side=false;applyUI();}}return true;}
   return false;}
-function setupsCSV(){return 'Scene,Shot,Setup,Size,Angle,Movement,Lens,Description,Pages,Filmed\n'+S.setups.slice().sort((a,b)=>a.e0-b.e0).map(u=>{const s=SC[elSc[u.e0]];return [s?s.num:'',u.label,u.grp||'',u.sz||'',u.ang||'',u.mv||'',u.lens||'',u.desc,fmt8(setupE8(u)),u.shot?'yes':''].map(csvq).join(',');}).join('\n');}
+function setupsCSV(){return 'Scene,Shot,Setup,Size,Angle,Movement,Lens,Description,Pages,Filmed\n'+shotsReal().slice().sort((a,b)=>a.e0-b.e0).map(u=>{const s=SC[elSc[u.e0]];return [s?s.num:'',u.label,u.grp||'',u.sz||'',u.ang||'',u.mv||'',u.lens||'',u.desc,fmt8(setupE8(u)),u.shot?'yes':''].map(csvq).join(',');}).join('\n');}
 // the Shooting tab: Progress, Coverage and Shots, each a section, for the scenes the filters leave
-function prodReportHTML(ks,q,anyF){const on=new Set(ks.filter(k=>bdHas(q,SC[k].num,SC[k].slug)));const sIn=S.setups.slice().sort((a,b)=>a.e0-b.e0).filter(u=>{const k=elSc[u.e0];return ks.includes(k)&&(on.has(k)||bdHas(q,u.label,specTxt(u),u.desc));});if(q)sIn.forEach(u=>on.add(elSc[u.e0]));
+function prodReportHTML(ks,q,anyF){const on=new Set(ks.filter(k=>bdHas(q,SC[k].num,SC[k].slug)));const sIn=shotsReal().slice().sort((a,b)=>a.e0-b.e0).filter(u=>{const k=elSc[u.e0];return ks.includes(k)&&(on.has(k)||bdHas(q,u.label,specTxt(u),u.desc));});if(q)sIn.forEach(u=>on.add(elSc[u.e0]));
   const L=[...on].sort((a,b)=>a-b).map(k=>SC[k]);const tot=L.reduce((t,s)=>t+s.e8,0);const shot=L.filter(s=>stOf(s)==='shot');const sh8=shot.reduce((t,s)=>t+s.e8,0);const sched=nScenes(L.filter(s=>stOf(s)==='sched'||stOf(s)==='part'));
   const sec=(id,title,val,body)=>`<details class="sec bdS" data-sec="bd.${id}" ${secOpen('bd.'+id,true)?'open':''}><summary><span class="scT">${title}</span>${val?`<span class="scV keep">${val}</span>`:''}</summary>${body}</details>`;
   return sec('prog','Shooting Progress','',`<div class="tiles"><div class="tile"><small>Shot</small><b>${fmt8(sh8)}</b><span>Of ${mono(fmt8(tot))} Pages · ${mono(nScenes(shot))} Of ${mono(nScenes(L))} Scenes</span><div class="bar"><i style="width:${tot?Math.round(sh8/tot*100):0}%"></i></div></div><div class="tile"><small>Scheduled Or Partly Shot</small><b>${sched}</b><span>Scene${sched===1?'':'s'}</span></div><div class="tile"><small>Shots</small><b>${sIn.length}</b><span>${mono(sIn.filter(u=>u.shot).length)} Filmed</span></div></div>`)
@@ -2551,22 +2566,22 @@ const listTitle=()=>(S.title||'Untitled')+(S.draft?' · '+S.draft:'');
    ============================================================ */
 function wrapTok(text,w){const lines=[];let cur=null;const re=/\S+/g;let m;while((m=re.exec(text))){const wd=pdfSafe(m[0]);if(cur&&cur.len+1+wd.length<=w){cur.toks.push({o:m.index,l:m[0].length,col:cur.len+1});cur.text+=' '+wd;cur.len+=1+wd.length;}else{cur={text:wd,len:wd.length,toks:[{o:m.index,l:m[0].length,col:0}]};lines.push(cur);}}return lines.length?lines:[{text:'',len:0,toks:[]}];}
 const rgbOf=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-function postStats(){const tk=S.setups.reduce((t,u)=>t+takesOf(u).length,0),ci=S.setups.reduce((t,u)=>t+takesOf(u).filter(x=>x.c).length,0);const cuts=S.an.filter(a=>a.k==='cut');const dn=SC.filter(s=>(S.sc[s.key]||{}).dayNote);return {setups:S.setups.length,takes:tk,circled:ci,cuts:cuts.length,dayNotes:dn.length};}
-function takesCSV(){const rows=[['Scene','Shot','Description','Pages','Take','Circled','Take note','Continuity','Filmed']];S.setups.slice().sort((a,b)=>a.e0-b.e0).forEach(u=>{const s=SC[elSc[u.e0]];const base=[s?s.num:'',u.label,u.desc||'',fmt8(setupE8(u))];const tk=takesOf(u).length?takesOf(u):[null];tk.forEach(t=>rows.push(base.concat(t?['T'+t.n,t.c?'yes':'',t.x||'']:['','',''],[u.cont||'',u.shot?'yes':''])));});return rows.map(r=>r.map(csvq).join(',')).join('\n');}
+function postStats(){const Q=shotsReal(),tk=Q.reduce((t,u)=>t+takesOf(u).length,0),ci=Q.reduce((t,u)=>t+takesOf(u).filter(x=>x.c).length,0);const cuts=S.an.filter(a=>a.k==='cut');const dn=SC.filter(s=>(S.sc[s.key]||{}).dayNote);return {setups:Q.length,takes:tk,circled:ci,cuts:cuts.length,dayNotes:dn.length};}
+function takesCSV(){const rows=[['Scene','Shot','Description','Pages','Take','Circled','Take note','Continuity','Filmed']];shotsReal().slice().sort((a,b)=>a.e0-b.e0).forEach(u=>{const s=SC[elSc[u.e0]];const base=[s?s.num:'',u.label,u.desc||'',fmt8(setupE8(u))];const tk=takesOf(u).length?takesOf(u):[null];tk.forEach(t=>rows.push(base.concat(t?['T'+t.n,t.c?'yes':'',t.x||'']:['','',''],[u.cont||'',u.shot?'yes':''])));});return rows.map(r=>r.map(csvq).join(',')).join('\n');}
 function changesText(){const cuts=S.an.filter(a=>a.k==='cut').sort((a,b)=>a.s[0]-b.s[0]||a.s[1]-b.s[1]);const out=[];SC.forEach((s,k)=>{const dn=(S.sc[s.key]||{}).dayNote;const cs=cuts.filter(a=>elSc[a.s[0]]===k);if(!dn&&!cs.length)return;const st=(STATUS.find(x=>x[0]===stOf(s))||STATUS[0])[1];out.push(`Sc ${s.num}  ${s.slug}  (${st})`);if(dn)out.push('  Changed on the day: '+dn.replace(/\n/g,'\n    '));cs.forEach(a=>out.push(`  Cut, p.${S.els[a.s[0]].pg}: “${a.q}”${a.x?'\n    '+a.x.replace(/\n/g,'\n    '):''}`));out.push('');});
   if(!out.length)return '';const t=`${S.title}${S.draft?' · '+S.draft:''}: shoot-day changes`;return t+'\n'+'='.repeat(Math.min(70,t.length))+'\n'+new Date().toLocaleDateString()+'\n\n'+out.join('\n');}
 function linedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF({unit:'pt',format:'letter'}));const E=S.els;const byPg={};E.forEach((e,i)=>(byPg[e.pg]||(byPg[e.pg]=[])).push(i));
   // the full script, in black; optionally only the pages that have shots
   const inSel=i=>!opt.keys||(elSc[i]>=0&&opt.keys.has(SC[elSc[i]].key));const shotIn=u=>!opt.keys||inSel(u.e0);
-  const hasShot=pg=>S.setups.some(u=>shotIn(u)&&E[u.e0].pg<=pg&&E[u.e1].pg>=pg);
+  const hasShot=pg=>shotsReal().some(u=>shotIn(u)&&E[u.e0].pg<=pg&&E[u.e1].pg>=pg);
   const pages=Object.keys(byPg).map(Number).sort((a,b)=>a-b).filter(pg=>opt.keys?byPg[pg].some(inSel):(!opt.only||hasShot(pg)));
   // lanes: within each scene, shots go left to right in shot order (setup, then story order)
-  const laneOf={},nLanes={};SC.forEach((s,k)=>{const l=covShots(k);nLanes[k]=l.length;l.forEach((u,j)=>laneOf[u.id]=j);});
-  const colOf=u=>rgbOf(SHOTCOL[u.id]||LINE_COLS[Math.max(0,S.setups.indexOf(u))%LINE_COLS.length]);
+  const laneOf={},nLanes={};SC.forEach((s,k)=>{const l=covShots(k).filter(u=>!isSug(u));nLanes[k]=l.length;l.forEach((u,j)=>laneOf[u.id]=j);});
+  const colOf=u=>rgbOf(SHOTCOL[u.id]||LINE_COLS[Math.max(0,shotsAll().indexOf(u))%LINE_COLS.length]);
   const cuts=S.an.filter(a=>a.k==='cut');const label=pdfSafe(`${S.title}${S.draft?' · '+S.draft:''}${opt.dayLabel?' · '+opt.dayLabel:''}`);let first=true;const newPage=()=>{if(!first)doc.addPage();first=false;};
   const TOP=70,BOT=750;if(opt.coverDay){newPage();dayCover(doc,opt.coverDay,'Lined script');}
   const MS=.78,MX=20+572*MS+10,MY=50,f3=n=>n.toFixed(3);const lyA=opt.ly&&opt.ly.size?S.an.filter(a=>(a.k==='hl'||a.k==='note')&&opt.ly.has(lyOf(a))):[];
-  pages.forEach(pg=>{const list=byPg[pg];const here=S.setups.filter(u=>shotIn(u)&&E[u.e0].pg<=pg&&E[u.e1].pg>=pg).sort((a,b)=>a.e0-b.e0||(laneOf[a.id]-laneOf[b.id]));
+  pages.forEach(pg=>{const list=byPg[pg];const here=shotsReal().filter(u=>!u.nl&&shotIn(u)&&E[u.e0].pg<=pg&&E[u.e1].pg>=pg).sort((a,b)=>a.e0-b.e0||(laneOf[a.id]-laneOf[b.id]));
     if(opt.facing)facingPage(doc,pg,here,label,newPage,cuts);
     newPage();let curRow=0;const lay=list.map(i=>{const e=E[i];const lines=wrapTok(e.x,WRAP[e.t]||60);const row=Math.max(e.row,curRow);curRow=row+lines.length;return {i,e,lines,row};});const lh=Math.min(12,(792-72-40)/Math.max(1,curRow));const Y=r=>72+r*lh+9;const CW=7.2;
     if(opt.margin){doc.setFont('courier','normal');doc.setFontSize(9);doc.setTextColor(0);doc.text(label,40,30);doc.text(pgTxt(pg),572,30,{align:'right'});doc.setDrawColor(0);doc.setLineWidth(.6);doc.line(40,36,572,36);cfDraw(doc,26,767,8);doc.internal.write(`q ${f3(MS)} 0 0 ${f3(MS)} ${f3(20*(1-MS))} ${f3((792-MY)*(1-MS))} cm`);}
@@ -2614,7 +2629,7 @@ function facingPage(doc,pg,here,label,newPage,cuts){const E=S.els;newPage();cons
   const C=[['SC',L,28],['SHOT',L+30,44],['SIZE · LENS',L+76,74],['DESCRIPTION',L+152,150],['TAKES',L+304,92],['NOTES',L+398,R-(L+398)]];
   const head=()=>{doc.setFillColor(238,238,238);doc.rect(L,y,R-L,16,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(0);C.forEach(([t,x])=>doc.text(t,x+3,y+11));y+=16;};head();
   if(!here.length){doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('No shots on this page.',L+3,y+16);y+=26;}
-  here.forEach(u=>{const s=SC[elSc[u.e0]];const starts=E[u.e0].pg===pg;const col=rgbOf(SHOTCOL[u.id]||LINE_COLS[Math.max(0,S.setups.indexOf(u))%LINE_COLS.length]);
+  here.forEach(u=>{const s=SC[elSc[u.e0]];const starts=E[u.e0].pg===pg;const col=rgbOf(SHOTCOL[u.id]||LINE_COLS[Math.max(0,shotsAll().indexOf(u))%LINE_COLS.length]);
     doc.setFont('helvetica','normal');doc.setFontSize(9);const wrap=(t,w)=>String(t||'').split('\n').flatMap(l=>l?doc.splitTextToSize(pdfSafe(l),w-6):[]);
     const spec=[u.sz,u.ang,u.mv,u.lens].filter(Boolean).join(' · ')||(starts?'':'');const desc=(starts?'':'Continued from p.'+E[u.e0].pg+'. ')+(u.desc||'');
     const notes=[u.cont?'Continuity: '+u.cont:'',...takesOf(u).filter(t=>t.x).map(t=>`T${t.n}: ${t.x}`),u.grp?'Setup '+u.grp:''].filter(Boolean).join('\n');
@@ -2635,7 +2650,7 @@ function facingPage(doc,pg,here,label,newPage,cuts){const E=S.els;newPage();cons
 function openEditorPack(){if(!SC.length){toast('Import a script with scenes first');return;}const opt={facing:V.epFacing!==false,only:!!V.epOnly};let pdfDoc=null,pv=1,token=0;const st=postStats();
   const tile=(l,v,sub)=>`<div class="tile"><small>${l}</small><b>${v}</b><span>${sub||''}</span></div>`;
   openModal(`<h3>Editor’s Package</h3>
-   <div class="tiles" style="margin:8px 0 12px">${tile('Shots',st.setups,S.setups.filter(u=>u.shot).length+' filmed')}${tile('Takes',st.takes,st.circled+' circled')}${tile('Shoot-Day Changes',st.cuts+st.dayNotes,`${st.cuts} cut line${st.cuts===1?'':'s'} · ${st.dayNotes} scene note${st.dayNotes===1?'':'s'}`)}</div>
+   <div class="tiles" style="margin:8px 0 12px">${tile('Shots',st.setups,shotsReal().filter(u=>u.shot).length+' filmed')}${tile('Takes',st.takes,st.circled+' circled')}${tile('Shoot-Day Changes',st.cuts+st.dayNotes,`${st.cuts} cut line${st.cuts===1?'':'s'} · ${st.dayNotes} scene note${st.dayNotes===1?'':'s'}`)}</div>
    <div class="sdGrid"><div>
      <div class="cat" style="margin-top:0"><h4>1. Lined Script (PDF)</h4><label class="chk"><input type="checkbox" id="epFacing" ${opt.facing?'checked':''}> Facing Pages</label><label class="chk"><input type="checkbox" id="epOnly" ${opt.only?'checked':''}> Only Scenes With Shots</label><button class="btn pri" id="epPdf">Download Lined Script</button></div>
      <div class="cat"><h4>2. Takes Log (CSV)</h4><button class="btn" id="epCsv" ${st.setups?'':'disabled'}>Download Takes Log</button></div>
@@ -2720,7 +2735,7 @@ function annotatedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new j
   let SCL=.8,X=x=>28+(x-72)*SCL,CW=7.2*SCL,NX=418,NW=166;const lyOn=a=>opt.layers[lyOf(a)]!==false;
   const marks=S.an.filter(a=>((a.k==='hl'&&opt.hl!==false)||(a.k==='note'&&opt.notes!==false))&&lyOn(a)).sort((a,b)=>a.s[0]-b.s[0]||a.s[1]-b.s[1]);const tags=opt.tags?S.an.filter(a=>a.k==='tag'):[];const cuts=opt.cuts===false?[]:S.an.filter(a=>a.k==='cut');const RVS=new Set(opt.rev&&S.rev?[...S.rev.add,...S.rev.chg]:[]);
   const gns=opt.scene?S.gn.filter(n=>n.x&&n.x.trim()&&lyOn(n)):[];const scNotes=i=>{const k=elSc[i];if(k<0||SC[k].i!==i)return [];return gns.filter(n=>n.scope==='scene'&&n.key===SC[k].key);};
-  const inkOn=opt.ink!==false?(S.ink||[]).filter(k=>opt.layers[k.ly]!==false):[];const hasMark=pg=>byPg[pg].some(i=>inkOn.some(k=>k.e===i)||marks.some(a=>a.s[0]<=i&&a.t[0]>=i)||RVS.has(i)||(opt.lines&&S.setups.some(u=>u.e0<=i&&u.e1>=i))||(opt.tags&&tags.some(a=>a.s[0]<=i&&a.t[0]>=i))||scNotes(i).length);
+  const inkOn=opt.ink!==false?(S.ink||[]).filter(k=>opt.layers[k.ly]!==false):[];const hasMark=pg=>byPg[pg].some(i=>inkOn.some(k=>k.e===i)||marks.some(a=>a.s[0]<=i&&a.t[0]>=i)||RVS.has(i)||(opt.lines&&shotsAll().some(u=>inShot(u,i)))||(opt.tags&&tags.some(a=>a.s[0]<=i&&a.t[0]>=i))||scNotes(i).length);
   let pages=Object.keys(byPg).map(Number).sort((a,b)=>a-b);if(opt.only)pages=pages.filter(hasMark);const hasMargin=pages.some(p=>byPg[p].some(i=>marks.some(a=>a.k==='note'&&a.s[0]<=i&&a.t[0]>=i)||scNotes(i).length));if(!hasMargin){SCL=1;X=x=>x;CW=7.2;NX=575;}
   const label=pdfSafe(`${S.title}${S.draft?' · '+S.draft:''}${S.credit?' · '+S.credit:''}`);let first=true,nNotes=0;const newPage=()=>{if(!first)doc.addPage();first=false;};
   const tyLab=t=>{const r=NT.find(q=>q[0]===t);return r?[r[1],rgbOf(r[2])]:['Note',[0,0,0]];};
@@ -2747,10 +2762,10 @@ function annotatedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new j
       marks.forEach(a=>{if(a.k!=='note'||a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);const nc=rgbOf(anNoteHex(a));doc.setDrawColor(nc[0],nc[1],nc[2]);doc.setLineWidth(.8);doc.setLineDashPattern([1.4,1.4],0);let lastSp=null,lastJ=0;o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(sp){doc.line(sp[0],Y(o.row+j)+2.2,sp[1],Y(o.row+j)+2.2);lastSp=sp;lastJ=j;}});doc.setLineDashPattern([],0);
         if(a.t[0]===o.i||(a.t[0]>o.i&&o===lay[lay.length-1])){if(a.t[0]===o.i&&lastSp){boxes.push({y:Y(o.row+lastJ),ty:tyOf(a),x:(a.x||'').trim(),ax:lastSp[1],a});}else if(lastSp)boxes.push({y:Y(o.row+lastJ),ty:tyOf(a),x:(a.x||'').trim(),ax:lastSp[1],a,cont:true});}});});
     drawInk(false);
-    if(opt.lines&&S.setups.length){const first=lay[0].i,last=lay[lay.length-1].i;const rowOf=(i,end)=>{const o=lay.find(q=>q.i===i);return o?(end?o.row+o.lines.length-1:o.row):null;};
-      const L=S.setups.filter(u=>u.e0<=last&&u.e1>=first).map(u=>({u,r0:u.e0>=first?rowOf(u.e0):-0.6,r1:u.e1<=last?rowOf(u.e1,true):curRow-.4,c0:u.e0>=first,c1:u.e1<=last})).sort((a,b)=>a.r0-b.r0);const ends=[];let tagY=0;
+    if(opt.lines&&shotsAll().length){const first=lay[0].i,last=lay[lay.length-1].i;const rowOf=(i,end)=>{const o=lay.find(q=>q.i===i);return o?(end?o.row+o.lines.length-1:o.row):null;};
+      const L=shotsAll().filter(u=>!u.nl&&u.e0<=last&&u.e1>=first).map(u=>({u,r0:u.e0>=first?rowOf(u.e0):-0.6,r1:u.e1<=last?rowOf(u.e1,true):curRow-.4,c0:u.e0>=first,c1:u.e1<=last})).sort((a,b)=>a.r0-b.r0);const ends=[];let tagY=0;
       L.forEach((o,n)=>{let lane=ends.findIndex(e=>e<o.r0-.2);if(lane<0){lane=ends.length;ends.push(0);}ends[lane]=o.r1;const col=rgbOf(LINE_COLS[n%LINE_COLS.length]);const x=X(150)+lane*7;const y0=Y(o.r0)-lh*.8,y1=Y(o.r1)+lh*.25;
-        doc.setDrawColor(col[0],col[1],col[2]);doc.setLineWidth(1.1);doc.line(x,y0,x,y1);if(o.c0)doc.line(x-3,y0,x+3,y0);if(o.c1)doc.line(x-3,y1,x+3,y1);
+        doc.setDrawColor(col[0],col[1],col[2]);doc.setLineWidth(1.1);if(isSug(o.u))doc.setLineDashPattern([3,2.4],0);doc.line(x,y0,x,y1);doc.setLineDashPattern([],0);if(o.c0)doc.line(x-3,y0,x+3,y0);if(o.c1)doc.line(x-3,y1,x+3,y1);
         if(o.c0){doc.setFont('helvetica','bold');doc.setFontSize(6.5);const tw=doc.getTextWidth(pdfSafe(o.u.label))+5;const ty=Math.max(y0-8,tagY+9);tagY=ty;doc.setFillColor(col[0],col[1],col[2]);doc.roundedRect(x-tw/2,ty,tw,8,1.5,1.5,'F');doc.setTextColor(255);doc.text(pdfSafe(o.u.label),x,ty+5.9,{align:'center'});doc.setTextColor(0);}});}
     /* notes that began on an earlier page and end here are listed once, where they end */
     const seen=new Set();const mine=boxes.filter(b=>{if(b.cont)return false;if(b.a){if(seen.has(b.a))return false;seen.add(b.a);}return true;}).sort((a,b)=>a.y-b.y);
@@ -2777,7 +2792,7 @@ function openAnnotated(){if(!S||!S.els.length){toast('Import a script first');re
    <div class="anMarks"><label class="chk"><input type="checkbox" id="anHl" checked> Highlights</label>
    <label class="chk"><input type="checkbox" id="anNotes" checked> Notes In The Margin</label>
    <label class="chk"><input type="checkbox" id="anTags"> Element Tags, Underlined In Their Category Colors</label>
-   <label class="chk"><input type="checkbox" id="anInk" ${S.ink&&S.ink.length?'checked':'disabled'}> Drawings <span style="color:var(--ink)">· ${(S.ink||[]).length}</span></label>    <label class="chk"><input type="checkbox" id="anLines" ${S.setups.length?'':'disabled'}> Shot Lines <span style="color:var(--sub)">· ${S.setups.length}</span></label>
+   <label class="chk"><input type="checkbox" id="anInk" ${S.ink&&S.ink.length?'checked':'disabled'}> Drawings <span style="color:var(--ink)">· ${(S.ink||[]).length}</span></label>    <label class="chk"><input type="checkbox" id="anLines" ${shotsAll().length?'':'disabled'}> Shot Lines <span style="color:var(--sub)">· ${shotsAll().length}</span></label>
    <label class="chk"><input type="checkbox" id="anRev" ${S.rev?'checked':'disabled'}> Revision Marks (*) <span style="color:var(--sub)">${S.rev?'· vs '+esc(S.rev.from||'last draft'):'· no earlier draft'}</span></label>
    <label class="chk"><input type="checkbox" id="anCuts" checked> Cut-On-The-Day Strikes</label></div>
    <div class="f" style="margin:8px 0 2px"><label>Pages</label></div>
@@ -3369,70 +3384,72 @@ function toggleOffAt(u,i){const t=S.els[i].t;const ids=t==='a'?[i]:/[cpd]/.test(
 function suggestOff(u){if(u.offTouched)return;const wide=/^(WS|2-shot)$/.test(u.sz||'')||/\b(wide|master|two.?shot|2.?shot)\b/i.test(u.desc||'');const names=new Set();for(let i=u.e0;i<=u.e1;i++)if(S.els[i].t==='d')names.add(speakerOf(i));
   const D=(u.desc||'').toUpperCase();const hit=[...names].filter(n=>n&&(D.includes(n)||n.split(' ').some(w=>w.length>2&&new RegExp('\\b'+w.replace(/[^A-Z0-9]/g,'')+'\\b').test(D))));
   if(wide||!hit.length){u.off=[];return;}const pos=n=>{const ws=[n,...n.split(' ').filter(w=>w.length>2)];return Math.min(...ws.map(w=>{const m=D.search(new RegExp('\\b'+w.replace(/[^A-Z0-9 ]/g,'')+'\\b'));return m<0?1e9:m;}));};const who=hit.sort((a,b)=>pos(a)-pos(b))[0];u.off=[];for(let i=u.e0;i<=u.e1;i++)if(S.els[i].t==='d'&&speakerOf(i)!==who)u.off.push(i);}
-function shotById(id){return S&&S.setups.find(u=>u.id===id);}
+function shotById(id){return S&&(S.setups.find(u=>u.id===id)||realShots().find(u=>u.id===id));}
+// one of the Shot List's shots: everything about it is changed there
+function realCard(u,inl){return `<div class="mnote shotCard real${inl?' inl':''}" data-sc="${u.id}" style="--nc:${SHOTCOL[u.id]||'var(--accent)'}"><div class="scHead"><b class="scNm">${esc(u.label)}</b><span class="scSpec">${esc(specTxt(u))}</span><span class="sp"></span><button class="mnBtn" data-sx title="Done (Esc)" aria-label="Close">×</button></div>${u.desc?`<div class="scRd">${esc(u.desc)}</div>`:''}<div class="scBar"><span class="pill">The Grove · Shot List</span></div></div>`;}
 function createShot(range){const k=elSc[range.e0];if(k<0){toast('That text comes before the first scene heading');return;}pushUndo();
-  const u={id:'u'+uid(),label:nextSetupLabel(k),desc:'',e0:range.e0,e1:range.e1,o0:range.o0||0,o1:range.o1==null?null:range.o1,shot:false,off:[]};S.setups.push(u);S.linesHidden=false;
+  const u={id:'u'+uid(),label:nextSetupLabel(k),desc:'',e0:range.e0,e1:range.e1,o0:range.o0||0,o1:range.o1==null?null:range.o1,shot:false,off:[]};if(linkedG())u.nw=1;S.setups.push(u);S.linesHidden=false;
   afterSetups();activateShot(u.id,true);}
 function activateShot(id,focus){V.shot=id||null;renderMargin();renderLines();const u=shotById(id);if(!u)return;
   const n=elNode[u.e0];if(n){const r=n.getBoundingClientRect();if(r.top<60||r.top>innerHeight-120)n.scrollIntoView({block:'center',behavior:'smooth'});}
   if(focus)setTimeout(()=>{const d=$(`#page [data-sc="${id}"] .scDesc`);if(d){d.focus();caretEnd(d);}},40);}
 function clearShot(){if(!V.shot)return;V.shot=null;renderMargin();renderLines();}
-function shotCard(u,inl){const det=!!V.shotDet;const spec=specTxt(u);const chips=k=>SPEC[k].map(v=>`<button class="chip${u[k]===v?' on':''}" data-sk="${k}" data-sv="${esc(v)}">${esc(v)}</button>`).join('');
+function shotCard(u,inl){if(u.real)return realCard(u,inl);const sug=isSug(u);const det=!!V.shotDet;const spec=specTxt(u);const chips=k=>SPEC[k].map(v=>`<button class="chip${u[k]===v?' on':''}" data-sk="${k}" data-sv="${esc(v)}">${esc(v)}</button>`).join('');
   const k=elSc[u.e0];const grps=[...new Set(setupsIn(k).map(x=>x.grp).filter(Boolean))].sort((a,b)=>a-b);
   return `<div class="mnote shotCard${inl?' inl':''}" data-sc="${u.id}" style="--nc:${SHOTCOL[u.id]||'var(--accent)'}">
-   <div class="scHead"><input class="scName" value="${esc(u.label)}" maxlength="12" aria-label="Shot name" spellcheck="false"><span class="scSpec">${esc(spec)}</span><span class="sp"></span><button class="mnBtn" data-sx title="Done (Esc)" aria-label="Close">×</button></div>
+   <div class="scHead"><input class="scName" value="${esc(u.label)}" maxlength="12" aria-label="Shot name" spellcheck="false"><span class="scSpec">${esc(spec)}</span><span class="sp"></span>${sug?'<span class="pill sugP">Suggested</span>':''}<button class="mnBtn" data-sx title="Done (Esc)" aria-label="Close">×</button></div>
    <div class="mnText scDesc" contenteditable="true" spellcheck="true" data-ph="What the camera sees (optional)" aria-label="Shot description">${esc(u.desc||'')}</div>
    <div class="scDet"${det?'':' hidden'}>${['sz','ang','mv'].map(q=>`<div class="scRow"><span>${SPECN[q]}</span><div>${chips(q)}</div></div>`).join('')}
     <div class="scRow"><span>Lens and setup</span><div class="scTwo"><input class="in" data-slens value="${esc(u.lens||'')}" placeholder="50mm" aria-label="Lens"><select class="in" data-sgrp aria-label="Setup"><option value="">No Setup</option>${grps.map(g=>`<option value="${g}" ${u.grp===g?'selected':''}>Setup ${g}</option>`).join('')}<option value="new">New Setup</option></select></div></div><div class="scRow"><span>Continuity Notes</span><textarea class="in" data-scont rows="2" aria-label="Continuity Notes">${esc(u.cont||'')}</textarea></div></div>
-   <div class="scBar"><button class="scLink" data-sdet>${det?'Hide Details':'Details'}</button><span class="sp"></span><button class="scFilm${u.shot?' on':''}" data-sfilm >${u.shot?'Filmed ✓':'Filmed'}</button><button class="mnBtn txt" data-stk>Range</button><button class="mnBtn txt" data-sdel title="Delete Shot">Delete</button></div></div>`;}
+   <div class="scBar"><button class="scLink" data-sdet>${det?'Hide Details':'Details'}</button><span class="sp"></span>${sug?'':`<button class="scFilm${u.shot?' on':''}" data-sfilm >${u.shot?'Filmed ✓':'Filmed'}</button>`}<button class="mnBtn txt" data-stk>Range</button><button class="mnBtn txt" data-sdel title="${sug?'Delete Suggested Shot':'Delete Shot'}">Delete</button></div></div>`;}
 // tint the exact words a shot covers; off-camera stretches are hatched
 function textRects(i,a,b){const host=elNode[i];if(!host)return [];const out=[];const w=document.createTreeWalker(host,NodeFilter.SHOW_TEXT);let n,acc=0;while((n=w.nextNode())){const L=n.nodeValue.length;const s=Math.max(a,acc),e=Math.min(b,acc+L);if(e>s){const r=document.createRange();r.setStart(n,s-acc);r.setEnd(n,e-acc);for(const q of r.getClientRects())if(q.width>0.5)out.push(q);}acc+=L;if(acc>=b)break;}return out;}
 function drawShotHL(){const pg=$('#page');if(!pg)return;let h=document.getElementById('shotHL');if(!h){h=document.createElement('div');h.id='shotHL';pg.insertBefore(h,pg.firstChild);}
   const u=V.shot&&shotById(V.shot);pg.classList.toggle('shotOn',!!u);if(!u){h.innerHTML='';return;}const pr=pg.getBoundingClientRect();let html='';
-  for(let i=u.e0;i<=u.e1;i++){const x=S.els[i].x;const a=i===u.e0?suO0(u):0,b=i===u.e1?suO1(u):x.length;const off=isOff(u,i);
+  for(let i=u.e0;i<=u.e1&&!u.nl;i++){if(!inShot(u,i))continue;const x=S.els[i].x;const g=u.rg&&u.rg.find(r=>r[0]<=i&&r[2]>=i);const a=g?(i===g[0]?g[1]:0):i===u.e0?suO0(u):0,b=g?(i===g[2]&&g[3]!=null?g[3]:x.length):i===u.e1?suO1(u):x.length;const off=isOff(u,i);
     textRects(i,a,b).forEach(q=>{html+=`<i class="${off?'off':''}" style="left:${q.left-pr.left-2}px;top:${q.top-pr.top-1}px;width:${q.width+4}px;height:${q.height+2}px"></i>`;});}
   h.style.setProperty('--lc',SHOTCOL[u.id]||'var(--accent)');h.innerHTML=html;}
 // coverage, scene by scene
 function covRows(k){const s=SC[k];const out=[];if(!s)return out;for(let i=s.i;i<=s.end;i++){const t=S.els[i].t;if(t==='a'||t==='d')out.push(i);}return out;}
 const isWideShot=u=>u.sz==='WS'||(!u.sz&&/\b(ws|wide|master)\b/i.test(u.desc||''));
-function covShots(k){return setupsIn(k).slice().sort((a,b)=>(a.grp||1e9)-(b.grp||1e9)||a.e0-b.e0||a.label.localeCompare(b.label));}
-function covFlag(k,i,shots){const by=shots.filter(u=>u.e0<=i&&u.e1>=i);if(!by.length)return 'none';const on=by.filter(u=>!isOff(u,i));if(!on.length)return S.els[i].t==='d'?'offonly':'';if(shots.some(u=>!isWideShot(u))&&on.every(isWideShot))return 'wide';return '';}
+function covShots(k){return shotsIn(k).slice().sort((a,b)=>(a.grp||1e9)-(b.grp||1e9)||a.e0-b.e0||a.label.localeCompare(b.label));}
+function covFlag(k,i,shots){const by=shots.filter(u=>inShot(u,i));if(!by.length)return 'none';const on=by.filter(u=>!isOff(u,i));if(!on.length)return S.els[i].t==='d'?'offonly':'';if(shots.some(u=>!isWideShot(u))&&on.every(isWideShot))return 'wide';return '';}
 function setupCount(list){return new Set(list.filter(u=>u.grp).map(u=>u.grp)).size;}
-function covStats(k){const shots=covShots(k);const rows=covRows(k);const f={none:0,wide:0,offonly:0};if(shots.length)rows.forEach(i=>{const x=covFlag(k,i,shots);if(x)f[x]++;});else f.none=rows.length;return {shots:shots.length,setups:setupCount(shots),loose:shots.filter(u=>!u.grp).length,filmed:shots.filter(u=>u.shot).length,...f};}
+function covStats(k){const shots=covShots(k);const rows=covRows(k);const f={none:0,wide:0,offonly:0};if(shots.length)rows.forEach(i=>{const x=covFlag(k,i,shots);if(x)f[x]++;});else f.none=rows.length;const q=shots.filter(u=>!isSug(u));return {shots:q.length,sug:shots.length-q.length,setups:setupCount(q),loose:q.filter(u=>!u.grp).length,filmed:q.filter(u=>u.shot).length,...f};}
 function openCoverage(k){const s=SC[k];if(!s)return;let pick=new Set(),keepScroll=0;
   const draw=()=>{const w0=$('#modalBox .cvWrap');keepScroll=w0&&$('#modal').classList.contains('open')?w0.scrollTop:0;const shots=covShots(k),rows=covRows(k),st=covStats(k);
     const groups=[];shots.forEach(u=>{const g=u.grp||0;const last=groups[groups.length-1];if(last&&last.g===g&&g)last.n++;else groups.push({g,n:1});});
     const flagTxt={none:['Not covered','cvNone'],wide:['Wide only','cvWide'],offonly:['Off camera only','cvOff']};
     const line=i=>{const e=S.els[i];const t=e.x.replace(/\s+/g,' ');return e.t==='d'?`<b>${esc(speakerOf(i))}</b> ${esc(t)}`:esc(t);};
     openModal(`<h3>Coverage · Scene ${esc(s.num)} <span class="pSub" style="font-weight:500">${esc(s.slug||'')}</span></h3>
-     <div class="cvTiles"><div><small>Shots</small><b>${st.shots}</b></div><div><small>Setups</small><b>${st.setups||'—'}</b>${st.setups&&st.loose?`<small>${st.loose} shot${st.loose===1?'':'s'} not in a setup</small>`:''}</div><div class="${st.none?'bad':''}"><small>Not covered</small><b>${st.none} line${st.none===1?'':'s'}</b></div><div class="${st.wide+st.offonly?'warn':''}"><small>Wide Or Off Camera Only</small><b>${st.wide+st.offonly} line${st.wide+st.offonly===1?'':'s'}</b></div></div>
+     <div class="cvTiles"><div><small>Shots</small><b>${st.shots}</b></div>${st.sug?`<div><small>Suggested</small><b>${st.sug}</b></div>`:''}<div><small>Setups</small><b>${st.setups||'—'}</b>${st.setups&&st.loose?`<small>${st.loose} shot${st.loose===1?'':'s'} not in a setup</small>`:''}</div><div class="${st.none?'bad':''}"><small>Not covered</small><b>${st.none} line${st.none===1?'':'s'}</b></div><div class="${st.wide+st.offonly?'warn':''}"><small>Wide Or Off Camera Only</small><b>${st.wide+st.offonly} line${st.wide+st.offonly===1?'':'s'}</b></div></div>
      <div class="cvWrap"><table class="cvT"><thead>${shots.some(u=>u.grp)?`<tr class="cvG"><th></th>${groups.map(g=>`<th colspan="${g.n}">${g.g?'Setup '+g.g:''}</th>`).join('')}<th></th></tr>`:''}
-      <tr><th class="cvL">Line</th>${shots.map(u=>`<th class="cvH" data-cvu="${u.id}" style="--lc:${SHOTCOL[u.id]||'var(--accent)'}" title="Open shot ${esc(u.label)}"><span>${esc(u.label)}${u.shot?' ✓':''}</span><small>${esc(specTxt(u,true)||u.desc||'')}</small></th>`).join('')}<th></th></tr></thead>
-      <tbody>${rows.map(i=>{const f=shots.length?covFlag(k,i,shots):'none';return `<tr class="${f==='none'?'cvRowNone':''}"><td class="cvL"><label><input type="checkbox" data-cvp="${i}" ${pick.has(i)?'checked':''}><span>${line(i)}</span></label></td>${shots.map(u=>{const inR=u.e0<=i&&u.e1>=i;return `<td class="cvC" data-cvc="${u.id}" data-i="${i}" style="--lc:${SHOTCOL[u.id]||'var(--accent)'}">${inR?`<i class="${isOff(u,i)?'off':''}${u.shot?' film':''}"></i>`:'<em></em>'}</td>`;}).join('')}<td class="cvF">${f?`<span class="${flagTxt[f][1]}" data-cvgo="${i}">${flagTxt[f][0]}</span>`:''}</td></tr>`;}).join('')}</tbody></table></div>
+      <tr><th class="cvL">Line</th>${shots.map(u=>`<th class="cvH${isSug(u)?' sug':''}" data-cvu="${u.id}" style="--lc:${SHOTCOL[u.id]||'var(--accent)'}" title="Open shot ${esc(u.label)}"><span>${esc(u.label)}${u.shot?' ✓':''}</span><small>${esc(specTxt(u,true)||u.desc||'')}</small></th>`).join('')}<th></th></tr></thead>
+      <tbody>${rows.map(i=>{const f=shots.length?covFlag(k,i,shots):'none';return `<tr class="${f==='none'?'cvRowNone':''}"><td class="cvL"><label><input type="checkbox" data-cvp="${i}" ${pick.has(i)?'checked':''}><span>${line(i)}</span></label></td>${shots.map(u=>{const inR=inShot(u,i);return `<td class="cvC" data-cvc="${u.id}" data-i="${i}" style="--lc:${SHOTCOL[u.id]||'var(--accent)'}">${inR?`<i class="${isOff(u,i)?'off':''}${u.shot?' film':''}"></i>`:'<em></em>'}</td>`;}).join('')}<td class="cvF">${f?`<span class="${flagTxt[f][1]}" data-cvgo="${i}">${flagTxt[f][0]}</span>`:''}</td></tr>`;}).join('')}</tbody></table></div>
      <div class="cvLegend"><span><i></i>On camera</span><span><i class="off"></i>Off camera</span><span><i class="film"></i>Filmed</span></div>
      <div class="mFoot"><button class="btn" id="cvAdd" ${pick.size?'':'disabled'}>New Shot From ${pick.size||'The'} Ticked Line${pick.size===1?'':'s'}</button><span class="sp" style="flex:1"></span><button class="btn pri" data-close>Done</button></div>`,true);
     $('#modalBox').style.width='min(1180px,100%)';{const w=$('#modalBox .cvWrap');if(w)w.scrollTop=keepScroll;}
     $('#modalBox').onclick=ev=>{const h=ev.target.closest('[data-cvu]');if(h){closeModal();setView('script');activateShot(h.dataset.cvu);return;}
       const g=ev.target.closest('[data-cvgo]');if(g){closeModal();goEl(+g.dataset.cvgo,true);return;}
-      const c=ev.target.closest('[data-cvc]');if(c){const u=shotById(c.dataset.cvc);const i=+c.dataset.i;if(!u)return;
+      const c=ev.target.closest('[data-cvc]');if(c){const u=shotById(c.dataset.cvc);const i=+c.dataset.i;if(!u||u.real)return;
         if(u.e0<=i&&u.e1>=i){if(toggleOffAt(u,i)){afterSetups();draw();}return;}
         pushUndo();if(i<u.e0){u.e0=i;u.o0=0;}else{u.e1=i;u.o1=null;}u.off=(u.off||[]).filter(d=>d>=u.e0&&d<=u.e1);afterSetups();draw();return;}
-      if(ev.target.id==='cvAdd'&&pick.size){const a=Math.min(...pick),b=Math.max(...pick);pick=new Set();const k2=elSc[a];pushUndo();const u={id:'u'+uid(),label:nextSetupLabel(k2),desc:'',e0:a,e1:b,o0:0,o1:null,shot:false,off:[]};S.setups.push(u);S.linesHidden=false;afterSetups();draw();void 0;}};
+      if(ev.target.id==='cvAdd'&&pick.size){const a=Math.min(...pick),b=Math.max(...pick);pick=new Set();const k2=elSc[a];pushUndo();const u={id:'u'+uid(),label:nextSetupLabel(k2),desc:'',e0:a,e1:b,o0:0,o1:null,shot:false,off:[]};if(linkedG())u.nw=1;S.setups.push(u);S.linesHidden=false;afterSetups();draw();void 0;}};
     $('#modalBox').onchange=ev=>{const p=ev.target.closest('[data-cvp]');if(p){const i=+p.dataset.cvp;p.checked?pick.add(i):pick.delete(i);const b=$('#cvAdd');b.disabled=!pick.size;b.textContent=`New Shot From ${pick.size||'The'} Ticked Line${pick.size===1?'':'s'}`;}};};
   draw();}
-function coverageReportHTML(ks){if(!ks.some(k=>setupsIn(k).length))return '';
-  return `<div class="cvList"><div class="cvLH"><span>Scene</span><span>Pages</span><span>Shots</span><span>Setups</span><span>Gaps</span><span>Filmed</span></div>${ks.map(k=>{const s=SC[k];const st=covStats(k);if(!st.shots)return '';const gaps=st.none+st.wide+st.offonly;
-    return `<button class="cvLR" data-cov="${k}"><span><b>${esc(s.num)}</b> ${esc(s.slug||'')}</span><span>${fmt8(s.e8)}</span><span>${st.shots}</span><span>${st.setups||'—'}</span><span class="${st.none?'bad':gaps?'warn':'ok'}">${st.none?st.none+' not covered':gaps?gaps+' thin':'Covered'}</span><span>${st.filmed} of ${st.shots}</span></button>`;}).join('')}
+function coverageReportHTML(ks){if(!ks.some(k=>shotsIn(k).length))return '';
+  return `<div class="cvList"><div class="cvLH"><span>Scene</span><span>Pages</span><span>Shots</span><span>Setups</span><span>Gaps</span><span>Filmed</span></div>${ks.map(k=>{const s=SC[k];const st=covStats(k);if(!st.shots&&!st.sug)return '';const gaps=st.none+st.wide+st.offonly;
+    return `<button class="cvLR" data-cov="${k}"><span><b>${esc(s.num)}</b> ${esc(s.slug||'')}</span><span>${fmt8(s.e8)}</span><span>${st.shots}${st.sug?' · '+st.sug+' Suggested':''}</span><span>${st.setups||'—'}</span><span class="${st.none?'bad':gaps?'warn':'ok'}">${st.none?st.none+' not covered':gaps?gaps+' thin':'Covered'}</span><span>${st.filmed} of ${st.shots}</span></button>`;}).join('')}
 </div>`;}
 // margin card events
-pgEl.addEventListener('input',e=>{const c=e.target.closest('.shotCard');if(!c)return;const u=shotById(c.dataset.sc);if(!u)return;
+pgEl.addEventListener('input',e=>{const c=e.target.closest('.shotCard');if(!c)return;const u=shotById(c.dataset.sc);if(!u||u.real)return;
   if(e.target.classList.contains('scDesc')){if(shotTyping!==u.id){pushUndo();shotTyping=u.id;}u.desc=e.target.innerText.replace(/\n$/,'');scheduleSave();stackMargin();}},true);
 let shotTyping=null;
-pgEl.addEventListener('focusout',e=>{const c=e.target.closest('.shotCard');if(!c)return;const u=shotById(c.dataset.sc);if(!u)return;
+pgEl.addEventListener('focusout',e=>{const c=e.target.closest('.shotCard');if(!c)return;const u=shotById(c.dataset.sc);if(!u||u.real)return;
   if(e.target.classList.contains('scDesc')){shotTyping=null;const before=JSON.stringify(u.off||[]);suggestOff(u);if(JSON.stringify(u.off)!==before)renderLines();renderSide();renderReport();}
   if(e.target.classList.contains('scName')){const v=e.target.value.trim();if(v&&v!==u.label){pushUndo();u.label=v;u.auto=false;afterSetups();}else e.target.value=u.label;}},true);
 pgEl.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.shotCard');if(!c)return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();e.target.blur();clearShot();}else if(e.key==='Enter'&&e.target.classList.contains('scName')){e.preventDefault();e.target.blur();}},true);
-pgEl.addEventListener('change',e=>{const c=e.target.closest('.shotCard');if(!c)return;if(e.target.classList.contains('scName')){const u0=shotById(c.dataset.sc);const v=e.target.value.trim();if(u0&&v&&v!==u0.label){pushUndo();u0.label=v;u0.auto=false;afterSetups();}return;}e.stopPropagation();const u=shotById(c.dataset.sc);if(!u)return;pushUndo();
+pgEl.addEventListener('change',e=>{const c=e.target.closest('.shotCard');if(!c)return;if(e.target.classList.contains('scName')){const u0=shotById(c.dataset.sc);const v=e.target.value.trim();if(u0&&v&&v!==u0.label){pushUndo();u0.label=v;u0.auto=false;afterSetups();}return;}e.stopPropagation();const u=shotById(c.dataset.sc);if(!u||u.real)return;pushUndo();
   if(e.target.matches('[data-slens]'))u.lens=e.target.value.trim();
   if(e.target.matches('[data-scont]')){u.cont=e.target.value.trim();scheduleSave();return;}
   if(e.target.matches('[data-sgrp]')){const v=e.target.value;if(v==='new'){const k=elSc[u.e0];u.grp=Math.max(0,...setupsIn(k).map(x=>x.grp||0))+1;}else u.grp=v?+v:0;}
@@ -3440,9 +3457,9 @@ pgEl.addEventListener('change',e=>{const c=e.target.closest('.shotCard');if(!c)r
 pgEl.addEventListener('click',e=>{const ln=e.target.closest('#lines .ln b');if(ln){e.stopPropagation();const id=ln.parentNode.dataset.su;const u=shotById(id);if(!u)return;
     if(V.shot!==id){activateShot(id);return;}
     const y=e.clientY;let hit=-1;for(let i=u.e0;i<=u.e1;i++){const n=elNode[i];if(!n)continue;const r=n.getBoundingClientRect();if(y>=r.top-6&&y<=r.bottom+6){hit=i;break;}}
-    if(hit>=0&&CAN.edit&&toggleOffAt(u,hit)){afterSetups();toast(isOff(u,hit)?'Off camera here':'On camera here');}return;}
+    if(hit>=0&&CAN.edit&&!u.real&&toggleOffAt(u,hit)){afterSetups();toast(isOff(u,hit)?'Off camera here':'On camera here');}return;}
   const c=e.target.closest('.shotCard');if(c){e.stopPropagation();const u=shotById(c.dataset.sc);if(!u)return;
-    if(e.target.closest('[data-sx]')){clearShot();return;}
+    if(e.target.closest('[data-sx]')){clearShot();return;}if(u.real)return;
     if(e.target.closest('[data-sdet]')){V.shotDet=!V.shotDet;saveUI();renderMargin();return;}
     const ch=e.target.closest('[data-sk]');if(ch){pushUndo();const k=ch.dataset.sk,v=ch.dataset.sv;u[k]=u[k]===v?'':v;if(k==='sz')suggestOff(u);afterSetups();return;}
     if(e.target.closest('[data-sfilm]')){pushUndo();u.shot=!u.shot;afterSetups();return;}
@@ -3701,7 +3718,7 @@ function snapshotPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF
   const cl=clAll();const open=cl.filter(({c})=>!/Cleared|Replaced|Not needed/.test(c.status||'Open'));line('Clearances',cl.length?`${cl.length} item${cl.length===1?'':'s'}, ${open.length} still open${open.length?': '+open.slice(0,8).map(({c})=>c.x).join(', ')+(open.length>8?'…':''):''}`:'None listed yet.');
   const minors=[...cast.values()].filter(c=>isMinor(c.name)).map(c=>c.name);line('Minors',minors.length?minors.join(', '):'None marked.');
   const els=allEls();[['stunts','Stunts'],['vehicles','Vehicles'],['animals','Animals'],['sfx','Special effects'],['vfx','Visual effects'],['extras','Background']].forEach(([c,n])=>{const m=els[c];if(m&&m.size)line(n,[...m.values()].slice(0,10).map(o=>`${o.name} (sc ${o.scenes.slice(0,4).join(', ')}${o.scenes.length>4?'…':''})`).join('; '));});
-  const sh=S.setups.length;if(sh)line('Coverage',`${sh} shot${sh===1?'':'s'} lined across ${(n=>n+' scene'+(n===1?'':'s'))(new Set(S.setups.map(u=>elSc[u.e0])).size)}, ${S.setups.filter(u=>u.shot).length} filmed`);
+  const sq=shotsReal(),sh=sq.length;if(sh)line('Coverage',`${sh} shot${sh===1?'':'s'} lined across ${(n=>n+' scene'+(n===1?'':'s'))(new Set(sq.map(u=>elSc[u.e0])).size)}, ${sq.filter(u=>u.shot).length} filmed`);
   pdfFoot(doc,W,H);return {blob:doc.output('blob')};}
 async function downloadSnapshot(){if(!SC.length){toast('Import a script with scenes first');return;}if(!(await needPDF()))return;saveFile(`${slug(S.title)}-snapshot.pdf`,snapshotPDF().blob);}
 {const _ma=menuAct;menuAct=function(m){if(m==='snapshot')return downloadSnapshot();return _ma(m);};}
@@ -3724,32 +3741,90 @@ document.addEventListener('change',e=>{if(e.target.id!=='navChar')return;V.charF
    Each linked production keeps a day's log in the record os~<day> (its own whole copy, plus the changes made since, one entry per field).
    A take names its scene and shot letter, which is the shot's name here. Takes logged here before Dec 21 still show for a shot
    The Grove has none for. */
-const GTK={id:null,run:0,off:[],recs:new Map(),m:new Map()};
+const GTK={id:null,key:'',want:'',run:0,off:[],recs:new Map(),L:[]};
+// The Shot List's shots, by record. list is worked out again when the script or the shots change (realShots)
+const GSH={id:null,team:0,v:0,m:null,recs:new Map(),tr:[]};
 const tkKey=x=>String(x||'').toUpperCase().replace(/\s*PT\s*\d+/,'').replace(/[^A-Z0-9]/g,'');
-const takesOf=u=>GTK.id===(S&&S.id)&&GTK.m.get(tkKey(u.label))||u.takes||[];
-function tkBuild(){GTK.m=new Map();[...GTK.recs.values()].sort((a,b)=>a.d-b.d).forEach(r=>r.L.forEach(t=>{const k=tkKey(String(t.sc||'')+String(t.sh||''));if(!k)return;(GTK.m.get(k)||GTK.m.set(k,[]).get(k)).push({n:t.n,c:!!t.c,x:t.note||''});}));if(S&&V.shot)renderMargin();}
-// play a record's later changes over its whole copy: only the take list is needed here
-function tkPlay(d,f){const L=((d&&d.takes)||[]).map(t=>Object.assign({},t));const un=s=>s.replace(/%(25|2f|23|7c)/g,(m,h)=>String.fromCharCode(parseInt(h,16)));
-  const E=Object.entries(f||{}).filter(([k,v])=>typeof v==='string'&&/^takes[\/|]/.test(k)&&v.includes(':')).map(([k,v])=>{const c=v.indexOf(':');return {p:k.slice(0,k.lastIndexOf('|')).split('/'),t:parseInt(v.slice(0,c),36)||0,v:v.slice(c+1)};}).sort((a,b)=>a.t-b.t||a.p.length-b.p.length);
-  E.forEach(e=>{let v;const only=e.v[0]==='?';if(e.v!=='')try{v=JSON.parse(only?e.v.slice(1):e.v);}catch(x){return;}
-    if(e.p.length===1){if(Array.isArray(v)&&!(only&&L.length))L.splice(0,L.length,...v);return;}if(e.p[1]==='#')return;const id=un(e.p[1].slice(1)).slice(1);const j=L.findIndex(t=>String(t.id)===id);
-    if(e.p.length===2){if(v===undefined){if(j>=0)L.splice(j,1);}else if(j>=0)L[j]=v;else L.push(v);return;}if(j<0||e.p.length!==3)return;const k=un(e.p[2]);if(v===undefined)delete L[j][k];else if(!only||L[j][k]===undefined)L[j][k]=v;});
-  return L.filter(t=>t&&typeof t==='object').sort((a,b)=>(+a.n||0)-(+b.n||0));}
-async function takesWatch(id){const run=++GTK.run;GTK.off.forEach(f=>{try{f();}catch(e){}});GTK.off=[];GTK.recs.clear();GTK.m=new Map();GTK.id=id;if(!COL||!S||S.id!==id||S.sample||S.example)return;
-  try{const g=await COL.doc('g_'+id).get();if(run!==GTK.run)return;const fs=COL.firestore;
-    Object.keys((g.exists&&g.data().p)||{}).forEach(p=>{const q=fs.collection('productions').doc(p).collection('rec').where('ar','==','onset').where('t','==','os');
-      GTK.off.push(q.onSnapshot(async sn=>{for(const c of sn.docChanges()){const o=c.doc.data(),k=p+'/'+c.doc.id;if(c.type==='removed'||o.x){GTK.recs.delete(k);continue;}
-          let d=o.d||null;try{if(o.n){const ps=await c.doc.ref.collection('parts').get();const P=[];ps.docs.forEach(x=>{const m=/^(?:(.+)-)?(\d+)$/.exec(x.id);if(m&&(m[1]||'')===(o.pv||''))P[+m[2]]=x.data().j;});d=JSON.parse(P.slice(0,o.n).join(''));}else if(typeof o.dj==='string')d=JSON.parse(o.dj);}catch(e){}
-          if(run!==GTK.run)return;GTK.recs.set(k,{d:+String(c.doc.id).slice(3)||0,L:tkPlay(d,o.f)});}
-        if(run===GTK.run)tkBuild();},()=>{}));});}catch(e){}}
-{const _lp=linkPull;linkPull=async function(id){const r=await _lp.apply(this,arguments);if(COL&&S&&S.id===id&&(GTK.id!==id||!GTK.off.length))takesWatch(id);return r;};}
+/* a shot's takes: by id first (t.s = the Shot List's shot, t.sd = the shot here it came from); then, for takes logged before the
+   ids, by scene and letter, unless that letter is known to be another shot */
+function takesOf(u){if(!S||GTK.id!==S.id)return u.takes||[];const out=l=>l.map(t=>({n:t.n,c:!!t.c,x:t.note||''}));const R=realShots();
+  if(u.real){const L=GTK.L.filter(t=>t.s?t.s===u.gid:t.sd?t.sd===u.sd:tkKey(String(t.sc||'')+String(t.sh||''))===tkKey(u.label));return out(L);}
+  const mine=new Set(R.filter(r=>r.sd===u.id).map(r=>r.gid));let L=GTK.L.filter(t=>t.sd===u.id||t.s&&mine.has(t.s));if(L.length)return out(L);
+  const k=tkKey(u.label);if(R.some(r=>r.sd!==u.id&&tkKey(r.label)===k))return u.takes||[];
+  const known=new Set(R.map(r=>r.gid));L=GTK.L.filter(t=>!t.sd&&!known.has(t.s)&&tkKey(String(t.sc||'')+String(t.sh||''))===k);return L.length?out(L):u.takes||[];}
+let gDrawT=0;
+function gDraw(){clearTimeout(gDrawT);gDrawT=setTimeout(()=>{if(!S||GTK.id!==S.id)return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.closest('#panel,.shotCard')||a&&a.isContentEditable){gDraw2();return gDraw();}
+    // a letter given here to a new suggestion, taken since on the Shot List: the suggestion takes the next one
+    if(linkedG()&&CAN.edit){const had=new Set(realShots().map(u=>u.label.toLowerCase()));if(S.setups.some(u=>u.nw&&u.auto!==false&&had.has(u.label.toLowerCase()))){relabelShots();scheduleSave();}}
+    gDraw2();if(V.shot&&!shotById(V.shot))V.shot=null;renderMargin();renderSide();renderReport();},V.gDrawn?400:30);}
+function gDraw2(){V.gDrawn=1;renderLines();}
+function tkBuild(){GTK.L=[...GTK.recs.values()].sort((a,b)=>a.d-b.d).flatMap(r=>r.L).concat(GSH.tr);GSH.v++;gDraw();}
+const gPlay=(()=>{/* the same reader as The Grove's grove-ops.js: a record's later changes played over its whole copy */
+  const isObj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  const WORDS=new Set(['BONE','cast','rows','rm','tags']);
+  const keyOf=v=>{if(!isObj(v))return null;if(v.id!=null)return 'i'+v.id;if(v.k!=null)return 'k'+v.k;
+    if(typeof v.t==='string')return 't'+v.t+':'+(v.sc!=null?v.sc:v.scn!=null?v.scn:v.label!=null?v.label:'')+(v.pt?'~'+v.pt:'');return null};
+  function keys(a,name){const out=[],seen=new Set();for(const v of a){const k=typeof v==='string'&&WORDS.has(name)?'s'+v:keyOf(v);if(k==null||seen.has(k))return null;seen.add(k);out.push(k)}return out}
+  const un=s=>s==='%e'?'':s.replace(/%(25|2f|23|7c)/g,(m,h)=>String.fromCharCode(parseInt(h,16)));
+  function list(f){const L=[];for(const k in f){const v=f[k];if(typeof v!=='string')continue;const c=v.indexOf(':');if(c<0)continue;const b=k.lastIndexOf('|');const p=k.slice(0,b);
+      L.push({k,p,s:p.split('/'),t:parseInt(v.slice(0,c),36)||0,v:v.slice(c+1),o:p.endsWith('/#')?1:0})}
+    return L.sort((x,y)=>x.t-y.t||x.o-y.o||x.s.length-y.s.length||(x.k<y.k?-1:1))}
+  function play(d,f){const L=list(f);if(!L.length)return d;if(!isObj(d))d={};const gone=new Set();
+    for(const e of L){let cur=d,name='',ok=true;
+      if(gone.size){let q='';for(let i=0;i<e.s.length-1;i++){q+=(i?'/':'')+e.s[i];if(gone.has(q)){ok=false;break}}if(!ok)continue}
+      const last=e.s.length-1;
+      for(let i=0;i<last;i++){const s=e.s[i];const nextList=e.s[i+1][0]==='#';
+        if(s[0]==='#'){if(!Array.isArray(cur)){ok=false;break}const K=keys(cur,name);const j=K?K.indexOf(un(s.slice(1))):-1;if(j<0){ok=false;break}cur=cur[j];name=''}
+        else{const k=un(s);if(!isObj(cur)){ok=false;break}if(cur[k]===undefined||cur[k]===null||typeof cur[k]!=='object')cur[k]=nextList?[]:{};cur=cur[k];name=k}}
+      if(!ok)continue;
+      const s=e.s[last];let v;const only=e.v[0]==='?';if(e.v!=='')try{v=JSON.parse(only?e.v.slice(1):e.v)}catch(x){continue}
+      if(e.o){if(!Array.isArray(cur)||!Array.isArray(v))continue;const K=keys(cur,name);if(!K)continue;const at=new Map(K.map((k,i)=>[k,cur[i]]));const out=v.filter(k=>at.has(k));const inn=new Set(out);
+        // an item this order didn't know about stays after the one it followed
+        K.forEach((k,i)=>{if(inn.has(k))return;let j=i-1;while(j>=0&&!inn.has(K[j]))j--;out.splice(j<0?0:out.indexOf(K[j])+1,0,k);inn.add(k)});
+        const items=out.map(k=>at.get(k));cur.length=0;cur.push(...items);continue}
+      if(s[0]==='#'){if(!Array.isArray(cur))continue;const key=un(s.slice(1));const K=keys(cur,name);if(!K)continue;const j=K.indexOf(key);
+        if(v===undefined){if(j>=0)cur.splice(j,1);gone.add(e.p)}else{gone.delete(e.p);if(j>=0)cur[j]=v;else cur.push(v)}continue}
+      if(!isObj(cur))continue;const k=un(s);
+      if(v===undefined){delete cur[k];gone.add(e.p)}else if(only){if(cur[k]===undefined&&!gone.has(e.p))cur[k]=v}else{cur[k]=v;gone.delete(e.p)}}
+    return d}
+  return play;})();
+const tkPlay=(d,f)=>{const o=gPlay(JSON.parse(JSON.stringify(d||{})),f||{});return ((o&&o.takes)||[]).filter(t=>t&&typeof t==='object').sort((a,b)=>(+a.n||0)-(+b.n||0));};
+/* where a shot's linked lines are on these pages. ln = [{a,ac,b,bc,t}]: a..b count the scene's lines that aren't blank, ac / bc cut into
+   the first and last; t is their words, which find them again when the script has moved on since */
+function gLines(k){const s=SC[k],{t,off}=sceneLinkText(s),L=[];let p=0;for(const raw of t.split('\n')){const l=raw.trim();if(l)L.push([p+raw.indexOf(l),l]);p+=raw.length+1;}
+  const at=q=>{let r=null;for(const i in off)if(off[i][0]<=q&&(r==null||+i>r))r=+i;return r==null?null:[r,Math.min(q,off[r][1])-off[r][0]];};return {L,at};}
+function gRange(G,r){const N=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),T=r.t||[];let a=r.a,b=r.b;const near=(w,i0)=>{let z=-1;G.L.forEach(([,l],i)=>{if(N(l)===w&&(z<0||Math.abs(i-i0)<Math.abs(z-i0)))z=i;});return z;};
+  if(T.length&&!(G.L[a]&&N(G.L[a][1])===N(T[0])))a=near(N(T[0]),r.a);if(T.length&&!(G.L[b]&&N(G.L[b][1])===N(T[T.length-1])))b=near(N(T[T.length-1]),r.b);
+  if(a<0&&b<0||!G.L.length)return null;if(a<0)a=b;if(b<0)b=a;if(b<a||!G.L[a]||!G.L[b])return null;const A=G.at(G.L[a][0]+Math.min(r.ac||0,G.L[a][1].length)),B=G.at(G.L[b][0]+(r.bc!=null?Math.min(r.bc,G.L[b][1].length):G.L[b][1].length));
+  return A&&B?[A[0],A[1],B[0],B[1]>=S.els[B[0]].x.length?null:B[1]]:null;}
+Object.defineProperty(GSH,'list',{get(){if(this.m&&this.m.v===this.v&&this.m.sc===SC&&this.m.els===S.els)return this.m.L;const L=[],at={},G={};SC.forEach((s,k)=>{at[String(s.num).toUpperCase()]=k;});
+  const m=this.m={v:this.v,sc:SC,els:S.els,L};
+  for(const q of this.recs.values()){const k=at[String(q.k||'').toUpperCase()];if(k==null)continue;const s=SC[k];const rg=(q.ln||[]).map(r=>gRange(G[k]||(G[k]=gLines(k)),r)).filter(Boolean).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const u={id:'g~'+q.i,gid:q.i,real:1,sd:q.sd||'',label:String(s.base||s.num)+q.n,desc:q.d||'',sz:'',ang:'',mv:q.m||'',lens:q.l||'',off:[],e0:s.i,e1:s.i,o0:0,o1:null};if(q.y)u.sz=q.y;
+    if(rg.length){const z=rg.reduce((x,y)=>y[2]>x[2]||y[2]===x[2]&&(y[3]==null||x[3]!=null&&y[3]>x[3])?y:x);Object.assign(u,{e0:rg[0][0],o0:rg[0][1],e1:z[2],o1:z[3]});if(rg.length>1)u.rg=rg;}else u.nl=1;L.push(u);}
+  L.sort((a,b)=>a.e0-b.e0||a.label.localeCompare(b.label,undefined,{numeric:true}));L.forEach(u=>{u.shot=takesOf(u).some(t=>t.c);});return L;}});
+const gShot=q=>({i:q.id,k:String(q.sc),n:String(q.sh??''),sd:q.sd||'',ln:q.ln||[],d:q.act||'',y:[].concat(q.type||[]).filter(Boolean).join(' / '),m:[q.rig].concat(q.mv||[]).filter(Boolean).join(' · '),l:q.lens||''});
+async function takesWatch(id){const run=++GTK.run;GTK.off.forEach(f=>{try{f();}catch(e){}});GTK.off=[];GTK.recs.clear();GTK.L=[];GTK.key=GTK.want;GTK.id=id;GSH.id=id;GSH.recs.clear();GSH.tr=[];GSH.team=0;GSH.v++;if(!COL||!S||S.id!==id||S.sample||S.example)return;
+  const ps=GTK.key?GTK.key.split('|'):[];const fs=COL.firestore;
+  ps.forEach(p=>{const rec=fs.collection('productions').doc(p).collection('rec');
+    const read=async c=>{const o=c.doc.data();let d=o.d||null;try{if(o.n){const q=await c.doc.ref.collection('parts').get();const P=[];q.docs.forEach(x=>{const m=/^(?:(.+)-)?(\d+)$/.exec(x.id);if(m&&(m[1]||'')===(o.pv||''))P[+m[2]]=x.data().j;});d=JSON.parse(P.slice(0,o.n).join(''));}else if(typeof o.dj==='string')d=JSON.parse(o.dj);}catch(e){}return [o,d];};
+    const watch=(ar,ty,M,make)=>GTK.off.push(rec.where('ar','==',ar).where('t','==',ty).onSnapshot(async sn=>{for(const c of sn.docChanges()){const k=p+'/'+c.doc.id;if(c.type==='removed'||c.doc.data().x){M.delete(k);continue;}const [o,d]=await read(c);if(run!==GTK.run)return;const v=make(c.doc.id,o,d);if(v)M.set(k,v);else M.delete(k);}
+        if(run===GTK.run)tkBuild();},()=>{}));
+    watch('onset','os',GTK.recs,(i,o,d)=>({d:+String(i).slice(3)||0,L:tkPlay(d,o.f)}));
+    watch('seq','shot',GSH.recs,(i,o,d)=>{const x=gPlay(JSON.parse(JSON.stringify(d||{})),o.f||{});return x&&x.s&&x.s.id?gShot(x.s):null;});});
+  // a teammate on a shared script: the list The Grove leaves beside the draft. Take numbers and circles; no notes
+  if(!ps.length&&inPJ()&&CAN.seeBd)GTK.off.push(pjDB().doc(pjD()+'/lk/takes').onSnapshot(q=>{if(run!==GTK.run)return;const o=(q.exists&&q.data().p)||{};GSH.recs.clear();GSH.tr=[];GSH.team=0;
+      for(const p in o){let v;try{v=JSON.parse(o[p].j);}catch(e){continue;}GSH.team=1;(v.s||[]).forEach(x=>GSH.recs.set(p+'/'+x.i,x));GSH.tr.push(...(v.t||[]));}tkBuild();},()=>{}));}
+{const _lp=linkPull;linkPull=async function(id){GTK.want='';const r=await _lp.apply(this,arguments);if(COL&&S&&S.id===id&&(GTK.id!==id||GTK.key!==GTK.want||!GTK.off.length))takesWatch(id);return r;};}
 {const _sc=shotCard;shotCard=function(u,inl){let h=_sc(u,inl);if(!CAN.edit)h=h.replace(/contenteditable="true"/,'contenteditable="false"').replace(/<input /g,'<input disabled ').replace(/<textarea /g,'<textarea disabled ').replace(/<select /g,'<select disabled ').replace(/<button class="(chip|scFilm)/g,'<button disabled class="$1').replace(/<button class="mnBtn txt" data-s(tk|del)[^>]*>[^<]*<\/button>/g,'');const tk=takesOf(u);return tk.length?h.replace('<div class="scBar">',`<div class="scTakes"><span>Takes</span>${tk.map(t=>`<span class="tkChip${t.c?' c':''}"${t.c?' title="Circled" aria-label="Take '+t.n+', Circled"':''}>T${t.n}</span>`).join('')}</div><div class="scBar">`):h;};}
 
 /* ---- keep a ready-made Shot Plot link in the account, so Shot Plot can import straight from it ---- */
 let linkT=0;const linkLast={};
 // everything in the copy a linked production just took: its permits, approvals, certificates and agreements are in The Grove now
 function linkHeld(id,o){if(!S||S.id!==id)return;S.gIn=S.gIn||{};let ch=!S.gLk;S.gLk=1;(o.permits||[]).forEach(g=>(g.L||[]).forEach(p=>{if(!S.gIn[p.id]){S.gIn[p.id]=1;ch=true;}}));if(ch){renderSide();scheduleSave();}}
-function linkPush(id){if(!S||S.sample||S.example||!SC.length)return;clearTimeout(linkT);linkT=setTimeout(async()=>{if(!COL||!S||S.id!==id)return;try{const d=linkData('all',true);delete d.exported;d.title=S.title||'Untitled';d.draft=S.draft||'';const str=JSON.stringify(d);if(linkLast[id]===str)return;d.sent=Date.now();
+function linkPush(id){if(!S||S.sample||S.example||!SC.length)return;clearTimeout(linkT);linkT=setTimeout(async()=>{if(!COL||!S||S.id!==id)return;try{const d=linkData('all',true);delete d.exported;d.title=S.title||'Untitled';d.draft=S.draft||'';if(inPJ()&&PJ.did===id)d.pj={p:PJ.id,d:PJ.did};
+  // what the Shot List needs about a suggested shot: its own words, its continuity notes, and whether it was lined after the link
+  {const by=new Map(S.setups.map(u=>[u.id,u]));d.scenes.forEach(x=>x.setups.forEach(q=>{const u=by.get(q.id);if(!u)return;q.dx=u.desc||'';if(u.cont)q.cont=u.cont;if(u.nw)q.nw=1;}));}const str=JSON.stringify(d);if(linkLast[id]===str)return;d.sent=Date.now();
   const n=Math.ceil(str.length/180000);const ps=[];for(let k=0;k<n;k++)ps.push(COL.doc('l_'+id+'_'+k).set({kind:'l',i:k,json:str.slice(k*180000,(k+1)*180000)}));await CW(Promise.all(ps));const up=S.updated||Date.now();await CW(COL.doc('l_'+id).set({kind:'lm',title:listTitle(),updated:up,n,scenes:nScenes(),shots:S.setups.length}));linkLast[id]=str;linkFeed(id,str,up);}catch(e){}},700);}
 /* ---- and into every Grove production linked to this script, so teammates get the change right away.
    The Grove keeps the list in g_<id> ({p:{productionId:true}}) and takes the copy in from the record `sdsrc`. */
@@ -3766,7 +3841,7 @@ async function linkFeed(id,str,up){try{const g=await COL.doc('g_'+id).get();cons
    setting differs from this script's, asks once. A tag removed here stays removed (S.gGone). */
 const pullAsked={};
 async function linkPull(id){try{if(!COL||!S||S.id!==id||S.sample||S.example)return;const g=await COL.doc('g_'+id).get();if(!g.exists||!S||S.id!==id)return;const o=g.data()||{};let ch=false;
-  {const lk=Object.keys(o.p||{}).length?1:0;if(!!S.gLk!==!!lk){S.gLk=lk;ch=true;}if(Array.isArray(o.have)){S.gIn=S.gIn||{};o.have.forEach(x=>{if(x&&!S.gIn[x]){S.gIn[x]=1;ch=true;}});}}
+  {GTK.want=Object.keys(o.p||{}).sort().join('|');const lk=GTK.want?1:0;if(!!S.gLk!==!!lk){S.gLk=lk;ch=true;}if(Array.isArray(o.have)){S.gIn=S.gIn||{};o.have.forEach(x=>{if(x&&!S.gIn[x]){S.gIn[x]=1;ch=true;}});}}
   const by={};SC.forEach(s=>{by[String(s.num).toUpperCase()]=s;});const gone=new Set(S.gGone||[]);
   // The Grove answers in the list its production uses (nyu); a script holds one list of flags whichever it came from
   for(const n in (o.t||{})){const s=by[String(n).toUpperCase()];if(!s)continue;const st=scState(s);for(const f of (o.nyu===true?['risk']:o.nyu===false?['safe']:['risk','safe']))for(const t0 of ((o.t[n]||{})[f]||[])){if(!t0||!t0.id)continue;const t=String(t0.id).includes('~')?Object.assign({},t0,{id:String(t0.id).split('~')[0]}):t0;if(gone.has(t.id))continue;
@@ -4485,7 +4560,7 @@ function openSplitShot(){const groups=shotOpts();if(!groups.length){toast('There
   if(now&&was){const cell=(l,a,b,f)=>`<div class="tile"><small>${l}</small><b>${f?f(b):b}</b><span>${a===b?'no change':'was '+(f?f(a):a)}</span></div>`;extra+=`<h2 class="rh">Compared With ${esc(r.from)}</h2><div class="tiles">${cell('Speaking Cast',was.cast,now.cast)}${cell('Locations',was.locs,now.locs)}${cell('Special Scenes',was.sp,now.sp)}${cell('Est. Days',was.days,now.days)}</div>`;}
   if(r.kind==='rev'){const keys=Object.keys(r.cls||{});const pk=keys.filter(k=>r.cls[k]==='p');
     extra=`<div class="dfRevHead"><span class="revChip" style="--rc:${revHex(r.color)}">${esc(revName(r.color))}</span> ${pk.length} production change${pk.length===1?'':'s'} · ${keys.length-pk.length} wording only${(r.anew||[]).length?` · new scenes ${esc(r.anew.join(', '))}`:''}${(r.omit||[]).length?` · OMITTED ${esc(r.omit.join(', '))}`:''}${r.pgA?` · ${r.pgA} A-page${r.pgA===1?'':'s'}`:''}${r.pgCombo?` · ${r.pgCombo} combined page${r.pgCombo===1?'':'s'}`:''}</div>${r.note?`<div class="dfNote"><b>Note:</b> ${esc(r.note)}</div>`:''}${r.pgWarn?'<div class="dfWarn">Page numbers couldn’t all be matched to the locked script, so some were recalculated. Check them before printing.</div>':''}`+extra;
-    if(pk.length){const rows=pk.map(k=>{const k2=SC.findIndex(s=>s.key===k);const s=SC[k2];if(!s)return '';const days=(S.days||[]).filter(d=>(d.keys||[]).includes(k)).map(d=>d.label||'Untitled day');const shots=setupsIn(k2).map(u=>u.label);const cats={};Object.keys(s.el).forEach(c=>{if(c!=='cast'&&s.el[c].size)cats[c]=s.el[c].size;});const pm=(typeof permitsOf==='function'&&typeof pmLocs==='function')?((pmLocs().find(o=>o.set===s.set||o.name===s.set)||{}).key):null;const pms=pm?permitsOf(pm).length:0;
+    if(pk.length){const rows=pk.map(k=>{const k2=SC.findIndex(s=>s.key===k);const s=SC[k2];if(!s)return '';const days=(S.days||[]).filter(d=>(d.keys||[]).includes(k)).map(d=>d.label||'Untitled day');const shots=shotsIn(k2).filter(u=>!isSug(u)).map(u=>u.label);const cats={};Object.keys(s.el).forEach(c=>{if(c!=='cast'&&s.el[c].size)cats[c]=s.el[c].size;});const pm=(typeof permitsOf==='function'&&typeof pmLocs==='function')?((pmLocs().find(o=>o.set===s.set||o.name===s.set)||{}).key):null;const pms=pm?permitsOf(pm).length:0;
         return `<tr data-k="${k2}"><td class="n"><b>${esc(s.num)}</b></td><td>${esc(s.slug)}<div class="dfWhy">${esc(((r.why||{})[k]||[]).join(' · '))}</div></td><td>${days.length?esc(days.join(', ')):'not scheduled'}</td><td>${shots.length?esc(shots.join(', ')):'none'}</td><td>${Object.keys(cats).map(c=>esc(CAT[c]?CAT[c].name:c)).join(', ')||'none'}${pms?` · ${pms} permit${pms===1?'':'s'}`:''}</td></tr>`;}).join('');
       extra+=`<h2 class="rh">What The Production Changes Touch</h2><div class="pSub">Sides or lined scripts already printed for these days are out of date.</div><div class="tblWrap dfTouch"><table class="t"><thead><tr><th>Sc</th><th>Scene</th><th>Shoot Days</th><th>Shots</th><th>Departments</th></tr></thead><tbody>${rows}</tbody></table></div>`;}}
   const un=[];SC.forEach(s=>((S.sc[s.key]||{}).els||[]).forEach(x=>{if(x.un)un.push({s,x});}));if(un.length)extra+=`<h2 class="rh">Unanchored Tags</h2><div class="pSub">${un.map(o=>`Sc ${esc(o.s.num)} ${esc(o.x.name)}`).join(' · ')}.</div>`;

@@ -100,5 +100,8 @@ Later the same day (Arsh Dhillon's answers), 48 runs in all:
 - A speaking part is Cast (red): Script Desk no longer suggests Day Player. Visual Effects is a V in a blue diamond.
 - Day Players are Featured Extras on screen (Dec 22); the link to The Grove still says Day Players (`wireCat`).
 
+- `slink.mjs` (Dec 23): the Shot List's shots and Script Desk's suggestions, takes by id, a teammate's takes. The Grove on :8000, and the
+  versions before both on :8003 (The Grove) and :8004 (Script Desk), from `git worktree add` of the commits before; `NEW=1` skips the old ones.
+- `offline.mjs` needs port 8002 free (stop Shot Plot first).
 - `rings.mjs` (Dec 22): circles, boxes and asterisks around tagged words: one shape per tag, no letter crossed, the same after zoom,
   leaving and returning, a redraw and a removed tag, and the annotated PDF. `samples/rings.fountain` holds the awkward cases.
