@@ -102,6 +102,8 @@ Later the same day (Arsh Dhillon's answers), 48 runs in all:
 
 - `slink.mjs` (Dec 23): the Shot List's shots and Script Desk's suggestions, takes by id, a teammate's takes. The Grove on :8000, and the
   versions before both on :8003 (The Grove) and :8004 (Script Desk), from `git worktree add` of the commits before; `NEW=1` skips the old ones.
+- `blink.mjs` (Dec 23): a child's work permit as one record, children in Featured Extras and Background, the held list, a permit's type and
+  name, flags in both lists; `NYU=1`, `OLD=1` (the versions before on :8003 and :8004).
 - `offline.mjs` needs port 8002 free (stop Shot Plot first).
 - `rings.mjs` (Dec 22): circles, boxes and asterisks around tagged words: one shape per tag, no letter crossed, the same after zoom,
   leaving and returning, a redraw and a removed tag, and the annotated PDF. `samples/rings.fountain` holds the awkward cases.

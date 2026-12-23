@@ -3,7 +3,7 @@
    when offline, so an update can never run with old account code or an old heading reader. Every file is matched by its full
    address, version tag included (cf-account.js?v=9 is a different file from cf-account.js?v=6). The large libraries, pictures
    and fonts are kept on the device and refreshed in the background. Sign-in and account saving go straight to Firebase. */
-const CACHE='scriptdesk-v50';
+const CACHE='scriptdesk-v51';
 const SHELL=['./','index.html','cf-account.js?v=9','slug.js?v=3','fonts.js','pdf.min.js','pdf.worker.min.js','jspdf.umd.min.js',
   'vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-firestore-compat.js',
   'wm_closed_r11.png','wm_closed_r14.png','wm_open.png','wm_closed_bw_r11.png','wm_closed_bw_r14.png','wm_open_bw.png','favicon.png','apple-touch-icon.png','icon-192.png','icon-512.png','manifest.webmanifest'];

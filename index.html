@@ -3866,7 +3866,9 @@ async function linkPull(id){try{if(!COL||!S||S.id!==id||S.sample||S.example)retu
   for(const kt of (Array.isArray(o.pmNo)?o.pmNo:[])){const [k,t]=String(kt).split('|');if(!k||!t)continue;if(isKidK(k)){if(!permitsOf(k).length){S.permits[k]=[{id:'p'+uid(),type:'work',no:1}];ch=true;}continue;}S.permitNo=S.permitNo||{};const L=S.permitNo[k]||(S.permitNo[k]=[]);if(!L.includes(t)&&!permitsOf(k).some(p=>p.type===t)){L.push(t);ch=true;}}
   /* permits changed in The Grove: pm = {permitId:{status,by,from,to,contact,ed}}; the newer edit wins */
   for(const id in (o.pm||{})){const g=o.pm[id]||{};let p=null;for(const k in (S.permits||{})){p=(S.permits[k]||[]).find(x=>x.id===id);if(p)break;}if(!p||(g.ed||0)<=Math.max(p.ed||0,p.gEd||0))continue;
-    for(const f of ['status','by','from','to','contact','note'])if(g[f]!=null&&g[f]!==p[f]){p[f]=g[f];ch=true;}p.gEd=g.ed;}
+    for(const f of ['status','by','from','to','contact','note'])if(g[f]!=null&&g[f]!==p[f]){p[f]=g[f];ch=true;}
+    // its type and name can be changed there too; a child's work permit stays one
+    if(p.type!=='work'){if(g.type&&PMT[g.type]&&g.type!==p.type){p.type=g.type;ch=true;}if(g.name!=null&&g.name!==(p.gn||'')){if(g.name)p.gn=g.name;else delete p.gn;ch=true;}}p.gEd=g.ed;}
   /* a cast member or element renamed in The Grove (Dec 16, P10): ren = [{c, from, to, at}]; renamed here the same way as the element dialog does */
   for(const r of (Array.isArray(o.ren)?o.ren:[])){if(!r||!r.from||!r.to)continue;const ck=unwireCat(r.c),tk=r.tc?unwireCat(r.tc):ck;if(!ck)continue;
     // moved between Cast and Featured Extras there (Hired As, in Casting): the same move here, once, as of when it was made there
@@ -4195,7 +4197,8 @@ const pmAll=()=>pmKids().concat(pmLocs());const isKidK=k=>String(k).startsWith('
 const pmKeyOf=(id,k)=>permitsOf(k).some(p=>p.id===id)?k:Object.keys(S.permits||{}).find(q=>S.permits[q].some(p=>p.id===id));
 function permitsOf(k){S.permits=S.permits||{};return S.permits[k]||[];}
 function pmShown(k){return permitsOf(k).filter(p=>p.type in PMT&&!p.no).map((p,i)=>[p,i]).sort((a,b)=>PM_ORD[a[0].type]-PM_ORD[b[0].type]||a[1]-b[1]).map(x=>x[0]);}
-const pmName=p=>p.type==='other'?(p.name||'Other'):(PMT[p.type]||p.type);
+// gn = its own name, given in The Grove
+const pmName=p=>p.type==='other'?(p.gn||p.name||'Other'):(p.gn||PMT[p.type]||p.type);
 // what the scenes at a location suggest: [type, why]
 function pmSuggest(k){if(isKidK(k))return permitsOf(k).length?[]:[['work','a minor']];const L=pmLocs().find(o=>o.key===k);if(!L)return [];const out=new Map();const add=(t,why)=>{if(!out.has(t))out.set(t,why);};const nm=[L.name,...L.scenes.map(s=>s.set||'')].join(' ').toUpperCase();
   const ext=L.scenes.some(s=>/^EXT|I\/E|INT.*EXT/i.test(s.ie||''));const int=L.scenes.some(s=>/^INT/i.test(s.ie||''));
