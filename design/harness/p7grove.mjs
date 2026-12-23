@@ -19,6 +19,7 @@ await A.evaluate(([t]) => { const r = parseFDX(t); makeScript(r, r.title, false)
 const sig = () => A.evaluate(() => JSON.stringify([S.ep, S.epT, S.els.map(e => [e.t, e.f || 0]), SC.map(s => s.e8)])); const s0 = await sig();
 await A.evaluate(() => pjCreate()); await A.waitForFunction(() => inPJ() && !PJ.loading, null, { timeout: 30000 }); await wait(A, 2500); ok('a team project keeps the acts, episode and eighths', await sig() === s0, (await sig()).slice(0, 200));
 await A.reload(); await wait(A, 5000); ok('and after a refresh', await until(async () => (await sig()) === s0, 15000), (await sig()).slice(0, 200));
+await A.evaluate(() => openLibrary()); await wait(A, 2500); ok('a team project shows its episode in My Scripts', await A.evaluate(() => [...document.querySelectorAll('#libList .libRow b')].some(n => n.textContent === 'HARBOR LINE · 101 Pilot'))); await A.evaluate(() => closeModal());
 // a read-only link's copy
 ok('a read-only link carries them', await A.evaluate(s0 => { const d = JSON.parse(shareSnapshot({ layers: [], rev: false })); const e = unpack(d.body); return JSON.stringify([d.ep, d.epT, e.map(x => [x.t, x.f || 0])]) === JSON.stringify(JSON.parse(s0).slice(0, 3)); }, s0));
 await b.close(); done();

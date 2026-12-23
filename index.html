@@ -2248,15 +2248,17 @@ async function deleteScript(x){if(FOLDER.state==='on'){const fn=LS.get('sdesk.fn
   LS.del('sdesk.a.'+x.id);LS.del('sdesk.b.'+x.id);const idx=LS.get('sdesk.index')||{};delete idx[x.id];LS.set('sdesk.index',idx);
   if(COL){try{await COL.doc('m_'+x.id).delete();for(let k=0;k<(x.chunks||0);k++)await COL.doc('b_'+x.id+'_'+k).delete();const lm=await COL.doc('l_'+x.id).get();if(lm.exists){const n=lm.data().n||0;for(let k=0;k<n;k++)await COL.doc('l_'+x.id+'_'+k).delete();await COL.doc('l_'+x.id).delete();}}catch(e){console.error('delete',e);throw e;}}}
 // what My Scripts needs to know about a saved draft: its name, and which script it belongs to
-function draftMeta(st){return st?{name:st.title||'Untitled',draft:st.draft||'',lock:st.lock?{col:st.lock.col||0}:null,prev:st.prev||'',next:st.next||'',fam:st.fam||'',made:st.made||0}:{};}
+function draftMeta(st){return st?{name:st.title||'Untitled',draft:st.draft||'',lock:st.lock?{col:st.lock.col||0}:null,prev:st.prev||'',next:st.next||'',fam:st.fam||'',made:st.made||0,ep:st.ep||'',epT:st.epT||''}:{};}
 /* My Scripts: one row per script, showing its current draft; older drafts fold under it (AS14). Import lives here (I3).
    A group is {key, name, drafts:[newest first]}; a TV series will be a group of groups in the same list. */
 function libGroups(list){const by=new Map(list.map(x=>[x.id,x])),up={};const root=k=>{while(up[k]&&up[k]!==k)k=up[k];return k;};const join=(a,b)=>{a=root(a);b=root(b);if(a!==b)up[b]=a;};
   list.forEach(x=>{if(x.name==null){const t=String(x.title||'Untitled').split(' · ');x.name=t[0];x.draft=t.slice(1).join(' · ');}[x.fam,x.prev,x.next].forEach(k=>{if(k)join(k,x.id);});});
   const g=new Map();list.forEach(x=>{const k=root(x.id);if(!g.has(k))g.set(k,[]);g.get(k).push(x);});
   return [...g.values()].map(ds=>{const last=x=>x.next&&by.has(x.next)?0:1;ds.sort((a,b)=>last(b)-last(a)||(b.made||0)-(a.made||0)||(b.updated||0)-(a.updated||0));
-    return {key:ds.map(d=>d.id).sort()[0],name:ds[0].name,drafts:ds,updated:Math.max(...ds.map(d=>d.updated||0))};}).sort((a,b)=>b.updated-a.updated);}
+    return {key:ds.map(d=>d.id).sort()[0],name:libName(ds[0].name,ds[0]),drafts:ds,updated:Math.max(...ds.map(d=>d.updated||0))};}).sort((a,b)=>b.updated-a.updated);}
 const libDay=t=>t?new Date(t).toLocaleDateString(undefined,Object.assign({month:'short',day:'numeric'},new Date(t).getFullYear()===new Date().getFullYear()?{}:{year:'numeric'})):'';
+// a script's name in the list: an episode carries its number and title, so two of one show can be told apart
+const libName=(n,d)=>[n,[d&&d.ep,d&&d.epT].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
 const LIB={q:'',open:new Set()};
 async function openLibrary(pick){pick=pick===true;LIB.q='';LIB.open=new Set();let list=[],pj=[],bad=new Set(),ready=false;const mine=Symbol();LIB.cur=mine;
   const here=()=>LIB.cur===mine&&$('#modal').classList.contains('open')&&!!$('#libBox');
@@ -2267,7 +2269,7 @@ async function openLibrary(pick){pick=pick===true;LIB.q='';LIB.open=new Set();le
   const paint=()=>{if(!here())return;const map=LS.get('sdesk.pjmap')||{},q=LIB.q.trim().toLowerCase(),hit=g=>!q||g.name.toLowerCase().includes(q);
     const own=libGroups(list.filter(x=>!(pjUid()&&map[x.id])));
     const pg=pj.map(p=>{const me=(p.members||{})[pjUid()]||{},n=(p.memberIds||[]).length,o=(p.owners||[]).includes(pjUid());const ds=(p.drafts||[]).slice().reverse();const ci=ds.findIndex(d=>d.id===p.cur);if(ci>0)ds.unshift(ds.splice(ci,1)[0]);if(!ds.length)ds.push({id:p.cur||'',draft:''});
-      return {key:'pj'+p.id,pj:p.id,name:p.title||'Untitled',o,bad:bad.has(p.id),drafts:ds.map((d,i)=>Object.assign({},d,i?{}:{updated:p.updated})),more:[`${n} ${n===1?'Person':'People'}`,ROLE_N[o?'o':me.sd]||''],updated:p.updated||0};}).sort((a,b)=>b.updated-a.updated);
+      return {key:'pj'+p.id,pj:p.id,name:libName(p.title||'Untitled',ds[0]),o,bad:bad.has(p.id),drafts:ds.map((d,i)=>Object.assign({},d,i?{}:{updated:p.updated})),more:[`${n} ${n===1?'Person':'People'}`,ROLE_N[o?'o':me.sd]||''],updated:p.updated||0};}).sort((a,b)=>b.updated-a.updated);
     const badRow=g=>`<div class="libG"><div class="libRow"><div><b>${esc(g.name)}</b><small>Didn’t Finish Setting Up</small></div><button class="btn sm danger" data-pjdel="${esc(g.pj)}">Delete</button></div></div>`;
     const sec=(t,gs)=>{gs=gs.filter(hit);return gs.length?(pg.length?`<h2 class="rh">${t}</h2>`:'')+gs.map(g=>g.bad?badRow(g):row(g)).join(''):'';};
     const any=own.length+pg.length>0,err=COL&&!LIST_OK&&ready;$('#libBox').classList.toggle('empty',ready&&!any&&!err);$('#libQ').hidden=ready&&!any;
@@ -4974,7 +4976,7 @@ function pjLists(){if(!inPJ()||!S)return;S.layers=PJ.layers.filter(l=>l.draft===
 async function pjCreate(){if(!pjUid()){openSignIn('account');return null;}if(dirty)await doSave();
   const pid='p'+uid()+uid();const me=CFAccount.user();const chain=await dfChain();const now=Date.now();
   setSave('busy','Setting up the project…');toast('Setting up the team project…',20000);
-  const drafts=chain.map(st=>({id:st.id,draft:st.draft||'Draft 1',made:st.made||st.updated||now,lock:st.lock?{col:st.lock.col||0}:null}));
+  const drafts=chain.map(st=>({id:st.id,draft:st.draft||'Draft 1',made:st.made||st.updated||now,lock:st.lock?{col:st.lock.col||0}:null,ep:st.ep||'',epT:st.epT||''}));
   const doc={title:S.title||'Untitled',owners:[me.uid],memberIds:[me.uid],members:{[me.uid]:{sd:'o',sp:'o',name:me.displayName||'',title:'',email:(me.email||'').toLowerCase(),sens:{rep:'e',min:'e',con:'e'},joined:now}},by:me.uid,created:now,updated:now,cur:S.id,drafts};
   const keepId=PJ.id;PJ.id=pid;PJ.doc=doc;PJ.layers=[];
   try{await CW(pjDB().doc('projects/'+pid).set(doc));
@@ -5011,7 +5013,7 @@ async function pjAddDraft(o){const P=pjP();const prev=PJ.did;
   PJ.did=o.id;const body=JSON.stringify(pack(o.els));const parts=[];for(let i=0;i<body.length;i+=700000)parts.push(body.slice(i,i+700000));o.bodyN=parts.length;const m=pjDocsOf(o,o.id);
   const ops=[...m.entries()];parts.forEach((j,k)=>ops.push([pjD(o.id)+'/body/'+k,{j}]));
   for(let i=0;i<ops.length;i+=400){const b=pjDB().batch();ops.slice(i,i+400).forEach(([p,v])=>b.set(pjDB().doc(p),pjEnc(p,v)));await CW(b.commit());}
-  const drafts=(PJ.doc.drafts||[]).concat([{id:o.id,draft:o.draft||'Draft',made:o.made||Date.now(),lock:o.lock?{col:o.lock.col||0}:null}]);
+  const drafts=(PJ.doc.drafts||[]).concat([{id:o.id,draft:o.draft||'Draft',made:o.made||Date.now(),lock:o.lock?{col:o.lock.col||0}:null,ep:o.ep||'',epT:o.epT||''}]);
   await CW(pjDB().doc(P).update({drafts,cur:o.id,updated:Date.now()}));PJ.doc.drafts=drafts;PJ.doc.cur=o.id;
   await pjOpen(PJ.id,o.id,true);}
 
