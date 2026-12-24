@@ -151,3 +151,7 @@ starts the last two. `cp rules.new` is this repo's rules, `rules.g1` The Grove's
 What other tools read: `sdsrc` has a `pj` field beside `d` (the team project whose Owners and Editors keep it current); `l_<id>` has `kind` 'lg' when only
 The Grove should use it (`own: 1` = still the current draft's own copy), and `at`; `g_<id>` has `sent`; `projects/{p}/drafts/{home}/lk/grove` is the team's link and
 `lk/g` is read like `g_<home>`. `m_<id>` with `team` is a team script's line for Shot Plot's import. No change event was added or renamed.
+- `sd6rules.mjs`: SD6, a live share link to a Shot Plot plan brought up to date by whoever may edit the plan. The rules asked directly: a plan of one's
+  own and a team plan, every role, frozen, off and expired links, a link made by someone else with the plan's id, and the most reads it can need
+  (three productions, the last of six plans, a link of 13 pieces). On the rules before it, only the checks marked + fail.
+- `p8old.mjs` needs :8004 at 0bbad95, the Prompt 9 tests need it at 3012a4e: `serve2.sh` starts the second.
