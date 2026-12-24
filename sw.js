@@ -8,7 +8,8 @@ const SHELL=['./','index.html','cf-account.js?v=9','slug.js?v=4','fonts.js','pdf
   'vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-firestore-compat.js',
   'wm_closed_r11.png','wm_closed_r14.png','wm_open.png','wm_closed_bw_r11.png','wm_closed_bw_r14.png','wm_open_bw.png','favicon.png','apple-touch-icon.png','icon-192.png','icon-512.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+// Script Desk, Shot Plot and The Grove share one address, so they share this storage: each clears only its own old copies
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('scriptdesk-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 const FONTS=/^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 const APP=/(\/|\.html|\/cf-account\.js|\/slug\.js|\/sw\.js|\.webmanifest)$/;
 // network first; the saved copy of this exact address only when the network can't answer
