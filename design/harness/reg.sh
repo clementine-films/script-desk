@@ -23,4 +23,5 @@ run minors 1440 900; run minors 1280 800; run minors 390 844; run grovekid 1440 
 run p7 1440 900; run p7 1280 800; run p7 1024 1366; run p7 390 844
 run slink 1440 900; run slink 390 844; run blink 1440 900; run blink 1280 800; run blink 390 844
 run p7grove 1440 900
+run p9 1440 900; run p9 1280 800; run p9 390 844; run p9team 1440 900; run p9team 390 844; run p9old 1440 900; run p9old 390 844
 run p8 1440 900; run p8 1280 800; run p8 1024 1366; run p8 390 844; run p8team 1440 900; run p8team 390 844; run p8rules 1440 900

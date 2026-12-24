@@ -135,3 +135,19 @@ Corner Booth (double-spaced multi-cam), The Lighthouse Keepers (stage play, text
 - `reg.sh` runs the three at the end, and `NEW=1` for all.
 - A dialog's HTML stays in `#modalBox` after it closes: ask `mdOn('#id')`, never `$('#id')`, before redrawing one.
 - A team member's notes start on My Pen, which is theirs alone: a test that expects a teammate to see a note must write on a team layer.
+
+## Tests (Prompt 9, Dec 24 2026)
+The Grove (:8000) and Shot Plot (:8002) are the real ones, checked out beside; the version before is on :8004 (`git worktree add` at 3012a4e). `serve2.sh`
+starts the last two. `cp rules.new` is this repo's rules, `rules.g1` The Grove's G1 (0852100).
+- `p9.mjs` (1440, 1280, 390): the two sections in the draft menu, a send and a pull that fail, Try Again, Open In The Grove; a heading from The Grove and
+  ⌘Z; a rename, its Undo and Redo reaching The Grove with the actor; Match The Grove under an open dialog, kept, refreshed, on a second device; a reworded
+  clearance; a plan linked in The Grove; a new draft arriving as the same script with its numbers shifted; the old draft opened, edited, its next one deleted;
+  a production that's gone.
+- `p9team.mjs` (1440, 390): an Editor off the production with the Owner signed out; Minors' Details hidden; a Commenter; Shot Plot's import and team plan;
+  a plan The Grove links; a new team draft; unlinking; leaving the project; a script too big for one plan. `RULES=g1` = before the new rules are published.
+- `p9old.mjs` (1440, 390): a script linked, and given a new draft, by the version before; a script with no scenes; signed out.
+- `p8rules.mjs` also asks the rule for the linked script's copy.
+
+What other tools read: `sdsrc` has a `pj` field beside `d` (the team project whose Owners and Editors keep it current); `l_<id>` has `kind` 'lg' when only
+The Grove should use it (`own: 1` = still the current draft's own copy), and `at`; `g_<id>` has `sent`; `projects/{p}/drafts/{home}/lk/grove` is the team's link and
+`lk/g` is read like `g_<home>`. `m_<id>` with `team` is a team script's line for Shot Plot's import. No change event was added or renamed.
