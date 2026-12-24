@@ -137,8 +137,9 @@ if (W === 1440) {
   await eB(async pid => pjOpen(pid), pid); await wait(B, 2500); ok('Max opened it as a Commenter', await eB(() => inPJ() && sdRole() === 'c'));
   await selectWords(B, i + 0, 14, 24); await shot(B, 'p5-commenter'); ok('SV8: a Commenter’s pop-up has Note and Highlight', await eB(() => [...document.querySelectorAll('#dock .dkB span')].map(x => x.textContent).join() === 'Note,Highlight'));
   const s0 = await eB(() => S.setups.length + '|' + S.an.length); await B.keyboard.press('l'); await B.keyboard.press('t'); await wait(B, 400); ok('SV8: L and T do nothing for a Commenter', s0 === await eB(() => S.setups.length + '|' + S.an.length) && await eB(() => dockMode === 'sel' && dkOpen() === ''));
+  await B.evaluate(() => { S.lyActive = LY.find(l => l[0] !== 'pen')[0]; }); // notes start on My Pen, private to them; this one is for the team (Prompt 8)
   await B.keyboard.press('n'); await wait(B, 500); await B.keyboard.type('From Max'); await wait(B, 3500); ok('N writes the Commenter’s note, and it reaches the Owner', await eA(() => S.an.some(a => a.x === 'From Max')));
-  await eA(() => { V.side = true; V.nav = true; applyUI(); V.tab = 'scene'; renderSide(); const a = S.an.find(a => a.x === 'From Max'); focusNote(a.id); }); await wait(A, 400); ok('the Owner’s card carries the writer’s name and the scene', await eA(() => /Max Reyes · /.test($('#panel .mnote .mnBy').textContent.replace(/\s+/g, ' ')))); await shot(A, 'p5-team-card');
+  await eA(() => { V.side = true; V.nav = true; applyUI(); V.tab = 'scene'; renderSide(); const a = S.an.find(a => a.x === 'From Max'); focusNote(a.id); }); await wait(A, 400); ok('the Owner’s card carries the writer’s name and the scene', await eA(() => /Max Reyes *Commenter *\S/.test($('#panel .mnote .mnBy').textContent.replace(/\s+/g, ' ')))); await shot(A, 'p5-team-card');
   await A.fill('#panel [data-rpi]', 'Thanks'); await A.press('#panel [data-rpi]', 'Enter'); await wait(A, 500); ok('a reply posts from the Notes tab', await eA(() => /Thanks/.test($('#panel .mnReps').textContent)));
 }
 await b.close(); done();

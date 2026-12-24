@@ -7,7 +7,8 @@ before any app code runs, and `cf-account.js` then talks only to the Firebase em
 ```
 mkdir -p /home/claude/harness && cp -r design/harness/* /home/claude/harness/ && cd /home/claude/harness
 npm init -y && npm i firebase-tools@13 playwright-core      # firebase-tools 13 runs on Java 21
-cp /home/claude/the-grove/firestore.rules firestore.rules    # the one merged rule set (Script Desk + The Grove)
+cp /home/claude/script-desk/firestore.rules firestore.rules  # the one merged rule set (Script Desk, Shot Plot and The Grove)
+cp firestore.rules rules.new && git -C /home/claude/script-desk show 0bbad95:firestore.rules > rules.old   # for p8team
 python3 gen.py && pip install reportlab && python3 gen7.py    # sample scripts into samples/ (gen7: TV, multi-cam, play, PDFs, FDX)
 bash up.sh                                                   # emulators (auth 9099, firestore 8080), Script Desk on :8001, The Grove on :8000
 ```
@@ -119,3 +120,18 @@ Corner Booth (double-spaced multi-cam), The Lighthouse Keepers (stage play, text
 - `cmp7.mjs`: the version before on :8004 against this one: the same lines and eighths for film PDFs and FDXs; prints the FDX vs PDF page and
   eighths comparison and writes `long-road-eighths.csv`.
 - `makeScript(res, title, nyu)` makes a script at once; `finishImport` opens the review step. `reg.sh` now also runs p7, slink and blink (`NEW=1`).
+
+## Tests (Prompt 8, Dec 23 2026)
+- `p8.mjs` (1440, 1280, 1024x1366, 390): Drafts as a timeline with one draft, three, and a skipped color; any two compared, swapped, side by side
+  twice; the three tabs twice; the changed lines in each revision style; Merge and Split coming back to Shots; Lock and New Revision's color list;
+  a cut scene put back as OMITTED from pasted text, a PDF and a Final Draft file, with no line of the file moved, and kept in the next color;
+  read-only links: a clean PDF, the Owner's seal and never the reader's settings, a new note and a new draft arriving by themselves, off, on, delete.
+- `p8team.mjs` (1440, 390): an Owner, an Editor, a Commenter joining from an invite, a Viewer and a View Only Editor: every download and copy from
+  every place, twice; links, Import New Draft, Lock, Layers and synopsis buttons by role; My Pen private, shared and taken back; colors after someone
+  leaves; new drafts with notes on four layers, replies, private pens and drawings, with and without the tick; snapshots; the old personal copy on a
+  second device; signing out. `RULES=old` runs it against the rules live before this build (`rules.old`).
+- `p8old.mjs`: a team project and link made by the version before (:8004, `git worktree add` at 0bbad95), opened here; also with `RULES=old`.
+- `p8rules.mjs`: the merged rules asked directly for each role, The Grove's included.
+- `reg.sh` runs the three at the end, and `NEW=1` for all.
+- A dialog's HTML stays in `#modalBox` after it closes: ask `mdOn('#id')`, never `$('#id')`, before redrawing one.
+- A team member's notes start on My Pen, which is theirs alone: a test that expects a teammate to see a note must write on a team layer.

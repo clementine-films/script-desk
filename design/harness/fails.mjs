@@ -47,7 +47,7 @@ const toastTxt = p => p.evaluate(() => ($('#toast').classList.contains('show') ?
   await shot(p, 'save-refused');
   await p.click('#toast button'); await wait(p, 300); ok('Backup downloads the script', await p.evaluate(() => __saved.some(n => /\.scriptdesk\.json$/.test(n))));
   // share refused
-  await p.evaluate(() => { CFAccount.shareSave = () => Promise.reject({ code: 'permission-denied' }); closeModal(); openShare(); }); await wait(p, 1200);
+  await p.evaluate(() => { lnkPut = () => Promise.reject({ code: 'permission-denied' }); closeModal(); openShare(); }); await wait(p, 1200);
   await p.evaluate(() => $('#shGo') && $('#shGo').click()); await wait(p, 800);
   const t2 = await toastTxt(p); ok('share refused reads "Couldn’t Create The Link"', /^Couldn’t Create The Link$/.test(t2.trim()), t2);
   // delete refused, from My Scripts

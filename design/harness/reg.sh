@@ -1,6 +1,7 @@
 #!/bin/bash
 # usage: reg.sh  — every Prompt 1 test at laptop, small laptop, phone and iPad sizes
 mkdir -p log
+export NEW=1
 run(){ n=$1;w=$2;h=$3; L=log/$n-$w.txt; W=$w HH=$h OUT=out$w timeout 900 node $n.mjs > $L 2>&1 </dev/null; echo "$n $w: $(grep -E 'TOTAL' $L | tail -1)"; grep -E '^FAIL|PAGE ERR|Error:' $L | head -5; }
 run keys 1440 900; run keys 1280 800
 run keys2 1440 900; run keys2 1280 800; run keys2 390 844
@@ -21,3 +22,5 @@ run rings 1440 900; run rings 390 844
 run minors 1440 900; run minors 1280 800; run minors 390 844; run grovekid 1440 900
 run p7 1440 900; run p7 1280 800; run p7 1024 1366; run p7 390 844
 run slink 1440 900; run slink 390 844; run blink 1440 900; run blink 1280 800; run blink 390 844
+run p7grove 1440 900
+run p8 1440 900; run p8 1280 800; run p8 1024 1366; run p8 390 844; run p8team 1440 900; run p8team 390 844; run p8rules 1440 900

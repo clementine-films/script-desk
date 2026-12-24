@@ -1,4 +1,6 @@
 rules_version = '2';
+// THE ONE RULE SET for the "clementine-films" Firebase project: Script Desk, Shot Plot and The Grove.
+// The same file is kept in script-desk and the-grove. A project has one rule set, so always publish the whole file.
 service cloud.firestore {
   match /databases/{database}/documents {
     // Each signed-in person can read and write only their own folder: users/{their id}/...
@@ -8,21 +10,29 @@ service cloud.firestore {
 
     // Share links (Script Desk "Share script", Shot Plot "Share plan").
     // Anyone with a link's id can open it while it's on and not expired; nobody can list other people's links.
-    // Only the person who made a link can change, turn off or delete it.
+    // Only the person who made a link can change, turn off or delete it. A link to a team script (pj = the project) belongs to the
+    // project: its Owners make, change and delete it, and nobody else on the team can.
     function isOwner(d) { return request.auth != null && d.owner == request.auth.uid; }
     function isOpen(d) { return d.off != true && (d.expiresMs == 0 || d.expiresMs == null || d.expiresMs > request.time.toMillis()); }
 
+    function pjOf(d) { return d.get('pj', ''); }
+    function pjBoss(q) { return request.auth != null && request.auth.uid in get(/databases/$(database)/documents/projects/$(q)).data.owners; }
+    function mayShare(d) { return pjOf(d) == '' ? isOwner(d) : pjBoss(pjOf(d)); }
+
     match /shares/{id} {
-      allow get: if isOpen(resource.data) || isOwner(resource.data);
-      allow list: if request.auth != null && resource.data.owner == request.auth.uid;
-      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid;
-      allow update: if isOwner(resource.data) && request.resource.data.owner == resource.data.owner;
-      allow delete: if isOwner(resource.data);
+      allow get: if isOpen(resource.data) || isOwner(resource.data) || mayShare(resource.data);
+      allow list: if request.auth != null && (resource.data.owner == request.auth.uid || (resource.data.pj != '' && pjBoss(resource.data.pj)));
+      // a Script Desk link always says whether it's a team script's (pj is there, empty for a script of one's own)
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid && mayShare(request.resource.data)
+                    && (request.resource.data.get('tool', '') != 'scriptdesk' || 'pj' in request.resource.data);
+      allow update: if mayShare(resource.data) && mayShare(request.resource.data) && request.resource.data.owner == resource.data.owner
+                    && (pjOf(resource.data) == '' || pjOf(request.resource.data) == pjOf(resource.data));
+      allow delete: if mayShare(resource.data);
 
       match /parts/{k} {
         allow get: if isOpen(get(/databases/$(database)/documents/shares/$(id)).data)
-                   || isOwner(get(/databases/$(database)/documents/shares/$(id)).data);
-        allow write: if isOwner(get(/databases/$(database)/documents/shares/$(id)).data);
+                   || mayShare(get(/databases/$(database)/documents/shares/$(id)).data);
+        allow write: if mayShare(get(/databases/$(database)/documents/shares/$(id)).data);
       }
     }
 
@@ -35,6 +45,8 @@ service cloud.firestore {
     function role(p) { return pdoc(p).members[request.auth.uid].sd; }
     function canEdit(p) { return isMem(p) && (isOwnerP(p) || role(p) in ['o', 'e']); }
     function canNote(p) { return isMem(p) && (isOwnerP(p) || role(p) in ['o', 'e', 'c']); }
+    // the Owner's setting (edAccept, off unless set): Editors may add a draft, for accepting Markup suggestions
+    function edDraft(p) { return isMem(p) && role(p) == 'e' && pdoc(p).get('edAccept', false) == true; }
     function sensOK(p, a, lv) {
       let m = pdoc(p).members[request.auth.uid];
       return isOwnerP(p) || (a in m.sens && (lv == 'v' ? m.sens[a] in ['v', 'e'] : m.sens[a] == 'e'));
@@ -69,22 +81,34 @@ service cloud.firestore {
         && !(uid in request.resource.data.members);
     }
 
+    // an Editor adding a draft puts it at the end of the list, makes it current, and changes nothing else on the project
+    function addingDraft() {
+      let o = resource.data.drafts;
+      let n = request.resource.data.drafts;
+      return signedIn() && request.auth.uid in resource.data.memberIds
+        && resource.data.members[request.auth.uid].sd == 'e' && resource.data.get('edAccept', false) == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['drafts', 'cur', 'updated'])
+        && n.size() == o.size() + 1 && n[0:o.size()] == o && request.resource.data.cur == n[o.size()].id;
+    }
+
     match /projects/{p} {
       allow get, list: if signedIn() && request.auth.uid in resource.data.memberIds;
       allow create: if signedIn() && request.resource.data.owners == [request.auth.uid]
                     && request.resource.data.memberIds == [request.auth.uid];
       allow update: if (signedIn() && request.auth.uid in resource.data.owners && request.resource.data.owners.size() > 0)
-                    || joining(p) || leaving();
+                    || joining(p) || leaving() || addingDraft();
       allow delete: if signedIn() && request.auth.uid in resource.data.owners;
 
       // each draft: its details, the script text, and every item as its own record
       match /drafts/{d} {
         allow read: if isMem(p);
-        allow create, delete: if isOwnerP(p);
+        allow create: if isOwnerP(p) || edDraft(p);
+        allow delete: if isOwnerP(p);
         allow update: if canEdit(p);
         match /body/{k} {
           allow read: if isMem(p);
-          allow write: if isOwnerP(p);
+          allow create: if isOwnerP(p) || edDraft(p);
+          allow update, delete: if isOwnerP(p);
         }
         // minors' details and contacts: per person, Hidden / View / Edit
         match /sens/{a} {
@@ -97,18 +121,22 @@ service cloud.firestore {
         }
       }
 
-      // layers: only their members (and owners) can see them, including the name
+      // layers: only their members (and owners) can see them, including the name. team = everyone on the project, whenever they joined.
+      // pen = someone's My Pen, shared by them: they can share it and take it back; a private one is in their own users/ folder instead
       match /layers/{l} {
-        allow read: if isOwnerP(p) || (isMem(p) && request.auth.uid in resource.data.members);
-        allow write: if isOwnerP(p);
+        allow read: if isOwnerP(p) || (isMem(p) && (request.auth.uid in resource.data.members || resource.data.team == true));
+        allow create: if isOwnerP(p) || (canNote(p) && request.resource.data.get('pen', '') == request.auth.uid && request.resource.data.by == request.auth.uid);
+        allow update: if isOwnerP(p) || (canNote(p) && resource.data.get('pen', '') == request.auth.uid && request.resource.data.get('pen', '') == request.auth.uid);
+        allow delete: if isOwnerP(p) || (isMem(p) && resource.data.get('pen', '') == request.auth.uid);
         match /it/{i} {
-          function inL() { return isOwnerP(p) || (isMem(p) && request.auth.uid in get(/databases/$(database)/documents/projects/$(p)/layers/$(l)).data.members); }
+          function ly() { return get(/databases/$(database)/documents/projects/$(p)/layers/$(l)).data; }
+          function inL() { return isOwnerP(p) || (isMem(p) && (request.auth.uid in ly().members || ly().get('team', false) == true)); }
           allow read: if inL();
-          allow create: if inL() && canNote(p) && request.resource.data.by == request.auth.uid;
+          allow create: if inL() && canNote(p) && (isOwnerP(p) || request.resource.data.by == request.auth.uid);
           allow update: if inL() && canNote(p) && (isOwnerP(p)
                           || (resource.data.by == request.auth.uid && request.resource.data.by == request.auth.uid)
                           || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['res']));
-          allow delete: if inL() && (resource.data.by == request.auth.uid || isOwnerP(p));
+          allow delete: if inL() && (resource.data.by == request.auth.uid || isOwnerP(p) || ly().get('pen', '') == request.auth.uid);
         }
       }
 
@@ -144,18 +172,20 @@ service cloud.firestore {
         allow delete: if isOwnerP(p);
       }
       match /layers/{l}/act/{x} {
-        allow read: if isOwnerP(p) || (isMem(p) && request.auth.uid in get(/databases/$(database)/documents/projects/$(p)/layers/$(l)).data.members);
-        allow create: if isMem(p) && request.resource.data.by == request.auth.uid
-                      && (isOwnerP(p) || request.auth.uid in get(/databases/$(database)/documents/projects/$(p)/layers/$(l)).data.members);
+        function lyA() { return get(/databases/$(database)/documents/projects/$(p)/layers/$(l)).data; }
+        function onL() { return isOwnerP(p) || (isMem(p) && (request.auth.uid in lyA().members || lyA().get('team', false) == true)); }
+        allow read: if onL();
+        allow create: if onL() && request.resource.data.by == request.auth.uid;
         allow delete: if isOwnerP(p);
       }
-      // daily snapshots: written once a day by whoever opens the project first; only owners read or restore them
+      // daily snapshots: written once a day by the first Owner or Editor to open the project; only owners read or restore them
+      function snapLy(p, l) { let d = get(/databases/$(database)/documents/projects/$(p)/layers/$(l)).data; return request.auth.uid in d.members || d.get('team', false) == true; }
       match /snap/{x} {
         allow read, delete: if isOwnerP(p);
         allow create: if isMem(p) && request.resource.data.by == request.auth.uid
           && (request.resource.data.part == 'shared' ? canEdit(p)
               : request.resource.data.part == 'plot' ? spEdit(p)
-              : (isOwnerP(p) || request.auth.uid in get(/databases/$(database)/documents/projects/$(p)/layers/$(request.resource.data.ly)).data.members));
+              : (isOwnerP(p) || (canEdit(p) && snapLy(p, request.resource.data.ly))));
       }
 
       // invites: the link holder can read theirs; owners make and cancel them
@@ -175,6 +205,237 @@ service cloud.firestore {
         allow get: if signedIn() && (u == request.auth.uid || isOwnerP(p));
         allow list: if isOwnerP(p);
         allow delete: if isOwnerP(p) || (signedIn() && u == request.auth.uid);
+      }
+    }
+
+    // ---- The Grove: team productions ----
+    // productions/{p} holds the member list and everyone's access. Everything under it checks that list.
+    // Script Desk's projects/{p} above is separate and unchanged.
+    //
+    // On each member (members.{uid}):
+    //   r   role name          a   access per tool/area {sched:'e', seq:'v', ...}  ('n' none, 'v' view, 'c' comment, 'e' edit)
+    //   s   sensitive parts {pay:'v', contact:'n', money:'e'}
+    //   b   true when the person can open at least one tool (false for someone shown only single documents)
+    //   ed  the tools/areas they can edit, as a list (kept in step with a by the owners' app)
+    //   ow  the tools/areas and sensitive parts they're Owner of: they can decide who sees and uses those (and only those)
+    //   inv the invite they joined with
+    // Owners are listed in owners and can do everything. The creator is always an owner and can't be removed.
+    match /productions/{p} {
+      function gSigned() { return request.auth != null; }
+      function gProd() { return get(/databases/$(database)/documents/productions/$(p)).data; }
+      function gMe() { return gProd().members[request.auth.uid]; }
+      function gIn() { return gSigned() && request.auth.uid in gProd().memberIds; }
+      function gOwn() { return gSigned() && request.auth.uid in gProd().owners; }
+      function gTools() { return gIn() && gMe().get('b', false) == true; }
+      // can see an area's records: owners always; 'base' (scenes, days, cast and location names) for anyone with a tool
+      function gSee(ar) { return gOwn() || (gTools() && (ar == 'base' || gMe().a.get(ar, 'n') in ['v', 'c', 'e', 'o'])); }
+      // can edit a record that any of the areas in w may edit
+      function gEdit(w) { return gOwn() || (gTools() && w.hasAny(gMe().get('ed', []))); }
+      // can comment in an area: Comment, Edit or Owner there
+      function gTalk(ar) { return gOwn() || (gTools() && gMe().a.get(ar, 'n') in ['c', 'e', 'o']); }
+      function gSens(k, need) {
+        return gOwn() || (gIn() && (need == 'v' ? gMe().s.get(k, 'n') in ['v', 'c', 'e', 'o'] : gMe().s.get(k, 'n') in ['e', 'o']));
+      }
+
+      function gOwnerUpdate() {
+        let uid = request.auth.uid;
+        let o = resource.data;
+        let n = request.resource.data;
+        return gSigned() && uid in o.owners
+          && n.owners.size() > 0
+          && n.memberIds.toSet().hasAll(n.owners)
+          && n.creator in n.owners
+          // only the creator passes the Creator role, archives or un-archives for everyone
+          && (n.creator == o.creator || uid == o.creator)
+          && (n.get('arch', false) == o.get('arch', false) || uid == o.creator);
+      }
+      // an Owner of some tools or sensitive parts changes one teammate's access to those, and nothing else
+      function gToolOwnerUpdate() {
+        let uid = request.auth.uid;
+        let mine = resource.data.members[uid].get('ow', []);
+        let o = resource.data;
+        let n = request.resource.data;
+        let t = n.get('touch', '');
+        let who = n.members.diff(o.members).affectedKeys();
+        let om = o.members[t];
+        let nm = n.members[t];
+        return gSigned() && uid in o.memberIds && mine.size() > 0
+          && n.diff(o).affectedKeys().hasOnly(['members', 'updated', 'touch'])
+          && who == [t].toSet() && t in o.memberIds && !(t in o.owners)
+          && nm.diff(om).affectedKeys().hasOnly(['a', 's', 'ed', 'ow', 'b'])
+          && nm.a.diff(om.a).affectedKeys().hasOnly(mine)
+          && nm.s.diff(om.s).affectedKeys().hasOnly(mine)
+          && nm.get('ed', []).toSet().difference(om.get('ed', []).toSet()).hasOnly(mine)
+          && om.get('ed', []).toSet().difference(nm.get('ed', []).toSet()).hasOnly(mine)
+          && nm.get('ow', []).toSet().difference(om.get('ow', []).toSet()).hasOnly(mine)
+          && om.get('ow', []).toSet().difference(nm.get('ow', []).toSet()).hasOnly(mine);
+      }
+      function gJoining() {
+        let uid = request.auth.uid;
+        let m = request.resource.data.members[uid];
+        let inv = get(/databases/$(database)/documents/productions/$(p)/invites/$(m.inv)).data;
+        return gSigned() && !(uid in resource.data.memberIds)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'memberIds', 'owners', 'updated'])
+          && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().union([uid].toSet())
+          && request.resource.data.members.diff(resource.data.members).affectedKeys() == [uid].toSet()
+          && (inv.own == true
+              ? request.resource.data.owners.toSet() == resource.data.owners.toSet().union([uid].toSet())
+              : request.resource.data.owners == resource.data.owners)
+          && inv.status == 'open' && inv.exp > request.time.toMillis()
+          && request.auth.token.email.lower() == inv.email
+          && request.auth.token.email_verified == true
+          && m.r == inv.r && m.a == inv.a && m.s == inv.s && m.b == inv.b && m.ed == inv.ed
+          && m.get('ow', []) == inv.get('ow', []);
+      }
+      function gLeaving() {
+        let uid = request.auth.uid;
+        return gSigned() && uid in resource.data.memberIds && uid != resource.data.creator
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'memberIds', 'owners', 'updated'])
+          && request.resource.data.memberIds.toSet() == resource.data.memberIds.toSet().difference([uid].toSet())
+          && request.resource.data.owners.toSet() == resource.data.owners.toSet().difference([uid].toSet())
+          && request.resource.data.owners.size() > 0
+          && !(uid in request.resource.data.members);
+      }
+
+      allow get, list: if gSigned() && request.auth.uid in resource.data.memberIds;
+      allow create: if gSigned()
+        && request.resource.data.creator == request.auth.uid
+        && request.resource.data.owners == [request.auth.uid]
+        && request.resource.data.memberIds == [request.auth.uid]
+        && request.resource.data.members.keys().hasOnly([request.auth.uid]);
+      allow update: if gOwnerUpdate() || gToolOwnerUpdate() || gJoining() || gLeaving();
+      // only the creator deletes a production for everyone (anyone else leaves it instead)
+      allow delete: if gSigned() && request.auth.uid == resource.data.creator;
+
+      // shared records: scenes, days, people, locations, shots, deadlines, tool settings, saved versions.
+      // ar = the area the record belongs to ('base' for what every tool reads), w = the areas allowed to edit it.
+      // Records are never deleted except by owners; everyone else marks them removed.
+      match /rec/{r} {
+        allow read: if gSee(resource.data.ar);
+        allow create: if gOwn()
+          || (gEdit(request.resource.data.w) && (request.resource.data.ar == 'base' || request.resource.data.ar in gMe().get('ed', [])));
+        allow update: if gOwn()
+          || (gEdit(resource.data.w) && request.resource.data.w == resource.data.w && request.resource.data.ar == resource.data.ar);
+        allow delete: if gOwn();
+        // large records (a linked script's copy, saved versions) are kept in pieces
+        match /parts/{k} {
+          allow read: if gSee(get(/databases/$(database)/documents/productions/$(p)/rec/$(r)).data.ar);
+          allow write: if gEdit(get(/databases/$(database)/documents/productions/$(p)/rec/$(r)).data.w);
+        }
+      }
+
+      // sensitive parts, each its own locked record: k = 'pay' (pay & deal terms), 'contact' (personal contact info), 'money' (budget & money)
+      match /sens/{s} {
+        allow read: if gSens(resource.data.k, 'v');
+        allow create: if gSens(request.resource.data.k, 'e');
+        allow update: if gSens(resource.data.k, 'e') && request.resource.data.k == resource.data.k;
+        allow delete: if gOwn();
+      }
+
+      // documents (call sheets, agreements, releases, permits...): status draft / sent / signed / filed.
+      // cl = false: whoever can see the area sees it. cl = true: only the people in see.
+      // see / cm / ed / own = people given this one document (view / comment / edit / can share it on), whatever their area access.
+      match /docs/{d} {
+        function gDocJoin() {
+          let uid = request.auth.uid;
+          let inv = get(/databases/$(database)/documents/productions/$(p)/invites/$(gMe().inv)).data;
+          let by = inv.by;
+          return gIn() && !(uid in resource.data.see)
+            && (by in gProd().owners || resource.data.ar in gProd().members[by].get('ow', []) || by in resource.data.get('own', []))
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['see', 'cm', 'ed'])
+            && (d in inv.get('dv', []) || d in inv.get('dc', []) || d in inv.get('de', []))
+            && (d in inv.get('dc', [])
+                ? request.resource.data.cm.toSet() == resource.data.get('cm', []).toSet().union([uid].toSet())
+                : request.resource.data.get('cm', []) == resource.data.get('cm', []))
+            && request.resource.data.see.toSet() == resource.data.see.toSet().union([uid].toSet())
+            && (d in inv.get('de', [])
+                ? request.resource.data.ed.toSet() == resource.data.get('ed', []).toSet().union([uid].toSet())
+                : request.resource.data.get('ed', []) == resource.data.get('ed', []));
+        }
+        function gSame() {
+          return request.resource.data.ar == resource.data.ar && request.resource.data.cl == resource.data.cl
+            && request.resource.data.see == resource.data.see && request.resource.data.get('ed', []) == resource.data.get('ed', [])
+            && request.resource.data.get('cm', []) == resource.data.get('cm', [])
+            && request.resource.data.get('own', []) == resource.data.get('own', []);
+        }
+        allow read: if gOwn()
+          || (gIn() && request.auth.uid in resource.data.see)
+          || (resource.data.cl == false && gSee(resource.data.ar));
+        allow create: if gOwn()
+          || (gIn() && request.resource.data.ar in gMe().get('ow', []))
+          || (request.resource.data.cl == false && request.resource.data.see == [] && request.resource.data.get('ed', []) == []
+              && request.resource.data.get('cm', []) == []
+              && request.resource.data.get('own', []) == [] && gEdit([request.resource.data.ar]));
+        allow update: if gOwn()
+          || (gIn() && request.auth.uid in resource.data.get('own', []) && request.resource.data.ar == resource.data.ar)
+          || (gIn() && resource.data.ar in gMe().get('ow', []) && request.resource.data.ar == resource.data.ar)
+          || (gIn() && request.auth.uid in resource.data.get('ed', []) && gSame())
+          || (resource.data.cl == false && gEdit([resource.data.ar]) && gSame())
+          || gDocJoin();
+        allow delete: if gOwn();
+        // what was sent or signed, kept exactly as it was (never changed afterwards)
+        match /sent/{x} {
+          function gParent() { return get(/databases/$(database)/documents/productions/$(p)/docs/$(d)).data; }
+          allow read: if gOwn() || (gIn() && request.auth.uid in gParent().see) || (gParent().cl == false && gSee(gParent().ar));
+          allow create: if gOwn() || (gIn() && request.auth.uid in gParent().get('ed', []))
+            || (gParent().cl == false && gEdit([gParent().ar]));
+          allow delete: if gOwn();
+        }
+      }
+
+      // comments and replies. ar = the tool/area; doc = a single document's id when the note is on one.
+      // Comment, Edit and Owner can write; anyone who can see it can read it; resolving is open to anyone who can comment.
+      match /com/{x} {
+        function gDocOf(id) { return get(/databases/$(database)/documents/productions/$(p)/docs/$(id)).data; }
+        function gDocTalk(id) {
+          let dd = gDocOf(id);
+          return gIn() && (request.auth.uid in dd.get('cm', []) || request.auth.uid in dd.get('ed', []) || request.auth.uid in dd.get('own', []));
+        }
+        function gCanTalk(c) { return gTalk(c.ar) || (c.get('doc', '') != '' && gDocTalk(c.doc)); }
+        allow read: if gSee(resource.data.ar)
+          || (resource.data.get('doc', '') != '' && gIn() && request.auth.uid in gDocOf(resource.data.doc).see);
+        allow create: if request.resource.data.by == request.auth.uid && request.resource.data.res == false && gCanTalk(request.resource.data);
+        allow update: if gCanTalk(resource.data) && request.resource.data.ar == resource.data.ar
+          && request.resource.data.get('doc', '') == resource.data.get('doc', '') && request.resource.data.by == resource.data.by
+          && (resource.data.by == request.auth.uid
+              || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['res', 'resBy', 'resAt']));
+        allow delete: if gOwn() || (gSigned() && resource.data.by == request.auth.uid)
+          || (gIn() && resource.data.ar in gMe().get('ow', []));
+      }
+
+      // who changed what and when (feeds Review changes). Anyone on the production adds their own; no one rewrites history.
+      match /act/{x} {
+        allow read: if gSee(resource.data.ar);
+        allow create: if gIn() && request.resource.data.by == request.auth.uid && gSee(request.resource.data.ar);
+        allow delete: if gOwn();
+      }
+
+      // invites: the link holder can read theirs. Owners invite with any access; an Owner of some tools or parts
+      // (or of a single document) invites with access to those only. by = who made the invite.
+      match /invites/{t} {
+        function gInvOK() {
+          let i = request.resource.data;
+          let mine = gMe().get('ow', []);
+          return gIn() && i.by == request.auth.uid && i.own == false
+            && i.a.keys().hasOnly(mine) && i.s.keys().hasOnly(mine)
+            && i.ed.hasOnly(mine) && i.get('ow', []).hasOnly(mine);
+        }
+        allow get: if true;
+        allow list, delete: if gOwn() || (gIn() && resource.data.by == request.auth.uid);
+        allow create: if (gOwn() && request.resource.data.by == request.auth.uid) || gInvOK();
+        allow update: if gOwn()
+          || (gIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'claimedBy', 'claimedAt'])
+              && request.resource.data.status == 'claimed' && request.resource.data.claimedBy == request.auth.uid);
+      }
+      // someone who opened an invite while signed in with a different email asks to join
+      match /requests/{u} {
+        allow create: if gSigned() && u == request.auth.uid
+          && request.resource.data.email == request.auth.token.email.lower()
+          && get(/databases/$(database)/documents/productions/$(p)/invites/$(request.resource.data.inv)).data.status == 'open'
+          && get(/databases/$(database)/documents/productions/$(p)/invites/$(request.resource.data.inv)).data.exp > request.time.toMillis();
+        allow get: if gSigned() && (u == request.auth.uid || gOwn());
+        allow list: if gOwn();
+        allow delete: if gOwn() || (gSigned() && u == request.auth.uid);
       }
     }
   }
