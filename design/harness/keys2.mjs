@@ -57,8 +57,11 @@ await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); await 
 const f1 = await ev(() => document.activeElement && document.activeElement.dataset.st);
 ok('PE60: ↓ moves through the rail', !!f1 && f1 !== on0, `${on0} → ${f1}`);
 await p.keyboard.press('Enter'); await wait(p, 1500);
-ok('PE60: Return opens the item', await ev(f1 => $('#stRail .stI.on').dataset.st === f1 && document.activeElement && document.activeElement.dataset.st === f1, f1));
+// a phone shows one thing at a time: the pane, once it's open
+ok('PE60: Return opens the item', await ev(f1 => $('#stRail .stI.on').dataset.st === f1 && stCur === f1 && ($('#modalBox .stBack') && $('#modalBox .stBack').offsetParent || document.activeElement && document.activeElement.dataset.st === f1), f1).then(Boolean));
+if (await ev(() => !!$('#modalBox .stBack').offsetParent)) { await p.click('#modalBox .stBack'); ok('the way back is the list, on the item I left', await ev(f1 => document.activeElement.dataset.st === f1, f1)); }
 await p.keyboard.press('ArrowUp'); await p.keyboard.press('ArrowUp'); await p.keyboard.press('Enter'); await wait(p, 2500);
+if (await ev(() => !!$('#modalBox [data-tb="v"]') && !!$('#modalBox [data-tb="v"]').offsetParent)) { await p.click('#modalBox [data-tb="v"]'); await wait(p, 600); }
 const pg0 = await ev(() => $('#sdPg') ? $('#sdPg').textContent : '');
 if (/of [2-9]|of \d\d/.test(pg0)) {
   await ev(() => document.activeElement.blur()); await p.keyboard.press('ArrowRight'); await wait(p, 1200);
@@ -73,7 +76,7 @@ const sc = await ev(() => { const mb = $('#modalBox'); const boxes = [mb, ...mb.
 console.log('scroll boxes in sides dialog', JSON.stringify(sc));
 const r30 = await ev(async () => { const mb = $('#modalBox'); const box = [mb, ...mb.querySelectorAll('*')].find(n => n.scrollHeight > n.clientHeight + 30 && /auto|scroll/.test(getComputedStyle(n).overflowY)); if (!box) return 'no box'; box.scrollTop = 120; const y = box.scrollTop;
   const t = [...mb.querySelectorAll('input[type=checkbox]')].find(c => !c.disabled); if (!t) return 'no tick'; t.click(); await new Promise(r => setTimeout(r, 900));
-  const box2 = [mb, ...mb.querySelectorAll('*')].find(n => n.scrollHeight > n.clientHeight + 30 && /auto|scroll/.test(getComputedStyle(n).overflowY)); return { y, after: box2 ? box2.scrollTop : -1 }; });
+  const box2 = box.isConnected ? box : [mb, ...mb.querySelectorAll('*')].find(n => (n.id || n.className) === (box.id || box.className)); return { y, after: box2 ? box2.scrollTop : -1 }; });
 ok('PE30: a tick that rebuilds the dialog keeps its scroll', r30 && r30.after === r30.y, JSON.stringify(r30));
 await p.keyboard.press('Escape'); await wait(p, 300);
 // --- AS42: the draft review: Escape steps back, never throws work away; Cancel closes

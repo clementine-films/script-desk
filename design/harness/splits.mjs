@@ -43,7 +43,7 @@ const L1 = ld.scenes.find(x => x.key === 'h10'), L2 = ld.scenes.find(x => x.key 
 ok('what goes to The Grove: both parts, own eighths, own set, a stable id', L1 && L2 && L2.loc === 'ROOM 9' && L1.pages && L2.pages && L1.sid && L2.sid && L1.sid !== L2.sid && !L2.once, JSON.stringify(L2 && { loc: L2.loc, pages: L2.pages, sid: L2.sid }));
 ok('every scene and part sent has a unique stable id', new Set(ld.scenes.map(x => x.sid)).size === ld.scenes.length);
 // sides list
-const sidesTxt = await ev(() => { try { openSides(); } catch (e) { return 'ERR ' + e.message; } return $('#modalBox') ? $('#modalBox').textContent : ''; });
+const sidesTxt = await ev(() => { try { openStudio('sides'); } catch (e) { return 'ERR ' + e.message; } return $('#modalBox') ? $('#modalBox').textContent : ''; });
 ok('Sides list shows both parts', sidesTxt.includes('4 pt 1') && sidesTxt.includes('4 pt 2'), sidesTxt.slice(0, 200));
 await p.keyboard.press('Escape'); await wait(p, 200);
 // the page: heading shows the scene total, a part shows in the margin on one line

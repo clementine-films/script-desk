@@ -155,3 +155,19 @@ The Grove should use it (`own: 1` = still the current draft's own copy), and `at
   own and a team plan, every role, frozen, off and expired links, a link made by someone else with the plan's id, and the most reads it can need
   (three productions, the last of six plans, a link of 13 pieces). On the rules before it, only the checks marked + fail.
 - `p8old.mjs` needs :8004 at 0bbad95, the Prompt 9 tests need it at 3012a4e: `serve2.sh` starts the second.
+
+## Tests (Prompt 10, Dec 24 2026)
+`pip install pymupdf pillow` (`pdft.py` reads the PDFs the tests download: text, half pages, images, colors, grays).
+- `p10.mjs` (1440, 1280, 390): the accordion rail; every export's name, preview, options (each twice), download, file name; Prepared For as it is typed;
+  Sides, a long day's cover, a booklet's page order, the Lined Script; Black And White measured on the pages; Review, Undo in the pane, old sheet edits;
+  Credits; Notes Summary as a .docx; the last export per script; LOCKED and revision names.
+- `p10grove.mjs` (1440, 390), the real Grove: its days in Sides, Lined Script, Production Report, Send To Shot Plot and Shooting Order; a move waiting on
+  the Sequencer read as `boardNow` in its shell.js reads it; an element taken off and two merged there, with Undo; links to a scene; a new draft.
+- `p10team.mjs` (1440, 390): My Pen, the four download settings, Review by role, `lk/g`, a teammate's link, a shared link's PDF.
+- `perf10.mjs`: a tick to the page redrawn, 111 pages. Before: Annotated 624 to 732 ms, Editor's 305 to 360 ms. After: 159 to 228 ms, 156 to 218 ms.
+  With `SLOW=4`: before 1096 to 1335 ms and 961 to 1115 ms, after 182 to 595 ms and 181 to 582 ms.
+
+How it is put together: `STUDIO` is the rail, `ST_OPEN` opens a pane, `stPane` draws one, `pvBind` keeps its preview (`paged` = one part per script page, only
+the one on screen is built). Nothing else names a file but `fileName`, through `saveDoc`. `stOver` opens a dialog over a pane and comes back to it.
+What it reads from The Grove: the records `board`, `day` and `scene` (ar `base`) of each linked production; in `g_<home>` and `lk/g`, `rm`, `mrg` and the `sid` on
+`h` and `t`. New in a script: `gRm` (which of those are taken in). `days` and `bdEdit` are no longer written. What Script Desk sends is unchanged.

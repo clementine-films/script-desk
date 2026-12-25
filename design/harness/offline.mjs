@@ -5,13 +5,13 @@ import fs from 'fs';
 import { ok, done } from './lib.mjs';
 const dir = '/home/claude/sw-copy';
 execSync(`rm -rf ${dir} && mkdir -p ${dir} && cd /home/claude/script-desk && git ls-files -z | xargs -0 -I{} cp --parents {} ${dir}/ && cp index.html sw.js slug.js cf-account.js ${dir}/`);
-const srv = spawn('python3', ['-m', 'http.server', '8002', '--bind', '127.0.0.1'], { cwd: dir, stdio: 'ignore' });
+const srv = spawn('python3', ['-m', 'http.server', '8006', '--bind', '127.0.0.1'], { cwd: dir, stdio: 'ignore' });
 await new Promise(r => setTimeout(r, 1200));
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const c = await b.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: 'allow' });
 await c.addInitScript(() => { window.CF_ACCOUNT_TEST = { auth: 'http://127.0.0.1:9099', firestore: '127.0.0.1:8080' }; localStorage.setItem('sdesk.welcomed', '1'); });
 const p = await c.newPage(); p.on('pageerror', e => console.log('PAGE ERR', e.message));
-const U = 'http://localhost:8002/';
+const U = 'http://localhost:8006/';
 await p.goto(U); await p.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 30000 }).catch(() => { });
 await p.reload(); await p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000 });
 await p.waitForTimeout(1500);
@@ -28,5 +28,7 @@ ok('AS21: stored copies keep their version tags', keys.includes('/cf-account.js?
 await c.setOffline(true); await p.reload(); await p.waitForFunction(() => { try { return !!S && !!document.querySelector('#page .el'); } catch (e) { return false; } }, null, { timeout: 20000 });
 ok('offline: the app still opens', await p.evaluate(() => !!document.querySelector('#page .el')));
 ok('offline: the stored heading reader is the newest one', await p.evaluate(() => window.SLUG_MARK === 2));
+// a link to a scene is the same page: it opens offline, and no copy is kept for it
+await c.setOffline(false); await p.goto(U + '?open=nothing&scene=x'); await p.waitForTimeout(1200); const kept = await p.evaluate(async () => (await (await caches.open((await caches.keys())[0])).keys()).map(r => r.url)); ok('a scene link keeps no page of its own', !kept.some(k => /[?&](open|scene|share)=/.test(k)), kept.filter(k => /open=/.test(k)).join()); await c.setOffline(true); await p.goto(U + '?open=nothing&scene=x'); ok('and opens offline', await p.waitForFunction(() => { try { return !!S && !!document.querySelector('#page .el'); } catch (e) { return false; } }, null, { timeout: 15000 }).then(() => true, () => false));
 await c.setOffline(false);
 await b.close(); srv.kill(); done();

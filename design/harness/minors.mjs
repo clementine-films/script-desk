@@ -34,7 +34,7 @@ await p.click('#panel .chip [data-el="extras|two heavies"]'); await wait(p, 150)
 await ev(() => openElement('extras|two heavies')); await wait(p, 150); await p.click('#elMinor'); await wait(p, 300); ok('and Elements unticks it', await ev(() => !isMinor('TWO HEAVIES')));
 await tag('KETTLE', 'props'); ok('a prop has no Minor', !await p.isVisible(min)); await ev(() => hideDock());
 // lists, PDFs, the next draft, a refresh
-await ev(() => { ST_OPEN.permits(); }); await wait(p, 900); ok('Print & Export lists the child', await ev(() => /NINA/.test($('#modalBox').textContent) && /Child Work Permit/.test($('#modalBox').textContent))); await shot(p, 'min-list'); ok('nothing scrolls sideways', await ev(() => document.documentElement.scrollWidth <= innerWidth)); await ev(() => closeModal());
+await ev(() => { openStudio('permits'); }); await wait(p, 900); ok('Print & Export lists the child', await ev(() => /NINA/.test($('#modalBox').textContent) && /Child Work Permit/.test($('#modalBox').textContent))); await shot(p, 'min-list'); ok('nothing scrolls sideways', await ev(() => document.documentElement.scrollWidth <= innerWidth)); await ev(() => closeModal());
 ok('carried to the next draft', await ev(() => { const N = {}; dfCarry(N); return N.minors.nina && N.permits['minor~nina'].length === 1; }));
 await wait(p, 1500); const n = await ev(() => S.id); await p.reload(); await wait(p, 2500); ok('kept after a refresh', await ev(i => { return S && S.id === i ? isMinor('NINA') && pmShown('minor~nina').length === 1 : 'closed'; }, n), await ev(() => S && S.id));
 await b.close(); done();

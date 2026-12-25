@@ -1,0 +1,14 @@
+// Prompt 10 · PE59: from a tick to the page redrawn, Annotated Script and the Editor's lined script, 110 pages. BASE_URL to test another version; SLOW=4 slows the CPU
+import { chromium } from 'playwright-core'; import fs from 'fs';
+const U = process.env.BASE_URL || 'http://127.0.0.1:8001/', b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const c = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' }); await c.addInitScript(() => { window.CF_ACCOUNT_TEST = { auth: 'http://127.0.0.1:9099', firestore: '127.0.0.1:8080' }; });
+const p = await c.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); await p.goto(U); await p.waitForFunction(() => { try { return !!S && !!document.querySelector('#page .el'); } catch (e) { return false; } }); await p.waitForTimeout(600); if (await p.evaluate(() => !$('#welcome').hidden)) await p.click('#welcome [data-wl="skip"]');
+const t = fs.readFileSync('samples/long-haul.fountain', 'utf8'); await p.evaluate(t => { const r = parseText(t); makeScript(r, 'Long Haul'); }, t); await p.waitForTimeout(1500);
+await p.evaluate(() => { let n = 0; S.els.forEach((e, i) => { if (e.t !== 'a' || e.x.length < 40) return; n++; if (n % 3 === 0) S.an.push({ id: 'h' + i, k: 'hl', c: n % 4, s: [i, 0], t: [i, 20], q: e.x.slice(0, 20), ly: LY[0][0] }); if (n % 5 === 0) S.an.push({ id: 'n' + i, k: 'note', s: [i, 0], t: [i, 12], q: e.x.slice(0, 12), x: 'A note about this moment and what it needs on the day.', ty: 'gen', ly: LY[0][0] }); }); SC.forEach((s, k) => { if (k % 2 === 0) createShot({ e0: s.i, e1: s.end }); }); clearShot(); renderAll(true); }); await p.waitForTimeout(1500);
+console.log('pages', await p.evaluate(() => S.els[S.els.length - 1].pg), 'marks', await p.evaluate(() => S.an.length));
+if (process.env.SLOW) { const d = await c.newCDPSession(p); await d.send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW }); }
+const ready = () => p.waitForFunction(() => { const g = $('#sdPg'); return g && /\d+ of \d+/.test(g.textContent) && !window.__wait; }, null, { timeout: 120000 });
+const run = async (id, sel) => { const t0 = Date.now(); await p.evaluate(id => openStudio(id), id); await ready(); await p.waitForTimeout(50); const open = Date.now() - t0; const L = []; await p.waitForTimeout(2500);
+  for (let k = 0; k < 4; k++) { const ms = await p.evaluate(async sel => { const cv = $('#sdCv'); const t = performance.now(); let done; const P = new Promise(r => done = r); const _r = sdRender; sdRender = async function () { const x = await _r.apply(this, arguments); done(performance.now() - t); return x; }; document.querySelector(sel).click(); const v = await P; sdRender = _r; return v; }, sel); L.push(Math.round(ms)); await p.waitForTimeout(1200); }
+  console.log(id, 'open', open, 'ms · tick to redraw', L.join(' ')); };
+await run('annotated', '#an_hl'); await run('editor', '#epFacing'); await b.close();
