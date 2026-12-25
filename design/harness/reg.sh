@@ -27,3 +27,4 @@ run p9 1440 900; run p9 1280 800; run p9 390 844; run p9team 1440 900; run p9tea
 run p8 1440 900; run p8 1280 800; run p8 1024 1366; run p8 390 844; run p8team 1440 900; run p8team 390 844; run p8rules 1440 900
 run p10 1440 900; run p10 1280 800; run p10 390 844; run p10grove 1440 900; run p10grove 390 844; run p10team 1440 900; run p10team 390 844
 run p11 1440 900; run p11 1280 800; run p11 1024 1366; run p11 390 844; run p11team 1440 900; run p11team 390 844; run p11grove 1440 900; run p11grove 390 844
+run cmp12 1440 900; run p12 1440 900; run p12 1280 800; run p12 1024 1366; run p12 390 844; run p12team 1440 900; run p12team 390 844; run p12grove 1440 900

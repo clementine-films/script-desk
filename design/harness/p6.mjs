@@ -138,7 +138,7 @@ await T('sc'); await p.click('#bdBody tbody tr:nth-child(4) td:nth-child(3)'); a
 // ---- 7. synopses
 const syn = await ev(() => [0, 1, 2, 3].map(k => unCap(S.els.filter((e, i) => e.t === 'a' && elSc[i] === k).map(e => e.x).join(' '))));
 ok('LV5: acronyms, names, introductions and signs', /^The SUV taps the window\. A waitress \(30s\) pours for Ray\./.test(syn[0]) && /^Ray steps out of the SUV with two heavies \(40s\)/.test(syn[1]) && /neon sign: LOW TIDE MOTEL\. The waitress counts/.test(syn[2]) && /A kettle screams/.test(syn[2]) && /^Brooklyn wakes up/.test(syn[3]), JSON.stringify(syn));
-ok('BD29: Script Desk has no DOOD', await ev(() => !ST_OPEN.dood && !STUDIO.flatMap(x => x[1]).some(x => x[0] === 'dood') && typeof openDOOD === 'undefined'));
+ok('BD29: Script Desk has no DOOD', await ev(() => !ST_OPEN.dood && !EXPORTS.some(x => x.id === 'dood') && typeof openDOOD === 'undefined'));
 
 // ---- 9. the industry's breakdown colors and marks
 await ev(() => { V.side = !V.narrow; applyUI(); }); await importText(p, 'day-player.fountain', 'The Long Shift');

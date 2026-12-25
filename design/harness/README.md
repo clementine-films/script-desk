@@ -185,3 +185,37 @@ answers it. `RV_K` are the kinds Script Desk spots, `RV_X` what comes from outsi
 that layer in a script or a team. `cmAll()` lists what Go To can open, exports from `STUDIO` through `openStudio`, days from `gDays()`. `covMark` marks the shot opened from the list.
 New in a script: `pass`; `needNo` (Location Needs turned down) is now saved, kept in new drafts and undone. Nothing new is sent to The Grove or Shot Plot.
 Room for The Upgrade: a new kind of item is one more `add(...)` in `rvBuild` and a line in `RV_K`; a Markup pass is one more line in `PASSES`.
+
+## Tests (Prompt 12, Dec 25 2026)
+`./go.sh` starts whatever isn't running (emulators, :8001 this repo, :8000 The Grove, :8002 Shot Plot, :8004 at 3012a4e, :8005 the version before, at 19ec772).
+- `cmp12.mjs`: the version before (:8005) against this one, twelve sample files (PDF, FDX, Fountain, text): scenes, eighths, scene ids, the link, CSVs, views, page numbers and the
+  text and places in six PDFs are the same. It writes `eighths-before-after.csv`.
+- `p12.mjs` (1440, 1280, 1024x1366, 390): the field list through saving, a backup, Undo, a new draft, a read-only link and the link; suggestions that change nothing; shoot-day
+  prints without Development; the starting layers; people's colors; Spotted; the beats; Changed On The Day; Stage Play's units, tabs, sections, act groups and third level (set here,
+  not offered); the Ep column; the series row and view; the rail with every planned export at 900 and 735 high.
+- `p12team.mjs` (1440, 390): the same fields and suggestions in a team project, a read-only link, a new team draft.
+- `p12grove.mjs` (1440), the real Grove and Shot Plot: an episode sent to both, a series' own record, lines left by Shoot Day, a play never sent.
+- Changed for what moved: p6, p8team, p10, p10team (the exports list), p10 (Development isn't offered on a shoot-day print), p11 (Lining uses Shot Planning), slink ("Proposed").
+
+How it is put together, for The Upgrade:
+- **A format** is an entry in `FORMATS`: its units, `find` (its scene finder), `groups` (acts), `views`, `sc` (Scene tab sections, drawn by `SC_MORE`), `bd` (Breakdown tabs, drawn by
+  `BD_MORE`), `cats`, `days`, `eps`, `send`. `FMT_ON` is what is offered: only film. `fx(k)` reads the open script's, falling back to Film's. Lengths are printed by `lenT` alone.
+- **A saved field** is a line in `FIELDS`: its name, kind, what a new draft does with it, and marks for Undo, the link and team records. Nothing else lists fields.
+- **An export** is a line in `EXPORTS` (`exAdd`): family, name, file name, script pages or not, formats, whether it needs shoot days. The rail, ⌘K, naming and branding read it.
+- **A view** is a line in `VIEWS` and a tab in the format's `views`. `#seriesWrap` and `openSeries(id)` are the series page, empty. `S.ser` is the series, `S.ep` and `S.epT` the episode.
+- **Suggestions** are `S.mk`, beside the lines and never in them: `{id, k:'mk', op, s, t, x, el, to, q, ly, by, at}`. `isMk` is true for one and for a comment on one. In a team project
+  `ly` must be the project's own layer id, or nothing is sent. Nothing that measures, tags, prints for a shoot day or sends may read `S.mk`. `--mk` (dashed violet) is Markup's look; a
+  person's ink is `memColor(uid)`, from `MINK`.
+- **Changed On The Day** is `dayNote` and `dayL` on a scene, read through `dayCh`. The Grove leaves lines in `g_<home>` or `lk/g` as `dc: [{id, sid, was, said, by, at, ed}]`, `x: 1` to take one back.
+- **A series' shared needs and permits** are read from `SERL`, after the script's own.
+
+The Upgrade's order (Arsh Dhillon, Dec 25): formats and import for Film and Stage Play, the play's Breakdown, Rehearsal, Prompt Book, Performances, Markup Mode, then TV, then multi-cam.
+What The Grove needs (the pickers when Stage Play starts, `dc` with Shoot Day, the rest when TV starts):
+- An episode in a series is sent to `rec/sdsrc_<script>` instead of `rec/sdsrc`, with `fmt`, `ser`, `ep`, `epT`, and `ep` on each scene. Read them, match scenes by `sid`, show the Ep column.
+- With a production open, The Grove also takes the account's `l_<script>` copy and writes `rec/sdsrc` itself (`follow` in grove-board.js). That has to go to the episode's own record.
+- `firestore.rules`: `gScript()` and the `parts` rule name `sdsrc` only, so a team Editor off the production can't update an episode's record.
+- Both script pickers list every `m_` record. They skip ones whose `fmt` is `stage`.
+- Shoot Day writes `dc`; the DPR's "played differently" reads `dayNote` and `dayL` from the link.
+
+Found while testing and fixed here: items turned down in Spotted and the title page's contact were lost in a new draft; an account copy made on another device left out the format; a
+team project closed while it was sending threw an error. In one browser context Chrome keeps six connections to the emulator, so three open tools can stall a send: close one first.
