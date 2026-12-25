@@ -2072,7 +2072,7 @@ function uRen(st,side){if(!st.ren)return;const J=r=>JSON.stringify(r),now=Date.n
   drop(st.ren);const E=allEls(),is=(c,n)=>{const k=unwireCat(c);return !!(isChar(k)?['cast','dayplayers'].some(z=>E[z]&&E[z].has(keyOf(n))):E[k]&&E[k].has(keyOf(n)));};
   const back=st.ren.slice().reverse().filter(r=>r.c!==r.tc||!is(r.c,r.to)).map((r,i)=>({c:r.tc,tc:r.c,from:r.to,to:r.from,at:now+i}));Object.defineProperty(st,'back',{value:back,writable:true,configurable:true});S.renLog=(S.renLog||[]).concat(back).slice(-300);}
 function restoreState(st,side){uApply(st,side);if(st.ren){computeScenes();uRen(st,side);}SUGC=null;hideDock();renderAll(true);scheduleSave();if(U_BASE){Object.keys(st).forEach(k=>U_BASE[k]=uKey(k));U_BASE.ren=new Set((S.renLog||[]).map(r=>JSON.stringify(r)));}else U_BASE=uSnap();}
-// Print & Export's panes change the script too (Breakdown Sheets, Review), so ⌘Z works there and the pane shows it
+// Print & Export's panes change the script too (Breakdown Sheets, Scene Details), so ⌘Z works there and the pane shows it
 const uShut=()=>$('#modal').classList.contains('open')&&!(stCur==='bdPDF'&&stP&&!stRet);
 const uPane=()=>{if(stCur==='bdPDF'&&stP&&!stRet)bdDrew(stP);};
 function undo(){if(!S||uShut())return;uCommit();let skipped=0;
@@ -4653,7 +4653,7 @@ const DHI={id:'',rows:null,run:0};
 async function openDraftHist(){if(DHI.id!==S.id){DHI.id=S.id;DHI.rows=null;}const draw=()=>stPane({opts:`<div class="pSub">${DHI.rows?nOf(DHI.rows.length,'Draft'):'Loading…'}</div>`,foot:dlBtn('dhGo','Download PDF','',!DHI.rows),preview:{make:()=>{if(!DHI.rows)return null;TREND={rows:DHI.rows,title:S.title};return trendPDF();},empty:()=>'Loading…'},click:t=>{if(t.id==='dhGo')saveDoc('Draft History','pdf',()=>{TREND={rows:DHI.rows,title:S.title};return trendPDF();});}});
   draw();const run=++DHI.run;if(dirty)await doSave();const ch=await dfChain(),rows=[];for(const st of ch){const s=await dfSumOf(st);if(s)rows.push({st,s});}if(run!==DHI.run||stCur!=='draftHist'||stRet||!mdOn('.stP'))return;DHI.rows=rows;stOpening=true;try{draw();}finally{stOpening=false;}}
 
-/* ---- Breakdown Sheets. Review is a section of the options: it changes the tags and records themselves, with Undo, and the preview
+/* ---- Breakdown Sheets. Scene Details is a section of the options: it changes the tags and records themselves, with Undo, and the preview
    beside it stays (O8, BD55, PE17, PE49). A sheet no longer has a copy of its own to go out of date. ---- */
 const BD={id:'',o:null,k:''};
 function bdOpt(){if(BD.id!==S.id){BD.id=S.id;BD.k='';BD.o={pick:false,off:new Set(),summary:true,empty:false,risk:true,needs:true,clear:true,notes:true};}const o=BD.o;return Object.assign({},o,{keys:o.pick?SC.filter(s=>!o.off.has(s.key)).map(s=>s.key):null});}
@@ -4663,7 +4663,7 @@ function openBreakdownPDF(){if(!SC.length){toast('Import a script with scenes fi
   const P=stPane({opts:`<div class="f"><label>Scenes</label><div class="seg" id="bdScope"><button type="button" data-bs="all" class="${K.pick?'':'on'}" aria-pressed="${!K.pick}">All ${nScenes()}</button><button type="button" data-bs="pick" class="${K.pick?'on':''}" aria-pressed="${K.pick}">Choose</button></div><div id="bdPick" ${K.pick?'':'hidden'} class="pickList">${SC.map(s=>`<label class="chk"><input type="checkbox" data-bk="${esc(s.key)}" ${K.off.has(s.key)?'':'checked'}> <b class="mono">${esc(s.num)}</b> ${esc((s.ie?s.ie+'. ':'')+s.set)}</label>`).join('')}</div></div>
      <div class="f"><label>Include</label>${chk('bd_summary','Stripboard',o.summary)}${chk('bd_risk',NYU()?'Special Scenes':'Safety',o.risk)}${chk('bd_needs','Location Needs',o.needs)}${chk('bd_clear','Clearances',o.clear)}${chk('bd_notes','Scene Notes',o.notes)}${chk('bd_empty','Empty Categories',o.empty)}</div>
      <button type="button" class="btn sm" data-cred>Credits…</button><div id="bdOldB">${bdOldHTML()}</div>
-     ${CAN.edit?`<details class="sec" data-sec="st.rev" ${secOpen('st.rev',false)?'open':''}><summary>Review</summary><div id="bdR">${bdRevHTML()}</div></details>`:''}`,
+     ${CAN.edit?`<details class="sec" data-sec="st.rev" ${secOpen('st.rev',false)?'open':''}><summary>Scene Details</summary><div id="bdR">${bdRevHTML()}</div></details>`:''}`,
    foot:dlBtn('bdDl','Download PDF','',!bdScenes(o).length),preview:{paged:bdPlan,empty:()=>'No Scenes Ticked'},
    change:t=>{if(t.dataset.bk){if(t.checked)K.off.delete(t.dataset.bk);else K.off.add(t.dataset.bk);const b=$('#bdDl');if(b)b.disabled=!bdScenes(bdOpt()).length;return;}if(t.id.startsWith('bd_')){K[t.id.slice(3)]=t.checked;return;}
      if(t.id==='rvSc'){BD.k=t.value;$('#bdR').innerHTML=bdRevHTML();P.to(BD.k);return false;}if(t.id==='rvCat')return false;if(t.dataset.rsyn!=null||t.dataset.rgn){light();return;}},
@@ -6170,7 +6170,7 @@ function passLook(){const p=passOf()[2],has=k=>p.on.includes(k);S.pass=V.pass||'
   S.lyHidden={};if(V.pass){const ly=passLy(p.ly);if(ly||!p.ly)LY.forEach(l=>{if(l[0]!==ly)S.lyHidden[l[0]]=1;});if(ly&&CAN.note&&lyMine(ly))S.lyActive=ly;}}
 function passSync(){const p=passOf()[2],b=$('#bPass');if(!b)return;b.innerHTML=`<span>${passName()}</span> <i class="car">▾</i>`;$('#passMenu').innerHTML=passItems();const off=document.body.classList;off.toggle('noDraw',!p.draw);off.toggle('passRev',!!p.cmp);}
 const passItems=()=>PASSES.map(([id,n])=>`<button role="menuitemradio" data-m="pass:${id}" aria-checked="${V.pass===id}">${n}</button>`).join('')+`<hr><button role="menuitemradio" data-m="pass:" aria-checked="${!passOf()[0]}">All Passes</button>`;
-function setPass(id){if(!S)return;V.pass=passOf(id)[0];if(V.pen&&!passOf()[2].draw)setPen(false);hideDock();passLook();if(V.view!=='script')setView('script');
+function setPass(id){if(!S)return;V.pass=passOf(id)[0];if(V.pen&&!passOf()[2].draw)setPen(false);hideDock();if(!passOf()[2].on.includes('lines'))clearShot();passLook();if(V.view!=='script')setView('script');
   const p=passOf()[2].panel;if(p==='scene'||p==='cov')V.tab='scene';else if(p==='notes')V.tab='notes';if(p==='cov')secSet('sc.cov',true);if(p&&p!=='drafts'&&!V.narrow)V.side=true;if(V.narrow){V.nav=false;V.side=false;}
   applyUI();renderAll(true);renderLayers();passSync();scheduleSave();if(p==='cov')panIn(document.querySelector('#panel [data-sec="sc.cov"]'));if(p==='drafts')openDrafts('changes');}
 // a script opened while a pass is on is shown the way that pass shows it, once
