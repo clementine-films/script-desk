@@ -999,6 +999,8 @@ function readBody(lines,pos,PL){const els=[],outl=[];let front=null;const T=line
     if(F.multi&&last&&last.t==='h'&&b[0]==='('&&isUpper(b)&&clNames(b).length){let x=b,q=i;while(!/\)$/.test(x)&&q+1<N&&T[q+1]){x+=' '+bare(T[++q]);}push({t:'cl',x},i);if(pos)els[els.length-1].n=q-i+1;i=q;continue;}
     if(s[0]==='@'&&pb){cue(s.slice(1).trim(),i);dblC=nb;continue;}
     if(play){const m=b.match(PLAYCUE);const nm=m&&m[1].trim();
+      // someone who speaks once: their name alone on its line with the words right under it, in a play whose other names are typed so
+      if(PL&&m&&!m[3]&&pb&&!nb&&names.get(nm)===1&&back>1&&!isUpper(bare(T[i+1]))&&!nm.split(/\s+/).every(w=>PLAY_STOP.has(w))){cue(nm+(m[2]||''),i);continue;}
       if(m&&(names.get(nm)||0)>1&&!(m[3]&&isUpper(m[3])&&m[3].length>3)){cue(nm+(m[2]||''),i);let rest=(m[3]||'').trim();if(rest){const pm=rest.match(/^(\([^)]*\))\s*(.*)$/);if(pm){push({t:'p',x:pm[1]},i);rest=pm[2];}if(rest)push({t:'d',x:rest},i);}else dblC=nb;continue;}
       if(pb&&isCue(b)&&!NOTCUE.test(b)&&(!nb||(names.get(cueName(b))||0)>1)){cue(b,i);dblC=nb;continue;}
       if(pb&&s[0]==='('&&!sp){let x=s,q=i;while(!/\)\.?$/.test(x)&&q+1<N&&T[q+1])x+=' '+T[++q];push({t:'dr',x},i);if(pos)els[els.length-1].n=q-i+1;i=q;continue;}}
@@ -4213,7 +4215,10 @@ function spCastWords(){const w=new Set();S.els.forEach(e=>{(e.t==='c'?[cueName(e
 function spGuess(x,known){const k=keyOf(x);for(const [c,m] of Object.entries(known))if(m.has(k))return c;const last=x.split(' ').pop();for(const [c,re] of Object.entries(SP_WORDS))if(re.test(x)||re.test(last))return c;return 'props';}
 // stage words a play's directions put in capitals: cues, not props
 const PLAY_STOP=new Set('LIGHT LIGHTS LIGHTING UP DOWN OUT FADE FADES RISE RISES SHIFT SHIFTS CHANGE CHANGES CUE CUES SOUND SOUNDS MUSIC BLACKOUT BLACK CURTAIN CURTAINS INTERMISSION INTERVAL ACT SCENE PROLOGUE EPILOGUE END OF PLAY TOP TRANSITION PAUSE SILENCE BEAT ENTER ENTERS EXIT EXITS EXEUNT SL SR DS US DSL DSR USL USR CS DC UC STAGE LEFT RIGHT CENTER DOWNSTAGE UPSTAGE OFFSTAGE ONSTAGE OFF ON THE AT TO IN AND ONE TWO THREE'.split(' '));
-function sugBuild(){SUGC={byEl:{},byScene:{}};if(!S)return SUGC;const ply=isPlay(),ini=new Set();S.spotNo=S.spotNo||{};const caps=S.els.some(e=>e.t==='sm');/* multi-cam action is all in capitals, so capitals say nothing there */const cast=spCastWords();const known=allEls();delete known.cast;const skip=spSkip();
+function sugBuild(){SUGC={byEl:{},byScene:{}};if(!S)return SUGC;const ply=isPlay(),ini=new Set();
+  // SM for STAGE MANAGER, and part of a longer name, are people, not props
+  if(ply)new Set(S.els.filter(e=>e.t==='c').map(e=>e.x)).forEach(x=>{const w=x.replace(/\(.*$/,'').toUpperCase().split(/[^A-Z0-9'’]+/).filter(Boolean);if(w.length<2)return;ini.add(w.map(q=>q[0]).join(''));for(let n=2;n<w.length;n++)ini.add(w.slice(0,n).join(' '));});
+  S.spotNo=S.spotNo||{};const caps=S.els.some(e=>e.t==='sm');/* multi-cam action is all in capitals, so capitals say nothing there */const cast=spCastWords();const known=allEls();delete known.cast;const skip=spSkip();
   const tagged=(i,a,b)=>S.an.some(x=>x.k==='tag'&&x.s[0]<=i&&x.t[0]>=i&&!(x.t[0]===i&&x.t[1]<=a)&&!(x.s[0]===i&&x.s[1]>=b));
   SC.forEach((s,k)=>{const tags=[],seen=new Map();const haz=[];const hseen=new Set();const FG=flagsOf(S.sc[s.key]);
     for(let i=s.i;i<=s.end;i++){const e=S.els[i];if(!e)continue;
