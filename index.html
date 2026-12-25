@@ -113,7 +113,6 @@
 .helpSecs{line-height:1.55}.helpSecs p{margin:0 0 8px 18px;color:var(--ink)}
 .libCur{font:700 11.5px var(--sans);color:var(--ink)}
 .srcLbl{font:600 11.5px var(--sans);color:var(--ink);margin:-4px 0 10px}
-.spotLbl{font:700 11px var(--sans);color:var(--ink);margin:6px 0 2px}
 .covN{margin-left:8px;font:600 11px var(--sans);color:var(--ink)}
 details.sec>summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;font:700 12.5px var(--sans);color:var(--ink);padding:6px 0}details.sec>summary::-webkit-details-marker{display:none}details.sec>summary::before{content:'▸';font-size:10px;width:10px}details.sec[open]>summary::before{content:'▾'}details.sec>summary b.mono{font-family:var(--mono)}
 b.mono{font-family:var(--mono)}
@@ -135,7 +134,7 @@ b.mono{font-family:var(--mono)}
 @container (max-width:680px){.bdFo{display:inline-block;flex:none}.bdFil{flex-wrap:wrap}.bdSel{order:9;flex:1 0 100%;display:none;flex-wrap:wrap}.bdFil.open .bdSel{display:grid;grid-template-columns:1fr 1fr}.bdTabs{flex-wrap:nowrap}.bdTabs button{flex:1 1 0;padding:8px 4px;min-width:0}}
 .bdAct{margin:0 0 8px}.pill.tod{border-color:rgba(0,0,0,.25);font-family:var(--sans);font-weight:700;margin:0 2px 2px 0}.bdMod{white-space:nowrap}.bdSet{min-width:120px}#bdBody table.t th{white-space:normal;padding:7px;letter-spacing:.04em}#bdBody table.t td{padding:7px}.bdEls:not(:empty){min-width:130px}.bdEl{font-size:12px;line-height:1.45}.bdEl i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--tc);margin-right:5px}.bdSyn{min-width:260px}.bdSyn .synSug{margin-top:0}.tile span b.mono{display:inline;font:700 12px var(--mono)}.bdSc{line-height:1.45}
 .bdS{margin-bottom:8px}.bdS>summary{font-size:14px!important;padding:8px 0!important}#panel .chT .chDay td{font-weight:700;cursor:default;background:var(--panel2)}
-body.pjRc #panel .spotS,body.pjRv #panel .spotS{display:none!important}
+body.pjRc #tabs [data-t="review"],body.pjRv #tabs [data-t="review"],body.pjRv #passWrap{display:none!important}
 #side .chip i,#main .chip i,#side .cat h4 i,#side .scT i,.spGrp>b i,.dkEl i,.bdEl i,.bdBlk label i{background:var(--tb,var(--tc))!important;border-radius:var(--tr,2px)!important;box-shadow:var(--ts,none);-webkit-mask:var(--tm,none);mask:var(--tm,none);transform:scale(var(--tz,1))}
 #page .tg.mkc,#page .tg.mkb{border-bottom-color:transparent}#page .el>svg.ring{position:absolute;left:0;top:0;width:1em;height:1em;overflow:visible;pointer-events:none;fill:none;stroke-width:.095;stroke-linecap:round;stroke-linejoin:round}#page .tg.mkc:not(.hl),#page .tg.mkb:not(.hl),#page .tg.mks:not(.hl),#page .tg.mku:not(.hl){background:none}
 #page .tg.mks{border-bottom-color:transparent;position:relative}#page .tg.mk0::before,#page i.mk1{content:'';pointer-events:none;position:absolute;left:calc(-.47em - var(--sl,0)*.6em);top:.035em;width:.52em;height:.52em;background:var(--tc);-webkit-mask:var(--star);mask:var(--star)}#page i.mk1{left:auto;top:auto;margin:.035em 0 0 calc(var(--sr,0)*.6em - .06em)}#page .tg.mku{border-bottom-width:.12em}#page .tg.mkv{position:relative}#page .tg.mkv0::before{content:'';position:absolute;left:-.78em;top:-.12em;width:.92em;height:.92em;background:var(--dia)}
@@ -267,9 +266,6 @@ body.narrow #scriptWrap{padding:8px 18px 170px}@media (max-width:640px){body.nar
 .clTy{font-size:10px;font-weight:700;color:#5f3dc4;white-space:nowrap}
 .clSt{font-size:10px;font-weight:700;color:#fff;border-radius:3px;padding:1px 5px;white-space:nowrap}
 .clPl{font-size:10px;white-space:nowrap}
-.clSug{padding:0}
-.clSug .clAdd{border:0;background:transparent;color:inherit;font:inherit;padding:2px 2px 2px 8px;cursor:pointer}
-.clSug .clAdd small{color:#5f3dc4;font-weight:700}
 .cpRow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .cpRow .mono{font-family:var(--mono)}
 .chip .x{border:0;background:transparent;padding:0 0 0 2px;color:var(--dim);font-size:14px;line-height:1}
@@ -384,7 +380,7 @@ h2.rh .btn{margin-left:auto;font:500 12px var(--sans)}
 .sfGrid{display:flex;flex-wrap:wrap;gap:6px}.sfChip.on{border-color:var(--accent);background:var(--accentSoft);color:var(--ink);font-weight:600}.rkChip.L0{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}.rkChip.L0 b{font-family:var(--sans)}
 .rkSub.on{border-color:var(--accent,#c2410c);background:color-mix(in srgb,var(--accent,#c2410c) 7%,transparent)}.rkSub input{margin-top:3px}.rkSub em{color:var(--sub);font-style:normal;font-size:11.5px}
 .rkSub details{font-size:11.5px;color:var(--sub);margin-top:2px}.rkSub summary{cursor:pointer;list-style:none;color:var(--sub);text-decoration:underline dotted}.rkSub summary::-webkit-details-marker{display:none}
-.sugChip{border-style:dashed}.lnChip .x{margin-left:4px}.lnTx{cursor:text}.lnChip .lnEd{font:inherit;border:0;outline:0;background:transparent;color:inherit;padding:0;min-width:90px;width:auto}
+.lnChip .x{margin-left:4px}.lnTx{cursor:text}.lnChip .lnEd{font:inherit;border:0;outline:0;background:transparent;color:inherit;padding:0;min-width:90px;width:auto}
 .pickList{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 10px;margin-top:6px}
 .lnTag{position:absolute;max-width:4.6em;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;font:700 .68em var(--mono);line-height:1.3;background:var(--lc);color:#fff;border:0;border-radius:3px;padding:.15em .4em;white-space:nowrap;cursor:pointer;z-index:2}
 .lnTag:hover,.lnTag:focus-visible{max-width:none;z-index:3}
@@ -577,13 +573,9 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
 .roleAdd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}.roleAdd>span{font:600 12px var(--sans);color:var(--ink);margin-right:2px}
 .ibMore{padding:4px 8px;font-size:12px;width:auto}
 .sug{border-bottom:1.6px dashed var(--tc);cursor:pointer}.sug:hover{background:color-mix(in srgb,var(--tc) 14%,transparent)}
-#sugPop{position:fixed;z-index:60;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:9px 10px}#sugPop[hidden]{display:none}
 .spQ{font:12.5px var(--mono);color:var(--ink);margin-bottom:7px}.spRow{display:flex;gap:6px;align-items:center}.spRow .in{flex:1;padding:4px 6px;font-size:12.5px}
 .spot{border:1.5px dashed var(--line);border-radius:10px;padding:9px 11px;margin:4px 0 14px}.spot h4{margin:0 0 7px;font:700 13px var(--sans);color:var(--ink)}.spot h4 span{display:inline;margin-left:6px;font-family:var(--mono);font:500 11.5px var(--sans);color:var(--ink);margin-top:2px}
 .spGrp{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:7px}.spGrp>b{display:inline-flex;align-items:center;gap:5px;font:600 12px var(--sans);color:var(--ink);margin-right:3px}.spGrp>b i{width:9px;height:9px;border-radius:2px;background:var(--tc)}
-.spChip{display:inline-flex;align-items:center;gap:2px;border:1.5px dashed var(--tc);border-radius:99px;padding:1px 3px 1px 9px;font:600 12px var(--sans);color:var(--ink)}
-.spChip button{border:0;background:none;font:700 12px var(--sans);color:var(--ink);cursor:pointer;padding:2px 4px;border-radius:50%}.spChip button:hover{background:var(--paper)}.spChip .spGo{font-weight:600;padding:2px 2px 2px 0}.spChip .spGo:hover{background:none;text-decoration:underline}
-.spHaz{margin-top:8px;border-top:1px solid var(--line);padding-top:7px}.spHaz>b{font:600 12px var(--sans);color:var(--ink)}.spHz{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12.5px;color:var(--ink)}.spHz span{flex:1}.spHz em{font-style:normal;font-family:var(--mono);font-size:11.5px}
 #navChar{margin:0 10px 8px;width:calc(100% - 20px);padding:6px 8px;font-size:13px}#navChar.on{border-color:var(--accent);color:var(--accent);font-weight:600}
 #page .el.chf{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%);box-shadow:-3px 0 0 var(--accent)}
 .scTakes{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;align-items:center;font:600 11.5px var(--sans)}.tkChip{border:1px solid var(--line);background:var(--paper);border-radius:99px;font:700 11.5px var(--mono);padding:2px 8px;color:var(--ink)}.tkChip.c{border:2px solid var(--ink);padding:1px 7px}
@@ -671,10 +663,9 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
 .sgSides{border:1px solid var(--line);border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}.sgHd{display:flex;gap:8px;align-items:center;width:100%;font-size:12.5px}.sgHd .btn{margin-left:auto}.sgSide{width:100%;display:flex;flex-direction:column;gap:5px}.sgSideH{display:flex;gap:6px;align-items:center}.sgSideH b{font:600 12px var(--mono);white-space:nowrap}.sgSideH select{width:auto;flex:0 0 auto;padding:4px}.sgSideH input{flex:1;min-width:0;padding:4px 6px}.sgSideH .x{border:0;background:none;font-size:16px;cursor:pointer;color:var(--ink)}
 .chip.sgCast{cursor:pointer;border:1.5px dashed var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12px}.chip.sgCast.on{border:1.5px solid #d92d20;background:color-mix(in srgb,#d92d20 14%,transparent)}
 .mbList{display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto}.mbRow{border:1px solid var(--line);border-radius:6px;padding:8px}.mbRow.joined{border-style:dashed}.mbT{font-size:12.5px;margin-bottom:6px;color:var(--ink)}.mbF{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.mbF .chk{flex-basis:100%}.mbF input.in{flex:1 1 160px;width:auto}.mbF select.in{width:auto}
-.synSug{display:inline-flex;gap:4px;align-items:flex-start;margin-top:6px;max-width:100%}.synSug button{font:inherit;font-size:12.5px;text-align:left;background:transparent;border:1.5px dashed #bd5103;color:inherit;padding:3px 7px;cursor:pointer;border-radius:3px;white-space:normal}.synSug button+button{flex:none;font-weight:700;padding:3px 6px}
 .hdBox label{display:flex;justify-content:space-between;align-items:center}.hdRow{display:grid;grid-template-columns:66px minmax(0,1fr) 106px;gap:6px}.hdRow .in{min-width:0}
 .hdMods{margin-top:6px;flex-wrap:wrap;display:flex;gap:6px;align-items:center}.hdAdd{width:180px;flex:none;padding:4px 8px;font-size:12px}
-.hdAsk{outline:2px solid #bd5103;outline-offset:-1px}.hdDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#bd5103;margin-right:5px;vertical-align:1px}
+.hdAsk{outline:2px solid #bd5103;outline-offset:-1px}
 .scGo{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.scGo button{font-family:var(--mono);font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);cursor:pointer}.scGo button:hover{border-color:#bd5103;color:#bd5103}
 /* Prompt 1: the color row on ⇧H, Breakdown headers that stay visible, a keyboard focus ring for rows and names */
 .dkDots.pick{outline:1.5px solid var(--accent);outline-offset:4px;border-radius:16px}.dkDots.pick .dot.kb{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
@@ -686,6 +677,27 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
 .lkR>i{width:10px;height:10px;border-radius:50%;margin-top:4px;background:var(--good)}.lkR>i.bad{background:var(--bad)}.lkR>i.wait{background:var(--warn)}.lkR>i.no{background:transparent}.lkR>span{grid-column:2;overflow-wrap:anywhere}
 .lkB{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}#top .menu .lkB .btn{display:inline-block;width:auto;border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:5px 10px;font-weight:600;font-size:12.5px;color:var(--ink)}#top .menu .lkB .btn:hover{border-color:var(--accent)}#top .menu .lkB .btn.pri{background:#bd5103;border-color:#bd5103;color:#fff}
 .lkN{display:inline-block;min-width:17px;padding:0 5px;margin-left:5px;border-radius:9px;background:#fff;color:#111;text-align:center;font:700 11.5px/17px var(--mono)}
+/* Prompt 11 */
+.tabs button{flex:1 1 auto;padding-left:4px;padding-right:4px;white-space:nowrap}
+.sRow{grid-template-columns:18px minmax(0,1fr) 18px auto;gap:2px 4px;padding:0 6px 0 2px;cursor:default}.sTw{width:18px;align-self:stretch;border:0;background:transparent;padding:7px 0 0;font-size:11px;line-height:15px;color:var(--ink);cursor:pointer;display:flex;justify-content:center;align-items:flex-start}
+.sGo{display:grid;grid-template-columns:minmax(22px,auto) 1fr;gap:8px;align-items:baseline;border:0;background:transparent;text-align:left;padding:6px 0;min-width:0;color:inherit}.sGo:focus-visible,.sTw:focus-visible,.rvDot:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}.sRow.cur .sGo .s{font-weight:700}.sRow.cur .sGo .s small{font-weight:400}
+.rvDot{width:18px;height:24px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;align-self:start;margin-top:2px;cursor:pointer}.rvDot[hidden]{display:none}.rvDot::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--accent)}.rvDot:hover::before{box-shadow:0 0 0 3px var(--accentSoft),0 0 0 4px var(--accent)}.sRow>.e{grid-column:4;padding-top:0}
+.sKids{padding:0 0 6px 24px}.sPt{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:baseline;width:100%;border:1px solid transparent;border-radius:6px;background:transparent;text-align:left;padding:4px 5px;font-size:12px;line-height:1.3;color:var(--ink)}.sPt:hover{background:var(--panel2)}.sPt.cur{border-color:var(--accent)}.sPt .n{font-size:12px;color:var(--ink);white-space:nowrap}.sPt small{display:block;font-size:11px}.sPt .e{font:11.5px var(--mono)}
+.sSh{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 5px 0;font-size:12px}.sSh>span{margin-right:2px}.sS{border:1px solid var(--line);border-radius:6px;background:var(--paper);font:700 12px var(--mono);padding:3px 7px;color:var(--ink)}.sS:hover{border-color:var(--accent)}.sS.on{border-color:var(--accent);background:var(--accentSoft)}.sS.sug{border-style:dashed;border-color:var(--accent)}
+.eRow.on{background:var(--accentSoft);box-shadow:-4px 0 0 var(--accentSoft),4px 0 0 var(--accentSoft)}
+.scRv{display:flex;align-items:center;gap:8px;width:100%;border:0;border-top:1px solid var(--line);background:transparent;color:var(--accent);font:700 13px var(--sans);padding:10px 0;text-align:left;cursor:pointer}.scRv[hidden]{display:none}.scRv i{margin-left:auto;font-style:normal;font-size:16px;line-height:1}.scRv:hover span{text-decoration:underline}
+.rvTop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:12.5px}.rvTop .in{width:auto;flex:1 1 120px;min-width:0}.rvNil{padding:6px 0;font-size:13px}
+.rvG{border-top:1px solid var(--line)}.rvG>summary{position:sticky;top:-12px;z-index:2;background:var(--panel);display:flex;gap:8px;align-items:baseline;padding:9px 0 7px;cursor:pointer;list-style:none;font:700 12.5px var(--sans)}.rvG>summary::-webkit-details-marker{display:none}.rvG>summary::before{content:'▸';flex:none;width:10px;font-size:11px}.rvG[open]>summary::before{content:'▾'}.rwH{flex:1;min-width:0;overflow-wrap:anywhere}.rvG[open]{padding-bottom:10px}
+.rvR{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px;margin-top:5px;align-items:start}.rvT{border:1.5px dashed var(--accent);border-radius:7px;background:transparent;color:var(--ink);text-align:left;padding:5px 8px;font:13px/1.35 var(--sans);min-width:0;overflow-wrap:anywhere;cursor:pointer}.rvT:hover,.rvR.on .rvT{background:var(--accentSoft)}.rvT i{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--tc);margin-right:5px}.rvT small{font-size:12px}.rvT .sc,.rvQ{font-family:var(--script)}
+.rvB{width:32px;min-height:31px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font:700 14px var(--sans);padding:0;cursor:pointer}.rvB:hover{border-color:var(--accent);background:var(--accentSoft)}.rvD{grid-column:1/-1;border-left:3px solid var(--accent);padding:3px 0 5px 9px;font-size:12.5px;display:flex;flex-direction:column;gap:6px}.rvQ{font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}.rvQ mark{background:var(--accentSoft);color:inherit;font-weight:700;border-bottom:1.6px dashed var(--accent)}.rwC{display:flex;flex-wrap:wrap;gap:6px}.rwC:empty{display:none}.rwC .in{width:auto;padding:4px 6px;font-size:12.5px}.rvTa{margin-top:8px}
+.menu.up{top:auto;bottom:calc(100% + 8px);min-width:170px}#passWrap{flex:none}#bPass{white-space:nowrap;font-weight:700}#bPass .car{font-style:normal;font-size:10px}[data-m^="pass:"][aria-checked="true"]{font-weight:700;color:var(--accent)}#bCmp{display:none}body.passRev #bCmp{display:inline-block}body.noDraw #bDraw{display:none}
+.dkMore .dkSplit{display:flex}#dock.sel:has(.dkPane:not([hidden])){min-width:min(350px,calc(100% - 16px))}.dkMore .dkSplit .dkB:first-child{flex:1}.dkPane.dkMore .dkB{display:inline-flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;font-size:12px!important}
+#cmd{position:fixed;inset:0;z-index:160;background:rgba(0,0,0,.28);display:flex;justify-content:center;align-items:flex-start;padding:11vh 12px 12px}#cmd[hidden]{display:none}.cmB{width:min(600px,100%);max-height:78vh;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}.cmI{display:flex;align-items:center;gap:10px;margin:10px;border:1px solid var(--accent);border-radius:8px;background:var(--paper);padding:0 12px}.cmI b{font:700 13px var(--sans)}#cmQ{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:16px var(--sans);padding:10px 0}
+#cmR{overflow:auto;overscroll-behavior:contain;padding:0 10px}#cmR:not(:empty){padding-bottom:10px}.cmO{display:flex;align-items:baseline;gap:8px;padding:8px 10px;border:1.5px solid transparent;border-radius:8px;cursor:pointer;font-size:14px}.cmO>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cmO .sc{font-family:var(--script)}.cmO em{font-style:normal;font-size:12.5px;flex:none}.cmO small{font-size:12.5px;margin-left:4px}.cmO i{width:9px;height:9px;border-radius:2px;background:var(--tc);flex:none}.cmO.on{border-color:var(--accent);background:var(--accentSoft);font-weight:600}.cmO.br{margin-top:9px;position:relative}.cmO.br::before{content:'';position:absolute;left:0;right:0;top:-6px;border-top:1px solid var(--line)}.cmNil{padding:8px 10px;font-size:14px}
+.gdD.on{background:var(--accentSoft);box-shadow:-8px 0 0 var(--accentSoft),8px 0 0 var(--accentSoft)}
+@media (max-width:640px){#bFind,#passWrap{display:none!important}#cmd{padding:8px 8px 0}.cmB{max-height:60vh}.cmI b{display:none}.sTw{width:30px;font-size:13px;padding-top:10px}.sRow{grid-template-columns:30px minmax(0,1fr) 34px auto}.sGo{padding:9px 0}.rvDot{width:34px;height:34px;margin-top:0}.rvB{width:40px;min-height:38px}.sS{padding:6px 10px}.sPt{padding:8px 5px}}
+#zoom{container-type:inline-size}@media (min-width:641px){#zoom #bLayers{flex:0 1 auto;min-width:0}}@container (max-width:560px){#bLayers .lyMore{display:none}.vbSlot{flex:1 1 0}}
+body.shareView #passWrap,body.shareView #bCmp{display:none!important}
 </style>
 </head>
 <body>
@@ -712,7 +724,7 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
     </div>
     <div class="tg tgM"><div class="seg vseg" id="views"><button data-v="script" class="on">Script</button><button data-v="report">Breakdown</button></div></div>
     <div class="tg tgR">
-      <button class="ib" id="bUndo" title="Undo (⌘Z)" aria-label="Undo" disabled><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5 3.5 9l4 4"/><path d="M4 9h7.5a5 5 0 0 1 0 10H9"/></svg></button><button class="ib" id="bRedo" title="Redo (⇧⌘Z)" aria-label="Redo" disabled><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 5 4 4-4 4"/><path d="M16 9H8.5a5 5 0 0 0 0 10H11"/></svg></button>
+      <button class="ib" id="bFind" type="button" title="Go To (⌘K)" aria-label="Go To"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.2"/><path d="m12.7 12.7 4 4"/></svg></button><button class="ib" id="bUndo" title="Undo (⌘Z)" aria-label="Undo" disabled><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5 3.5 9l4 4"/><path d="M4 9h7.5a5 5 0 0 1 0 10H9"/></svg></button><button class="ib" id="bRedo" title="Redo (⇧⌘Z)" aria-label="Redo" disabled><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.5 5 4 4-4 4"/><path d="M16 9H8.5a5 5 0 0 0 0 10H11"/></svg></button>
       <span id="pjFaces" hidden></span>
       <button class="btn" id="bShare" type="button">Share</button>
       <button class="btn pri" id="bExport" title="Print &amp; Export (⌘P)"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 6V2.5h8V6M5 13H3.5A1.5 1.5 0 0 1 2 11.5v-4A1.5 1.5 0 0 1 3.5 6h11A1.5 1.5 0 0 1 16 7.5v4a1.5 1.5 0 0 1-1.5 1.5H13"/><path d="M5 10.5h8v5H5z"/></svg><span class="lbl">Print &amp; Export</span></button>
@@ -733,11 +745,11 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
     <div id="scriptWrap"><div id="exBar" hidden></div><div id="page"></div></div>
     <div id="reportWrap" hidden></div>
     <div id="lyPop" hidden></div>
-    <div id="zoom" role="toolbar" aria-label="View"><span class="vbSlot" data-slot="views" aria-hidden="true"></span><button class="btn sm" id="bLayers" title="Layers"></button><button class="btn sm" id="bNotesAll" title="All Notes (⇧N)">All Notes</button><button class="btn sm" id="bDraw" title="Draw (P)" aria-pressed="false">Draw</button><button class="btn sm" id="zOut" title="Smaller Text" aria-label="Smaller Text">A−</button><button class="btn sm" id="zIn" title="Larger Text" aria-label="Larger Text">A+</button></div>
+    <div id="zoom" role="toolbar" aria-label="View"><div class="menuWrap" id="passWrap"><button class="btn sm" id="bPass" data-menu="passMenu" aria-haspopup="true" aria-expanded="false" title="Pass"></button><div class="menu left up" id="passMenu" role="menu"></div></div><span class="vbSlot" data-slot="views" aria-hidden="true"></span><button class="btn sm" id="bLayers" title="Layers"></button><button class="btn sm" id="bNotesAll" title="All Notes (⇧N)">All Notes</button><button class="btn sm" id="bDraw" title="Draw (P)" aria-pressed="false">Draw</button><button class="btn sm" id="bCmp" title="Compare Drafts">Compare</button><button class="btn sm" id="zOut" title="Smaller Text" aria-label="Smaller Text">A−</button><button class="btn sm" id="zIn" title="Larger Text" aria-label="Larger Text">A+</button></div>
     <div id="dock" hidden></div>
   </main>
   <aside id="side">
-    <div class="tabs" id="tabs"><button data-t="scene">Scene</button><button data-t="notes">Notes</button><button data-t="els">Elements</button><button data-t="story">Story</button></div>
+    <div class="tabs" id="tabs"><button data-t="scene">Scene</button><button data-t="notes">Notes</button><button data-t="els">Elements</button><button data-t="story">Story</button><button data-t="review">Review</button></div>
     <div id="panel"></div>
   </aside>
 </div>
@@ -839,6 +851,7 @@ body.pjRc #panel .chip .x,body.pjRc #panel .chip button{display:none!important}
   </div></div>
 </div>
 <div id="modal"><div id="modalBox"></div></div>
+<div id="cmd" hidden role="dialog" aria-modal="true" aria-label="Go To"><div class="cmB"><div class="cmI"><b>⌘K</b><input id="cmQ" type="text" role="combobox" aria-expanded="true" aria-controls="cmR" aria-label="Go To" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div id="cmR" role="listbox" aria-label="Results"></div></div></div>
 <div id="toast"></div>
 <input type="file" id="fileIn" accept=".pdf,.fdx,.fountain,.spmd,.txt,.json,application/pdf" hidden>
 <script src="pdf.min.js"></script>
@@ -1170,7 +1183,7 @@ let S=null,SC=[],elSc=[],byEl={},cur=0,elNode=[],heads=[];
 applyCats();
 const V=Object.assign({view:'script',tab:'scene',nav:true,side:true,narrow:null,z:1,noteFilter:'notes'},(()=>{try{return JSON.parse(localStorage.getItem('sdesk.ui'))||{};}catch(e){return {};}})());V.view='script';uiPanels(V);
 V.view='script';V.narrow=null;
-function saveUI(){try{localStorage.setItem('sdesk.ui',JSON.stringify({inkTool:V.inkTool||'pen',notesAll:!!V.notesAll,tab:V.tab,nav:V.nav,side:V.side,z:V.z,noteFilter:V.noteFilter,recent:V.recent||[]}));}catch(e){}}
+function saveUI(){try{localStorage.setItem('sdesk.ui',JSON.stringify({pass:V.pass||'',inkTool:V.inkTool||'pen',notesAll:!!V.notesAll,tab:V.tab,nav:V.nav,side:V.side,z:V.z,noteFilter:V.noteFilter,recent:V.recent||[]}));}catch(e){}}
 function fmt8(e){e=Math.max(0,Math.round(e));const p=Math.floor(e/8),r=e%8;return r?(p?p+' ':'')+r+'/8':String(p);}
 function parse8(s){s=String(s).trim();let m=s.match(/^(\d+)\s+(\d)\s*\/\s*8$/);if(m)return +m[1]*8+ +m[2];m=s.match(/^(\d)\s*\/\s*8$/);if(m)return +m[1];m=s.match(/^\d*\.?\d+$/);if(m)return Math.round(parseFloat(s)*8);return NaN;}
 const keyOf=n=>String(n).trim().toLowerCase();
@@ -1419,7 +1432,7 @@ function refreshEls(a,b){for(let i=a;i<=b;i++){const n=elNode[i];if(n){n.innerHT
 // the same words elHTML puts there: a heading shows its scene's own number and total, a part bar its part and length (SV43)
 function refreshHeads(){SC.forEach((s,k)=>{const n=heads[k];if(!n||n.dataset.num==null||s.ico)return;const bar=n.classList.contains('split');const num=bar?numPage(s)+' · '+fmt8(s.e8):numPage(s),e8=bar?'':fmt8(s.pt&&!isPart(s)?s.grpE8:s.e8);if(n.dataset.e8!==e8||n.dataset.num!==num){n.dataset.e8=e8;n.dataset.num=num;PAGE.stale.add('e'+s.i);}});}
 function goEl(i,flash){setView('script');VIEW_REST=null;const n=elNode[i];if(!n)return;n.scrollIntoView({block:S.els[i].t==='h'?'start':'center'});if(flash){n.classList.remove('flash');void n.offsetWidth;n.classList.add('flash');}}
-function setCur(k,scroll){if(k<0||k>=SC.length)return;const ch=k!==cur;cur=k;document.querySelectorAll('.sRow.cur').forEach(n=>n.classList.remove('cur'));const row=document.querySelector(`.sRow[data-k="${k}"]`);if(row){row.classList.add('cur');if(!scroll&&V.nav&&!V.narrow)row.scrollIntoView({block:'nearest'});}
+function setCur(k,scroll){if(k<0||k>=SC.length)return;const ch=k!==cur;cur=k;document.querySelectorAll('#sceneList .cur').forEach(n=>n.classList.remove('cur'));{const R=navRows(k);R.forEach(n=>n.classList.add('cur'));if(R.length&&!scroll&&V.nav&&!V.narrow)R[R.length-1].scrollIntoView({block:'nearest'});}
   if(scroll){spyHold=Date.now()+900;spyLock=true;setView('script');VIEW_REST=null;if(heads[k])heads[k].scrollIntoView({block:'start'});}if(ch&&V.tab==='scene'){const ae=document.activeElement;const typing=$('#panel').contains(ae)&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);if(!typing)renderSide();else V.sidePend=true;}}
 let spyT=0,spyHold=0,spyLock=false;['wheel','touchstart','mousedown','keydown'].forEach(t=>$('#scriptWrap').addEventListener(t,()=>{spyLock=false},{passive:true}));
 $('#scriptWrap').addEventListener('scroll',()=>{if(spyT||spyLock||Date.now()<spyHold)return;spyT=requestAnimationFrame(()=>{spyT=0;if(!heads.length)return;const y=$('#scriptWrap').scrollTop-$('#page').offsetTop+110;let lo=0,hi=heads.length-1,k=0;if(shootOn()){let best=-1;heads.forEach((h,j)=>{const t=h?h.offsetTop:-1;if(h&&t<=y&&t>best){best=t;k=j;}});}else while(lo<=hi){const m=(lo+hi)>>1;if(heads[m].offsetTop<=y){k=m;lo=m+1;}else hi=m-1;}if(k!==cur)setCur(k,false);});},{passive:true});
@@ -1430,9 +1443,28 @@ $('#scriptWrap').addEventListener('scroll',()=>{if(spyT||spyLock||Date.now()<spy
 function renderStats(){$('#title').value=S.title||'';sizeTitle();}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>sizeTitle());
 function sizeTitle(){const t=$('#title');if(!t)return;const c=sizeTitle.c||(sizeTitle.c=document.createElement('canvas').getContext('2d'));const cs=getComputedStyle(t);c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;t.style.width=Math.max(70,Math.min(420,Math.ceil(c.measureText(t.value||' ').width)+20))+'px';}
-function renderNav(){const q=($('#navQ').value||'').toLowerCase();const G=sceneGroups().map(g=>Object.assign(g,{rows:g.ks.map(k=>({s:SC[k],k})).filter(({s})=>!q||(s.num+' '+s.slug).toLowerCase().includes(q))})).filter(g=>g.rows.length);syncOrd();
-  $('#navCount').textContent=SC.length?nScenes()+' · '+fmt8(sceneTotal())+' pgs':'';
-  $('#sceneList').innerHTML=G.map(g=>(g.t?`<div class="sDay">${esc(g.t)}<span>${ord8(g.ks)}</span></div>`:'')+g.rows.map(({s,k})=>`<button class="sRow ${k===cur?'cur':''}" data-k="${k}"><span class="n">${esc(numTxt(s))}</span><span class="s">${esc((s.ie?s.ie+'. ':'')+s.set)}<small>${s.split&&!s.ret?'continues · ':''}${s.ask?'<i class="hdDot" title="No time of day in the heading"></i>':''}${esc(todShow(s))}${(s.mods||[]).length?' · '+esc(s.mods.map(GroveSlug.modLabel).join(' · ')):''}${s.syn?' · '+esc(s.syn.slice(0,60)):''}</small></span><span class="e">${(S.sc[s.key]||{}).status==='shot'?'✓ ':''}${fmt8(s.e8)}</span></button>`).join('')).join('')||`<div class="pSub" style="padding:10px">${SC.length?'No Matches':'0 Scenes'}</div>`;}
+/* The scene list is the way around (B5): a row per scene, opened (▸) to its parts and its shots. A part opens the Scene tab at Heading, a
+   shot at Coverage, the dot opens Review on that scene. What is open is kept per script on this device. A scene's parts are one row in
+   the list, so its length is the whole scene's; under a shoot day, only the parts shot that day. */
+const navSt=()=>{if(!V.navO||V.navO.id!==S.id)V.navO={id:S.id,on:new Set(LS.get('sdesk.nvo.'+S.id)||[])};return V.navO.on;};
+const navShots=ks=>CAN.seeBd&&!SHARE_ID?ks.flatMap(k=>shotsIn(k)).sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true})):[];
+const navSmall=s=>[s.split&&!s.ret?'continues':'',s.ask&&!s.todR?'No Time Of Day':esc(todShow(s))+(s.ask?` From ${esc(s.from)}`:''),(s.mods||[]).length?esc(s.mods.map(GroveSlug.modLabel).join(' · ')):'',s.syn?esc(s.syn.slice(0,60)):''].filter(Boolean).join(' · ');
+function renderNav(ev){if(!(ev instanceof Event))RVC=null;syncCharFilter();const q=($('#navQ').value||'').trim().toLowerCase(),on=navSt();
+  const who=k=>!V.charF||sceneChars(SC[k]).some(o=>keyOf(o.name)===V.charF);let n=0,e8=0;const done=k=>(S.sc[SC[k].key]||{}).status==='shot';
+  const html=sceneGroups().map(g=>{const m=new Map();g.ks.forEach(k=>{const id=SC[k].grp||SC[k].key;(m.get(id)||m.set(id,[]).get(id)).push(k);});
+    const rows=[...m].map(([id,all])=>{const ks=all.filter(who);if(!ks.length)return '';const s=SC[all[0]],sh=navShots(all),many=all.length>1;
+      const hit=k=>(SC[k].num+' '+SC[k].slug+' '+SC[k].set).toLowerCase().includes(q),hs=q&&/\d/.test(q)?sh.filter(u=>u.label.toLowerCase().startsWith(q)):[];if(q&&!ks.some(hit)&&!hs.length)return '';
+      n+=ks.length;const e=ks.reduce((t,k)=>t+SC[k].e8,0);e8+=e;const op=on.has(id)||!!q&&(many&&!hit(all[0])||hs.length>0&&!ks.some(hit)),can=many||sh.length>0,c=CAN.edit&&!SHARE_ID?rvIn(id).length:0;
+      const kids=op&&can?`<div class="sKids">${many?ks.map(k=>`<button class="sPt${k===cur?' cur':''}" data-k="${k}"><b class="n mono">pt ${esc(String(SC[k].pt||''))}</b><span>${esc(SC[k].set||SC[k].slug)}<small>${navSmall(SC[k])}</small></span><span class="e">${done(k)?'✓ ':''}${fmt8(SC[k].e8)}</span></button>`).join(''):''}${sh.length?`<div class="sSh"><span>Shots</span>${sh.map(u=>`<button class="sS${isSug(u)?' sug':''}${V.shot===u.id?' on':''}" data-su="${esc(u.id)}" title="${esc([specTxt(u),u.desc].filter(Boolean).join(' · '))}">${esc(u.label)}</button>`).join('')}</div>`:''}</div>`:'';
+      return `<div class="sRow${all.includes(cur)?' cur':''}" data-k="${all[0]}" data-ks="|${all.join('|')}|">${can?`<button class="sTw" data-tw="${esc(id)}" aria-expanded="${op}" aria-label="${op?'Close':'Open'} Scene ${esc(s.base||s.num)}">${op?'▾':'▸'}</button>`:'<i></i>'}<button class="sGo"><span class="n">${esc(many?s.base||s.num:numTxt(s))}</span><span class="s">${esc((s.ie?s.ie+'. ':'')+s.set)}<small>${many?navSmall(s).replace(/^continues( · )?/,''):navSmall(s)}</small></span></button><button class="rvDot" data-rvd="${esc(id)}" title="${c} To Review" aria-label="Review Scene ${esc(s.base||s.num)}" ${c?'':'hidden'}></button><span class="e">${ks.every(done)?'✓ ':''}${fmt8(e)}</span></div>${kids}`;}).join('');
+    return rows?(g.t?`<div class="sDay">${esc(g.t)}<span>${ord8(g.ks)}</span></div>`:'')+rows:'';}).join('');
+  syncOrd();$('#navCount').textContent=!SC.length?'':V.charF?`${n} · ${fmt8(e8)} pgs`:nScenes()+' · '+fmt8(sceneTotal())+' pgs';
+  const L=$('#sceneList');morph(L,html||`<div class="pSub" style="padding:10px">${SC.length?'No Matches':'0 Scenes'}</div>`);rvPaint();}
+// the rows that stand for scene k: its scene's, and its own part's when that is open
+const navRows=k=>[document.querySelector(`#sceneList .sRow[data-ks*="|${k}|"]`),document.querySelector(`#sceneList .sPt[data-k="${k}"]`)].filter(Boolean);
+function navShot(id){const u=shotById(id);if(!u)return;const k=elSc[u.e0];if(!CAN.seeBd)return;goSec(k,'cov');activateShot(id);covMark();const r=document.querySelector(`#panel [data-act="editSetup"][data-su="${CSS.escape(id)}"]`);if(r)panIn(r.closest('.eRow'));}
+// the shot that is open, marked in Coverage and in the scene list
+function covMark(){document.querySelectorAll('#panel [data-act="editSetup"]').forEach(b=>b.closest('.eRow').classList.toggle('on',b.dataset.su===V.shot));document.querySelectorAll('#sceneList .sS').forEach(b=>b.classList.toggle('on',b.dataset.su===V.shot));}
 // a montage kept whole shows every time of day its beats have (LV1)
 const todShow=s=>s.tods&&s.tods.length>1?s.tods.join(' · '):(s.todR||'');
 /* Minors: a child can be Cast, a Day Player or Background, marked where they are tagged (the tag card), on their chip or in Elements.
@@ -1523,32 +1555,31 @@ function scTitle(s){if(!s.icK)return s.slug;const ie=String(s.ie||'');return ((i
 // the heading line as the page has it, shown as it is (I6): only the heading parts below it are edited
 function scWritten(s){if(s.ico||s.split||s.carve)return '';if(s.manual)return String((S.splits[s.i]||{}).slug||'');const e=S.els[s.i];return e&&e.t==='h'?((e.num&&!s.cont?e.num+' ':'')+e.x):'';}
 /* The Scene tab (I5): sections in the order a scene is broken down. What is used on every pass is open, the rest is one line with its
-   value; what's open is saved to the account (secOpen). A section with nothing in it shows its name only (BD18), and one with nothing
-   to answer (Spotted) stays in place, hidden, so the panel never shifts under the cursor. */
+   value; what's open is saved to the account (secOpen). A section with nothing in it shows its name only (BD18). What is suggested for
+   the scene is one line, its count, which opens Review; with none it stays in place, hidden. */
 const scSec=(id,title,def,val,body,o)=>`<details class="sec scs${o&&o.cls?' '+o.cls:''}" data-sec="sc.${id}" ${secOpen('sc.'+id,def)?'open':''} ${o&&o.hide?'hidden':''}><summary><span class="scT">${title}</span>${val?`<span class="scV${o&&o.keep?' keep':''}">${val}</span>`:''}</summary><div class="scB">${body}</div></details>`;
 const mono=x=>`<b class="mono">${x}</b>`;const nOf=(n,w)=>`${mono(n)} ${w}${n===1?'':'s'}`;
 function panelScene(){const s=SC[cur];if(!s)return '';const st=S.sc[s.key]||{};const mi=scMenuItems(s);
   const head=`<div class="scHead"><div class="pTitle"><span class="mono">${esc(s.num)}</span> · ${esc(scTitle(s))}</div>${mi.length?`<div class="menuWrap scMenuWrap"><button class="ib scMore" data-act="scMenu" aria-haspopup="menu" aria-expanded="false" title="Scene Actions" aria-label="Scene Actions">⋯</button><div class="menu" id="scMenu" role="menu">${mi.map(([a,t])=>`<button role="menuitem" data-act="${a}">${t}</button>`).join('')}</div></div>`:''}</div>`;
   const heading=`${hdHTML(s,st)}<div class="f"><label for="fNum">Scene Number</label><input class="in" id="fNum" data-sf="num" value="${esc(s.num)}" style="width:110px;font-family:var(--mono)"></div>`;
   const length=`<div class="scTwo"><div class="f"><label for="fLen">Length</label><div style="display:flex;gap:8px;align-items:center"><input class="in" id="fLen" data-sf="ov" value="${fmt8(s.e8)}" style="width:76px;font-family:var(--mono)">${st.ov?`<button class="btn sm useMeas" data-act="resetLen" title="Use Measured">Use Measured <span class="mono">${fmt8(s.meas)}</span></button>`:''}</div></div>
-   <div class="f"><label for="fSday">Script Day</label><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input class="in" id="fSday" data-sf="sday" value="${esc(st.sday||'')}" placeholder="1" style="width:76px;font-family:var(--mono)">${(()=>{const g=sdaySug(cur);return g&&st.sdayRej!==g?`<span class="synSug"><button data-act="sgSday" data-v="${esc(g)}" title="Use This">✦ ${esc(g)}</button><button data-act="sgSdayNo" data-v="${esc(g)}" title="Reject" aria-label="Reject">×</button></span>`:'';})()}<span class="pSub" style="margin:0">${!st.sday&&cur>0&&(S.sc[SC[cur-1].key]||{}).sday?`<button class="btn sm" data-act="sdayPrev">Same As Scene ${esc(SC[cur-1].num)}</button>`:''}</span></div></div></div>
-   <div class="f"><label for="fSyn">One-Line Synopsis</label><textarea class="in" id="fSyn" data-sf="syn" rows="2" placeholder="What happens in this scene">${esc(s.syn)}</textarea>${(()=>{const g=!s.syn&&synSug(s);return g&&st.synRej!==g?`<div class="synSug"><button data-act="synAcc" title="Use This">✦ ${esc(g)}</button><button data-act="synRej" title="Reject" aria-label="Reject">×</button></div>`:''})()}</div>`;
+   <div class="f"><label for="fSday">Script Day</label><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input class="in" id="fSday" data-sf="sday" value="${esc(st.sday||'')}" placeholder="1" style="width:76px;font-family:var(--mono)"><span class="pSub" style="margin:0">${!st.sday&&cur>0&&(S.sc[SC[cur-1].key]||{}).sday?`<button class="btn sm" data-act="sdayPrev">Same As Scene ${esc(SC[cur-1].num)}</button>`:''}</span></div></div></div>
+   <div class="f"><label for="fSyn">One-Line Synopsis</label><textarea class="in" id="fSyn" data-sf="syn" rows="2" placeholder="What happens in this scene">${esc(s.syn)}</textarea></div>`;
   let nEl=0;const cats=CATS.map(([c,n])=>{const list=sceneEls(s,c);if(!isChar(c))nEl+=list.length;if(!list.length&&c!=='cast')return '';return `<div class="cat" style="${catSty(c)}"><h4><i></i>${esc(n)} <span>${list.length||''}</span></h4><div class="chips">${list.map(o=>chipHTML(c,o)).join('')}</div>${c==='cast'?castHiddenHTML(s):''}</div>`;}).join('');
   const nC=sceneCast(s).length,nD=sceneDay(s).length;
-  const els=`${cats}<div class="addRow"><select class="in" id="addCat" aria-label="Category">${CATS.map(([c,n])=>`<option value="${c}" ${c==='props'?'selected':''}>${esc(n)}</option>`).join('')}</select><input class="in" id="addName" aria-label="Element Name"><button class="btn" data-act="addEl">Add</button></div>`;
-  const sp=spotPart(s);const k=cur;const sh=shotsIn(k),gap=uncovered(k);const gl=gnList('scene',s.key);const N=needsOf(s),nSug=needSuggestions(s);const R=riskOf(s),lv=sceneLevel(s);
+  const els=`${cats}<div class="addRow"><select class="in" id="addCat" aria-label="Category">${CATS.map(([c,n])=>`<option value="${c}" ${c===(V.addCat||'props')?'selected':''}>${esc(n)}</option>`).join('')}</select><input class="in" id="addName" aria-label="Element Name"><button class="btn" data-act="addEl">Add</button></div>`;
+  const k=cur,rv=rvIn(rvGk(k)).length;const sh=shotsIn(k),gap=uncovered(k);const gl=gnList('scene',s.key);const N=needsOf(s);const R=riskOf(s),lv=sceneLevel(s);
   const status=`<div class="f"><label for="fStatus">Status</label><select class="in" id="fStatus" data-sf="status">${STATUS.map(([v,l])=>`<option value="${v}" ${stOf(s)===v?'selected':''}>${l}</option>`).join('')}</select></div>
    <div class="f"><label for="fDay">Changed On The Day</label><textarea class="in" id="fDay" data-sf="dayNote" rows="2" placeholder="What was cut, added or played differently when this was shot">${esc(st.dayNote||'')}</textarea></div>`;
   const notes=`${gl.map(gnRow).join('')}<div class="scBtns"><button class="btn sm" data-act="addSceneNote">Add A Note On This Scene</button><button class="btn sm" data-act="addSceneText" title="A Note Beside This Scene Heading">Note In The Margin</button></div>`;
   const needs=`<div class="scSub">${esc(s.set)}</div><div class="chips">${N.map(n=>`<span class="chip lnChip" title="${esc(n.q?'“'+n.q+'” (scene '+n.sc+')':'From scene '+n.sc)}"><span class="lnTx" data-edneed="${n.id}" role="button" tabindex="0" aria-label="Reword ${esc(n.x)}">${esc(n.x)}</span><button class="x" data-rmneed="${n.id}" aria-label="Remove">×</button></span>`).join('')}</div>
-    <div class="scAdd"><input class="in" id="needIn" aria-label="Location Need"><button class="btn sm" data-act="addNeed">Add</button></div>
-    ${nSug.length?`<div class="spotLbl">Spotted</div><div class="chips">${nSug.map(g=>`<span class="chip sugChip clSug"><button class="clAdd" data-sugneed="${esc(g.x)}" title="Scene ${esc(g.sc)}" aria-label="Add ${esc(g.x)}">✓ ${esc(g.x)}</button><button class="x" data-noneed="${esc(g.x)}" aria-label="Dismiss ${esc(g.x)}">×</button></span>`).join('')}</div>`:''}`;
+    <div class="scAdd"><input class="in" id="needIn" aria-label="Location Need"><button class="btn sm" data-act="addNeed">Add</button></div>`;
   const special=`${R.map(r=>{const it=riskItem(r);return NYU()?`<button class="rkChip L${it.lvl===3?3:2}" data-rk="${r.id}" title="${esc(it.full)}"><b>${it.lvl===23?'L2–3':'L'+it.lvl}</b> ${esc(it.cat)} · ${esc(it.short)}</button>`:`<button class="rkChip L0" data-rk="${r.id}"><b>${esc(it.cat)}</b>${it.short?' · '+esc(it.short):''}</button>`;}).join('')}<button class="btn sm" data-act="addRisk">${R.length?'Add Another':NYU()?'Flag A Special Scene':'Add A Safety Flag'}</button>`;
   const pac=pacPart(s);
   return head+scSec('head','Heading',true,[s.ie,s.todR].concat((s.mods||[]).map(GroveSlug.modLabel)).filter(Boolean).map(esc).join(' · '),heading)
    +scSec('len','Length And Synopsis',true,mono(fmt8(s.e8)),length)
    +scSec('els','Cast And Elements',true,[nC?mono(nC)+' Cast':'',nD?nOf(nD,'Featured Extra'):'',nEl?nOf(nEl,'Element'):''].filter(Boolean).join(' · '),els)
-   +scSec('spot','Spotted',true,`(${sp.n})`,sp.html,{hide:!sp.n,keep:1,cls:'spotS'})
+   +`<button class="scRv" data-act="rvGo" ${rv?'':'hidden'}><span>To Review</span><b class="mono">${rv}</b><i>›</i></button>`
    +scSec('stat','Shooting Status',false,(STATUS.find(x=>x[0]===stOf(s))||STATUS[0])[1],status)
    +scSec('cov','Coverage',false,shotWord(sh),covPart(s,k,sh,gap))
    +scSec('notes','Notes',false,gl.length?mono(gl.length):'',notes)
@@ -1601,10 +1632,6 @@ function cxSug(s){const st=S.sc[s.key]||{};const no=new Set(st.cxNo||[]);const o
     if(NYU()&&c.rk){const [rc,sb]=c.rk;const id='rk:'+rc+'.'+sb;const sub=RISKM[rc]&&RISKM[rc].subs[sb];if(sub&&!seen.has(id)&&!no.has(id)&&!flagsOf(st).some(r=>r.sys==='n'&&r.cat===rc&&r.sub===sb)){seen.add(id);out.push({id,kind:'rk',cat:rc,sub:sb,lab:sub.short,sub2:'Special Scene'});}}
     if(!NYU()&&c.sf){const id='sf:'+c.sf;if(!seen.has(id)&&!no.has(id)&&!flagsOf(st).some(r=>genOf(r)===c.sf)&&SAFEM[c.sf]){seen.add(id);out.push({id,kind:'sf',cat:c.sf,lab:SAFEM[c.sf],sub2:'Safety'});}}});
   return out;}
-function sgHTML(s,st){const k=SC.indexOf(s);let h='';const row=(txt,btns)=>`<div class="sgRow"><span>✦ ${txt}</span>${btns}</div>`;
-  // montage beats
-  const bt=beatsOf(s);const split=bt&&bt.B.some(b=>S.splits[b.i]);if(bt&&!split&&!st.monNo)h+=row(`${hasMod(s,/SERIES OF SHOTS/)?'Series of Shots':'Montage'} · a part per beat (${bt.B.length})`,`<button class="btn sm pri" data-act="sgMon">Break Up</button><button class="btn sm" data-act="sgMonNo">Keep Whole</button>`);
-  return h?`<div class="sgBox">${h}</div>`:'';}
 // one part per beat: each beat its own heading; after END MONTAGE, back to the scene
 function monMake(s,rows){const bt=beatsOf(s);if(!bt)return;pushUndo();const E=S.els;
   rows.forEach((r,j)=>{const b=bt.B[j];if(!b)return;if(j===0&&!bt.intro){if(r.tod){const st=scState(s);st.hd=Object.assign({},st.hd||{},{tod:r.tod,ed:Date.now()});}return;}if(r.join&&j>0)return;const ie=r.ie||s.ie||'';const slug=((ie?(ie==='INT/EXT'?'INT./EXT.':ie+'.')+' ':'')+(r.set||s.set||'')+(r.tod?' - '+r.tod:'')).trim();
@@ -1617,17 +1644,6 @@ function monDialog(s){const bt=beatsOf(s);if(!bt)return;const T=GroveSlug.TODS;c
     const mb=$('#modalBox');mb.onchange=e=>{const t=e.target;if(t.dataset.mj){rows[+t.dataset.mj].join=t.checked;draw();const n=$(`[data-mj="${t.dataset.mj}"]`);if(n)n.focus();return;}if(t.dataset.mb){rows[+t.dataset.mb][t.dataset.f]=t.dataset.f==='set'?t.value.toUpperCase().trim():t.value;}};
     mb.onclick=e=>{if(e.target.id==='mbNo'){pushUndo();scState(s).monNo=1;closeModal();renderAll(true);scheduleSave();}if(e.target.id==='mbGo'){mb.querySelectorAll('[data-mb]').forEach(t=>{rows[+t.dataset.mb][t.dataset.f]=t.dataset.f==='set'?t.value.toUpperCase().trim():t.value;});monMake(s,rows);closeModal();renderAll(true);scheduleSave();}};};
   draw();}
-$('#panel').addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||!/^sg/.test(t.dataset.act))return;const s=SC[cur];if(!s)return;const st=scState(s);const a=t.dataset.act;e.stopPropagation();
-  if(a==='sgMon'){monDialog(s);return;}
-  if(a==='sgMonNo'){pushUndo();st.monNo=1;renderSide();scheduleSave();return;}
-  if(a==='sgCx'||a==='sgCxNo'){const c=cxSug(s).find(x=>x.id===t.dataset.id);if(!c)return;pushUndo();
-    if(a==='sgCxNo'){st.cxNo=(st.cxNo||[]).concat(c.id);}
-    else if(c.kind==='el'){st.els=(st.els||[]).concat({cat:c.cat,name:c.name});}
-    else if(c.kind==='rk'){flagsW(st).push({id:'r'+uid(),sys:'n',lvl:RISKM[c.cat].subs[c.sub].lvl===23?2:RISKM[c.cat].subs[c.sub].lvl,cat:c.cat,sub:c.sub,note:'',q:''});}
-    else if(c.kind==='sf'){flagsW(st).push({id:'f'+uid(),sys:'g',cat:c.cat,note:'',q:''});}
-    renderAll(true);scheduleSave();setTimeout(()=>{const n=$('#panel .sgRow [data-act="sgCx"]');if(n)n.focus();},30);return;}
-  if(a==='sgSday'){pushUndo();st.sday=t.dataset.v;st.sdayEd=Date.now();renderAll(true);scheduleSave();return;}
-  if(a==='sgSdayNo'){pushUndo();st.sdayRej=t.dataset.v;renderSide();scheduleSave();return;}},true);
 $('#panel').addEventListener('change',e=>{const t=e.target;if(t.dataset.icx==null)return;const s=SC[cur];if(!s)return;const st=scState(s);if(!st.ic)return;pushUndo();const d=st.ic.sides[+t.dataset.icx];
   if(t.dataset.icf==='set')d.set=t.value.replace(/\s+/g,' ').trim().toUpperCase();else d.ie=t.value;d.ed=Date.now();renderAll(true);scheduleSave();},true);
 $('#panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('sgOther')){e.preventDefault();const b=$('#panel [data-act="sgIc"]');if(b)b.click();}},true);
@@ -1639,7 +1655,7 @@ function hdHTML(s,st){const hd=st.hd||{};const IEs=['INT','EXT','INT/EXT','EST']
   return `<div class="f hdBox">${wr||hd.ed?`<div class="hdTop">${wr?`<div class="hdWritten">${esc(wr)}</div>`:''}${hd.ed?`<button class="btn sm hdReset" data-act="hdReset">Use What's Written</button>`:''}</div>`:''}
    <div class="hdRow"><select class="in" data-hd="ie" aria-label="Interior or exterior">${IEs.concat(IEs.includes(ie)||!ie?[]:[ie]).map(x=>`<option ${x===ie?'selected':''}>${esc(x)}</option>`).join('')}<option value="" ${!ie?'selected':''}>None</option></select>
    <input class="in" data-hd="set" aria-label="Set" value="${esc(s.set||'')}"><select class="in ${s.ask?'hdAsk':''}" data-hd="tod" aria-label="Time of day">${todOpts}</select></div>
-   <div class="chips hdMods">${mods.map((m,i)=>`<span class="chip"><span>${esc(GroveSlug.modLabel(m))}</span><button class="x" data-hdx="${i}" aria-label="Remove ${esc(GroveSlug.modLabel(m))}">×</button></span>`).join('')}<input class="in hdAdd" data-hd="mod" list="hdModList" placeholder="+ Flashback, Montage…" aria-label="Add to the heading"><datalist id="hdModList">${left.map(m=>`<option value="${esc(GroveSlug.modLabel(m))}">`).join('')}</datalist></div>${sgHTML(s,st)}</div>`;}
+   <div class="chips hdMods">${mods.map((m,i)=>`<span class="chip"><span>${esc(GroveSlug.modLabel(m))}</span><button class="x" data-hdx="${i}" aria-label="Remove ${esc(GroveSlug.modLabel(m))}">×</button></span>`).join('')}<input class="in hdAdd" data-hd="mod" list="hdModList" placeholder="+ Flashback, Montage…" aria-label="Add to the heading"><datalist id="hdModList">${left.map(m=>`<option value="${esc(GroveSlug.modLabel(m))}">`).join('')}</datalist></div></div>`;}
 function hdSet(s,f,v){const st=scState(s);const hd=st.hd=Object.assign({},st.hd||{});
   if(f==='ie')hd.ie=v;else if(f==='set'){if(String(v).trim().toUpperCase()!==String(s.set||''))freezeSetKeys(s);}if(f==='set')hd.set=String(v).replace(/\s+/g,' ').trim().toUpperCase();
   else if(f==='tod'){if(v){hd.tod=String(v).toUpperCase();delete hd.inhOk;}else{delete hd.tod;hd.inhOk=1;}}
@@ -1733,8 +1749,8 @@ function chMenu(ck,at){const x=elGet(ck);if(!x)return;let m=$('#chMenu');if(!m){
 $('#panel').addEventListener('scroll',()=>{const m=$('#chMenu');if(m)m.classList.remove('open');},{passive:true});
 // the side panel updates in place (BD42, SV51): only what changed is touched, so the cursor stays in its field and Tab moves on in
 // reading order. A new scene or a new tab opens at its top; a redraw of the same scene keeps its scroll (BD43).
-function renderSide(){if(!S)return;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab));if(!V.side)return;const p=$('#panel');
-  const key=V.tab+'|'+(V.tab==='scene'&&SC[cur]?SC[cur].key:'');const html=V.tab==='scene'?panelScene():V.tab==='notes'?panelNotes():V.tab==='story'?panelStory():panelEls();
+function renderSide(){if(!S)return;if(V.tab==='review'&&!CAN.edit)V.tab='scene';rvPaint();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===V.tab));if(!V.side)return;const p=$('#panel');
+  const key=V.tab+'|'+(V.tab==='scene'&&SC[cur]?SC[cur].key:'');const html=V.tab==='scene'?panelScene():V.tab==='notes'?panelNotes():V.tab==='story'?panelStory():V.tab==='review'?panelReview():panelEls();
   if(p.dataset.sk!==key){p.innerHTML=html;p.dataset.sk=key;p.scrollTop=0;}else{const st=p.scrollTop;morph(p,html);if(p.scrollTop!==st)p.scrollTop=st;}V.sidePend=false;}
 /* morph: bring a live element's children in line with new markup, keeping every node that can stay (focus, caret, scroll, open state) */
 function morph(el,html){const t=document.createElement('template');t.innerHTML=html;morphKids(el,t.content);}
@@ -1782,8 +1798,7 @@ const bdNil=(n,any)=>`<tr class="nil"><td colspan="${n}">${any?'No Matches':'Not
 function bdBodyHTML(){const T=bdTab(),f=bdF(),q=(f.q||'').trim().toLowerCase();const ks=SC.map((s,k)=>k).filter(k=>bdMatch(SC[k],f));const tw=x=>`<div class="tblWrap"><table class="t">${x}</table></div>`;const anyF=!!q||BD_F.some(k=>f[k]);
   if(T==='sc'){const rows=ks.filter(k=>{const s=SC[k];return bdHas(q,s.num,s.slug,s.set,s.syn,...(s.mods||[]).map(GroveSlug.modLabel),...CATS.flatMap(([c])=>sceneEls(s,c).map(o=>o.name)));});
     const cell=s=>CATS.filter(([c])=>!isChar(c)).map(([c,n])=>{const l=sceneEls(s,c);return l.length?`<div class="bdEl" style="${catSty(c)}"><i></i><b>${esc(n)}</b> ${esc(l.map(o=>o.name).join(', '))}</div>`:'';}).join('');
-    const nSyn=SC.filter(s=>{const g=!s.syn&&synSug(s);return g&&(S.sc[s.key]||{}).synRej!==g;}).length;
-    return `${nSyn&&CAN.edit?`<div class="bdAct"><button class="btn sm" data-synall="1">Accept All ${mono(nSyn)} Spotted Synops${nSyn===1?'is':'es'}</button></div>`:''}`+tw(`<thead><tr><th>Sc</th><th>I/E</th><th>Set</th><th>Synopsis</th><th>Time</th><th>Length</th><th>Cast</th><th>Featured Extras</th><th>Elements</th><th>Script Day</th><th>Status</th><th>Pg</th></tr></thead><tbody>${rows.map(k=>{const s=SC[k];return `<tr data-k="${k}"><td class="n"><b>${esc(s.num)}</b></td><td class="n">${esc(s.ie)}</td><td class="bdSet">${esc(s.set)}${(s.mods||[]).map(m=>` <span class="bdMod">· ${esc(GroveSlug.modLabel(m))}</span>`).join('')}</td><td class="bdSyn">${s.syn?esc(s.syn):(()=>{const g=synSug(s),st=S.sc[s.key]||{};return CAN.edit&&g&&st.synRej!==g?`<span class="synSug"><button data-syn="${k}|acc" title="Use This">✦ ${esc(g)}</button><button data-syn="${k}|rej" title="Reject" aria-label="Reject">×</button></span>`:'';})()}</td><td>${timesOf(s).map(x=>todPill(s.ie,x)).join(' ')}</td><td class="n">${fmt8(s.e8)}</td><td>${esc(sceneCast(s).map(o=>o.name).join(', '))}</td><td>${esc(sceneDay(s).map(o=>o.name).join(', '))}</td><td class="bdEls">${cell(s)}</td><td class="n">${esc(sdayOf(s))}</td><td>${stOf(s)?esc((STATUS.find(x=>x[0]===stOf(s))||['',''])[1]):''}</td><td class="n">${s.pg}</td></tr>`;}).join('')||bdNil(12,anyF)}</tbody>`);}
+    return tw(`<thead><tr><th>Sc</th><th>I/E</th><th>Set</th><th>Synopsis</th><th>Time</th><th>Length</th><th>Cast</th><th>Featured Extras</th><th>Elements</th><th>Script Day</th><th>Status</th><th>Pg</th></tr></thead><tbody>${rows.map(k=>{const s=SC[k];return `<tr><td class="n"><b>${esc(s.num)}</b></td><td class="n">${esc(s.ie)}</td><td class="bdSet">${esc(s.set)}${(s.mods||[]).map(m=>` <span class="bdMod">· ${esc(GroveSlug.modLabel(m))}</span>`).join('')}</td><td class="bdSyn">${esc(s.syn||'')}</td><td>${timesOf(s).map(x=>todPill(s.ie,x)).join(' ')}</td><td class="n">${fmt8(s.e8)}</td><td>${esc(sceneCast(s).map(o=>o.name).join(', '))}</td><td>${esc(sceneDay(s).map(o=>o.name).join(', '))}</td><td class="bdEls">${cell(s)}</td><td class="n">${esc(sdayOf(s))}</td><td>${stOf(s)?esc((STATUS.find(x=>x[0]===stOf(s))||['',''])[1]):''}</td><td class="n">${s.pg}</td></tr>`;}).join('')||bdNil(12,anyF)}</tbody>`);}
   if(T==='loc'){const m=new Map();ks.forEach(k=>{const s=SC[k];const id=(s.ie+'|'+s.set).toLowerCase();const o=m.get(id)||{ie:s.ie,set:s.set,ks:[],g:new Set(),e:0,t:new Set()};o.ks.push(k);o.g.add(s.grp||s.key);o.e+=s.e8;timesOf(s).forEach(x=>x&&o.t.add(x));m.set(id,o);});const L=[...m.values()].filter(o=>bdHas(q,o.ie,o.set)).sort((a,b)=>b.e-a.e);
     return tw(`<thead><tr><th>I/E</th><th>Set</th><th>Time</th><th>Scenes</th><th>Count</th><th>Length</th></tr></thead><tbody>${L.map(o=>`<tr><td class="n">${esc(o.ie)}</td><td class="bdSet">${esc(o.set)}</td><td>${[...o.t].map(x=>todPill(o.ie,x)).join(' ')}</td><td class="bdSc">${bdLinks(o.ks)}</td><td class="n">${o.g.size}</td><td class="n">${fmt8(o.e)}</td></tr>`).join('')||bdNil(6,anyF)}</tbody>`);}
   if(T==='els'){const on=new Set(ks);const all=allEls();const L=CATS.filter(([c])=>all[c]&&(!f.cat||f.cat===c)).flatMap(([c,n])=>[...all[c].values()].map(o=>({c,n,o,ks:o.ks.filter(k=>on.has(k))})).filter(x=>x.ks.length&&bdHas(q,x.o.name,n)).sort((a,b)=>b.ks.length-a.ks.length||a.o.name.localeCompare(b.o.name)));
@@ -1833,10 +1848,14 @@ const DKI={note:'<path d="M3.5 3h11v8.5L11 15H3.5z"/><path d="M14.5 11.5H11V15M6
 const dkI=k=>`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DKI[k]}</svg>`;
 function showSelDock(){dockMode='sel';const d=$('#dock');d.hidden=false;d.className='sel';const ed=CAN.edit,c=hlLast();const rec=(V.recent||[]).filter(c=>CAT[c]).slice(0,3);
   const pane=(p,l,t)=>`<button class="btn sm dkB" data-d="pane" data-p="${p}" title="${t}" aria-expanded="false">${dkI(p)}<span>${l}</span></button>`;const it=(k,l)=>`<button class="btn sm" data-d="${k}">${l}</button>`;
-  d.innerHTML=`<div class="dkRow dkMain"><span class="dkSlot" data-slot="markup" aria-hidden="true"></span><button class="btn sm dkB" data-d="note" title="Note (N)">${dkI('note')}<span>Note</span></button>${ed?`<button class="btn sm dkB" data-d="setup" title="Shot (L)">${dkI('shot')}<span>Shot</span></button>${pane('tag','Tag','Tag (T)')}`:''}<span class="dkSplit"><button class="btn sm dkB" data-d="hl" data-c="${c}" title="Highlight ${HLN[c]} (H)"><i class="dkDot" style="background:var(--hl${c})"></i><span>Highlight</span></button><button class="btn sm dkB" data-d="pane" data-p="hl" title="Highlight Colors (⇧H)" aria-label="Highlight Colors" aria-expanded="false">▾</button></span>${ed||curSel.ink?pane('more','More','More'):''}</div>
+  // the pass's tools are in the row (B2); any other is first under More, and its key works either way
+  const T={note:`<button class="btn sm dkB" data-d="note" title="Note (N)">${dkI('note')}<span>Note</span></button>`,setup:ed?`<button class="btn sm dkB" data-d="setup" title="Shot (L)">${dkI('shot')}<span>Shot</span></button>`:'',tag:ed?pane('tag','Tag','Tag (T)'):'',
+    hl:`<span class="dkSplit"><button class="btn sm dkB" data-d="hl" data-c="${c}" title="Highlight ${HLN[c]} (H)"><i class="dkDot" style="background:var(--hl${c})"></i><span>Highlight</span></button><button class="btn sm dkB" data-d="pane" data-p="hl" title="Highlight Colors (⇧H)" aria-label="Highlight Colors" aria-expanded="false">▾</button></span>`};
+  const main=passOf()[2].dock,rest=['note','setup','tag','hl'].filter(k=>!main.includes(k)&&T[k]),mo=ed||curSel.ink||rest.length;
+  d.innerHTML=`<div class="dkRow dkMain"><span class="dkSlot" data-slot="markup" aria-hidden="true"></span>${main.map(k=>T[k]).join('')}${mo?pane('more','More','More'):''}</div>
   <div class="dkPane" data-pane="hl" hidden><span class="dkDots">${dots(-1)}</span></div>
   ${ed?`<div class="dkPane" data-pane="tag" hidden>${rec.length?`<div class="chips">${rec.map(c=>`<button class="chip" data-d="tag" data-cat="${c}" style="${catSty(c)}"><i></i>${esc(CAT[c].name)}</button>`).join('')}</div>`:''}<div class="tagPick"><input class="in" id="dkTag" placeholder="Tag As" aria-label="Tag As" autocomplete="off" spellcheck="false"><div class="tagList" id="dkTagList" hidden></div></div></div>`:''}
-  ${ed||curSel.ink?`<div class="dkPane dkMore" data-pane="more" hidden>${ed?it('scene','Mark As Scene Heading')+it('split','Split Into Parts Here')+it('own','Make Its Own Scene')+it('beat','Story Beat')+it('dcut','Cut On The Day')+it('risk',NYU()?'Special Scene…':'Safety Flag…')+it('need','Location Need')+it('clear','Clearance'):''}${curSel.ink?it('circle','Keep The Circle'):''}</div>`:''}`;
+  ${mo?`<div class="dkPane dkMore" data-pane="more" hidden>${rest.map(k=>T[k]).join('')}${ed?it('scene','Mark As Scene Heading')+it('split','Split Into Parts Here')+it('own','Make Its Own Scene')+it('beat','Story Beat')+it('dcut','Cut On The Day')+it('risk',NYU()?'Special Scene…':'Safety Flag…')+it('need','Location Need')+it('clear','Clearance'):''}${curSel.ink?it('circle','Keep The Circle'):''}</div>`:''}`;
   placeDock();}
 // one of Tag, Highlight ▾ and More opens under the row at a time
 function dkPane(p){const d=$('#dock');let on=null;d.querySelectorAll('[data-pane]').forEach(x=>{x.hidden=x.dataset.pane!==p;if(!x.hidden)on=x;});d.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-expanded',String(!!on&&b.dataset.p===p)));placeDock();
@@ -1930,11 +1949,12 @@ $('#page').addEventListener('click',e=>{const sel=window.getSelection();if(sel&&
 function scState(s){return S.sc[s.key]||(S.sc[s.key]={});}
 // take one element off one scene: its tags there, a hand-added one, and a speaking character's own place in the cast
 function scElOff(s,c,k){const st=scState(s),i=SC.indexOf(s);const au=isChar(c)&&(s.autoCast.get(k)||s.autoDay.get(k));if(au)(st.noCast||(st.noCast={}))[k]=au;const hit=x=>(isChar(c)?isChar(x.cat):x.cat===c)&&elKeyOf(x)===k;if(st.els)st.els=st.els.filter(x=>!hit(x));const n=S.an.length;S.an=S.an.filter(a=>!(a.k==='tag'&&hit(a)&&elSc[a.s[0]]===i));return {au:!!au,an:S.an.length!==n};}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){V.tab=b.dataset.t;saveUI();renderSide();}});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){if(b.dataset.t==='review'&&V.tab!=='review')rvEnter();V.tab=b.dataset.t;saveUI();renderSide();}});
 $('#panel').addEventListener('input',e=>{const t=e.target,s=SC[cur];if(t.dataset.gx){const n=S.gn.find(x=>x.id===t.dataset.gx);if(n){if(!t._u){pushUndo();t._u=1;}n.x=t.value;scheduleSave();}return;}if(t.dataset.sf==='dayNote'&&s){if(!t._u){pushUndo();t._u=1;}const st=scState(s);if(t.value)st.dayNote=t.value;else delete st.dayNote;scheduleSave();return;}if(t.dataset.sf==='sday'&&s){if(!t._u){pushUndo();t._u=1;}const st=scState(s);const v=t.value.trim();if(v)st.sday=v;else delete st.sday;st.sdayEd=Date.now();scheduleSave();return;}if(t.dataset.sf==='syn'&&s){if(!t._u){pushUndo();t._u=1;}scState(s).syn=t.value;s.syn=t.value;scheduleSave();}});
 $('#panel').addEventListener('change',e=>{const t=e.target,s=SC[cur];
   if(t.dataset.gt){const n=S.gn.find(x=>x.id===t.dataset.gt);if(n){pushUndo();n.ty=t.value;V.lastTy=t.value;saveUI();scheduleSave();}return;}
   if(t.dataset.ntf){V.noteTy=t.value;renderSide();return;}
+  if(t.id==='addCat'){V.addCat=t.value;return;}
   if(!s)return;
   if(t.dataset.sf==='ov'){const v=parse8(t.value);if(!(v>0)){t.value=fmt8(s.e8);return;}pushUndo();const st=scState(s);if(v===s.meas)delete st.ov;else st.ov=v;light();renderSide();scheduleSave();}
   if(t.dataset.sf==='syn'){renderNav();renderReport();}
@@ -1966,8 +1986,6 @@ $('#panel').addEventListener('click',e=>{const s=SC[cur];
     else if(act==='scIcSplit'){const h=s.ico?SC.find(x=>x.key===s.icOf):s;pushUndo();const st=scState(h);delete st.icOff;delete st.icNo;afterScEdit(h.key);}return;}
   if(act==='hdReset'&&s){pushUndo();const st=scState(s);delete st.hd;renderAll(true);scheduleSave();return;}
 
-  if(act==='synAcc'&&s){const g=synSug(s);if(g){pushUndo();scState(s).syn=g;s.syn=g;renderAll(true);scheduleSave();}return;}
-  if(act==='synRej'&&s){const g=synSug(s);if(g){pushUndo();scState(s).synRej=g;renderAll(true);scheduleSave();}return;}
   if(act==='resetLen'&&s){pushUndo();delete scState(s).ov;light();scheduleSave();}
   if(act==='addEl'&&s){const cat=$('#addCat').value;const name=cleanName($('#addName').value,cat);if(!name){toast('Type the element’s name first');return;}pushUndo();const st=scState(s);(st.els||(st.els=[])).push({cat,name});light();scheduleSave();const f=$('#addName');if(f)f.focus();}
   if(act==='summary')openSummary();
@@ -1976,9 +1994,13 @@ $('#panel').addEventListener('click',e=>{const s=SC[cur];
   if(act==='sdayPrev'&&s&&cur>0){const p=(S.sc[SC[cur-1].key]||{}).sday;if(p){pushUndo();scState(s).sday=p;scState(s).sdayEd=Date.now();renderSide();scheduleSave();}return;}
   if(act==='addSceneNote'&&s)addGn('scene',s.key);
   if(act==='cats')openCats();});
-$('#navQ').addEventListener('input',renderNav);
-$('#sceneList').addEventListener('click',e=>{const r=e.target.closest('[data-k]');if(!r)return;setCur(+r.dataset.k,true);if(V.narrow){V.nav=false;applyUI();}});
-$('#reportWrap').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){menuAct(m.dataset.m);return;}const r=e.target.closest('tr[data-k]');if(r&&+r.dataset.k>=0){setView('script');setCur(+r.dataset.k,true);}});
+$('#navQ').addEventListener('input',e=>renderNav(e));
+$('#sceneList').addEventListener('click',e=>{const t=e.target,tw=t.closest('[data-tw]');
+  if(tw){const on=navSt(),id=tw.dataset.tw;if(tw.getAttribute('aria-expanded')==='true')on.delete(id);else on.add(id);LS.set('sdesk.nvo.'+S.id,[...on]);renderNav(e);return;}
+  const d=t.closest('[data-rvd]');if(d){rvShow(d.dataset.rvd);return;}const u=t.closest('[data-su]');if(u){navShot(u.dataset.su);return;}
+  const p=t.closest('.sPt');if(p&&CAN.seeBd&&!SHARE_ID){goSec(+p.dataset.k,'head');return;}
+  const r=t.closest('[data-k]');if(!r)return;setCur(+r.dataset.k,true);if(V.narrow){V.nav=false;applyUI();}});
+$('#reportWrap').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){menuAct(m.dataset.m);return;}});
 $('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v);});
 $('#bNav').onclick=()=>{V.nav=!V.nav;if(V.narrow&&V.nav)V.side=false;applyUI();};
 $('#bSide').onclick=()=>{V.side=!V.side;if(V.narrow&&V.side)V.nav=false;applyUI();if(V.side)renderSide();};
@@ -2003,7 +2025,7 @@ $('#title').addEventListener('input',e=>{S.title=e.target.value;sizeTitle();sche
    skipped, never applied over their work. Settings are not Undo steps. */
 let undoStack=[];
 let redoStack=[];
-const U_KEYS=['permits','permitNo','spotNo','ink','an','sc','splits','unhead','gn','beats','setups','lost','alias','notCast','dayP','locNeeds','bdEdit','minors','clear','clearNo','nyu'];
+const U_KEYS=['permits','permitNo','spotNo','ink','an','sc','splits','unhead','gn','beats','setups','lost','alias','notCast','dayP','locNeeds','bdEdit','minors','clear','clearNo','needNo','nyu'];
 const U_ARR={ink:1,an:1,gn:1,beats:1,setups:1,lost:1};
 let U_BASE=null,U_OPEN=false;
 // drawn strokes are never edited in place (a change makes a new stroke), so each one's text is worked out once
@@ -2041,7 +2063,7 @@ function uApply(st,side){Object.entries(st).forEach(([k,c])=>{if(c.w){const j=c.
     const by=new Map((S[k]||[]).map(x=>[x.id,x]));c.d.forEach(([f,x,y])=>{const j=uBack(by.has(f)?JSON.stringify(by.get(f)):null,side?x:y,side?y:x);if(j==null)by.delete(f);else by.set(f,JSON.parse(j));});
     const ord=c.ord?c.ord[side].split('\u0001').filter(Boolean):(S[k]||[]).map(x=>x.id).concat(c.d.map(r=>r[0]).filter(f=>!(S[k]||[]).some(x=>x.id===f)));
     S[k]=ord.map(id=>by.get(id)).filter(Boolean);});
-  ['permits','permitNo','spotNo','sc','splits','unhead','alias','gRen','notCast','dayP','minors','clear','clearNo','locNeeds','bdEdit'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={};});
+  ['permits','permitNo','spotNo','sc','splits','unhead','alias','gRen','notCast','dayP','minors','clear','clearNo','needNo','locNeeds','bdEdit'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={};});
   ['ink','an','gn','beats','setups','lost','renLog'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[];});}
 /* a rename or a move taken back is a rename the other way: The Grove hears of it too, so the cast member or element there keeps
    everything it holds (AS45). Two that were merged come apart on their own, by being two in the script again. */
@@ -2063,7 +2085,7 @@ $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;
 // Escape closes the nearest thing open; ⌘Z and ⇧⌘Z are Undo and Redo, and do nothing while a dialog is open (K6, K7, K9)
 document.addEventListener('keydown',e=>{const ae=document.activeElement;const typing=!!ae&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);
   if(e.key==='Escape'){if(!$('#welcome').hidden){e.preventDefault();closeSignIn();return;}if($('#modal').classList.contains('open')){if(MODAL_ESC){e.preventDefault();MODAL_ESC();}else closeModal();return;}
-    const sp=$('#sugPop');if(sp&&!sp.hidden){sp.hidden=true;return;}const lp=$('#lyPop');if(lp&&!lp.hidden){lp.hidden=true;return;}if(dockMode==='sel'&&dkOpen()){e.preventDefault();dkFold();return;}
+    const lp=$('#lyPop');if(lp&&!lp.hidden){lp.hidden=true;return;}if(dockMode==='sel'&&dkOpen()){e.preventDefault();dkFold();return;}
     if(typing)ae.blur();else hideDock();closeMenus();return;}
   if((e.metaKey||e.ctrlKey)&&!e.altKey&&e.code==='KeyZ'){if(typing)return;e.preventDefault();if(uShut()||!$('#welcome').hidden)return;if(e.shiftKey)redo();else undo();}});
 
@@ -2115,7 +2137,7 @@ function renderAcctMenu(){const u=acctUser(),nm=acctName();
     `<div class="mh">Settings</div>${setItems()}<hr><button data-m="acct">Account And Saving</button>${u?'<button data-m="signout">Sign Out</button>':''}`;syncNyuMine();}
 function renderPhMenu(){const u=acctUser(),nm=acctName(),ro=document.body.classList.contains('pjRv');
   $('#phMenu').innerHTML=`<div class="seg vseg"><button data-v="script" class="${V.view==='script'?'on':''}">Script</button><button data-v="report" class="${V.view==='report'?'on':''}">Breakdown</button></div>
-    <button data-m="pScenes">Scenes</button><button data-m="pDetails">${ro?'Notes':'Scene Details'}</button><button data-m="redo" ${redoStack.length?'':'disabled'}>Redo</button><hr>
+    <button data-m="goto">Go To</button><button data-m="pScenes">Scenes</button><button data-m="pDetails">${ro?'Notes':'Scene Details'}</button>${CAN.note?`<details><summary>${passName()}</summary>${passItems()}</details>`:''}<button data-m="redo" ${redoStack.length?'':'disabled'}>Redo</button><hr>
     <button data-m="shareP">Share</button><button data-m="exportHub">Print &amp; Export</button><hr>
     <button data-m="scripts">My Scripts</button><button data-m="importNew">Import</button><hr>
     <details><summary>Settings</summary>${setItems()}</details>
@@ -2127,13 +2149,15 @@ function openHelp(){openModal(`<h3>How It Works</h3><div class="helpSecs">
  <details class="sec" data-sec="help.import" ${secOpen('help.import',false)?'open':''}><summary>Import</summary><p>Choose <b>Import</b>, then a PDF, Final Draft (.fdx) or Fountain file, or paste the text. Scenes are found from their headings.</p></details>
  <details class="sec" data-sec="help.mark" ${secOpen('help.mark',true)?'open':''}><summary>Mark Up</summary><p>Select words in the script. The pop-up beside them has <b>Note</b>, <b>Shot</b>, <b>Tag</b>, <b>Highlight</b> and <b>More</b>. Click marked words to edit or remove them.</p></details>
  <details class="sec" data-sec="help.tag" ${secOpen('help.tag',false)?'open':''}><summary>Tag And Break Down</summary><p>A tag adds its element to the scene on the <b>Scene</b> tab. The <b>Elements</b> tab is where an element is renamed, merged or moved. The <b>Breakdown</b> view has tabs for <b>Scenes</b>, <b>Locations</b>, <b>Elements</b> and <b>Shooting</b>.</p></details>
+ <details class="sec" data-sec="help.review" ${secOpen('help.review',false)?'open':''}><summary>Review</summary><p>What Script Desk spots, and changes from Shot Plot and The Grove, wait on the <b>Review</b> tab, by scene. <b>✓</b> accepts, <b>×</b> dismisses. A dot in the scene list marks a scene with something to review.</p></details>
+ <details class="sec" data-sec="help.pass" ${secOpen('help.pass',false)?'open':''}><summary>Passes</summary><p>The menu at the left of the bar under the script sets the tools, layers and side panel for one job: <b>Breakdown</b>, <b>Lining</b>, <b>Notes</b> or <b>Revisions</b>. Every other tool is under <b>More</b>.</p></details>
  <details class="sec" data-sec="help.shots" ${secOpen('help.shots',false)?'open':''}><summary>Shots</summary><p>Select exactly what one shot covers and choose <b>Shot</b>. Its line runs down the page from the first word to the last. <b>Coverage</b> on the Scene tab shows what each shot covers.</p></details>
  <details class="sec" data-sec="help.parts" ${secOpen('help.parts',false)?'open':''}><summary>Scenes And Parts</summary><p><b>Split Into Parts Here</b> makes parts of one scene: 14 pt 1, 14 pt 2. <b>Join With Part Above</b>, in the scene's ⋯ menu, undoes it. <b>Mark As Scene Heading</b> adds a missed scene; <b>Not A Scene Heading</b> removes a wrong one.</p></details>
  <details class="sec" data-sec="help.e8" ${secOpen('help.e8',false)?'open':''}><summary>Eighths</summary><p>Each scene is measured from where it starts and ends on the page, and a full page adds up to 8/8. Type a length on the Scene tab to use your own; <b>Use Measured</b> goes back.</p></details>
  <details class="sec" data-sec="help.notes" ${secOpen('help.notes',false)?'open':''}><summary>Notes And Layers</summary><p>Each note has a type and sits on a layer. <b>Layers</b> under the script shows or hides each one and picks where new notes go.</p></details>
  <details class="sec" data-sec="help.drafts" ${secOpen('help.drafts',false)?'open':''}><summary>Drafts</summary><p>The draft menu beside the title holds <b>Drafts</b>, <b>Import New Draft</b> and <b>Lock As Shooting Script</b>. Your notes, tags and shots move to the new draft after you review the matches.</p></details>
  <details class="sec" data-sec="help.export" ${secOpen('help.export',false)?'open':''}><summary>Print &amp; Export</summary><p><b>Print &amp; Export</b> holds every PDF and file: Sides, Lined Script, Send To Shot Plot, Data For Your Sheets and the rest.</p></details>
- <details class="sec" data-sec="help.keys" ${secOpen('help.keys',false)?'open':''}><summary>Keys</summary><p>With words selected: <b>H</b> highlight, <b>⇧H</b> colors, <b>N</b> note, <b>L</b> shot, <b>T</b> tag. In the script: <b>⌥↑</b> <b>⌥↓</b> previous or next scene, <b>⇧N</b> all notes, <b>P</b> pen, <b>⌥K</b> keyboard selection. Anywhere: <b>⌘Z</b> undo, <b>⇧⌘Z</b> redo, <b>⌘P</b> Print &amp; Export, <b>Esc</b> close.</p></details>
+ <details class="sec" data-sec="help.keys" ${secOpen('help.keys',false)?'open':''}><summary>Keys</summary><p>With words selected: <b>H</b> highlight, <b>⇧H</b> colors, <b>N</b> note, <b>L</b> shot, <b>T</b> tag. In the script: <b>⌥↑</b> <b>⌥↓</b> previous or next scene, <b>⇧N</b> all notes, <b>P</b> pen, <b>⌥K</b> keyboard selection. Anywhere: <b>⌘K</b> Go To, <b>⌘Z</b> undo, <b>⇧⌘Z</b> redo, <b>⌘P</b> Print &amp; Export, <b>Esc</b> close.</p></details>
  <details class="sec" data-sec="help.save" ${secOpen('help.save',false)?'open':''}><summary>Saving</summary><p>Click the save status at the top for your account, a linked folder and backups.</p></details></div>
 <div class="mFoot"><button class="btn pri" data-close>Got It</button></div>`);}
 
@@ -2189,7 +2213,7 @@ function finishImport(res,fallback,name){if(typeof importMode!=='undefined'&&imp
 function dayMarks(o){dfWith(o,()=>SC.filter(s=>S.els[s.i].t==='h').map(s=>[s.key,parseSlug(S.els[s.i].x).day])).forEach(([k,d])=>{if(!d)return;const st=o.sc[k]||(o.sc[k]={});if(!st.sday)st.sday=d;});}
 function makeScript(res,title,nyu){const o={v:1,id:'s'+uid(),title:title||res.title||'Untitled',ep:res.ep||'',epT:res.epT||'',tp:res.tp&&Object.keys(res.tp).length?res.tp:null,chars:res.chars||null,outl:res.outl||null,updated:Date.now(),made:Date.now(),R:res.R||54,els:res.els,sc:{},an:[],chunks:0,nyu:nyu==null?nyuDefault():!!nyu};
   dayMarks(o);setScript(o,false);scheduleSave();}
-function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{};S.unhead=S.unhead||{};S.gn=S.gn||[];S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.lyHidden=S.lyHidden||{};S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.days=S.days||[];S.lost=S.lost||[];S.alias=S.alias||{};S.notCast=S.notCast||{};S.dayP=S.dayP||{};S.minors=S.minors||{};S.clear=S.clear||{};S.clearNo=S.clearNo||{};S.locNeeds=S.locNeeds||{};S.permits=S.permits||{};S.permitNo=S.permitNo||{};S.credit=S.credit||'';S.shareOpt=S.shareOpt||null;S.bdEdit=S.bdEdit||{};applyCats(S.cats||LS.get('sdesk.cats'));applyLists();txToNotes(S);S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];U_BASE=null;U_OPEN=false;$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
+function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S.sc=S.sc||{};S.an=S.an||[];S.splits=S.splits||{};S.unhead=S.unhead||{};S.gn=S.gn||[];S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.lyHidden=S.lyHidden||{};S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.days=S.days||[];S.lost=S.lost||[];S.alias=S.alias||{};S.notCast=S.notCast||{};S.dayP=S.dayP||{};S.minors=S.minors||{};S.clear=S.clear||{};S.clearNo=S.clearNo||{};S.needNo=S.needNo||{};S.locNeeds=S.locNeeds||{};S.permits=S.permits||{};S.permitNo=S.permitNo||{};S.credit=S.credit||'';S.shareOpt=S.shareOpt||null;S.bdEdit=S.bdEdit||{};applyCats(S.cats||LS.get('sdesk.cats'));applyLists();txToNotes(S);S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];U_BASE=null;U_OPEN=false;$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');passOpen();renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
 
 /* ============================================================
    Saving: this browser first, then the viewer's own account space
@@ -2197,7 +2221,7 @@ function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);S
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const pack=els=>els.map(e=>{const a=[e.t,e.x,e.pg,e.row,e.n,e.num||''];if(e.f&&Object.keys(e.f).length)a.push(e.f);return a;});
 const unpack=b=>b.map(a=>Object.assign({t:a[0],x:a[1],pg:a[2],row:a[3],n:a[4],num:a[5]||''},a[6]?{f:a[6]}:null));
-const stateOf=()=>({gGone:S.gGone||[],gRm:S.gRm||{},rep:S.rep||{},v:1,spotNo:S.spotNo||{},sugHidden:!!S.sugHidden,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},dayP:S.dayP||{},gIn:S.gIn||{},gLk:S.gLk?1:0,gOf:S.gOf||null,gAns:S.gAns||{},gRen:S.gRen||{},renLog:S.renLog||[],minorsG:S.minorsG||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},locNeeds:S.locNeeds||{},permits:S.permits||{},permitNo:S.permitNo||{},credit:S.credit||'',contact:S.contact||'',ep:S.ep||'',epT:S.epT||'',tp:S.tp||null,chars:S.chars||null,outl:S.outl||null,shareOpt:S.shareOpt||null,bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example,fam:S.fam||'',next:S.next||'',lock:S.lock||null,pgLab:S.pgLab||null,pgCol:S.pgCol||null,shotLog:S.shotLog||[],made:S.made||0,sum:dfSum()});
+const stateOf=()=>({gGone:S.gGone||[],gRm:S.gRm||{},rep:S.rep||{},v:1,spotNo:S.spotNo||{},sugHidden:!!S.sugHidden,ink:S.ink||[],id:S.id,title:S.title,nyu:S.nyu,updated:S.updated,R:S.R,sc:S.sc,an:S.an,splits:S.splits,unhead:S.unhead,cats:S.cats,ntypes:S.ntypes,layers:S.layers,lyHidden:S.lyHidden,lyActive:S.lyActive,tagsHidden:!!S.tagsHidden,gn:S.gn,beats:S.beats,setups:S.setups,days:S.days,linesHidden:!!S.linesHidden,draft:S.draft,prev:S.prev,rev:S.rev,revHidden:!!S.revHidden,revStyle:S.revStyle||'',lost:S.lost,alias:S.alias,notCast:S.notCast||{},dayP:S.dayP||{},gIn:S.gIn||{},gLk:S.gLk?1:0,gOf:S.gOf||null,gAns:S.gAns||{},gRen:S.gRen||{},renLog:S.renLog||[],minorsG:S.minorsG||{},minors:S.minors||{},clear:S.clear||{},clearNo:S.clearNo||{},needNo:S.needNo||{},pass:S.pass||'',locNeeds:S.locNeeds||{},permits:S.permits||{},permitNo:S.permitNo||{},credit:S.credit||'',contact:S.contact||'',ep:S.ep||'',epT:S.epT||'',tp:S.tp||null,chars:S.chars||null,outl:S.outl||null,shareOpt:S.shareOpt||null,bdEdit:S.bdEdit||{},chunks:S.chunks||0,example:!!S.example,fam:S.fam||'',next:S.next||'',lock:S.lock||null,pgLab:S.pgLab||null,pgCol:S.pgCol||null,shotLog:S.shotLog||[],made:S.made||0,sum:dfSum()});
 let COL=null,bodySaved=true,saveTimer=0,saving=false,dirty=false;
 let LASTSAVE=['ok',''];
 function setSave(cls,txt){LASTSAVE=[cls,txt];let c=cls,t=txt;
@@ -2378,11 +2402,6 @@ function synSug(s){const E=S.els;if(!E||s.i==null)return '';const acts=[];for(co
  const se=(t.match(/[^.!?]+[.!?]+["”’)]?/g)||[t]).map(x=>x.trim());const names=sceneCast(s).map(o=>o.name.split(' ')[0].toLowerCase()).filter(n=>n.length>1);let k=se.slice(0,3).findIndex(x=>names.some(n=>new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(x)));if(k<0)k=0;let out=se[k];if(out.split(' ').length<6&&se[k+1])out+=' '+se[k+1];
  const w=out.split(' ');if(w.length>20)out=w.slice(0,18).join(' ').replace(/[,;:\-–—]+$/,'')+'…';else if(!/[.!?…]["”’)]?$/.test(out))out+='.';
  return out}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#reportWrap [data-syn],#reportWrap [data-synall]');if(!b||!CAN.edit)return;e.stopPropagation();e.preventDefault();pushUndo();
- if(b.dataset.synall){for(const s of SC){if(s.syn)continue;const g=synSug(s);const st=S.sc[s.key]||{};if(g&&st.synRej!==g){scState(s).syn=g;s.syn=g}}}
- else{const [k,a]=b.dataset.syn.split('|');const s=SC[+k];const g=synSug(s);if(a==='acc'){scState(s).syn=g;s.syn=g}else scState(s).synRej=g}
- renderAll(true);scheduleSave()},true);
-
 /* ---- Clementine Films account (Firebase): sign in from Saving and backups; scripts sync to users/{uid}/scriptdesk ---- */
 const ACCT_FB=!(window.claude&&window.claude.use)&&!!window.CFAccount;let ACCT_UID=null,acctStarted=false,connectTry=0;var LIST_OK=true;
 function CW(p){p.catch(()=>{});return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'pending'}),10000))]);}
@@ -2584,7 +2603,7 @@ function afterSetups(){relabelShots();renderLines();if(V.shot){const c=$(`#page 
 // "3 Shots", or "2 Shots · 1 Suggested" on a script linked to The Grove
 const shotWord=L=>{const g=L.filter(isSug).length,n=L.length-g;return [n?nOf(n,'Shot'):'',g?mono(g)+' Suggested':''].filter(Boolean).join(' · ');};
 function covPart(s,k,list,gap){const cs=list.length?covStats(k):null;const w=cs?cs.wide+cs.offonly:0;
-  return `${list.length&&(gap.length||w)?`<div class="covLn">${gap.length?`<span>Not Covered <b class="mono">${gap.length}</b></span>`:''}${w?`<span>Wide Or Off Only <b class="mono">${w}</b></span>`:''}</div>`:''}${list.map(u=>`<div class="eRow"><b data-act="editSetup" data-su="${u.id}"${isSug(u)?' class="sugL"':''} style="font-family:var(--mono)">${esc(u.label)}</b><div style="min-width:0;overflow-wrap:anywhere">${esc([specTxt(u),u.desc].filter(Boolean).join(' · ')||'No Details')}</div><span>${isSug(u)?'Suggested · ':''}${u.nl?'No Lines':fmt8(setupE8(u))}${takesOf(u).length?' · '+takesOf(u).filter(t=>t.c).length+'/'+takesOf(u).length+' Takes':''}${u.shot?' ✓':''}</span></div>`).join('')}
+  return `${list.length&&(gap.length||w)?`<div class="covLn">${gap.length?`<span>Not Covered <b class="mono">${gap.length}</b></span>`:''}${w?`<span>Wide Or Off Only <b class="mono">${w}</b></span>`:''}</div>`:''}${list.map(u=>`<div class="eRow${V.shot===u.id?' on':''}"><b data-act="editSetup" data-su="${u.id}"${isSug(u)?' class="sugL"':''} style="font-family:var(--mono)">${esc(u.label)}</b><div style="min-width:0;overflow-wrap:anywhere">${esc([specTxt(u),u.desc].filter(Boolean).join(' · ')||'No Details')}</div><span>${isSug(u)?'Suggested · ':''}${u.nl?'No Lines':fmt8(setupE8(u))}${takesOf(u).length?' · '+takesOf(u).filter(t=>t.c).length+'/'+takesOf(u).length+' Takes':''}${u.shot?' ✓':''}</span></div>`).join('')}
     <div class="scBtns"><button class="btn sm" data-act="addSetupScene" data-k="${k}">Add A Shot For The Whole Scene</button>${list.length?`<button class="btn sm" data-act="cov" data-k="${k}">Coverage Grid</button>`:''}${list.length&&gap.length?`<button class="btn sm" data-act="gap">Show What’s Not Covered</button>`:''}</div>`;}
 function prodAct(act,b){const s=SC[cur];
   if(act==='editSetup'){if(V.narrow){V.side=false;applyUI();}activateShot(b.dataset.su);return true;}
@@ -2599,7 +2618,7 @@ function prodReportHTML(ks,q,anyF){const on=new Set(ks.filter(k=>bdHas(q,SC[k].n
   const sec=(id,title,val,body)=>`<details class="sec bdS" data-sec="bd.${id}" ${secOpen('bd.'+id,true)?'open':''}><summary><span class="scT">${title}</span>${val?`<span class="scV keep">${val}</span>`:''}</summary>${body}</details>`;
   return sec('prog','Shooting Progress','',`<div class="tiles"><div class="tile"><small>Shot</small><b>${fmt8(sh8)}</b><span>Of ${mono(fmt8(tot))} Pages · ${mono(nScenes(shot))} Of ${mono(nScenes(L))} Scenes</span><div class="bar"><i style="width:${tot?Math.round(sh8/tot*100):0}%"></i></div></div><div class="tile"><small>Scheduled Or Partly Shot</small><b>${sched}</b><span>Scene${sched===1?'':'s'}</span></div><div class="tile"><small>Shots</small><b>${sIn.length}</b><span>${mono(sIn.filter(u=>u.shot).length)} Filmed</span></div></div>`)
    +sec('cov','Coverage','',coverageReportHTML([...on].sort((a,b)=>a-b))||`<div class="pSub">${anyF?'No Matches':'0 Shots'}</div>`)
-   +sec('shots','Shots',sIn.length?mono(sIn.length):'',`<div class="tblWrap"><table class="t"><thead><tr><th>Sc</th><th>Shot</th><th>Details</th><th>Description</th><th>Covers</th><th>Filmed</th></tr></thead><tbody>${sIn.map(u=>{const k=elSc[u.e0];return `<tr data-k="${k}"><td class="n">${esc(SC[k]?SC[k].num:'')}</td><td class="n"><b>${esc(u.label)}</b></td><td>${esc(specTxt(u))}</td><td>${esc(u.desc)}</td><td class="n">${fmt8(setupE8(u))}</td><td class="n">${u.shot?'✓':''}</td></tr>`;}).join('')||bdNil(6,anyF)}</tbody></table></div>`);}
+   +sec('shots','Shots',sIn.length?mono(sIn.length):'',`<div class="tblWrap"><table class="t"><thead><tr><th>Sc</th><th>Shot</th><th>Details</th><th>Description</th><th>Covers</th><th>Filmed</th></tr></thead><tbody>${sIn.map(u=>{const k=elSc[u.e0];return `<tr><td class="n">${esc(SC[k]?SC[k].num:'')}</td><td class="n"><b>${esc(u.label)}</b></td><td>${esc(specTxt(u))}</td><td>${esc(u.desc)}</td><td class="n">${fmt8(setupE8(u))}</td><td class="n">${u.shot?'✓':''}</td></tr>`;}).join('')||bdNil(6,anyF)}</tbody></table></div>`);}
 
 /* ---- sides ---- */
 async function ensureJsPDF(){await cfMark();return ensureJsPDF0();}
@@ -2674,7 +2693,7 @@ function handKeys(){if(HAND.id!==S.id){HAND.id=S.id;HAND.keys=new Set();HAND.ly=
 const groveURL=(p,tool,page)=>GROVE_URL+`?p=${encodeURIComponent(p)}&tool=${tool}`+(page?`&page=${encodeURIComponent(page)}`:'');
 function openSides(mode){if(!SC.length){toast('Import a script with scenes first');return;}const lined=mode==='lined',D=gDays();
   if(D.length){const by=new Map();D.forEach(d=>{if(!by.has(d.p))by.set(d.p,[]);by.get(d.p).push(d);});
-    const opts=[...by].map(([p,L])=>`<div class="gdP">${by.size>1?`<h4>${esc(L[0].t||'A Production')}</h4>`:''}${L.map(d=>`<div class="gdD"><div class="gdT"><b>${esc(d.day)}</b>${d.date?`<span>${esc(d.date)}</span>`:''}<span class="mono">${fmt8(d.e8)} pgs</span></div><div class="gdS">${d.keys.map(k=>SC.find(s=>s.key===k)).filter(Boolean).map(s=>`<b class="mono">${esc(s.num)}</b>`).join('')}</div></div>`).join('')}${by.size>1?`<button type="button" class="btn pri" data-gop="${esc(p)}">Open In The Grove</button>`:''}</div>`).join('');
+    const opts=[...by].map(([p,L])=>`<div class="gdP">${by.size>1?`<h4>${esc(L[0].t||'A Production')}</h4>`:''}${L.map(d=>`<div class="gdD" data-gd="${esc(d.p+'|'+d.day)}"><div class="gdT"><b>${esc(d.day)}</b>${d.date?`<span>${esc(d.date)}</span>`:''}<span class="mono">${fmt8(d.e8)} pgs</span></div><div class="gdS">${d.keys.map(k=>SC.find(s=>s.key===k)).filter(Boolean).map(s=>`<b class="mono">${esc(s.num)}</b>`).join('')}</div></div>`).join('')}${by.size>1?`<button type="button" class="btn pri" data-gop="${esc(p)}">Open In The Grove</button>`:''}</div>`).join('');
     stPane({opts,foot:by.size>1?'':`<button type="button" class="btn pri" data-gop="${esc(D[0].p)}">Open In The Grove</button>`,click:t=>{if(t.dataset.gop)window.open(groveURL(t.dataset.gop,'onset','Sides'),'cf-grove');}});return;}
   if(gWait()){stPane({opts:'<div class="pSub">Getting The Shoot Days…</div>'});return;}
   const keys=handKeys();[...keys].forEach(k=>{if(!SC.some(s=>s.key===k))keys.delete(k);});const picked=()=>SC.filter(s=>keys.has(s.key));const cnt=()=>{const p=picked();return `${nOf(p.length,'Scene')} · ${mono(fmt8(p.reduce((t,s)=>t+s.e8,0)))} Pages`;};
@@ -3148,8 +3167,6 @@ document.addEventListener('click',e=>{if(!S)return;const s=SC[cur];const t=e.tar
   if(t.closest('[data-act="addRisk"]')&&s){e.stopPropagation();riskDialog(s,null,'');return;}
   const rk=t.closest('[data-rk]');if(rk&&s){e.stopPropagation();const r=riskOf(s).find(x=>x.id===rk.dataset.rk);if(r)riskDialog(s,r,r.q);return;}
   if(t.closest('[data-act="addNeed"]')&&s){e.stopPropagation();addNeed(s,$('#needIn').value);return;}
-  const sg=t.closest('[data-sugneed]');if(sg&&s){e.stopPropagation();addNeed(s,sg.dataset.sugneed);return;}
-  const nn=t.closest('[data-noneed]');if(nn&&s){e.stopPropagation();pushUndo();S.needNo=S.needNo||{};S.needNo[keyOf(nn.dataset.noneed)]=1;scheduleSave();renderAll(true);return;}
   const rn=t.closest('[data-rmneed]');if(rn&&s){e.stopPropagation();pushUndo();const k=setKey(s);S.locNeeds[k]=(S.locNeeds[k]||[]).filter(n=>n.id!==rn.dataset.rmneed);S.gGone=(S.gGone||[]).concat([rn.dataset.rmneed]).slice(-300);scheduleSave();renderAll(true);return;}
   const en=t.closest('[data-edneed]');if(en&&s){e.stopPropagation();needEdit(s,en);return;}
   if(t.closest('#dock [data-d="risk"]')&&curSel){e.stopPropagation();const k=elSc[curSel.s[0]];if(k<0)return toast('That text comes before the first scene heading');const q=curSel.q;window.getSelection().removeAllRanges();hideDock();riskDialog(SC[k],null,q);return;}
@@ -3402,21 +3419,17 @@ const inGrove=x=>!!(S.gLk&&x&&(x.gEd||(S.gIn||{})[x.id]));
 const ST_TONE={'Open':'o','Not started':'o','Requested':'p','Applied':'p','Cleared':'g','Approved':'g','Replaced':'b','Denied':'r','Not needed':'n'};
 const stBadge=v=>`<span class="stB st-${ST_TONE[v]||'o'}">${esc(TCASE(v))}</span>`;
 // Permits, Approvals, Clearances (O2, O3): the one place Script Desk adds and edits them
-function pacPart(s){const k=locKeyOf(s);const P=pmShown(k),L=clList(s);const sg=pmSuggest(k),cs=clSuggest(s);const kids=sensOf('min')==='h'?[]:kidsIn(s).map(o=>({q:'minor~'+o.k,n:o.n.toUpperCase()}));const kP=kids.flatMap(o=>pmShown(o.q).map(p=>({p,o}))),kS=minMay()?kids.filter(o=>pmSuggest(o.q).length):[];const loc=pmLocs().find(o=>o.key===k);
+function pacPart(s){const k=locKeyOf(s);const P=pmShown(k),L=clList(s);const kids=sensOf('min')==='h'?[]:kidsIn(s).map(o=>({q:'minor~'+o.k,n:o.n.toUpperCase()}));const kP=kids.flatMap(o=>pmShown(o.q).map(p=>({p,o})));const loc=pmLocs().find(o=>o.key===k);
   const grp=g=>P.filter(p=>PMG[p.type]===g);
   const row=(p,who)=>`<button class="pacRow" data-pm="${p.id}"><b>${esc(TCASE(pmName(p)))}${who?' · '+esc(who):''}</b>${stBadge(p.status||'Not started')}${p.by?`<small>${esc(p.by)}</small>`:''}</button>`;
   return {n:P.length+kP.length+L.length,html:`<div class="scSub">${esc(loc?loc.name:'')}</div>${PM_GROUPS.map(([g])=>{const x=grp(g).map(p=>row(p)).concat(g==='Permits'?kP.map(({p,o})=>row(p,o.n)):[]);return x.length?`<div class="pacH">${esc(TCASE(g==='Location agreement'?'Location Agreements':g))}</div>${x.join('')}`:'';}).join('')}
     <div class="scBtns"><button class="btn sm" data-act="addPm">Add A Permit Or Approval</button></div>
-    ${sg.length||kS.length?`<div class="spotLbl">Spotted</div><div class="chips">${kS.map(o=>`<span class="chip sugChip pmSug"><button data-pmadd="work" data-pmk="${esc(o.q)}">✓ Child Work Permit · ${esc(o.n)}</button><button class="x" data-pmno="work" data-pmk="${esc(o.q)}" aria-label="Dismiss Child Work Permit · ${esc(o.n)}">×</button></span>`).join('')}${sg.map(([t,why])=>`<span class="chip sugChip pmSug"><button data-pmadd="${t}" title="Because Of ${esc(TCASE(why))}">✓ ${esc(TCASE(PMT[t]))}</button><button class="x" data-pmno="${t}" aria-label="Dismiss ${esc(TCASE(PMT[t]))}">×</button></span>`).join('')}</div>`:''}
     <div class="pacH pacC">Clearances</div>${L.map(c=>`<button class="pacRow" data-cl="${c.id}"><b>${esc(c.x)}</b>${stBadge(c.status)}<small>${esc(TCASE(c.type))} · ${esc(TCASE(c.plan))}</small></button>`).join('')}
-    <div class="scAdd"><input class="in" id="clIn" aria-label="Clearance"><button class="btn sm" data-act="addClear">Add</button></div>
-    ${cs.length?`<div class="spotLbl">Spotted</div><div class="chips">${cs.map(g=>`<span class="chip sugChip clSug"><button class="clAdd" data-sugcl="${esc(g.x)}" data-sugty="${esc(g.type)}" data-sugq="${esc(g.q)}" title="${esc(g.q.length>140?g.q.slice(0,139)+'…':g.q)}">✓ <small>${esc(TCASE(g.type))}</small> ${esc(g.x)}</button><button class="x" data-nocl="${esc(g.x)}" aria-label="Dismiss ${esc(g.x)}">×</button></span>`).join('')}</div>`:''}`};}
+    <div class="scAdd"><input class="in" id="clIn" aria-label="Clearance"><button class="btn sm" data-act="addClear">Add</button></div>`};}
 // an item The Grove holds: what it says there, read-only
 function heldDialog(title,sub,rows){openModal(`<h3>${title}</h3>${sub?`<div class="pSub">${sub}</div>`:''}<div class="heldL">${rows.filter(r=>r[1]).map(([l,v])=>`<div class="kv"><span>${l}</span><span>${v}</span></div>`).join('')}</div><div class="mFoot"><button class="btn pri" data-close>Done</button></div>`);}
 document.addEventListener('click',e=>{if(!S)return;const s=SC[cur];const t=e.target;
   if(t.closest('[data-act="addClear"]')&&s){e.stopPropagation();addClear(s,$('#clIn').value);return;}
-  const sg=t.closest('[data-sugcl]');if(sg&&s){e.stopPropagation();addClear(s,sg.dataset.sugcl,sg.dataset.sugty,sg.dataset.sugq);return;}
-  const no=t.closest('[data-nocl]');if(no&&s){e.stopPropagation();pushUndo();S.clearNo=S.clearNo||{};S.clearNo[keyOf(no.dataset.nocl)]=1;scheduleSave();renderAll(true);return;}
   const r=t.closest('[data-cl]');if(r&&s){e.stopPropagation();const c=clList(s).find(o=>o.id===r.dataset.cl);if(c)clDialog(s,c);return;}
   if(t.closest('#dock [data-d="clear"]')&&curSel){e.stopPropagation();const k=elSc[curSel.s[0]];if(k<0)return toast('That text comes before the first scene heading');const q=curSel.q;window.getSelection().removeAllRanges();hideDock();addClear(SC[k],q,null,q);return;}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='clIn'){e.preventDefault();const s=SC[cur];if(s)addClear(s,e.target.value);}});
@@ -3566,10 +3579,10 @@ function realCard(u,inl){return `<div class="mnote shotCard real${inl?' inl':''}
 function createShot(range){const k=elSc[range.e0];if(k<0){toast('That text comes before the first scene heading');return;}pushUndo();
   const u={id:'u'+uid(),label:nextSetupLabel(k),desc:'',e0:range.e0,e1:range.e1,o0:range.o0||0,o1:range.o1==null?null:range.o1,shot:false,off:[]};if(linkedG())u.nw=1;S.setups.push(u);S.linesHidden=false;
   afterSetups();activateShot(u.id,true);}
-function activateShot(id,focus){V.shot=id||null;renderMargin();renderLines();const u=shotById(id);if(!u)return;
+function activateShot(id,focus){V.shot=id||null;renderMargin();renderLines();covMark();const u=shotById(id);if(!u)return;
   const n=elNode[u.e0];if(n){const r=n.getBoundingClientRect();if(r.top<60||r.top>innerHeight-120)n.scrollIntoView({block:'center',behavior:'smooth'});}
   if(focus)setTimeout(()=>{const d=$(`#page [data-sc="${id}"] .scDesc`);if(d){d.focus();caretEnd(d);}},40);}
-function clearShot(){if(!V.shot)return;V.shot=null;renderMargin();renderLines();}
+function clearShot(){if(!V.shot)return;V.shot=null;renderMargin();renderLines();covMark();}
 function shotCard(u,inl){if(u.real)return realCard(u,inl);const sug=isSug(u);const det=!!V.shotDet;const spec=specTxt(u);const chips=k=>SPEC[k].map(v=>`<button class="chip${u[k]===v?' on':''}" data-sk="${k}" data-sv="${esc(v)}">${esc(v)}</button>`).join('');
   const k=elSc[u.e0];const grps=[...new Set(setupsIn(k).map(x=>x.grp).filter(Boolean))].sort((a,b)=>a-b);
   return `<div class="mnote shotCard${inl?' inl':''}" data-sc="${u.id}" style="--nc:${SHOTCOL[u.id]||'var(--accent)'}">
@@ -3763,8 +3776,8 @@ setPen(false);
 
 /* ============================================================
    Auto-spotting. Suggestions only: nothing is tagged or flagged until you
-   accept it. Suggested tags show with a dashed underline in their category
-   color; the scene panel lists them with suggested safety flags.
+   accept it. Spotted tags show with a dashed underline in their category
+   color; everything spotted is answered in Review.
    S.spotNo = {key:1} for what you turned down. A spotted tag is turned down one place at a time (SV12): its key is the word, its line
    and which time the word comes up in that line, so it holds through a new draft while the line does.
    ============================================================ */
@@ -3792,7 +3805,7 @@ const HAZ_N=[['weapons',/uniform/i,'weapons','d'],['weapons',/./,'weapons','a'],
   ['stunts',/./,'stunts','b'],['vehicles',/./,'vehicles','d'],['animals',/^(dog|cat|bird)/i,'animals','a'],['animals',/./,'animals','b'],['intimacy',/^(undress|naked|nude)/i,'intimacy','a'],['intimacy',/./,'intimacy','b'],['public',/uniform/i,'weapons','d']];
 function hazPre(h){const x=HAZ_N.find(([c,re])=>c===h.cat&&re.test(h.word));return {gen:h.cat,cat:x?x[2]:'misc',sub:x?x[3]:'b'};}
 function hazLab(h){if(!NYU())return SAFEM[h.cat]||h.cat;const p=hazPre(h);const l=(RISKM[p.cat].subs[p.sub]||{}).lvl;return `${TCASE(RISK_SHORT[p.cat]||RISKM[p.cat].name)} · ${lvlTxt(l)}`;}
-{const _ri=reindex;reindex=function(){_ri.apply(this,arguments);SUGC=null;};}
+{const _ri=reindex;reindex=function(){_ri.apply(this,arguments);SUGC=null;RVC=null;};}
 const spKey=x=>'t|'+keyOf(x);// a word turned down everywhere, before Dec 21; still honored
 const spN=x=>String(x||'').toUpperCase().replace(/[’']/g,'').replace(/[^A-Z0-9]+/g,' ').trim();
 // never spotted: words from a scene heading, a set's name, the title or the title page, and room or unit numbers (LV6)
@@ -3827,7 +3840,7 @@ function sugScene(k){if(!SUGC)sugBuild();return SUGC.byScene[k]||{tags:[],haz:[]
   const base=_seg(i);if(/<span/.test(base)){const tmp=document.createElement('div');tmp.innerHTML=base;let off=0;const marked=[];[...tmp.childNodes].forEach(n=>{const l=n.textContent.length;if(n.nodeType===1)marked.push([off,off+l]);off+=l;});
     const free=sg.filter(o=>!marked.some(([a,b])=>o.s<b&&o.t>a));if(!free.length)return base;return spliceSug(base,free,L,tmp);}
   return spliceSug(null,sg,L);};}
-function spliceSug(base,list,L,tmp){if(!base){const e=S.els[list[0].i];let h='',at=0;list.slice().sort((a,b)=>a.s-b.s).forEach(o=>{if(o.s<at)return;h+=esc(e.x.slice(at,o.s))+`<span class="sug" data-sug="${o.i}:${o.s}:${o.t}" style="--tc:${catInk(o.cat)}" title="Suggested: ${esc(CAT[o.cat]?CAT[o.cat].name:o.cat)}">${esc(e.x.slice(o.s,o.t))}</span>`;at=o.t;});return h+esc(e.x.slice(at));}
+function spliceSug(base,list,L,tmp){if(!base){const e=S.els[list[0].i];let h='',at=0;list.slice().sort((a,b)=>a.s-b.s).forEach(o=>{if(o.s<at)return;h+=esc(e.x.slice(at,o.s))+`<span class="sug" data-sug="${o.i}:${o.s}:${o.t}" style="--tc:${catInk(o.cat)}" title="Spotted: ${esc(CAT[o.cat]?CAT[o.cat].name:o.cat)}">${esc(e.x.slice(o.s,o.t))}</span>`;at=o.t;});return h+esc(e.x.slice(at));}
   // weave into existing markup: walk text nodes of the unmarked runs
   let off=0;const out=[];[...tmp.childNodes].forEach(n=>{const txt=n.textContent;const l=txt.length;if(n.nodeType===1){out.push(n.outerHTML);off+=l;return;}let h='',at=0;list.filter(o=>o.s>=off&&o.t<=off+l).sort((a,b)=>a.s-b.s).forEach(o=>{const a=o.s-off,b=o.t-off;if(a<at)return;h+=esc(txt.slice(at,a))+`<span class="sug" data-sug="${o.i}:${o.s}:${o.t}" style="--tc:${catInk(o.cat)}">${esc(txt.slice(a,b))}</span>`;at=b;});out.push(h+esc(txt.slice(at)));off+=l;});return out.join('');}
 // bold, italic and underline from the script, laid over whatever the words already carry (tags, highlights, dashed words)
@@ -3839,28 +3852,105 @@ function acceptSug(list,catOver){if(!list.length)return;pushUndo();list.forEach(
 function dismissSug(keys){pushUndo();S.spotNo=S.spotNo||{};keys.forEach(k=>S.spotNo[k]=1);SUGC=null;renderAll(true);scheduleSave();}
 // every place a spotted word (or, with no word, any spotted tag) comes up in one scene
 function sugIn(k,w){if(!SUGC)sugBuild();return Object.values(SUGC.byEl).flat().filter(x=>elSc[x.i]===k&&(!w||x.w===w));}
-// click a dashed word: tag this one place, change the category, or turn this one place down. Only Tag All In Scene reaches further (SV13).
-function sugPop(o,x,y){if(!CAN.edit)return;const more=sugIn(elSc[o.i],o.w);let p=$('#sugPop');if(!p){p=document.createElement('div');p.id='sugPop';document.body.appendChild(p);}
-  p.innerHTML=`<div class="spQ">“${esc(o.text)}”</div><div class="spRow"><select class="in" id="spCat">${CATS.filter(([c])=>c!=='cast').map(([c,n])=>`<option value="${c}" ${c===o.cat?'selected':''}>${esc(n)}</option>`).join('')}</select><button class="btn sm pri" id="spOk">Tag It</button><button class="btn sm" id="spNo">Not This</button></div>${more.length>1?`<button class="btn sm" id="spAllIn" style="margin-top:7px;width:100%">Tag All In Scene <b class="mono">${more.length}</b></button>`:''}`;
-  p.hidden=false;const w=300;p.style.left=Math.max(8,Math.min(innerWidth-w-8,x-w/2))+'px';p.style.top=Math.min(innerHeight-110,y+14)+'px';
-  p.onclick=e=>{if(e.target.closest('#spAllIn')){p.hidden=true;acceptSug(more,$('#spCat').value);}if(e.target.id==='spOk'){p.hidden=true;acceptSug([o],$('#spCat').value);}if(e.target.id==='spNo'){p.hidden=true;dismissSug([o.key]);}};}
-document.addEventListener('click',e=>{const sp=e.target.closest&&e.target.closest('#page .sug');const p=$('#sugPop');if(!sp){if(p&&!p.hidden&&!e.target.closest('#sugPop'))p.hidden=true;return;}const sel=window.getSelection();if(sel&&!sel.isCollapsed)return;
-  const [i,s,t]=sp.dataset.sug.split(':').map(Number);const o=sugFind(i,s,t);if(!o)return;e.stopPropagation();hideDock();sugPop(o,e.clientX,e.clientY);},true);
-// scene panel section: everything Script Desk spotted in this scene that is still waiting (tags, Day Players, conditions, safety flags)
-function spotPart(s){const k=SC.indexOf(s);const {tags,haz}=S.sugHidden?{tags:[],haz:[]}:sugScene(k);const cx=cxSug(s);const n=tags.length+haz.length+cx.length;if(!n)return {n:0,html:''};
-  const by={};tags.forEach(o=>(by[o.cat]||(by[o.cat]=[])).push(o));const col=catInk;const lab=c=>`<b style="${catSty(c)}"><i></i>${esc(CAT[c]?CAT[c].name:c)}</b>`;
-  return {n,html:`
-   ${Object.entries(by).map(([c,arr])=>`<div class="spGrp">${lab(c)}${arr.map(o=>`<span class="spChip" style="--tc:${col(c)}"><button class="spGo" data-act="spGo" data-sk="${esc(o.key)}" data-k="${k}">${esc(o.text)}${o.n>1?` <b class="mono">×${o.n}</b>`:''}</button><button data-act="spOk" data-sk="${esc(o.key)}" data-k="${k}" title="Tag It" aria-label="Tag ${esc(o.text)}">✓</button><button data-act="spNo" data-sk="${esc(o.key)}" title="Not This" aria-label="Dismiss ${esc(o.text)}">×</button></span>`).join('')}</div>`).join('')}
-   ${tags.reduce((t,o)=>t+o.n,0)>1?`<button class="btn sm" data-act="spAll" data-k="${k}">Tag All In Scene <b class="mono">${tags.reduce((t,o)=>t+o.n,0)}</b></button>`:''}
-   ${cx.map(c=>`<div class="sgRow"><span>${esc(c.lab)} <small>${esc(c.kind==='el'?c.sub:c.sub2)}</small></span><button class="btn sm pri" data-act="sgCx" data-id="${esc(c.id)}">Add</button><button class="btn sm" data-act="sgCxNo" data-id="${esc(c.id)}">No</button></div>`).join('')}
-   ${haz.length?`<div class="spHaz"><b>Possible Safety Flags</b>${haz.map(h=>`<div class="spHz"><span>${esc(hazLab(h))} <em>“${esc(h.word)}”</em></span><button class="btn sm" data-act="spFlag" data-sk="${esc(h.key)}" data-k="${k}">Flag…</button><button class="btn sm" data-act="spNo" data-sk="${esc(h.key)}">Not Needed</button></div>`).join('')}</div>`:''}`};}
-{const _pa=prodAct;prodAct=function(act,b){
-  if(act==='spOk'){const k=+b.dataset.k;const o=sugScene(k).tags.find(x=>x.key===b.dataset.sk);if(o)acceptSug([o]);return true;}
-  if(act==='spGo'){const o=sugScene(+b.dataset.k).tags.find(x=>x.key===b.dataset.sk);if(o){goEl(o.i,true);if(V.narrow){V.side=false;applyUI();}}return true;}
-  if(act==='spNo'){dismissSug([b.dataset.sk]);return true;}
-  if(act==='spAll'){const k=+b.dataset.k;acceptSug(sugIn(k));return true;}
-  if(act==='spFlag'){const k=+b.dataset.k;const h=sugScene(k).haz.find(x=>x.key===b.dataset.sk);if(h)riskDialog(SC[k],null,h.q,hazPre(h),()=>{S.spotNo=S.spotNo||{};S.spotNo[h.key]=1;SUGC=null;});return true;}
-  return _pa(act,b);};}
+/* ============================================================
+   Review (B1, O4, BD50): the one place anything suggested is answered. rvAll() lists what is open, in script order; nothing about an item
+   is stored but its answer, which is kept where it always was (a tag, S.spotNo, S.permitNo, S.clearNo, S.needNo, st.synRej …), so an
+   answer here is an answer everywhere, and ⌘Z brings the item back. Everywhere else only points here: the Scene tab's count, the
+   dashed words on the page, the dot in the scene list.
+   An item: {id, g its kind, k its scene (-1 = the whole script), lab, x its words, h its line as HTML, at [line, from, to] in the
+   script, yes(), no(), more() the dialog with its details}. Spotted = Script Desk's own; 'plot' a change proposed in Shot Plot;
+   'grove' The Grove's. Room for Markup: its suggestions are one more kind, last in RV_K, with their own look.
+   ============================================================ */
+const RV_K=[['tag','Tags And Elements'],['split','Montages'],['syn','Synopses'],['day','Script Days'],['need','Location Needs'],['flag','Safety Flags'],['pm','Permits And Approvals'],['cl','Clearances']],RV_X=[['plot','Shot Plot'],['grove','The Grove']];
+const rvKn=k=>k==='flag'&&NYU()?'Special Scenes':(RV_K.concat(RV_X).find(x=>x[0]===k)||['',''])[1];
+const CAT_ONE={dayplayers:'Featured Extra',stunts:'Stunt',props:'Prop',vehicles:'Vehicle',animals:'Animal',sfx:'Special Effect',vfx:'Visual Effect',sound:'Sound',misc:'Production Note'};
+// one of a category: "Prop". A category renamed by hand keeps its own name
+const catOne=c=>{const n=(CAT[c]||{}).name||c,b=BASE_CATS.find(x=>x[0]===c);return b&&b[1]===n&&CAT_ONE[c]||n;};
+let RVC=null;
+const rvAll=()=>RVC||(RVC=rvBuild());
+const rvGk=k=>k>=0&&SC[k]?SC[k].grp||SC[k].key:'_';
+const rvIn=gk=>rvAll().filter(x=>x.gk===gk);
+function rvDone(){SUGC=null;RVC=null;renderAll(true);scheduleSave();}
+function rvBuild(){const L=[];if(!S||!CAN.edit||SHARE_ID||!SC.length&&!LK.ask)return L;if(!SUGC)sugBuild();
+  const add=(k,g,id,lab,x,o)=>{L.push(Object.assign({id:g+'~'+id,g,k,gk:rvGk(k),lab,x},o));};
+  if(LK.ask&&LK.id===S.id){const a=LK.ask;add(-1,'grove','nyu|'+a.nyu,'The Grove',`Turn ${a.nyu?'On':'Off'} NYU Tisch Features`,{sub:a.t||'',yes(){LK.ask=null;setNyu(a.nyu);rvSoon();},no(){LK.ask=null;S.gAns=Object.assign({},S.gAns,{nyu:a.nyu});scheduleSave();rvSoon();}});}
+  const tags={},seen=new Set();Object.values(SUGC.byEl).flat().forEach(o=>{const id=o.i+'|'+o.s;if(seen.has(id))return;seen.add(id);const k=elSc[o.i];(tags[k]||(tags[k]=[])).push(o);});
+  const needBy={},sets=new Set();SC.forEach(s=>{const q=setKey(s);if(sets.has(q))return;sets.add(q);needSuggestions(s).forEach(n=>{const k=SC.findIndex(x=>x.num===n.sc&&setKey(x)===q);(needBy[k]||(needBy[k]=[])).push(Object.assign({s:SC[k]||s},n));});});
+  const pmBy={};pmLocs().forEach(o=>pmSuggest(o.key).forEach(([t,why])=>{const k=SC.indexOf(o.scenes[0]);(pmBy[k]||(pmBy[k]=[])).push({o,t,why});}));
+  if(minMay())pmKids().forEach(o=>{if(pmSuggest(o.key).length){const k=SC.indexOf(o.scenes[0]);(pmBy[k]||(pmBy[k]=[])).push({o,t:'work'});}});
+  const plBy={};pjProps().forEach(p=>{const k=SC.findIndex(z=>String(z.num).toLowerCase()===String(p.d.sc).toLowerCase());(plBy[k]||(plBy[k]=[])).push(p);});
+  const plot=k=>(plBy[k]||[]).forEach(p=>{const d=p.d;add(k,'plot',p.id,'Shot Plot',d.kind==='rename'?`Rename ${d.from} To ${d.to}`:d.kind==='add'?`Add ${d.to}`:`Cut ${d.from||d.to}`,{sub:k<0?'Scene '+d.sc:d.desc||'',p,yes:()=>plAnswer(p,true),no:()=>plAnswer(p,false)});});
+  plot(-1);
+  SC.forEach((s,k)=>{const st=S.sc[s.key]||{};
+    (tags[k]||[]).sort((a,b)=>a.i-b.i||a.s-b.s).forEach(o=>{const c=(V.rvCats||{})[o.key]||o.cat;add(k,'tag',o.key,catOne(c),o.text,{mono:1,cat:c,o,at:[o.i,o.s,o.t],yes(){acceptSug([o],c);},no(){dismissSug([o.key]);}});});
+    const cx=cxSug(s),twin=h=>cx.find(c=>c.kind==='sf'?c.cat===h.cat:c.kind==='rk'&&c.cat===hazPre(h).cat&&c.sub===hazPre(h).sub);const cxNo=c=>()=>{pushUndo();const t=scState(s);t.cxNo=(t.cxNo||[]).concat(c.id);rvDone();};
+    cx.filter(c=>c.kind==='el').forEach(c=>add(k,'tag',s.key+'|'+c.id,catOne(c.cat),c.name,{cat:c.cat,yes(){pushUndo();const t=scState(s);t.els=(t.els||[]).concat({cat:c.cat,name:c.name});rvDone();},no:cxNo(c)}));
+    {const bt=beatsOf(s);if(bt&&!st.monNo&&!bt.B.some(b=>S.splits[b.i]))add(k,'split',s.key,hasMod(s,/SERIES OF SHOTS/)?'Series Of Shots':'Montage',`Break Up Into ${bt.B.length} Parts`,{at:[bt.B[0].i,0,0],yes(){monDialog(s);},no(){pushUndo();scState(s).monNo=1;rvDone();}});}
+    {const g=!s.syn&&synSug(s);if(g&&st.synRej!==g)add(k,'syn',s.key,'Synopsis',g,{yes(){pushUndo();scState(s).syn=g;s.syn=g;rvDone();},no(){pushUndo();scState(s).synRej=g;rvDone();}});}
+    {const g=sdaySug(k);if(g&&st.sdayRej!==g)add(k,'day',s.key,'Script Day',g,{yes(){pushUndo();const t=scState(s);t.sday=g;t.sdayEd=Date.now();rvDone();},no(){pushUndo();scState(s).sdayRej=g;rvDone();}});}
+    (needBy[k]||[]).forEach(n=>add(k,'need',setKey(n.s)+'|'+keyOf(n.x),'Location Need',n.x,{mono:1,yes(){addNeed(n.s,n.x);},no(){pushUndo();S.needNo=S.needNo||{};S.needNo[keyOf(n.x)]=1;rvDone();}}));
+    const fl=NYU()?'Special Scene':'Safety';
+    cx.filter(c=>c.kind!=='el'&&!sugScene(k).haz.some(h=>twin(h)===c)).forEach(c=>add(k,'flag',s.key+'|'+c.id,fl,c.lab,{yes(){pushUndo();flagsW(scState(s)).push(c.kind==='rk'?{id:'r'+uid(),sys:'n',lvl:RISKM[c.cat].subs[c.sub].lvl===23?2:RISKM[c.cat].subs[c.sub].lvl,cat:c.cat,sub:c.sub,note:'',q:''}:{id:'f'+uid(),sys:'g',cat:c.cat,note:'',q:''});rvDone();},no:cxNo(c)}));
+    sugScene(k).haz.forEach(h=>{const p=hazPre(h),sb=NYU()?RISKM[p.cat].subs[p.sub]||{}:null,mark=()=>{S.spotNo=S.spotNo||{};S.spotNo[h.key]=1;SUGC=null;};let at=null;for(let i=s.i;i<=s.end&&!at;i++)if(S.els[i]&&S.els[i].x===h.q){const j=h.q.indexOf(h.word);at=[i,Math.max(0,j),j<0?0:j+h.word.length];}
+      add(k,'flag',h.key,fl,NYU()?`${TCASE(RISK_SHORT[p.cat]||RISKM[p.cat].name)} · ${TCASE(sb.short||'')} · ${lvlTxt(sb.lvl)}`:SAFEM[h.cat]||h.cat,{word:h.word,at,yes(){pushUndo();const o=NYU()?{id:'r'+uid(),sys:'n',lvl:sb.lvl===23?2:sb.lvl||2,cat:p.cat,sub:p.sub,note:'',q:h.q}:{id:'f'+uid(),sys:'g',cat:h.cat,note:'',q:h.q};if(NYU()&&(S2N[p.gen]||'misc')===p.cat)o.gen=p.gen;flagsW(scState(s)).push(o);mark();rvDone();},no(){const c=twin(h);if(!c){dismissSug([h.key]);return;}pushUndo();mark();const t=scState(s);t.cxNo=(t.cxNo||[]).concat(c.id);rvDone();},more(){riskDialog(s,null,h.q,p,mark);}});});
+    (pmBy[k]||[]).forEach(({o,t,why})=>{const kid=t==='work',g=PMG[t];add(k,'pm',o.key+'|'+t,g==='Permits'?'Permit':g==='Approvals'?'Approval':g==='Insurance'?'Insurance':'Agreement',kid?`Child Work Permit · ${o.name}`:TCASE(PMT[t]),{sub:kid?'':o.name,why:`${kid?'':TCASE(why)+' · '}${o.scenes.length===1?'Scene':'Scenes'} ${o.scenes.map(x=>x.num).join(', ')}`,
+      yes(){pushUndo();S.permits=S.permits||{};if(kid)delete S.permits[o.key];(S.permits[o.key]||(S.permits[o.key]=[])).push({id:'pm'+uid(),type:t,name:'',by:'',status:'Not started',from:'',to:'',contact:'',note:'',ed:Date.now()});rvDone();},
+      no(){pushUndo();if(kid){S.permits=S.permits||{};S.permits[o.key]=[{id:'pm'+uid(),type:'work',no:1}];}else{S.permitNo=S.permitNo||{};(S.permitNo[o.key]||(S.permitNo[o.key]=[])).push(t);}rvDone();},more(){pmDialog(o.key,null,t);}});});
+    clSuggest(s).forEach(c=>{let at=null;for(let i=s.i;i<=s.end&&!at;i++){const e=S.els[i];if(e&&e.x===c.q){const j=e.x.indexOf(c.x.replace(/^[“"]|[”"]$/g,''));at=[i,Math.max(0,j),j<0?0:j+c.x.replace(/^[“"]|[”"]$/g,'').length];}}add(k,'cl',s.key+'|'+keyOf(c.x),'Clearance',c.x,{mono:1,sub:TCASE(c.type),at,yes(){addClear(s,c.x,c.type,c.q);},no(){pushUndo();S.clearNo=S.clearNo||{};S.clearNo[keyOf(c.x)]=1;rvDone();}});});
+    plot(k);});
+  return L;}
+/* ---- the tab: a filter, then a section per scene. The scene she is on is open, or all of them when there are only a few; clearing the
+   last item of the open scene opens the next one in its place ---- */
+const rvF=()=>{const f=V.rvF||'all';return f==='all'||rvAll().some(x=>x.g===f||f==='spot'&&!/^(plot|grove)$/.test(x.g))?f:'all';};
+const rvList=()=>{const f=rvF();return f==='all'?rvAll():rvAll().filter(x=>f==='spot'?!/^(plot|grove)$/.test(x.g):x.g===f);};
+function rvEnter(gk){const L=rvAll();V.rvOpen={};V.rvSel=null;V.rvWide=L.length<=12;V.rvFor=S&&S.id;V.rvHome=gk||rvGk(cur);V.rvAt=SC.findIndex(s=>(s.grp||s.key)===V.rvHome);}
+function rvGroups(){const m=new Map();rvList().forEach(x=>{const g=m.get(x.gk)||{gk:x.gk,L:[]};g.L.push(x);m.set(x.gk,g);});const G=[...m.values()];
+  // the open scene is cleared: the next one with something in it, else the last
+  if(G.length&&!m.has(V.rvHome)){const at=g=>SC.findIndex(s=>(s.grp||s.key)===g.gk);const n=G.find(g=>g.gk!=='_'&&at(g)>=(V.rvAt||0))||G[G.length-1];V.rvHome=n.gk;V.rvAt=at(n);}
+  G.forEach(g=>{g.open=g.gk in V.rvOpen?V.rvOpen[g.gk]:V.rvWide||g.gk===V.rvHome||g.gk==='_';});return G;}
+function rvQuote(at){const e=S.els[at[0]];if(!e||!e.x)return '';const a=at[1],b=at[2]>a?at[2]:a;const p=Math.max(0,a-70),q=Math.min(e.x.length,b+70);return `<div class="rvQ">${p?'…':''}${esc(e.x.slice(p,a))}${b>a?`<mark>${esc(e.x.slice(a,b))}</mark>`:''}${esc(e.x.slice(b,q))}${q<e.x.length?'…':''}</div>`;}
+function rvRow(x,multi){const on=V.rvSel===x.id,nm=`${x.lab}: ${x.x}`;let d='';
+  if(on){const same=x.o?rvIn(x.gk).filter(y=>y.o&&y.o.w===x.o.w&&y.k===x.k).length:0;
+    const q=x.at?rvQuote(x.at):'';d=`<div class="rvD">${q}${x.why?`<div>${esc(x.why)}</div>`:''}${x.p?`<div><b>${esc(nameOf(x.p.by,x.p.byN))}</b> ${roleTag(x.p.by)} ${esc(ago(x.p.at))}</div>`:''}
+      <div class="rwC">${x.o?`<select class="in" data-rvcat aria-label="Category">${CATS.filter(([c])=>c!=='cast').map(([c,n])=>`<option value="${c}" ${c===x.cat?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}${same>1?`<button class="btn sm" data-rvsame>Tag All ${mono(same)} In Scene</button>`:''}${x.more?'<button class="btn sm" data-rvmore>Add With Details…</button>':''}${V.narrow&&(x.at||x.k>=0)?'<button class="btn sm" data-rvat>Show In Script</button>':''}</div></div>`;if(!q&&!x.why&&!x.p&&!/<(button|select)/.test(d))d='';}
+  return `<div class="rvR${on?' on':''}" data-id="${esc(x.id)}"><button class="rvT" data-rvt aria-expanded="${on}">${x.cat?`<i style="${catSty(x.cat)}"></i>`:''}<b>${esc(x.lab)}:</b> <span${x.mono?' class="sc"':''}>${esc(x.x)}</span>${x.word?` <span class="sc">“${esc(x.word)}”</span>`:''}${x.sub?` <small>· ${esc(x.sub)}</small>`:''}${multi?` <small class="mono">· pt ${esc(String(SC[x.k].pt||''))}</small>`:''}</button><button class="rvB" data-rvy title="Accept" aria-label="Accept ${esc(nm)}">✓</button><button class="rvB" data-rvn title="Dismiss" aria-label="Dismiss ${esc(nm)}">×</button>${d}</div>`;}
+function panelReview(){if(!V.rvOpen||V.rvFor!==S.id)rvEnter();const A=rvAll(),f=rvF();if(V.rvF!==f)V.rvF=f;if(!A.length)return '<div class="rvNil">Nothing To Review</div>';
+  const n=g=>A.filter(x=>x.g===g).length,opt=(v,l,c)=>`<option value="${v}" ${v===f?'selected':''}>${l} (${c})</option>`;const own=RV_K.filter(([g])=>n(g)),sp=own.reduce((t,[g])=>t+n(g),0),ns=n('syn');
+  return `<div class="rvTop"><label for="rvF">Show</label><select class="in" id="rvF">${opt('all','All',A.length)}${own.length?`<optgroup label="Spotted">${own.length>1?opt('spot','All Spotted',sp):''}${own.map(([g])=>opt(g,rvKn(g),n(g))).join('')}</optgroup>`:''}${RV_X.filter(([g])=>n(g)).map(([g,l])=>opt(g,l,n(g))).join('')}</select>${ns>1&&/^(all|spot|syn)$/.test(f)?`<button class="btn sm" data-rvsyn>Accept All ${mono(ns)} Synopses</button>`:''}</div>
+   ${rvGroups().map(g=>{const s=g.gk==='_'?null:SC.find(z=>(z.grp||z.key)===g.gk),parts=s?SC.filter(z=>(z.grp||z.key)===g.gk).length>1:false,nt=g.L.filter(x=>x.o).length;
+    return `<details class="rvG" data-id="g~${esc(g.gk)}" ${g.open?'open':''}><summary data-rvg="${esc(g.gk)}"><span class="rwH">${s?`${mono(esc(s.base||s.num))} · ${esc(parts?s.slug:scTitle(s))}`:'Whole Script'}</span><b class="mono">${g.L.length}</b></summary>${g.open?g.L.map(x=>rvRow(x,parts)).join('')+(nt>1?`<button class="btn sm rvTa" data-rvtags>Tag All ${mono(nt)}</button>`:''):''}</details>`;}).join('')}`;}
+// bring something in the side panel into view without moving the page
+function panIn(n){const p=$('#panel');if(!n)return;const a=n.getBoundingClientRect(),b=p.getBoundingClientRect();if(a.top<b.top+46)p.scrollTop+=a.top-b.top-46;else if(a.bottom>b.bottom-8)p.scrollTop+=Math.min(a.bottom-b.bottom+8,a.top-b.top-46);}
+const rvEl=id=>[...document.querySelectorAll('#panel [data-id]')].find(n=>n.dataset.id===id);
+// open Review on one scene, or on one item (a dashed word, a dot, the Scene tab's count)
+function rvShow(gk,id){if(!CAN.edit)return;if(V.view!=='script'&&id)setView('script');if(gk!=='_'&&gk&&!rvIn(gk).length)return;V.tab='review';V.side=true;if(V.narrow)V.nav=false;V.rvF='all';rvEnter(gk);if(gk)V.rvOpen[gk]=true;if(id)V.rvSel=id;applyUI();renderSide();panIn(rvEl(id||'g~'+gk));if(!id&&gk){const p=$('#panel'),n=rvEl('g~'+gk);if(n)p.scrollTop+=n.getBoundingClientRect().top-p.getBoundingClientRect().top-46;}}
+// answered from the keyboard, the same button of the next item takes the focus
+function rvAnswer(x,yes,byKey){const L=rvGroups().filter(g=>g.open).flatMap(g=>g.L),i=L.findIndex(y=>y.id===x.id),nx=(L[i+1]||L[i-1]||{}).id;if(V.rvSel===x.id)V.rvSel=null;const r=yes?x.yes():x.no();
+  Promise.resolve(r).then(()=>{if(V.tab!=='review')return;renderSide();if(byKey&&!$('#modal').classList.contains('open')){const n=rvEl(nx)||$('#panel .rvR');const b=n&&n.querySelector(yes?'[data-rvy]':'[data-rvn]');if(b){b.focus({preventScroll:true});panIn(n);}}});}
+$('#panel').addEventListener('click',e=>{const t=e.target.closest('button,summary');if(!t)return;const D=t.dataset;
+  if(D.act==='rvGo'){rvShow(rvGk(cur));return;}
+  if(V.tab!=='review')return;
+  if(D.rvg!=null){const d=t.parentNode;e.preventDefault();V.rvOpen[D.rvg]=!d.open;renderSide();return;}
+  if('rvsyn' in D){pushUndo();rvAll().filter(x=>x.g==='syn').forEach(x=>{const s=SC[x.k];scState(s).syn=x.x;s.syn=x.x;});rvDone();return;}
+  if('rvtags' in D){acceptSug(rvIn(t.parentNode.dataset.id.slice(2)).filter(x=>x.o).map(x=>Object.assign({},x.o,{cat:x.cat})));return;}
+  const r=t.closest('.rvR');if(!r)return;const x=rvAll().find(y=>y.id===r.dataset.id);if(!x){rvSoon();return;}
+  if('rvy' in D||'rvn' in D){rvAnswer(x,'rvy' in D,e.detail===0);return;}
+  if('rvsame' in D){V.rvSel=null;acceptSug(rvIn(x.gk).filter(y=>y.o&&y.o.w===x.o.w&&y.k===x.k).map(y=>y.o),x.cat);return;}
+  if('rvmore' in D){x.more();return;}
+  if('rvat' in D){V.side=false;applyUI();if(x.at)goEl(x.at[0],true);else setCur(x.k,true);return;}
+  if('rvt' in D){V.rvSel=V.rvSel===x.id?null:x.id;renderSide();panIn(rvEl(x.id));if(V.rvSel&&!V.narrow){if(x.at)goEl(x.at[0],true);else if(x.k>=0)setCur(x.k,true);}}});
+$('#panel').addEventListener('change',e=>{const t=e.target;if(t.id==='rvF'){V.rvF=t.value;V.rvSel=null;$('#panel').scrollTop=0;renderSide();return;}
+  if('rvcat' in t.dataset){const x=rvAll().find(y=>y.id===t.closest('.rvR').dataset.id);if(!x)return;V.rvCats=Object.assign({},V.rvCats,{[x.o.key]:t.value});RVC=null;renderSide();}});
+// the count on the tab and the dots in the scene list
+function rvPaint(){const b=$('#tabs [data-t="review"]');if(!b)return;const n=rvAll().length,t=n?`Review · <b class="mono">${n}</b>`:'Review';if(b.innerHTML!==t)b.innerHTML=t;
+  document.querySelectorAll('#sceneList .rvDot').forEach(d=>{const c=rvIn(d.dataset.rvd).length;d.hidden=!c;d.title=c+' To Review';});}
+let rvT=0;function rvSoon(){RVC=null;clearTimeout(rvT);rvT=setTimeout(()=>{if(!S)return;RVC=null;rvPaint();if(!V.side)return;const a=document.activeElement;if(V.tab==='review')renderSide();else if(V.tab==='scene'&&!(a&&a._typing)){const l=$('#panel .scRv'),m=SC[cur]?rvIn(rvGk(cur)).length:0;if(l&&!!m===l.hidden||l&&m&&l.querySelector('b').textContent!==String(m))renderSide();}},90);}
+{const _ss=scheduleSave;scheduleSave=function(){const r=_ss.apply(this,arguments);rvSoon();return r;};}
+// a dashed word opens its own item in Review
+document.addEventListener('click',e=>{const sp=e.target.closest&&e.target.closest('#page .sug');if(!sp||!CAN.edit)return;const sel=window.getSelection();if(sel&&!sel.isCollapsed)return;
+  const [i,s,t]=sp.dataset.sug.split(':').map(Number);const o=sugFind(i,s,t);if(!o)return;e.stopPropagation();hideDock();rvShow(rvGk(elSc[i]),'tag~'+o.key);},true);
+// taken off a scene in The Grove: its words there aren't spotted again
+function rvOff(s,c,k){SUGC=null;sugBuild();Object.values(SUGC.byEl).flat().forEach(o=>{if(o.i>=s.i&&o.i<=s.end&&(o.w===k||keyOf(canon(c,o.text))===k))S.spotNo[o.key]=1;});SUGC=null;}
 
 /* ============================================================
    Production snapshot: one page a producer can hand around.
@@ -3904,7 +3994,6 @@ function snapshotPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF
 function charOptions(){const m=new Map();SC.forEach(s=>sceneChars(s).forEach(o=>{const k=keyOf(o.name);const c=m.get(k)||{name:o.name,n:0};c.n++;m.set(k,c);}));return [...m.entries()].sort((a,b)=>b[1].n-a[1].n);}
 function syncCharFilter(){let sel=$('#navChar');if(!sel){$('#navQ').insertAdjacentHTML('afterend','<select id="navChar" class="in" aria-label="Show scenes with a character"></select>');sel=$('#navChar');}
   const opts=charOptions();if(V.charF&&!opts.some(([k])=>k===V.charF))V.charF='';sel.innerHTML=`<option value="">All Characters</option>`+opts.map(([k,c])=>`<option value="${esc(k)}" ${k===V.charF?'selected':''}>${esc(c.name)} · ${c.n}</option>`).join('');sel.classList.toggle('on',!!V.charF);}
-{const _rn=renderNav;renderNav=function(){syncCharFilter();_rn.apply(this,arguments);if(!V.charF)return;const has=k=>{const s=SC[k];return s&&sceneChars(s).some(o=>keyOf(o.name)===V.charF);};let n=0,e8=0;document.querySelectorAll('#sceneList .sRow').forEach(r=>{const k=+r.dataset.k;if(has(k)){n++;e8+=SC[k].e8;}else r.remove();});$('#navCount').textContent=`${n} · ${fmt8(e8)} pgs`;};}
 function markChar(){document.querySelectorAll('#page .el.chf').forEach(n=>n.classList.remove('chf'));if(!V.charF||!S)return;let on=false;S.els.forEach((e,i)=>{if(e.t==='c')on=keyOf(canon('cast',cueName(e.x)))===V.charF;else if(!isDl(e))on=false;if(on&&(e.t==='c'||isDl(e))&&elNode[i])elNode[i].classList.add('chf');});}
 {const _rs=renderScript;renderScript=function(){_rs.apply(this,arguments);markChar();};}
 document.addEventListener('change',e=>{if(e.target.id!=='navChar')return;V.charF=e.target.value;renderNav();markChar();if(V.charF){const k=SC.findIndex(s=>sceneChars(s).some(o=>keyOf(o.name)===V.charF));if(k>=0&&!sceneChars(SC[cur]||{autoCast:new Map(),el:{}}).some(o=>keyOf(o.name)===V.charF))setCur(k,true);}});
@@ -4084,18 +4173,16 @@ async function lkGo(id){if(!lkOn(id)||inPJ()&&!CAN.edit)return;if(LK.busy){LK.ag
 /* ---- the two sections in the draft chip's menu (I20, AS59, AS63). A script can have several productions (blocks, later) ---- */
 const lkTime=t=>{const d=new Date(t),h=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return (d.toDateString()===new Date().toDateString()?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' ')+'at '+h;};
 function lkBad(){if(!S||S.id!==LK.id||!COL)return '';return LK.list.some(x=>(LK.st[x.p]||{}).err)?'Couldn’t Send To The Grove':LK.pull?'Couldn’t Get Changes From The Grove':LK.sp.err?'Couldn’t Send To Shot Plot':'';}
-function lkDraw(){const h=$('#lkBox');if(!h)return;chipDot();const on=!!S&&LK.id===S.id&&lkOn(S.id)&&!!S.els.length&&CAN.edit;h.hidden=!on;if(!on){h.innerHTML='';return;}
+function lkDraw(){rvSoon();const h=$('#lkBox');if(!h)return;chipDot();const on=!!S&&LK.id===S.id&&lkOn(S.id)&&!!S.els.length&&CAN.edit;h.hidden=!on;if(!on){h.innerHTML='';return;}
   const row=(c,t,sub,btns)=>`<div class="lkR"><i class="${c}"></i><b>${t}</b>${sub?`<span>${sub}</span>`:''}<div class="lkB">${btns}</div></div>`;const again='<button type="button" class="btn pri" data-lk="again">Try Again</button>';
   const sent=t=>t?'Sent '+lkTime(t):'Not Sent Yet',wait={owner:'Sends when an Owner opens this script',line:'Sends when you’re online'};
   const G=LK.list.map(x=>{const s=LK.st[x.p]||{at:x.at},e=s.err;return row(e||LK.pull?'bad':s.wait?'wait':s.at?'':'wait',`Linked to ${esc(x.t||'A Production')}`,[e?'Couldn’t Send':LK.pull?'Couldn’t Get Changes':s.wait?wait[s.wait]:'',s.at||!s.wait&&!e?(e||LK.pull?sent(s.at).replace(/^Sent/,'Last sent'):sent(s.at)):''].filter(Boolean).join('<br>'),
       `${e||LK.pull?again:''}${e==='shut'?`<button type="button" class="btn" data-lk="drop" data-p="${esc(x.p)}">Remove This Link</button>`:''}${x.own||LK.t[x.p]?`<button type="button" class="btn" data-lk="open" data-p="${esc(x.p)}">Open In The Grove</button>`:''}`);}).join('')||
     row(LK.pull?'bad':'no',LK.pull?'Couldn’t Get Changes':'Not Linked','',`${LK.pull?again:''}<button type="button" class="btn" data-lk="open">Open The Grove</button>`);
-  const M=LK.ask?`<div class="lkR" style="margin-top:8px"><i class="no"></i><div class="lkB" style="margin-top:0"><button type="button" class="btn pri" data-lk="match">Match The Grove<span class="lkN">1</span></button></div></div>`:'';
   const thru=inPJ()?(PJ.doc.grove||[]).length:lkPlan(),p=LK.sp;
-  h.innerHTML=`<div class="lkS"><h4>The Grove</h4>${G}${M}</div><hr><div class="lkS"><h4>Shot Plot</h4>${row(thru?'':p.err?'bad':p.wait||!p.at?'wait':'',thru?'Linked Through The Grove':p.err?'Couldn’t Send':sent(p.at),!thru&&p.err&&p.at?'Last s'+sent(p.at).slice(1):!thru&&p.wait?wait.line:'',`${p.err&&!thru?again:''}<button type="button" class="btn" data-lk="plot">Open Shot Plot</button>`)}</div><hr>`;}
+  h.innerHTML=`<div class="lkS"><h4>The Grove</h4>${G}</div><hr><div class="lkS"><h4>Shot Plot</h4>${row(thru?'':p.err?'bad':p.wait||!p.at?'wait':'',thru?'Linked Through The Grove':p.err?'Couldn’t Send':sent(p.at),!thru&&p.err&&p.at?'Last s'+sent(p.at).slice(1):!thru&&p.wait?wait.line:'',`${p.err&&!thru?again:''}<button type="button" class="btn" data-lk="plot">Open Shot Plot</button>`)}</div><hr>`;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#lkBox [data-lk]');if(!b)return;const k=b.dataset.lk,p=b.dataset.p;
   if(k==='open'||k==='plot'){closeMenus();window.open(k==='plot'?SPLOT_URL:GROVE_URL+(p?`?p=${encodeURIComponent(p)}&tool=hub`:''),k==='plot'?'cf-shotplot':'cf-grove');return;}
-  if(k==='match'){closeMenus();openMatch();return;}
   b.disabled=true;if(k==='again'){lkAgain();return;}
   if(k==='drop'){const x=LK.list.find(z=>z.p===p);if(x)CW(COL.doc('g_'+x.h).set({kind:'g',p:{[p]:firebase.firestore.FieldValue.delete()}},{merge:true})).then(()=>{delete LK.st[p];lkAgain();},()=>lkDraw());}});
 async function lkAgain(){if(!S)return;const id=S.id;delete linkLast[id];if(inPJ()){PJ.linkJ=null;await pjLink();}await linkPull(id);clearTimeout(linkT);await lkGo(id);lkDraw();}
@@ -4126,6 +4213,7 @@ async function linkPull(id){if(!lkOn(id))return;lkFresh();const me=S;let F;
       for(const {o} of F.G)todo.push(...lkTodo(o,later));if(todo.length){lkApply(todo);ch=true;}
       const y=F.G.map(g=>g.o.nyu).filter(v=>typeof v==='boolean');const v=y.find(v=>v!==NYU());S.gAns=S.gAns||{};
       if(v===undefined){if(y.length&&'nyu' in S.gAns){delete S.gAns.nyu;scheduleSave();}}else if(S.gAns.nyu!==v)ask={nyu:v,t:(F.L[0]||{}).t||''};}
+    // one NYU setting for both: asked in Review, answered once for each change, and the answer goes with the script (AS61)
     LK.ask=ask;if(ch){renderAll(true);if(may&&cur)scheduleSave();}LK.pull='';
     if(cur&&may){try{await lkShare(F,lkUp(F));}catch(e){if(!lkWait(e))throw e;}if(S===me&&(F.L.some(x=>{const t=LK.st[x.p];return !t.ses&&!t.err&&!t.wait;})||LK.k&&LK.k!==(lkPlan(F.L)?'lg':'lm'))&&lkOn(id)){delete linkLast[id];linkPush(id);}}}
   catch(e){if(e&&e.code==='moved'||S!==me)return;if(!lkWait(e)){console.error('The Grove',e);if(LK.list.length||S.gLk)LK.pull='get';}}
@@ -4135,7 +4223,7 @@ async function linkPull(id){if(!lkOn(id))return;lkFresh();const me=S;let F;
 function gScene(x,bySid,by,later){return x.sid&&bySid[x.sid]||(!later&&(x.num!=null||x.k!=null)?by[String(x.num!=null?x.num:x.k).toUpperCase()]:null)||null;}
 function lkTodo(o,later){const S2=S.gRm=S.gRm||{},out=[],by={},bySid=lkBySid();SC.forEach(s=>{by[String(s.num).toUpperCase()]=s;});const once=k=>{if(S2[k])return false;S2[k]=1;return true;};
   for(const r of (Array.isArray(o.rm)?o.rm:[])){if(!r||!r.n)continue;const c=unwireCat(r.c);if(!c)continue;const mk=['rm',r.sid||r.num||r.k,c,keyOf(r.n),r.at||0].join('|');if(S2[mk])continue;const s=gScene(r,bySid,by,later);if(!s)continue;once(mk);const k=keyOf(canon(c,r.n));
-    const inC=isChar(c)?sceneChars(s):sceneEls(s,c);if(inC.some(e=>keyOf(e.name)===k))out.push({at:r.at||0,go:()=>{const z=SC.find(x=>x.key===s.key);if(z)scElOff(z,c,k);}});else out.push(null);}
+    const inC=isChar(c)?sceneChars(s):sceneEls(s,c);if(inC.some(e=>keyOf(e.name)===k))out.push({at:r.at||0,go:()=>{const z=SC.find(x=>x.key===s.key);if(z){scElOff(z,c,k);rvOff(z,c,k);}}});else out.push(null);}
   for(const r of (Array.isArray(o.mrg)?o.mrg:[])){if(!r||!r.from||!r.to)continue;const c=unwireCat(r.c);if(!c||!once(['mrg',c,keyOf(r.from),keyOf(r.to),r.at||0].join('|')))continue;const k=keyOf(r.from);if(k===keyOf(canon(c,r.to))){out.push(null);continue;}out.push({at:r.at||0,go:()=>{const E=allEls(),has=isChar(c)?['cast','dayplayers'].some(z=>E[z]&&E[z].has(k)):E[c]&&E[c].has(k);if(!has)return;const to=canon(c,r.to);if(kidCat(c))kidMove(k,keyOf(to));const ac=aliasCat(c);S.alias=S.alias||{};S.alias[ac+'|'+k]={to:r.to,from:r.from};delete S.alias[ac+'|'+keyOf(r.to)];if(S.dayP)delete S.dayP[k];}});}
   return out;}
 function lkBySid(){const m={};SC.forEach(s=>((S.sc[s.key]||{}).sidWas||[]).forEach(x=>{if(!m[x])m[x]=s;}));SC.forEach(s=>{if(s.sid)m[s.sid]=s;});return m;}
@@ -4190,9 +4278,6 @@ function lkTake(o,home,R,later){let ch=false;
     if((g.ed||0)>(hd.ed||0)&&(g.ie!=null||g.set!=null||g.tod!=null||g.mods)){const n=Object.assign({},hd);if(g.ie!=null)n.ie=g.ie;if(g.set!=null)n.set=g.set;if(g.tod!=null){if(g.tod)n.tod=g.tod;else{delete n.tod;n.inhOk=1;}}if(g.mods)n.mods=g.mods.slice();n.ed=g.ed;st.hd=n;ch=true;}
     if(g.sday!=null&&(g.ed||0)>(st.sdayEd||0)&&String(g.sday)!==String(st.sday||'')){if(g.sday)st.sday=String(g.sday);else delete st.sday;st.sdayEd=g.ed;ch=true;}}
   return ch;}
-// one NYU setting for both: asked from the menu, answered once for each change, and the answer goes with the script (AS61)
-function openMatch(){const a=LK.ask;if(!a||!S)return;openModal(`<h3>Match The Grove?</h3><p>${esc(a.t||'The Production')} is ${a.nyu?'':'not '}an NYU production in The Grove. NYU Tisch Features are ${a.nyu?'off':'on'} here.</p><div class="mFoot"><button class="btn" id="gpKeep">Keep As Is</button><button class="btn pri" id="gpNyu">Turn ${a.nyu?'On':'Off'}</button></div>`);
-  $('#modalBox').onclick=e=>{const k=e.target.id;if(k!=='gpNyu'&&k!=='gpKeep')return;closeModal();LK.ask=null;if(k==='gpNyu')setNyu(a.nyu);else{S.gAns=Object.assign({},S.gAns,{nyu:a.nyu});scheduleSave();}lkDraw();};}
 {const _ss=setScript;setScript=function(){PAL_PROD=null;const r=_ss.apply(this,arguments);setTimeout(()=>{if(S&&S.id){linkPull(S.id);linkPush(S.id)}},1500);return r};}
 let pullN=0;setInterval(()=>{if(COL&&S&&S.id&&!S.sample&&!S.example&&(++pullN%3===0))linkPull(S.id)},20000);
 lkDraw();
@@ -4737,9 +4822,7 @@ p=p||{type:type||'city',status:'Not started'};const kid=isKidK(k);
 document.addEventListener('click',e=>{if(!S)return;const s=SC[cur];const t=e.target;if(!s||!t.closest('#panel'))return;const k=locKeyOf(s);
   if(t.closest('[data-act="addPm"]')){e.stopPropagation();pmDialog(k,null);return;}
   const r=t.closest('[data-pm]');if(r){e.stopPropagation();const q=pmKeyOf(r.dataset.pm,k);const p=permitsOf(q).find(x=>x.id===r.dataset.pm);if(p&&(!isKidK(q)||minMay()||inGrove(p)))pmDialog(q,p);return;}
-  const a=t.closest('[data-pmadd]');if(a){e.stopPropagation();pmDialog(a.dataset.pmk||k,null,a.dataset.pmadd);return;}
-  const n=t.closest('[data-pmno]');if(n&&n.dataset.pmk){e.stopPropagation();pushUndo();S.permits[n.dataset.pmk]=[{id:'pm'+uid(),type:'work',no:1}];scheduleSave();renderAll(true);return;}
-  if(n){e.stopPropagation();pushUndo();S.permitNo=S.permitNo||{};(S.permitNo[k]||(S.permitNo[k]=[])).push(n.dataset.pmno);scheduleSave();renderAll(true);}});
+});
 // the permits list for Print & Export: every location, its permits and what's suggested
 function permitsPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF({unit:'pt',format:'letter'}));const L=40,R=572;let y=0,pg=0;const draft=`${S.title}${S.draft?' · '+S.draft:''}`;
   const head=()=>{pg++;if(pg>1)doc.addPage();doc.setTextColor(0);doc.setFont('garamond','bold');doc.setFontSize(12);doc.text(pdfSafe(S.title||'Untitled'),L,36);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(pdfSafe(`${S.draft?S.draft+' · ':''}${new Date().toLocaleDateString()}`),R,36,{align:'right'});doc.setDrawColor(0);doc.setLineWidth(.8);doc.line(L,43,R,43);cfDraw(doc,26,767,8);doc.text(String(pg),R,770,{align:'right'});y=70;};
@@ -4885,7 +4968,7 @@ async function dfChain(){const st=stateOf();const out=[st];const seen=new Set([s
   while(p&&!seen.has(p)&&g++<80){const x=await dfState(p);if(!x){gap=true;break;}out.unshift(x);seen.add(x.id);p=x.prev;}
   let n=st.next;g=0;while(n&&!seen.has(n)&&g++<80){const x=await dfState(n);if(!x)break;out.push(x);seen.add(x.id);n=x.next;}out.gap=gap;return out;}
 async function dfSumOf(st){if(S&&st.id===S.id)return dfSum();if(st.sum)return st.sum;const els=await loadBody(st.id);if(!els)return null;return dfWith(Object.assign({},st,{els}),dfSum);}
-function dfCarry(N){const cp=o=>JSON.parse(JSON.stringify(o||{}));N.dayP=cp(S.dayP);SDAY.forEach((n,k)=>{N.dayP[k]=n;});N.gIn=cp(S.gIn);N.gLk=S.gLk?1:0;N.gOf=S.gOf||!S.prev||inPJ()?(S.gOf||[]).filter(x=>x!==S.id).concat([S.id]):null;N.gAns=cp(S.gAns);N.gRen=cp(S.gRen);N.renLog=(S.renLog||[]).slice();N.gGone=(S.gGone||[]).slice();N.gRm=cp(S.gRm);N.minorsG=cp(S.minorsG);N.minors=cp(S.minors);N.clear=cp(S.clear);N.clearNo=cp(S.clearNo);N.permits=cp(S.permits);N.permitNo=cp(S.permitNo);N.credit=S.credit||'';N.ep=N.ep||S.ep||'';N.epT=N.epT||S.epT||'';N.tp=N.tp||S.tp||null;N.chars=N.chars||S.chars||null;N.rep=cp(S.rep);N.shareOpt=S.shareOpt||null;
+function dfCarry(N){const cp=o=>JSON.parse(JSON.stringify(o||{}));N.dayP=cp(S.dayP);SDAY.forEach((n,k)=>{N.dayP[k]=n;});N.gIn=cp(S.gIn);N.gLk=S.gLk?1:0;N.gOf=S.gOf||!S.prev||inPJ()?(S.gOf||[]).filter(x=>x!==S.id).concat([S.id]):null;N.gAns=cp(S.gAns);N.gRen=cp(S.gRen);N.renLog=(S.renLog||[]).slice();N.gGone=(S.gGone||[]).slice();N.gRm=cp(S.gRm);N.minorsG=cp(S.minorsG);N.minors=cp(S.minors);N.clear=cp(S.clear);N.clearNo=cp(S.clearNo);N.needNo=cp(S.needNo);N.permits=cp(S.permits);N.permitNo=cp(S.permitNo);N.credit=S.credit||'';N.ep=N.ep||S.ep||'';N.epT=N.epT||S.epT||'';N.tp=N.tp||S.tp||null;N.chars=N.chars||S.chars||null;N.rep=cp(S.rep);N.shareOpt=S.shareOpt||null;
   N.fam=S.fam||S.id;N.shotLog=JSON.parse(JSON.stringify(S.shotLog||[]));N.lock=S.lock?cp(S.lock):null;N.made=Date.now();N.revStyle=S.revStyle||'';N.sugHidden=!!S.sugHidden;}
 function dfLog(o,ent){(o.shotLog=o.shotLog||[]).push(Object.assign({at:Date.now(),where:o.lock&&o.lock.col?revName(o.lock.col):(o.draft||'Draft 1')},ent));}
 
@@ -5174,7 +5257,7 @@ function draftShort(x){const c=x&&x.lock?x.lock.col||0:0,d=String(x&&x.draft||''
 const PJ={id:null,doc:null,did:null,layers:[],docs:new Map(),last:new Map(),unsub:[],lyUnsub:{},timer:0,applyQ:new Set(),pushing:false,pendingPush:false,warned:0,loading:false};
 const ROLE_N={o:'Owner',e:'Editor',c:'Commenter',v:'Viewer'};
 const SENS_A=[['rep','Production Report'],['min','Minors’ Details'],['con','Contacts']];
-const PJ_PERS=['lyHidden','lyActive','tagsHidden','sugHidden','linesHidden','revHidden','revStyle','updated','sample','fam','chunks','layers','pinLy','order'];
+const PJ_PERS=['lyHidden','lyActive','tagsHidden','sugHidden','linesHidden','revHidden','revStyle','pass','updated','sample','fam','chunks','layers','pinLy','order'];
 const PJ_ITEMS=['an','setups','days','sc','permits','clear','minors','gn','ink','rp'];
 const inPJ=()=>!!PJ.id;
 const pjUid=()=>ACCT_UID||(CFAccount.user()&&CFAccount.user().uid)||'';
@@ -5328,7 +5411,7 @@ async function pjOpen(pid,did,quiet){if(!pjUid()){openSignIn('account');return f
     LS.set('sdesk.lastpj',{pid,did});pjListen();pjTend();pjChrome(true);if(sdRole()==='v'){V.tab='notes';renderSide();}setSave('ok','Saved to the project');return true;}
   catch(err){console.error(err);PJ.loading=false;toast(err&&err.code==='permission-denied'?'That project isn’t shared with this account.':'The project could not be opened. Check your connection.',6000);if(!wasOpen){PJ.id=null;PJ.doc=null;}return false;}}
 function pjListen(){const D=pjD();const db=pjDB();
-  PJ.unsub.push(db.doc(pjP()).onSnapshot(s=>{if(!s.exists)return;const d=s.data();const was=JSON.stringify(PJ.doc&&PJ.doc.members&&PJ.doc.members[pjUid()]);PJ.doc=d;
+  PJ.unsub.push(db.doc(pjP()).onSnapshot(s=>{if(!s.exists)return;const d=s.data();const was=JSON.stringify(PJ.doc&&PJ.doc.members&&PJ.doc.members[pjUid()]);PJ.doc=d;rvSoon();
     if(!(d.memberIds||[]).includes(pjUid())){toast('You were removed from this project.',6000);pjClose();loadSample&&loadSample();return;}
     if(JSON.stringify(d.members[pjUid()])!==was){pjResync();return;}const ds=d.drafts||[];if(ds.length&&ds[ds.length-1].id!==PJ.did&&PJ.seenLatest!==ds[ds.length-1].id){PJ.seenLatest=ds[ds.length-1].id;if(PJ.ready)toast(`${ds[ds.length-1].draft} is now in the project. Open it from the draft menu (Drafts…).`,7000);}PJ.ready=true;pjChrome();pjTend();},()=>{}));
   pjWatch(db.doc(D),true);
@@ -5641,7 +5724,7 @@ const ord8=ks=>fmt8(ks.reduce((a,k)=>a+SC[k].e8,0));
   sceneGroups().forEach(g=>{parts.push(['d'+g.id,`<div class="dayHd"><b>${esc(g.t)}</b><span>${nScenes(g.ks.map(k=>SC[k]))} scene${nScenes(g.ks.map(k=>SC[k]))===1?'':'s'} · ${ord8(g.ks)} pages</span></div>`]);g.ks.forEach(k=>{const s=SC[k];for(let i=s.i;i<=s.end;i++)parts.push(['e'+i,elHTML(i)]);});});
   pagePaint(parts);renderMargin();renderInk();};}
 function syncOrd(){const on=shootOn()?'shoot':'script';document.querySelectorAll('#navOrd [data-ord]').forEach(b=>{b.classList.toggle('on',b.dataset.ord===on);b.setAttribute('aria-pressed',b.dataset.ord===on);if(b.dataset.ord==='shoot'){b.disabled=!hasDays();b.title=hasDays()?'':'No Shoot Days';}});}
-$('#navOrd').addEventListener('click',e=>{const b=e.target.closest('[data-ord]');if(!b||!S||b.classList.contains('on'))return;LS.set('sdesk.order.'+(PJ.id||S.id),b.dataset.ord);const k=cur;renderAll(true);if(V.view==='script'&&heads[k]){cur=k;spyHold=Date.now()+900;spyLock=true;heads[k].scrollIntoView({block:'start'});}const row=document.querySelector(`.sRow[data-k="${k}"]`);if(row)row.scrollIntoView({block:'nearest'});});
+$('#navOrd').addEventListener('click',e=>{const b=e.target.closest('[data-ord]');if(!b||!S||b.classList.contains('on'))return;LS.set('sdesk.order.'+(PJ.id||S.id),b.dataset.ord);const k=cur;renderAll(true);if(V.view==='script'&&heads[k]){cur=k;spyHold=Date.now()+900;spyLock=true;heads[k].scrollIntoView({block:'start'});}const row=navRows(k)[0];if(row)row.scrollIntoView({block:'nearest'});});
 
 /* ---- creating and changing layers (owners) ---- */
 // Settings › Layers in a team project: the project's own layers, for its Owners (AS57, BD25)
@@ -5755,26 +5838,19 @@ async function pjLink(){if(!inPJ()||!CAN.edit||PJ.loading||!S||!S.els.length||PJ
   lkDraw();}
 {const _d=doSave;doSave=async function(){const r=await _d.apply(this,arguments);lnkSoon();if(inPJ())pjLinkSoon();if(S&&S.id)linkPush(S.id);return r;};}
 {const _o=pjOpen;pjOpen=async function(){const ok=await _o.apply(this,arguments);if(ok&&inPJ()){try{const l=await pjDB().doc(pjD()+'/lk/link').get();const d=l.exists?l.data():{};PJ.linkJ=d.j||'';PJ.linkTH=d.th||'';PJ.linkTN=d.tn||0;LK.sp={at:d.at||0,err:''};}catch(e){PJ.linkJ='';PJ.linkTH='';PJ.linkTN=0;}pjLinkSoon();pjPropsWatch();}return ok;};}
-/* ---- shot changes proposed in Shot Plot ---- */
+/* ---- shot changes proposed in Shot Plot: they wait in Review (B1). Only for a plan with no production: one The Grove links takes its
+   shots from there ---- */
 PJ.props=[];
-function pjPropsWatch(){PJ.props=[];if(!CAN.edit)return;let first=true;PJ.unsub.push(pjDB().collection(pjP()+'/props').where('status','==','open').onSnapshot(q=>{const n0=PJ.props.length;PJ.props=q.docs.map(d=>{const v=d.data();let x={};try{x=JSON.parse(v.j);}catch(e){}return Object.assign({id:d.id},v,{d:x});}).sort((a,b)=>a.at-b.at);
-    if(!first&&PJ.props.length>n0)toast(`${PJ.props.length} shot change${PJ.props.length===1?'':'s'} from Shot Plot to review. Open the draft menu ▸ Shot Changes To Review.`,7000);first=false;pjPropsChrome();},()=>{}));}
-function pjPropsChrome(){const n=inPJ()?PJ.props.length:0;const m=$('#scriptMenu');if(m&&!m.querySelector('[data-m="shotProps"]')){const h=m.querySelector('[data-m="lockT"]');if(h)h.insertAdjacentHTML('afterend','<button data-m="shotProps" hidden>Shot Changes To Review</button>');}
-  const b=m&&m.querySelector('[data-m="shotProps"]');if(b){b.hidden=!n;b.firstChild.textContent=`Shot Changes To Review (${n})`;}const c=$('#bScript');if(c){let d=c.querySelector('.pjDot');if(!d){c.style.position='relative';c.insertAdjacentHTML('beforeend','<b class="pjDot" hidden></b>');d=c.querySelector('.pjDot');}d.hidden=!n;}}
-{const _ma=menuAct;menuAct=function(m){if(m==='shotProps')return openShotProps();return _ma(m);};}
-function openShotProps(){const desc=p=>{const d=p.d;return d.kind==='rename'?`Rename <b>${esc(d.from)}</b> to <b>${esc(d.to)}</b> · scene ${esc(d.sc)}`:d.kind==='add'?`Add shot <b>${esc(d.to)}</b> to scene ${esc(d.sc)}${d.desc?' · '+esc(d.desc):''}`:`Cut <b>${esc(d.from||d.to)}</b> from scene ${esc(d.sc)}`;};
-  openModal(`<h3>Shot Changes To Review</h3>
-   ${PJ.props.map(p=>`<div class="shReq"><div><b>${esc(nameOf(p.by,p.byN))}</b> ${roleTag(p.by)} <small>${ago(p.at)}</small><div>${desc(p)}</div></div><div class="shReqB"><button class="btn sm" data-pdec="${p.id}">Decline</button><button class="btn sm pri" data-pacc="${p.id}">Accept</button></div></div>`).join('')||'<p>Nothing to review.</p>'}
-   <div class="mFoot"><button class="btn pri" data-close>Done</button></div>`,true);
-  $('#modalBox').onclick=async e=>{const b=e.target.closest('[data-pacc],[data-pdec]');if(!b)return;const id=b.dataset.pacc||b.dataset.pdec;const p=PJ.props.find(x=>x.id===id);if(!p)return;const d=p.d;
-    if(b.dataset.pacc){const u=S.setups.find(x=>x.id===d.sdId);
-      if(d.kind==='rename'){if(!u){toast('That shot is no longer in the script.');return;}pushUndo();u.label=d.to;u.auto=false;afterSetups();}
-      else if(d.kind==='add'){const s=SC.find(z=>String(z.num).toLowerCase()===String(d.sc).toLowerCase());if(!s){toast(`Scene ${d.sc} isn’t in this draft.`);return;}if(!u){pushUndo();S.setups.push({id:d.sdId,label:d.to,desc:d.desc||'',e0:s.i,e1:s.i,o0:0,o1:null,shot:false,off:[],auto:false,unl:1});afterSetups();}}
-      else if(d.kind==='cut'){if(u){pushUndo();DF_SKIPLOG=true;S.setups=S.setups.filter(x=>x!==u);dfLog(S,{kind:'cut',id:u.id,label:u.label});afterSetups();DF_SKIPLOG=false;dfSeenSync();}}
-      scheduleSave();}
-    try{await pjDB().doc(pjP()+'/props/'+id).update({status:b.dataset.pacc?'accepted':'declined',decBy:pjName(),decAt:Date.now()});}catch(x){toast('That couldn’t be saved. Check your connection.',5000);return;}
-    PJ.props=PJ.props.filter(x=>x.id!==id);pjPropsChrome();toast(b.dataset.pacc?(d.kind==='add'?`${d.to} added. It isn’t lined yet: select its lines and use it from the shot card.`:'Accepted'):'Declined. Shot Plot puts it back.',5000);openShotProps();};}
-{const _rs=renderStats;renderStats=function(){const r=_rs.apply(this,arguments);try{pjPropsChrome();}catch(e){}return r;};}
+const pjProps=()=>inPJ()&&!(PJ.doc.grove||[]).length?PJ.props:[];
+function pjPropsWatch(){PJ.props=[];if(!CAN.edit)return;let first=true;PJ.unsub.push(pjDB().collection(pjP()+'/props').where('status','==','open').onSnapshot(q=>{const n0=PJ.props.length;PJ.props=q.docs.map(d=>{const v=d.data();let x={};try{x=JSON.parse(v.j);}catch(e){}return Object.assign({id:d.id},v,{d:x});}).sort((a,b)=>a.at-b.at);const n=pjProps().length;
+    if(!first&&n>n0)toast(`${n} Shot Change${n===1?'':'s'} From Shot Plot`,7000,{label:'Review',fn:()=>{const x=rvAll().find(y=>y.g==='plot');if(x)rvShow(x.gk,x.id);}});first=false;rvSoon();},()=>{}));}
+async function plAnswer(p,yes){const d=p.d;if(yes){const u=S.setups.find(x=>x.id===d.sdId);
+    if(d.kind==='rename'){if(!u){toast('That Shot Is No Longer In The Script');return;}pushUndo();u.label=d.to;u.auto=false;afterSetups();}
+    else if(d.kind==='add'){const s=SC.find(z=>String(z.num).toLowerCase()===String(d.sc).toLowerCase());if(!s){toast(`Scene ${d.sc} Isn’t In This Draft`);return;}if(!u){pushUndo();S.setups.push({id:d.sdId,label:d.to,desc:d.desc||'',e0:s.i,e1:s.i,o0:0,o1:null,shot:false,off:[],auto:false,unl:1});afterSetups();}}
+    else if(d.kind==='cut'){if(u){pushUndo();DF_SKIPLOG=true;S.setups=S.setups.filter(x=>x!==u);dfLog(S,{kind:'cut',id:u.id,label:u.label});afterSetups();DF_SKIPLOG=false;dfSeenSync();}}
+    scheduleSave();}
+  try{await pjDB().doc(pjP()+'/props/'+p.id).update({status:yes?'accepted':'declined',decBy:pjName(),decAt:Date.now()});}catch(x){toast('That Couldn’t Be Saved. Check Your Connection.',5000);return;}
+  PJ.props=PJ.props.filter(x=>x.id!==p.id);renderNav();rvSoon();}
 
 /* ---- Watermarks on PDF exports: the Clementine Films seal and "Prepared for" ---- */
 const DL_N={y:'Can download',n:'Download, no name',v:'View only'};
@@ -5881,12 +5957,12 @@ function nwList(){if(!inPJ()||!PJ.docs||PJ.loading)return [];const st=nwSt(),me=
 function nwSeen(ids){ids=ids.filter(Boolean);if(!ids.length)return;const st=nwSt(),now=Date.now();ids.forEach(i=>st.ids[i]=now);
   const cut=now-90*864e5;Object.keys(st.ids).forEach(k=>{if(st.ids[k]<cut)delete st.ids[k];});LS.set(nwKey(),st);nwPaint();}
 function nwPaint(){document.querySelectorAll('.nwDot').forEach(e=>e.remove());document.querySelectorAll('.nwNew').forEach(e=>e.classList.remove('nwNew'));if(!inPJ())return;
-  const L=nwList();const by={};L.forEach(x=>{if(x.k>=0)by[x.k]=(by[x.k]||0)+1;});
-  Object.entries(by).forEach(([k,n])=>{const r=document.querySelector(`.sRow[data-k="${k}"]`);if(r)r.insertAdjacentHTML('beforeend',`<span class="nwDot" title="${n} new from your team since you last opened this scene">${n}</span>`);});
+  const L=nwList();const by={};L.forEach(x=>{const r=x.k>=0&&navRows(x.k)[0];if(r)by[r.dataset.k]=(by[r.dataset.k]||0)+1;});
+  Object.entries(by).forEach(([k,n])=>{const r=document.querySelector(`.sRow[data-k="${k}"]`);if(r)r.querySelector('.s').insertAdjacentHTML('beforeend',`<span class="nwDot" title="${n} new from your team since you last opened this scene">${n}</span>`);});
   const ids=new Set(L.flatMap(x=>[x.id,x.p]));document.querySelectorAll('.mnote[data-mn]').forEach(e=>{if(ids.has(e.dataset.mn))e.classList.add('nwNew');});}
 {const _r=renderNav;renderNav=function(){const r=_r.apply(this,arguments);try{nwPaint();}catch(e){}return r;};}
 {const _r=renderAll;renderAll=function(){const r=_r.apply(this,arguments);setTimeout(()=>{try{nwPaint();}catch(e){}},0);return r;};}
-document.addEventListener('click',e=>{if(!inPJ())return;const r=e.target.closest('.sRow[data-k]');if(r){const k=+r.dataset.k;setTimeout(()=>nwSeen(nwList().filter(x=>x.k===k).map(x=>x.id)),0);return;}
+document.addEventListener('click',e=>{if(!inPJ())return;const r=e.target.closest('.sRow[data-k]');if(r&&!e.target.closest('[data-tw]')){const ks=r.dataset.ks||'';setTimeout(()=>nwSeen(nwList().filter(x=>ks.includes('|'+x.k+'|')).map(x=>x.id)),0);return;}
   const n=e.target.closest('.mnote[data-mn]');if(n){const id=n.dataset.mn;nwSeen(nwList().filter(x=>x.id===id||x.p===id).map(x=>x.id));}},true);
 
 /* activity: each save is summarised and written a little later, in plain words */
@@ -6077,6 +6153,105 @@ function renderExBar(){const b=$('#exBar');if(!b)return;const on=!!(S&&S.example
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';
 // light / dark switch (first visit follows the device setting)
 $('#bTheme').onclick=()=>{const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');const t=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('sdesk.theme',t);}catch(e){}};
+/* ============================================================
+   Passes (B2): the pass picker sets what shows for the job at hand: the tools beside the selection and in the view bar, the layers, and
+   what the side panel opens on. Nothing is hidden for good: every other tool is under More, on its key and in ⌘K, and Layers still
+   switches anything on or off. V.pass is the person's own, saved to the account. S.pass says which pass a script's layers were last set
+   for, so a script opened later is set once and what is changed by hand after that stays.
+   Room for Markup: ['markup','Markup',{dock:[…],panel:'review',ly:'dev'}] goes last in PASSES.
+   ============================================================ */
+const PASSES=[['bd','Breakdown',{dock:['tag','note'],panel:'scene',ly:'prod',on:['tags','sug']}],['line','Lining',{dock:['setup'],draw:1,panel:'cov',ly:'dir',on:['lines']}],['notes','Notes',{dock:['note','hl'],panel:'notes',ly:PEN,on:[]}],['rev','Revisions',{dock:['note'],cmp:1,panel:'drafts',ly:'',on:['rev']}]];
+const passOf=id=>(PASSES.find(p=>p[0]===(id===undefined?V.pass:id))||['','All Passes',{dock:['note','setup','tag','hl'],draw:1,on:['tags','sug','lines','rev']}]);
+const passName=()=>V.pass&&passOf()[0]?passOf()[1]+' Pass':'All Passes';
+// the layer a pass works on: the script's own by its id; in a team, the project's copy of it, else the one made for that job
+function passLy(ly){if(!ly)return '';if(LY.some(l=>l[0]===ly))return ly;const T={prod:[/^prod/i,/breakdown|producing/i,''],dir:[/^dir/i,/shot|directing|lining/i,'shots']}[ly];if(!T)return '';
+  const L=LY.filter(l=>l[0]!==PEN&&l[0]!=='_none').map(l=>({id:l[0],n:l[1],o:pjLayer(l[0])||{}}));const f=L.find(l=>T[2]&&l.o.tpl===T[2])||L.find(l=>T[0].test(l.o.root||''))||L.find(l=>T[1].test(l.n));return f?f.id:'';}
+function passLook(){const p=passOf()[2],has=k=>p.on.includes(k);S.pass=V.pass||'';S.tagsHidden=!has('tags');S.sugHidden=!has('sug');S.linesHidden=!has('lines');S.revHidden=!has('rev');SUGC=null;
+  S.lyHidden={};if(V.pass){const ly=passLy(p.ly);if(ly||!p.ly)LY.forEach(l=>{if(l[0]!==ly)S.lyHidden[l[0]]=1;});if(ly&&CAN.note&&lyMine(ly))S.lyActive=ly;}}
+function passSync(){const p=passOf()[2],b=$('#bPass');if(!b)return;b.innerHTML=`<span>${passName()}</span> <i class="car">▾</i>`;$('#passMenu').innerHTML=passItems();const off=document.body.classList;off.toggle('noDraw',!p.draw);off.toggle('passRev',!!p.cmp);}
+const passItems=()=>PASSES.map(([id,n])=>`<button role="menuitemradio" data-m="pass:${id}" aria-checked="${V.pass===id}">${n}</button>`).join('')+`<hr><button role="menuitemradio" data-m="pass:" aria-checked="${!passOf()[0]}">All Passes</button>`;
+function setPass(id){if(!S)return;V.pass=passOf(id)[0];if(V.pen&&!passOf()[2].draw)setPen(false);hideDock();passLook();if(V.view!=='script')setView('script');
+  const p=passOf()[2].panel;if(p==='scene'||p==='cov')V.tab='scene';else if(p==='notes')V.tab='notes';if(p==='cov')secSet('sc.cov',true);if(p&&p!=='drafts'&&!V.narrow)V.side=true;if(V.narrow){V.nav=false;V.side=false;}
+  applyUI();renderAll(true);renderLayers();passSync();scheduleSave();if(p==='cov')panIn(document.querySelector('#panel [data-sec="sc.cov"]'));if(p==='drafts')openDrafts('changes');}
+// a script opened while a pass is on is shown the way that pass shows it, once
+function passOpen(){if(SHARE_ID||!V.pass||S.pass===V.pass)return;passLook();}
+$('#bCmp').addEventListener('click',()=>{if(S.prev)openCompare();else openDrafts('changes');});
+{const _ma=menuAct;menuAct=function(m){if(String(m).startsWith('pass:'))return setPass(m.slice(5));return _ma.apply(this,arguments);};}
+passSync();
+/* ============================================================
+   Go To (B3, K13): ⌘K, from anywhere, a field or a dialog included, or the button beside Undo. One box over whatever is open; nothing under
+   it closes until something is chosen. Every word typed has to begin a word of the result; a number has to be the same number. A shoot
+   day named with an export ("sides day 2") is one of The Grove's days (gDays). cmAll() is everything that can be found.
+   ============================================================ */
+const CM={on:false,L:[],i:0,was:null,sel:null,dr:null};
+const cmN=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const cmScript=()=>!!(S&&S.els&&S.els.length);
+function cmDrafts(){const me=S,k=S&&S.id;if(!cmScript()||SHARE_ID)return;if(inPJ()){CM.dr={k,L:(PJ.doc.drafts||[]).map(d=>({id:d.id,t:draftShort(d)}))};return;}if(CM.dr&&CM.dr.k===k&&Date.now()-CM.dr.at<60000)return;CM.dr={k,at:Date.now(),L:[]};
+  if(!S.prev&&!S.next)return;dfChain().then(ch=>{if(S!==me)return;CM.dr={k,at:Date.now(),L:ch.map(x=>({id:x.id,t:draftShort(x)}))};if(CM.on){CM.all=cmAll();cmDraw();}},()=>{});}
+async function cmDraft(id){if(dirty)await doSave();if(!await openScript(id))toast('Couldn’t Open That Draft',5000);}
+function cmAll(){const L=[],ed=CAN.edit&&!SHARE_ID,own=CAN.manage&&!SHARE_ID,bd=CAN.seeBd&&!SHARE_ID,sc=cmScript();const add=(t,kind,words,go,o)=>L.push(Object.assign({t,kind,w:cmN(t+' '+words).split(' '),go},o));
+  if(sc)SC.forEach((s,k)=>{const p=isPart(s)||s.pt;add(`${s.num} · ${scTitle(s)}`,p?'Part':'Scene','scene part',()=>p&&bd?goSec(k,'head'):setCur(k,true),{mono:1,num:cmN(s.num),p:3});});
+  if(SHARE_ID)return L;
+  if(sc&&bd){shotsAll().forEach(u=>{const s=SC[elSc[u.e0]];if(s)add(`Shot ${u.label}`,'Shot',[u.desc,specTxt(u)].join(' '),()=>navShot(u.id),{sub:u.desc||'',num:cmN(u.label),p:2});});
+    const E=allEls();CATS.forEach(([c,n])=>{if(E[c])E[c].forEach((o,k)=>add(o.name,n,'element',()=>openElement(c+'|'+k),{cat:c,p:2}));});}
+  const act=(t,words,go,kind)=>add(t,kind||'Action',words,go,{p:1});
+  if(sc){STUDIO.forEach(([g,n,l])=>l.forEach(([id,t])=>{if(dlOff()&&DL_ONLY.includes(id))return;add(t,'Print & Export','print export pdf '+({csvScenes:'csv',csvEls:'csv',csvSetups:'csv shots',dayLined:'lining',notes:'word'}[id]||''),()=>openStudio(id),{p:2,ex:id});}));act('Print & Export','pdf download',()=>openExportHub());}
+  if(CM.dr&&S&&CM.dr.k===S.id)CM.dr.L.forEach(d=>{if(d.id!==S.id)add(d.t,'Draft','draft revision open version',()=>cmDraft(d.id),{p:2});});
+  if(sc){act('Drafts','timeline history revisions changes',()=>openDrafts());if(S.prev)act('Compare Drafts','side by side revisions',()=>openCompare());act('Credits','written directed produced by contact title',()=>openCredits());
+    if(own){menuItemsLock().forEach(x=>L.push(Object.assign({w:cmN(x.t+' '+x.words).split(' '),kind:'Action',p:1},x)));}
+    PASSES.forEach(([id,n])=>act(n+' Pass','pass',()=>setPass(id)));act('All Passes','pass everything',()=>setPass(''));
+    act('Script','view page',()=>setView('script'),'View');if(bd){BD_TABS.forEach(([id,n])=>act('Breakdown · '+n,'view table report',()=>{V.bdTab=id;saveUI();if(V.view==='report')renderReport();else setView('report');},'View'));
+      const tab=(t,n,w)=>act(n,'panel tab '+w,()=>{V.tab=t;V.side=true;if(V.narrow)V.nav=false;if(t==='review')rvEnter();applyUI();saveUI();renderSide();},'View');if(ed)tab('review','Review','spotted suggested suggestions');tab('scene','Scene Details','');tab('els','Elements','props cast');tab('story','Story','beats characters');}
+    act('Notes','panel tab',()=>{V.tab='notes';V.side=true;if(V.narrow)V.nav=false;applyUI();saveUI();renderSide();},'View');
+    act('All Notes','show hide',()=>{setView('script');$('#bNotesAll').click();});act('Layers','show hide tags revision marks',()=>{setView('script');if($('#lyPop').hidden)$('#bLayers').click();});if(CAN.note)act('Draw','pen pencil ink',()=>{setView('script');setPen(true);});
+    act('Keyboard Selection','select words',()=>{setView('script');kbStart();});act('Larger Text','zoom in bigger',()=>zoomBy(.1));act('Smaller Text','zoom out',()=>zoomBy(-.1));
+    if(bd&&SC[cur]){act(`Coverage Grid · Scene ${SC[cur].num}`,'shots lining',()=>openCoverage(cur));if(CAN.note)act(`Add A Note On Scene ${SC[cur].num}`,'scene',()=>{V.tab='scene';goSec(cur,'notes');addGn('scene',SC[cur].key);});}
+    if(CAN.note)act('Add A Script Note','whole',()=>{V.tab='notes';V.side=true;if(V.narrow)V.nav=false;applyUI();renderSide();addGn('script');});
+    if(!dlOff())act('Download A Backup','save file',()=>menuAct('backup'));}
+  act('My Scripts','library open projects',()=>openLibrary());act('Import A Script','new pdf final draft fountain fdx',()=>openImport());act('Share','team invite link people',()=>menuAct('shareP'));
+  const set=(t,w,go)=>act(t,'settings '+w,go,'Setting');
+  if(sc&&ed){set(`Turn ${NYU()?'Off':'On'} NYU Tisch Features`,'special scenes level',()=>menuAct('nyu'));set('Tag Categories','colors',()=>openCats());set('Note Types','',()=>openNoteTypes());}
+  set(`Turn ${nyuMine()?'Off':'On'} NYU For New Imports`,'default',()=>menuAct('nyuMine'));if(sc&&own)set('Edit Layers','new color',()=>openLayers());set('Light Or Dark Mode','theme',()=>menuAct('theme'));set('How It Works','help keys shortcuts',()=>openHelp());set('Account And Saving','folder backup name',()=>openStorage());
+  if(ACCT_FB)if(acctUser())set('Sign Out','account',()=>menuAct('signout'));else set('Sign In','account',()=>menuAct('signin'));
+  return L;}
+// locking, and bringing in a revision, by its color: "lock blue"
+function menuItemsLock(){const out=[];const pick=(id,c)=>{const n=$('#'+id);if(n){n.value=String(c);n.dispatchEvent(new Event('change',{bubbles:true}));if(n.onchange&&id==='ndCol')n.focus();else n.focus();}};
+  if(!S.lock){out.push({t:'Lock As Shooting Script',words:'',go:()=>openLock()});REVC.forEach(([n],c)=>out.push({t:`Lock As Shooting Script · ${n}`,words:'color revision',need:n.toLowerCase(),go:()=>{openLock();pick('lkCol',c);}}));out.push({t:'Import New Draft',words:'revision',go:()=>openNewDraft()});}
+  else{const used=S.lock.cols||{},nx=revNext();out.push({t:`Import ${revName(nx)} Revision`,words:'new draft lock',go:()=>openNewDraft()});for(let c=0;c<18;c++)if(!used[c]&&c!==nx)out.push({t:`Import ${revName(c)} Revision`,words:'new draft lock color',need:cmN(revName(c)),go:()=>{openNewDraft();pick('ndCol',c);}});out.push({t:'Unlock',words:'shooting script lock',go:()=>openUnlock()});}
+  return out;}
+// how well one result answers the words typed, 0 = not at all
+function cmHit(x,T){let n=0;if(x.need&&!x.need.split(' ').every(w=>T.some(t=>t.length>2&&w.startsWith(t))))return 0;for(const t of T){const num=/^\d+$/.test(t);let b=0;for(const w of x.w){const v=w===t?3:num?(w.startsWith(t)&&/^\d+[a-z]/.test(w)?1.5:0):w.startsWith(t)?2:0;if(v>b)b=v;}if(!b)return 0;n+=b;}
+  const q=T.join(' '),tn=cmN(x.t);if(tn===q)n+=6;else if(tn.startsWith(q))n+=3;if(x.num&&(x.num===q||'scene '+x.num===q||'shot '+x.num===q))n+=8;return n/T.length+(x.p||0)*.1+(n>0?T.length:0);}
+function cmFind(raw){const q=cmN(raw);if(!q)return [];let T=q.split(' ');if(T.length>1){const f=T.filter(t=>!/^(the|to|go|a|of)$/.test(t));if(f.length)T=f;}const out=[],put=(x,s)=>out.push([s,out.length,x]);
+  // "add prop revolver": the category, and what is left is the element's name
+  if(T[0]==='add'&&CAN.edit&&!SHARE_ID&&SC[cur]){const rest=raw.trim().split(/\s+/).slice(1);CATS.forEach(([c,n])=>{const W=cmN(catOne(c)+' '+n).split(' ');let j=0;while(j<rest.length&&W.some(w=>w.startsWith(cmN(rest[j]))&&cmN(rest[j])))j++;if(rest.length&&!j)return;const nm=rest.slice(j).join(' ');put({t:`Add ${catOne(c)}${nm?' · '+nm:''}`,kind:'Scene '+SC[cur].num,cat:c,go:()=>cmAdd(c,nm)},30+j-(c==='props'?0:.1));});}
+  // a day: only The Grove's schedule has them
+  const dm=q.match(/\bday\s*(\d+)?\b/),D=dm&&!SHARE_ID?gDays():[];let days=0;
+  if(D.length){const o=q.replace(dm[0],' ').trim().split(' ').filter(Boolean);const many=new Set(D.map(d=>d.p)).size>1;D.forEach(d=>{const n=(String(d.day).match(/\d+/)||[''])[0];if(dm[1]&&n!==dm[1])return;[['sides','Sides'],['dayLined','Lined Script']].forEach(([id,t],j)=>{const W=cmN(t).split(' ');if(o.length&&!o.every(w=>W.some(z=>z.startsWith(w))))return;days++;put({t:`${t} · ${d.day}`,sub:[many?d.t:'',d.date].filter(Boolean).join(' · '),kind:'Print & Export',go:()=>cmDay(id,d)},40-j*.1-(+n||0)*.001);});});}
+  CM.all.forEach(x=>{const s=cmHit(x,T);if(s)put(x,s);});
+  if(dm&&dm[1]){const o=q.replace(dm[0],' ').trim().split(' ').filter(Boolean);if(o.length&&!days)CM.all.forEach(x=>{if(!x.ex)return;const s=cmHit(x,o);if(s&&!out.some(z=>z[2]===x))put(x,s-5);});}
+  // a number on its own can still mean that scene
+  if(T.length>1)T.filter(t=>/\d/.test(t)).forEach(t=>CM.all.forEach(x=>{if(x.num!=null&&/Scene|Part/.test(x.kind)&&(x.num===t||x.num.startsWith(t+' '))&&!out.some(z=>z[2]===x))put(x,-9);}));
+  return out.sort((a,b)=>b[0]-a[0]||a[1]-b[1]).slice(0,12).map(z=>z[2]);}
+function cmDay(id,d){openStudio(id);const n=[...document.querySelectorAll('#modalBox .gdD')].find(z=>z.dataset.gd===d.p+'|'+d.day);if(n){n.classList.add('on');n.scrollIntoView({block:'nearest'});}}
+function cmAdd(c,name){V.addCat=c;goSec(cur,'els');const f=$('#addName');if(!f)return;$('#addCat').value=c;f.value=name;f.focus();if(name)f._typing=true;panIn(f.closest('.addRow'));}
+function cmDraw(){const q=$('#cmQ').value;CM.L=cmFind(q);CM.i=Math.min(CM.i,Math.max(0,CM.L.length-1));const r=$('#cmR');r.innerHTML=CM.L.map((x,i)=>`<div class="cmO${i===CM.i?' on':''}${i&&CM.L[i-1].kind!==x.kind?' br':''}" role="option" id="cm${i}" data-ci="${i}" aria-selected="${i===CM.i}">${x.cat?`<i style="${catSty(x.cat)}"></i>`:''}<span${x.mono?' class="sc"':''}>${esc(x.t)}${x.sub?` <small>${esc(x.sub)}</small>`:''}</span><em>${esc(x.kind)}</em></div>`).join('')||(cmN(q)?'<div class="cmNil">No Matches</div>':'');
+  $('#cmQ').setAttribute('aria-activedescendant',CM.L.length?'cm'+CM.i:'');}
+function cmMove(d){if(!CM.L.length)return;CM.i=(CM.i+d+CM.L.length)%CM.L.length;document.querySelectorAll('#cmR .cmO').forEach((n,i)=>{n.classList.toggle('on',i===CM.i);n.setAttribute('aria-selected',i===CM.i);if(i===CM.i)n.scrollIntoView({block:'nearest'});});$('#cmQ').setAttribute('aria-activedescendant','cm'+CM.i);}
+// a review that would lose its place (a new draft being matched) closes only by its own Cancel, so nothing opens over it
+function cmOpen(){if(CM.on||!$('#welcome').hidden||MODAL_ESC&&$('#modal').classList.contains('open'))return;closeMenus();CM.was=document.activeElement;CM.sel=dockMode==='sel'&&curSel?curSel:null;CM.on=true;CM.i=0;CM.all=cmAll();cmDrafts();$('#cmd').hidden=false;const f=$('#cmQ');f.value='';cmDraw();f.focus();}
+function cmClose(back){if(!CM.on)return;CM.on=false;$('#cmd').hidden=true;$('#cmQ').blur();const w=CM.was;CM.was=null;if(!back)return;if(w&&w!==document.body&&w.isConnected&&w.focus)w.focus({preventScroll:true});else if(CM.sel){const r=selRange(CM.sel);if(r){const g=window.getSelection();g.removeAllRanges();g.addRange(r);}}}
+function cmGo(i){const x=CM.L[i];if(!x)return;cmClose(false);hideDock();if($('#modal').classList.contains('open')){stRet=null;closeModal();}x.go();}
+$('#cmQ').addEventListener('input',()=>{CM.i=0;cmDraw();});
+$('#cmd').addEventListener('mousedown',e=>{if(e.target.id==='cmd'){e.preventDefault();cmClose(true);}else if(!e.target.closest('#cmQ'))e.preventDefault();});
+$('#cmR').addEventListener('click',e=>{const o=e.target.closest('[data-ci]');if(o)cmGo(+o.dataset.ci);});
+$('#cmR').addEventListener('mousemove',e=>{const o=e.target.closest('[data-ci]');if(o&&+o.dataset.ci!==CM.i)cmMove(+o.dataset.ci-CM.i);});
+$('#bFind').addEventListener('click',()=>cmOpen());
+{const _ma=menuAct;menuAct=function(m){if(m==='goto')return cmOpen();return _ma.apply(this,arguments);};}
+window.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&!e.altKey&&!e.shiftKey&&e.code==='KeyK'){e.preventDefault();e.stopImmediatePropagation();if(CM.on)cmClose(true);else cmOpen();return;}
+  if(!CM.on)return;const k=e.key;if((e.metaKey||e.ctrlKey)&&e.code==='KeyP'){cmClose(false);return;}
+  if(k==='Escape'||k==='Enter'||k==='ArrowDown'||k==='ArrowUp'||k==='Tab'){e.preventDefault();if(e.isComposing)return;if(k==='Escape')cmClose(true);else if(k==='Enter')cmGo(CM.i);else if(k!=='Tab')cmMove(k==='ArrowDown'?1:-1);}
+  e.stopImmediatePropagation();},true);
 /* ---- a link from The Grove: ?open=<script>&scene=<scene id> opens the script's current draft at that scene. The address is cleaned at
    once and the link kept for this tab, so it holds through signing in ---- */
 let GOTO=null;{const q=new URLSearchParams(location.search);const id=q.get('open');if(id&&!SHARE_ID){GOTO={id,sid:q.get('scene')||''};q.delete('open');q.delete('scene');try{sessionStorage.setItem('sdesk.goto',JSON.stringify(GOTO));}catch(e){}try{history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);}catch(e){}}else if(!SHARE_ID)try{GOTO=JSON.parse(sessionStorage.getItem('sdesk.goto')||'null');}catch(e){}}
@@ -6142,17 +6317,12 @@ document.addEventListener('keydown',e=>{const md=$('#modal');const modal=md.clas
   if(e.shiftKey&&!e.altKey&&e.code==='KeyN'){if(V.view!=='script')return;e.preventDefault();const b=$('#bNotesAll');if(b)b.click();return;}});
 
 /* ---- every clickable row, name and label can be reached with Tab and opened with Return (BD41) ---- */
-const KB_SEL='tr[data-clgo],tr[data-pmgo],span[data-el],b[data-el],.nItem[data-go],.bRow[data-bgo],tr[data-cgo],tr[data-k],th[data-cvu],td.cvC[data-cvc],.cvF span[data-cvgo]';
+const KB_SEL='tr[data-clgo],tr[data-pmgo],span[data-el],b[data-el],.nItem[data-go],.bRow[data-bgo],tr[data-cgo],th[data-cvu],td.cvC[data-cvc],.cvF span[data-cvgo]';
 function kbify(root){if(!root)return;root.querySelectorAll(KB_SEL).forEach(n=>{if(/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(n.tagName))return;if(!n.hasAttribute('tabindex'))n.setAttribute('tabindex','0');if(!n.hasAttribute('role'))n.setAttribute('role','button');});}
 {let q=0;const roots=['#panel','#reportWrap','#modalBox'];const mo=new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;roots.forEach(r=>kbify($(r)));});});roots.forEach(r=>{const n=$(r);if(n)mo.observe(n,{childList:true,subtree:true});});}
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key!=='Enter'&&e.key!==' ')||!t||!t.getAttribute||t.getAttribute('role')!=='button'||/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;e.preventDefault();t.click();});
 
-/* ---- the suggested-tag pop-up moves with its words as the page scrolls (SV14) ---- */
-let SUG_AT=null;
-document.addEventListener('click',e=>{const sp=e.target.closest&&e.target.closest('#page .sug');if(!sp)return;const r=sp.getBoundingClientRect();SUG_AT={key:sp.dataset.sug,dx:e.clientX-r.left};setTimeout(sugFollow,0);},true);
-function sugFollow(){const p=$('#sugPop');if(!p||p.hidden||!SUG_AT)return;const a=document.querySelector(`#page .sug[data-sug="${SUG_AT.key}"]`);if(!a){p.hidden=true;return;}const r=a.getBoundingClientRect();const w=300;
-  p.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+SUG_AT.dx-w/2))+'px';p.style.top=(r.bottom+8)+'px';}
-$('#scriptWrap').addEventListener('scroll',()=>requestAnimationFrame(()=>{sugFollow();placeDock();}),{passive:true});
+$('#scriptWrap').addEventListener('scroll',()=>requestAnimationFrame(()=>placeDock()),{passive:true});
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>placeDock());ro.observe($('#dock'));ro.observe($('#scriptWrap'));ro.observe($('#page'));}
 
 /* ---- a dialog that steps (the draft review) goes back a step on Escape and closes only by Cancel (AS42) ---- */
@@ -6221,7 +6391,7 @@ function prefApply(keys,initial){if(!keys.length)return;let all=false;
   keys.forEach(k=>{
     if(k==='sdesk.theme'){const t=prefRaw(k);if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;}
     else if(k==='sdesk.ui'){let o={};try{o=JSON.parse(prefRaw(k))||{};}catch(e){}
-      if(initial){['inkTool','notesAll','tab','z','noteFilter','bdTab','recent','lastHl','stFam'].forEach(f=>{if(f in o)V[f]=o[f];});uiPanels(o);applyUI();all=true;}
+      if(initial){['pass','inkTool','notesAll','tab','z','noteFilter','bdTab','recent','lastHl','stFam'].forEach(f=>{if(f in o)V[f]=o[f];});uiPanels(o);if(S)passOpen();passSync();applyUI();all=true;}
       else UI_LIVE.forEach(f=>{if(f in o)V[f]=o[f];});}
     else if(k.startsWith('sdesk.order.')&&S&&(k==='sdesk.order.'+(PJ.id||S.id)))all=true;
     else if(k.startsWith('sdesk.seen.')){try{nwPaint();}catch(e){}}
@@ -6232,7 +6402,7 @@ function prefApply(keys,initial){if(!keys.length)return;let all=false;
 // panels open or closed are kept apart for a wide screen and a phone, so a phone never closes the panels on a laptop
 function uiPanels(o){const p=o&&o.panels;if(!p)return;const f=window.innerWidth<980?p.n:p.w;if(f){V.nav=!!f.nav;V.side=!!f.side;if(+f.z)V.z=+f.z;}}
 {const _su=saveUI;saveUI=function(){let o={};try{o=JSON.parse(prefRaw('sdesk.ui'))||{};}catch(e){}const panels=o.panels||{};panels[V.narrow?'n':'w']={nav:!!V.nav,side:!!V.side,z:V.z};
-  try{localStorage.setItem('sdesk.ui',JSON.stringify({inkTool:V.inkTool||'pen',notesAll:!!V.notesAll,tab:V.tab,nav:V.nav,side:V.side,z:V.z,noteFilter:V.noteFilter,bdTab:V.bdTab||'sc',recent:V.recent||[],lastHl:hlLast(),stFam:V.stFam||'',panels}));}catch(e){}};}
+  try{localStorage.setItem('sdesk.ui',JSON.stringify({pass:V.pass||'',inkTool:V.inkTool||'pen',notesAll:!!V.notesAll,tab:V.tab,nav:V.nav,side:V.side,z:V.z,noteFilter:V.noteFilter,bdTab:V.bdTab||'sc',recent:V.recent||[],lastHl:hlLast(),stFam:V.stFam||'',panels}));}catch(e){}};}
 // Sections open or closed are remembered in the account (Design Language · Sections). A section is <details data-sec="id">;
 // it opens as secOpen(id, its default) says, and opening or closing it saves.
 function secOpen(id,def){const m=LS.get('sdesk.sec')||{};return id in m?!!m[id]:!!def;}

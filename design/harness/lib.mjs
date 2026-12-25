@@ -65,4 +65,4 @@ export const isPhone = p => p.viewportSize().width <= 640;
 export async function goView(p, v) { if (isPhone(p)) { await p.click('#bMore'); await wait(p, 150); await p.click(`#phMenu [data-v="${v}"]`); } else await p.click(`#views [data-v="${v}"]`); }
 export async function goExport(p) { if (isPhone(p)) { await p.click('#bMore'); await wait(p, 150); await p.click('#phMenu [data-m="exportHub"]'); } else await p.click('#bExport'); }
 export async function goSet(p, m) { if (m === 'nyu') { await p.click('#bScript'); await wait(p, 150); await p.click('#scriptMenu [data-m="nyu"]'); return; }
-  if (isPhone(p)) { await p.click('#bMore'); await wait(p, 150); await p.click('#phMenu summary'); await p.click(`#phMenu [data-m="${m}"]`); } else { await p.click('#bAcct'); await wait(p, 150); await p.click(`#acctMenu [data-m="${m}"]`); } }
+  if (isPhone(p)) { await p.click('#bMore'); await wait(p, 150); await p.click('#phMenu summary:text-is("Settings")'); await p.click(`#phMenu [data-m="${m}"]`); } else { await p.click('#bAcct'); await wait(p, 150); await p.click(`#acctMenu [data-m="${m}"]`); } }

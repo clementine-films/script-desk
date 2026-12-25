@@ -171,3 +171,17 @@ How it is put together: `STUDIO` is the rail, `ST_OPEN` opens a pane, `stPane` d
 the one on screen is built). Nothing else names a file but `fileName`, through `saveDoc`. `stOver` opens a dialog over a pane and comes back to it.
 What it reads from The Grove: the records `board`, `day` and `scene` (ar `base`) of each linked production; in `g_<home>` and `lk/g`, `rm`, `mrg` and the `sid` on
 `h` and `t`. New in a script: `gRm` (which of those are taken in). `days` and `bdEdit` are no longer written. What Script Desk sends is unchanged.
+
+## Tests (Prompt 11, Dec 24 2026)
+- `p11.mjs` (1440, 1280, 1024x1366, 390), mouse first, then keys: Review (one of each kind answered both ways, its details, the Show filter, Accept All, a refresh); the scene
+  list opened to its parts and shots, its dots; every pass, its layers, More and the picker; Go To from the page and from a field.
+- `p11team.mjs` (1440, 390): Review, dots, passes and Go To by role; answers reaching the team; Shot Plot's changes accepted and turned down, and left to The Grove when a
+  production links the project; My Pen in the Notes pass.
+- `p11grove.mjs` (1440, 390), the real Grove: "sides day 2" with and without its days; what is taken off or merged there never waits in Review; Match The Grove answered there.
+- Older tests changed for what moved into Review: keys, keys2, minors, p4, p5, p6, p6team, p8team, p9, scroll, splits, words.
+
+How it is put together: `rvAll()` is every open item, built when asked for and dropped by `rvSoon()`/`rvDone()`; an item is `{id, g, k, gk, lab, x, yes, no, more}` and `rvAnswer`
+answers it. `RV_K` are the kinds Script Desk spots, `RV_X` what comes from outside (Shot Plot, The Grove). `PASSES` holds each pass's tools, panel and layer; `passLy` finds
+that layer in a script or a team. `cmAll()` lists what Go To can open, exports from `STUDIO` through `openStudio`, days from `gDays()`. `covMark` marks the shot opened from the list.
+New in a script: `pass`; `needNo` (Location Needs turned down) is now saved, kept in new drafts and undone. Nothing new is sent to The Grove or Shot Plot.
+Room for The Upgrade: a new kind of item is one more `add(...)` in `rvBuild` and a line in `RV_K`; a Markup pass is one more line in `PASSES`.

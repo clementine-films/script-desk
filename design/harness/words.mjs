@@ -9,7 +9,7 @@ async function audit(p, where) {
     const vis = e => { const s = getComputedStyle(e); if (s.display === 'none' || s.visibility === 'hidden') return false; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 && e.closest('[hidden]') === null; };
     const own = e => [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join(' ').replace(/\s+/g, ' ').trim();
     const sel = 'h1,h2,h3,h4,h5,th,button,label,summary,.mh,.pTitle,.tile small,.stH,.stI,legend,.secHead span,[role=tab],.spotLbl,.lyLbl,.wmBox>b,.dayHd b,.cvLH span,.f>label,.kv span:first-child,.stoBox h4,.tabs button,.seg button,.menu button,.cat h4,.rh';
-    const skip = e => e.closest('#page,#sceneList,.chip,.chips,.sRow,.eRow b,.scGo,#lines,.nItem,.libRow b,.shWho b,.lyChip,#title,.bRow b,.clRow b,.pmRow b,#welcome .wl-art,.tl,.cpRow b,.spChip,.csvPv td,.synSug');
+    const skip = e => e.closest('#page,#sceneList,.chip,.chips,.sRow,.eRow b,.scGo,#lines,.nItem,.libRow b,.shWho b,.lyChip,#title,.bRow b,.clRow b,.pmRow b,#welcome .wl-art,.tl,.cpRow b,.csvPv td,.rvT,.sKids,.rvQ,.rwH,#cmR .sc');
     const tc = [], sub = [], gray = [];
     document.querySelectorAll(sel).forEach(e => { if (!vis(e) || skip(e)) return; const t = own(e); if (!t) return; tc.push(t); });
     document.querySelectorAll('.pSub,.pSub *,p,small,.tlKey,.wmNote,.snIntro,.tile span').forEach(e => { if (!vis(e) || e.closest('#page,#welcome .wl-art,.helpSecs')) return; const t = own(e); if (t && t.split(' ').length >= 4) sub.push(t); });

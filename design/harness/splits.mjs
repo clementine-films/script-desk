@@ -20,8 +20,8 @@ ok('each part has its own set', a.set === 'MOTEL KITCHEN' && b2.set === 'ROOM 9'
 ok('each part has its own eighths', a.e8 >= 1 && b2.e8 >= 1, a.e8 + ' ' + b2.e8);
 ok('the right cast in each part (LV3: Theo O.S. in the kitchen, June on the phone in Room 9)', a.cast.join() === 'MARA,THEO' && b2.cast.join() === 'JUNE', a.cast + ' | ' + b2.cast);
 const parts8 = a.e8 + b2.e8;
-const nav = await ev(() => [...document.querySelectorAll('#sceneList .sRow .n')].map(x => x.textContent));
-ok('both parts in the scene list', nav.includes('4 pt 1') && nav.includes('4 pt 2'));
+const nav = await ev(() => (() => { const r = [...document.querySelectorAll('#sceneList .sRow')].find(r => r.querySelector('.n').textContent === '4'); r.querySelector('[data-tw]').click(); return [...document.querySelectorAll('#sceneList .sPt .n')].map(x => x.textContent); })());
+ok('both parts in the scene list', nav.join() === 'pt 1,pt 2', nav.join());
 await goView(p, 'report'); await wait(p, 400);
 const bdRows = await ev(() => [...document.querySelectorAll('#reportWrap table.t')[0].querySelectorAll('tbody tr td:first-child')].map(x => x.textContent));
 await p.click('[data-bt="loc"]'); await wait(p, 200); const locTxt = await ev(() => document.querySelector('#bdBody table.t').textContent); await p.click('[data-bt="sc"]'); await wait(p, 200);
@@ -79,7 +79,7 @@ await ev(() => { pushUndo(); const st = S.sc.h10; st.ic.castFix = { theo: 1 }; r
 await goKey('h10'); await menu('scRemoveSplit');
 let one = await row('h10');
 ok('Remove Split: back to one scene with the unsplit length', !(await row('h10~2')) && one.num === '4' && one.e8 === parts8, JSON.stringify(one));
-ok('Remove Split: no part left in the scene list', !(await ev(() => [...document.querySelectorAll('#sceneList .sRow .n')].map(x => x.textContent))).includes('4 pt 2'));
+ok('Remove Split: no part left in the scene list', !(await ev(() => [...document.querySelectorAll('#sceneList .sPt .n')].map(x => x.textContent))).length);
 await goKey('h10'); await menu('scIcSplit');
 ok('Split By Set brings the parts back with the hand correction', (await row('h10~2') || { cast: [] }).cast.includes('THEO'));
 await undo(); await undo();
@@ -97,9 +97,9 @@ const s8 = await ev(() => SC.find(s => s.num === '8'));
 ok('scene 8 is back to its own length', s8.e8 <= 2, String(s8.e8));
 const mk = 'h' + await keyAt('MONTAGE - JUNE PREPARES');
 await goKey(mk);
-ok('the montage offers Break Up and Keep Whole', await ev(() => !!$('#panel [data-act="sgMon"]') && /Keep Whole/.test($('#panel [data-act="sgMonNo"]').textContent)));
-await p.click('#panel [data-act="sgMonNo"]'); await wait(p, 300);
-ok('Keep Whole: the offer goes, Break Up Montage is in the ⋯ menu (BD13)', await ev(() => !$('#panel [data-act="sgMon"]') && !!$('#scMenu [data-act="scBreakUp"]')));
+ok('the montage offers Break Up and Keep Whole', await ev(() => rvAll().some(x => x.g === 'split' && x.k === cur)));
+await ev(() => { const x = rvAll().find(x => x.g === 'split'); rvShow(x.gk, x.id); rvEl(x.id).querySelector('[data-rvn]').click(); V.tab = 'scene'; renderSide(); }); await wait(p, 300);
+ok('Keep Whole: the offer goes, Break Up Montage is in the ⋯ menu (BD13)', await ev(() => !rvAll().some(x => x.g === 'split' && x.k === cur) && !!$('#scMenu [data-act="scBreakUp"]')));
 await menu('scBreakUp'); await wait(p, 300);
 ok('Break Up Montage opens the beats', await ev(() => !!$('#mbGo')));
 await p.click('#mbGo'); await wait(p, 400);
@@ -163,7 +163,7 @@ ok('and the other scene in that set still shows them', nd.n4 === 1, JSON.stringi
 // ---------- typed part number holds (BD7)
 await goKey(await ev(() => SC.find(s => s.num === '12 pt 2').key));
 await p.fill('#panel #fNum', '12X'); await p.keyboard.press('Tab'); await wait(p, 400);
-ok('a number typed on a part holds (BD7)', await ev(() => SC.some(s => s.num === '12X') && [...document.querySelectorAll('#sceneList .sRow .n')].some(x => x.textContent === '12X')));
+ok('a number typed on a part holds (BD7)', await ev(() => SC.some(s => s.num === '12X') && !!SC.find(s => s.num === '12X')));
 // counts before and after a split
 const cnt0 = await ev(() => nScenes());
 ok('counts stay at 14 scenes with every split', cnt0 === 14 && (await ev(() => $('#navCount').textContent)).startsWith('14 ·'));

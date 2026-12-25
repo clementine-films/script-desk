@@ -12,11 +12,11 @@ const undoN = () => ev(() => undoStack.length);
 // ---- 1. the Scene tab
 await importText(p, 'low-tide-motel-num.fountain', 'Low Tide Motel'); await goSc('4 pt 1');
 const heads = await ev(() => [...document.querySelectorAll('#panel details.scs')].map(d => [d.querySelector('.scT').textContent, d.open, d.hidden]));
-ok('I5: sections in order', heads.map(x => x[0]).join('|') === 'Heading|Length And Synopsis|Cast And Elements|Spotted|Shooting Status|Coverage|Notes|Location Needs|Permits, Approvals, Clearances|Safety', JSON.stringify(heads));
-ok('I5: the first four open, the rest closed', heads.map(x => +x[1]).join('') === '1111000000');
+ok('I5: sections in order', heads.map(x => x[0]).join('|') === 'Heading|Length And Synopsis|Cast And Elements|Shooting Status|Coverage|Notes|Location Needs|Permits, Approvals, Clearances|Safety', JSON.stringify(heads));
+ok('I5: the first three open, the rest closed', heads.map(x => +x[1]).join('') === '111000000');
 ok('I5: closed sections show one value; empty ones their name only', await val('sc.stat') === 'Not Scheduled' && await val('sc.cov') === '' && await val('sc.special') === '');
 ok('BD18: no Level 1 with NYU off', await ev(() => !/Level|None Flagged/.test($('#panel').textContent)));
-ok('nothing spotted: the Spotted section is out of sight', await ev(() => { const d = document.querySelector('[data-sec="sc.spot"]'); return d.hidden && sugScene(cur).tags.length + sugScene(cur).haz.length === 0; }));
+ok('nothing to answer in the scene: no line for Review', await ev(() => !rvIn(rvGk(cur)).length === !document.querySelector('#panel .scRv')));
 ok('title and ⋯ menu as the mock', await ev(() => /^4 pt 1 · INT\. MOTEL KITCHEN - NIGHT$/.test($('#panel .pTitle').textContent) && !!$('#panel .scMore')));
 await shot(p, 'p6-scene');
 for (const [id] of await ev(() => [...document.querySelectorAll('#panel details.scs')].filter(d => !d.hidden).map(d => [d.dataset.sec]))) {
@@ -41,7 +41,7 @@ ok('BD68: Not Needed is dark on a light fill', await ev(s => { const c = getComp
 await p.click(pac + ' [data-act="addPm"]'); await wait(p, 200); await p.selectOption('#pmType', 'parks'); await p.fill('#pmBy', 'NYC Parks'); await p.click('#pmSave'); await wait(p, 250);
 ok('BD68: Not Started is an outline, not red', await ev(s => { const c = getComputedStyle(document.querySelector(s + ' [data-pm] .stB')); return !/201, 42, 42/.test(c.color + c.borderColor + c.backgroundColor) && c.backgroundColor === 'rgba(0, 0, 0, 0)'; }, pac));
 await p.click(pac + ' [data-pm]'); await wait(p, 200); await p.selectOption('#pmStatus', 'Denied'); await p.click('#pmSave'); await wait(p, 200); ok('Denied is red', await ev(s => getComputedStyle(document.querySelector(s + ' [data-pm] .stB')).backgroundColor === 'rgb(201, 42, 42)', pac));
-const spotPm = await ev(s => document.querySelectorAll(s + ' [data-pmadd]').length, pac); ok('permits are still spotted', spotPm > 0); await p.click(pac + ' [data-pmno]'); await wait(p, 200); ok('a spotted permit can be dismissed', await ev(s => document.querySelectorAll(s + ' [data-pmadd]').length, pac) === spotPm - 1);
+const spotPm = await ev(() => rvAll().filter(x => x.g === 'pm').length); ok('permits are still spotted', spotPm > 0); await ev(() => { const x = rvAll().find(x => x.g === 'pm'); rvShow(x.gk, x.id); rvEl(x.id).querySelector('[data-rvn]').click(); }); await wait(p, 200); ok('a spotted permit can be dismissed', await ev(() => rvAll().filter(x => x.g === 'pm').length) === spotPm - 1); await ev(() => { V.tab = 'scene'; renderSide(); });
 await ev(s => document.querySelector(s).scrollIntoView(), pac); await shot(p, 'p6-pac');
 for (const [id, row] of [['clearances', '[data-clgo]'], ['permits', '[data-pmgo]']]) for (let r = 0; r < 2; r++) {
   await ev(() => { secSet('sc.pac', false); setCur(0, true); V.side = !V.narrow; applyUI(); renderSide(); }); await ev(id => openStudio(id), id); await wait(p, 700);
@@ -60,14 +60,15 @@ await ev(() => { closeModal(); S.gLk = 0; }); await p.click(`${pac} [data-pm]`);
 
 // ---- 3. safety flags and NYU
 await importText(p, 'low-tide-motel-num.fountain', 'Low Tide Motel'); await goSc('5');
-const flag = async w => { await ev(w => { const r = [...document.querySelectorAll('#panel .spHz')].find(x => x.textContent.toLowerCase().includes(w)); r.querySelector('[data-act="spFlag"]').click(); }, w); await wait(p, 250); };
-ok('NYU off: general names', await ev(() => /Water “POOL”/.test($('#panel .spHaz').textContent)));
-await ev(() => setNyu(true)); await wait(p, 300); ok('BD17: NYU on: NYU category and level', await ev(() => /Water · Level 2 “POOL”/.test($('#panel .spHaz').textContent)), await ev(() => $('#panel .spHaz').textContent));
+const flTxt = () => ev(() => rvIn(rvGk(cur)).filter(x => x.g === 'flag').map(x => x.x + ' “' + (x.word || '') + '”').join('; ')); const scn = () => ev(() => { V.tab = 'scene'; renderSide(); });
+const flag = async w => { await ev(w => { const x = rvIn(rvGk(cur)).find(x => x.g === 'flag' && (x.word || '').toLowerCase().includes(w)); rvShow(x.gk, x.id); rvEl(x.id).querySelector('[data-rvmore]').click(); }, w); await wait(p, 250); };
+ok('NYU off: general names', /Water “POOL”/i.test(await flTxt()), await flTxt());
+await ev(() => setNyu(true)); await wait(p, 300); ok('BD17: NYU on: NYU category and level', /Water · .*Level 2 “POOL”/i.test(await flTxt()), await flTxt());
 ok('the section is Special Scenes, name only when empty', await val('sc.special') === '' && await ev(() => document.querySelector('[data-sec="sc.special"] .scT').textContent === 'Special Scenes'));
-for (let r = 0; r < 2; r++) { const u = await undoN(); await flag('pool'); ok('BD15: Flag… opens on Water, its type picked', await ev(() => $('#rkC').value === 'water' && document.querySelector('[name=rkS]:checked').value === 'd')); if (!r) await shot(p, 'p6-flag'); await p.click('#modalBox [data-close]'); await wait(p, 200); ok('BD16: Cancel leaves it waiting', await ev(() => /POOL/.test($('#panel .spHaz').textContent) && !riskOf(SC[cur]).length) && await undoN() === u); }
-await flag('pool'); await p.fill('#rkN', 'Shallow end only'); await p.click('#rkSave'); await wait(p, 300); ok('saved: the flag is on the scene and the suggestion is answered', await ev(() => riskOf(SC[cur]).length === 1 && !/POOL/.test(($('#panel .spHaz') || {}).textContent || '')));
+for (let r = 0; r < 2; r++) { const u = await undoN(); await flag('pool'); ok('BD15: Flag… opens on Water, its type picked', await ev(() => $('#rkC').value === 'water' && document.querySelector('[name=rkS]:checked').value === 'd')); if (!r) await shot(p, 'p6-flag'); await p.click('#modalBox [data-close]'); await wait(p, 200); ok('BD16: Cancel leaves it waiting', /POOL/i.test(await flTxt()) && await ev(() => !riskOf(SC[cur]).length) && await undoN() === u); await scn(); }
+await flag('pool'); await p.fill('#rkN', 'Shallow end only'); await p.click('#rkSave'); await wait(p, 300); ok('saved: the flag is on the scene and the suggestion is answered', await ev(() => riskOf(SC[cur]).length === 1) && !/POOL/i.test(await flTxt())); await scn();
 ok('special line shows its level', await val('sc.special') === 'Level 2', await val('sc.special'));
-await ev(() => undo()); await wait(p, 250); ok('one Undo takes back the flag and the answer', await ev(() => !riskOf(SC[cur]).length && /POOL/.test($('#panel .spHaz').textContent))); await ev(() => redo()); await wait(p, 200);
+await ev(() => undo()); await wait(p, 250); ok('one Undo takes back the flag and the answer', await ev(() => !riskOf(SC[cur]).length) && /POOL/i.test(await flTxt())); await ev(() => redo()); await wait(p, 200);
 await ev(() => { pushUndo(); flagsW(scState(SC[cur])).push({ id: 'r2', sys: 'n', cat: 'intl', sub: 'a', lvl: 2, note: 'Abroad', q: '' }); renderAll(true); });
 await ev(() => setNyu(false)); await wait(p, 300); ok('BD19: off: both flags stay, in general terms; no match reads Other', await ev(() => riskOf(SC[cur]).map(r => riskItem(r).cat).join() === 'Water,Other') && await val('sc.special') === '2 Flags', await ev(() => riskOf(SC[cur]).map(r => riskItem(r).cat).join()));
 await openSec('sc.special'); await p.click('#panel [data-act="addRisk"]'); await wait(p, 200); await p.click('#modalBox [data-sf="night"]'); await p.click('#sfSave'); await wait(p, 200); await ev(() => setNyu(true)); await wait(p, 300);
@@ -132,7 +133,7 @@ await ev(() => { V.bdFo = false; renderReport(); }); ok('the filters are one row
 ok('nothing scrolls the view sideways', await ev(() => { const w = $('#reportWrap'); return w.scrollWidth <= w.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth; }));
 await T('els'); await p.click('#bdBody .bdSc .scLk:nth-child(2)'); await wait(p, 400); ok('BD35: every scene is its own link', await ev(() => V.view === 'script' && cur === allEls().cast.get('ray').ks[1])); await goView(p, 'report'); await wait(p, 200); ok('the tab holds on the way back', await ev(() => V.bdTab === 'els'));
 for (let r = 0; r < 2; r++) { await ev(() => { V.bdTab = 'els'; renderReport(); }); await p.click('#bdBody .elLk'); await wait(p, 250); ok('an element name opens it in Elements', await ev(() => V.tab === 'els' && V.side && V.elOpen === 'cast|ray')); if (ph) await ev(() => { V.side = false; applyUI(); }); }
-await T('sc'); await p.click('#bdBody tr[data-k="3"] td:nth-child(3)'); await wait(p, 300); ok('a scene row opens the scene', await ev(() => V.view === 'script' && cur === 3));
+await T('sc'); await p.click('#bdBody tbody tr:nth-child(4) td:nth-child(3)'); await wait(p, 300); ok('B5: a row is not a way to its scene', await ev(() => V.view === 'report')); await goView(p, 'script'); await wait(p, 200);
 
 // ---- 7. synopses
 const syn = await ev(() => [0, 1, 2, 3].map(k => unCap(S.els.filter((e, i) => e.t === 'a' && elSc[i] === k).map(e => e.x).join(' '))));

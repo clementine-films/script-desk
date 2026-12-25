@@ -112,10 +112,7 @@ await ev(() => { S.sugHidden = false; SUGC = null; renderAll(true); });
 const sg = await ev(() => { const s = $('#page .sug'); if (!s) return null; s.scrollIntoView({ block: 'center' }); return s.dataset.sug; });
 if (sg) {
   await wait(p, 300); const r = await ev(k => { const q = document.querySelector(`#page .sug[data-sug="${k}"]`).getBoundingClientRect(); return { x: q.left + 3, y: q.top + q.height / 2 }; }, sg);
-  await p.mouse.click(r.x, r.y); await wait(p, 300); ok('mouse: clicking dashed words opens the pop-up', await ev(() => !$('#sugPop').hidden));
-  const t0 = await ev(() => parseFloat($('#sugPop').style.top)); await ev(() => { $('#scriptWrap').scrollTop += 120; }); await wait(p, 300);
-  const t1 = await ev(() => parseFloat($('#sugPop').style.top)); ok('SV14: the pop-up moves with its words as the page scrolls', Math.abs((t0 - t1) - 120) < 4, `${t0} → ${t1}`);
-  await p.keyboard.press('Escape'); await wait(p, 200); ok('SV14/K9: Escape closes the pop-up', await ev(() => $('#sugPop').hidden));
+  await p.mouse.click(r.x, r.y); await wait(p, 300); ok('mouse: clicking dashed words opens Review at that item', await ev(k => V.tab === 'review' && V.side && rvAll().find(x => x.id === V.rvSel).at.join(':') === k, sg)); await p.click('#tabs [data-t="scene"]'); await wait(p, 200);
 } else ok('a suggestion to click', false, 'none on the sample');
 // --- Layers popover (SV15, K9)
 await p.click('#bLayers'); await wait(p, 300); ok('mouse: Layers opens', await ev(() => !$('#lyPop').hidden));

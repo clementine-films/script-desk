@@ -45,9 +45,9 @@ await p.click('#tabs [data-t="story"]'); await wait(p, 300);
 ok('BD41: Story character rows are focusable', await ev(() => { const n = $('#panel tr[data-cgo]'); return !n || n.getAttribute('tabindex') === '0'; }));
 await p.click('#tabs [data-t="scene"]'); await wait(p, 200);
 await goView(p, 'report'); await wait(p, 400);
-ok('BD41: every Breakdown table row is focusable', await ev(() => [...document.querySelectorAll('#reportWrap tr[data-k]')].every(r => r.getAttribute('tabindex') === '0' && r.getAttribute('role') === 'button')));
-await ev(() => document.querySelectorAll('#reportWrap tr[data-k]')[5].focus()); await p.keyboard.press('Enter'); await wait(p, 600);
-ok('BD41: Return on a Breakdown row opens its scene in the script', await ev(() => V.view === 'script' && cur === 5));
+ok('B5: Breakdown rows are not a second way around', await ev(() => !document.querySelector('#reportWrap tr[role=button],#reportWrap tr[tabindex]')));
+await ev(() => { $('#sceneList .sRow:nth-of-type(6) .sGo') ? 0 : 0; if (V.narrow) { V.nav = true; applyUI(); } document.querySelectorAll('#sceneList .sGo')[5].focus(); }); await p.keyboard.press('Enter'); await wait(p, 600);
+ok('B5: Return on a scene in the list opens it in the script', await ev(() => V.view === 'script' && cur === +document.querySelectorAll('#sceneList .sRow')[5].dataset.k));
 // --- PE60: ⌘P, ↑ ↓ through the rail, Return opens, ← → turn pages
 await p.keyboard.press('Meta+p'); await wait(p, 1500);
 ok('PE60: ⌘P opens Print & Export', await ev(() => $('#modal').classList.contains('open') && $('#modal').classList.contains('studio')));
