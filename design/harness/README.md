@@ -276,3 +276,21 @@ How the Breakdown is put together (`frBuild` and what follows it):
 Fixed here: after a lock, the first Undo also took back the numbers the lock had just set, on a film too.
 
 For final fixes, from this build: a scene that opens on "She runs off", with no name in that scene yet, isn't offered as an exit; it can be marked by hand.
+
+## Tests (Stage Play 3, Dec 26 2026)
+The made-up play is `orchard.txt` again. `pip install pymupdf` first: without it cmp12 and p13 can't read PDFs. :8005 is the version before, at 21364f1 (scriptdesk-v64).
+- `cmp12.mjs`: every film sample, the version before against this one: nothing differs.
+- `p15.mjs` (1440, 1280, 1024x1366, 390): Call These French Scenes, blocks of every kind, calls and releases, a day's name, start and place, dark days, actors (two roles, one call), Send The Call, the report, notes by
+  department, timed runs and the run time, Send The Report, Undo, leaving and coming back, a refresh, the format changed and back, the three PDFs and spreadsheets, keys, a play of one line and of nobody.
+- `p15lock.mjs` (all four sizes): a new draft, a lock, Blue and Pink, a scene cut, unlocking. `p15team.mjs` (1440, 390): Owner, Editor, Commenter, Viewer, Contacts hidden, two people at once, a read-only link, a revision.
+- Not tested: the Share button's own sheet and a real mail app (the harness checks the address, subject and text handed to them).
+- Changed for what moved: p13 (three more exports).
+
+How Rehearsal is put together (the block that starts "Rehearsal (Stage Play 3"):
+- **A day** is a record in `S.rh`, changed only through `rhDo`. In a team project each is a record of its own beside the tags (`bd/`, kind `rh`), so two people on two days never collide and a Viewer never gets one.
+- **A block** holds French scenes as runs of lines, `f: [{i, e}]`; `rhFr` finds which ones those are now. Neighbours picked together are one run, so one added between them after a lock is in the block. `cut` names any the script lost.
+- **Calls** are worked out each time (`rhCast`, `rhCalls`). Only the day has a start time: a block starts when the one before it ends.
+- **A report** is `rep` on its day. Sent, or carried into a new draft, it keeps its own list and numbers (`rep.fz`); changing that day's work brings it back in step (`rhThaw`).
+- **Run time**: `runMin` and `paceNow`. The latest run of each act counts; an act never timed takes the pace of the others; a rate typed in the Story tab (`S.mpp`) wins. `S.pc` is the pace for Viewers and links.
+- **Actors** are `S.ply`; their emails `S.plyE`, kept with a team's Contacts (`sens/con`), and never in a link.
+- **Room for the rest**: a performance's run times should go through `paceNow` too. Notes by department (`RH_DP`), `rhNote` and `rhDoc` can serve the show report.
