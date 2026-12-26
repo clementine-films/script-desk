@@ -241,9 +241,38 @@ How a play is put together:
 - **Never sent**: a play's line in the account is `kind:'mp'`, a film's `'m'`. The Grove and Shot Plot list only `'m'`, so neither needed a change. `l_` stays as the last copy.
 - **The lock**: a film's is the Shooting Script, a play's the Rehearsal Script (`lkWord`). Numbers count by act: `II.A1` before `II.1`, `II.1A` after it, a scene added last takes the next number. A cut scene's
   OMITTED line is in no scene (`playKind` 'out'). Each format keeps its own locked numbers (`st.lkN`). A revision's page takes the locked number of the page most of its lines came from (`dfPages`).
-- **Room for Stage Play 2**: French scenes are the third level (`s.fr`, a solid line of its own); Breakdown tabs go in `FORMATS.stage.bd` and `BD_MORE`, Scene tab sections in `sc` and `SC_MORE`. Rehearsal,
-  Prompt Book and Performances join `FORMATS.stage.views` when built. A play opens on Script until the Breakdown is built, then on Breakdown.
+- **Room for the rest**: Breakdown tabs go in `FORMATS.stage.bd` and `BD_MORE`, Scene tab sections in `sc` and `SC_MORE`. Rehearsal, Prompt Book and Performances join `VIEWS` when built.
 
 Final fixes, found here and there before this build:
 - In a team project a Viewer can type in the Scene tab's boxes (Scene Number, Length, Synopsis), on a film too. Nothing is saved or reaches anyone, but the words stay on their screen until a refresh.
 - A film's prints show OMITTED without its scene number beside it; the page on screen shows it. A play's prints show it.
+
+## Tests (Stage Play 2, Dec 25 2026)
+`python3 gen14.py` writes a made-up play with entrances and exits typed every common way, and its Blue revision (`orchard.txt`, `orchard-blue.txt`); `gen14b.py` a 131-page one in one piece. :8005 is the
+version before, at c177972 (scriptdesk-v63).
+- `cmp12.mjs`: every film sample, the version before against this one: nothing differs.
+- `p14scan.mjs`: 80 directions, each with who it brings on or takes off, and whether that is plain or waits in Review.
+- `p14.mjs` (1440, 1280, 1024x1366, 390): the chart, all six Breakdown tabs twice, On Stage, the page, the scene list, Review, marks by hand, Props, Costumes, Set & Shifts, the four PDFs and spreadsheets,
+  a refresh, the format changed and back, a play of one line and of nobody.
+- `p14lock.mjs` (all four sizes): a new draft, a lock, Blue, Pink and a scene added in a color, unlocking. `p14team.mjs` (1440, 390): Owner, Editor, Commenter, Viewer, a read-only link, a team revision.
+- `p14real.mjs` (1440, 390): what real plays taught this build, on made-up words: a short cue that is a longer name, people introduced mid-scene, a first entrance that opens the scene, a direction that isn't a
+  place, pages that break at the ends of sentences. Real plays are tested by hand from a private folder (`PRIV=dir node p13.mjs`); none of them, or their words, are here.
+- Changed for what moved: p13 (a play opens on Breakdown, four more exports).
+
+How the Breakdown is put together (`frBuild` and what follows it):
+- **French scenes** are `FR`, worked out with the scenes and never rows of `SC`. `S.ent` holds only what was decided by hand (`in`, `out`, `no`, `join`, `on`, `off`); what the directions say is read each time.
+  Change one only through `frDo`. `FRW` is what waits in Review, `FRM` the marked words by line, `frNow()` the one that is open. None are made for a Viewer or a read-only link.
+- **Letters** run a, b, c. Locked, `S.frL` holds each with its scene, and one added after I.2a is I.2a1.
+- **Costumes**: `S.looks`, and `S.wear` (from this line on, this look). `quickAll()` is every quick change, under `S.qc` pages offstage (1 when not set); a typed intermission between is never quick.
+- **Props** are on the scene (`st.pp`), **shifts** too (`st.sh`), worked out by `plShifts()`.
+- **Prints**: `gridPDF` draws all four; `PLX` has each one's PDF and rows.
+- **Room for Rehearsal**: a block of work can hold French scenes by `f.i` and `f.num`; its cast is `f.on`. Call These French Scenes goes on the French Scenes tab when Rehearsal is built.
+
+- **Reading names** (`plNames`): the whole name, a part nobody else has, initials in capitals (SM), and a shortened name written more than once. `plSame` is a name typed short a few times: directions read it as the
+  longer one, and Review asks (Same Character). A name in capitals with an age, first seen mid-scene, waits as an entrance.
+- **Pages of a Final Draft play** (`playPages`, `sent`): a column holds one character more than its width, a dash may hang one past it, and where the file says BreakDialogueAndActionAtSentences a page breaks only
+  after a sentence, never leaving one line. Checked line by line against a play's own PDF. Films don't use this code.
+
+Fixed here: after a lock, the first Undo also took back the numbers the lock had just set, on a film too.
+
+For final fixes, from this build: a scene that opens on "She runs off", with no name in that scene yet, isn't offered as an exit; it can be marked by hand.

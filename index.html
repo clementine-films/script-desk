@@ -582,6 +582,24 @@ body.penOn #page{cursor:crosshair;-webkit-user-select:none;user-select:none}
 /* dashed orange = spotted by Script Desk, on the page and in Review, and nothing else is. Dashed violet (--mk) is kept for Markup's suggestions,
    and a solid line in --fr for where a play's French scenes start (U11, BD71) */
 :root{--mk:#7048e8;--fr:#0077cc}.sPt.fr{border-left:2px solid var(--fr);border-radius:0 6px 6px 0}
+.frB{width:36em;margin-top:1.5em;height:0;border-top:2px solid var(--fr);position:relative;-webkit-user-select:none;user-select:none;scroll-margin-top:70px}.frB button{position:absolute;right:.4em;top:-.85em;border:0;border-radius:4px;background:var(--fr);color:#fff;font:700 .72em/1.5 var(--mono);padding:0 .5em;cursor:pointer}.frB+.el{margin-top:.9em}
+.frI,.frO{border-bottom:.16em solid #1a7f43;background:rgba(26,127,67,.12);cursor:pointer}.frO{border-bottom-color:#c62828;background:rgba(198,40,40,.10)}
+.frSt{display:flex;align-items:center;gap:8px}.frSt b{flex:1;text-align:center;font-size:13.5px}.frLn1{text-align:center;font-size:12px;margin:4px 0 8px}.frOn{margin-bottom:6px}.frD{display:inline-block;width:14px;height:14px;border-radius:50%;border:2.5px solid var(--accent);box-sizing:border-box;vertical-align:middle}.frD.sp{background:var(--accent)}#side .frOn .chip i.frD{width:11px;height:11px;border-radius:50%!important;background:transparent!important;border-width:2px;box-shadow:none;-webkit-mask:none;mask:none;transform:none}#side .frOn .chip i.frD.sp{background:var(--accent)!important}
+.frE{display:flex;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:13.5px/1.4 var(--sans);padding:4px 6px;margin:0 -6px;border-radius:6px;cursor:pointer}.frE:hover:not(:disabled){background:var(--panel2)}.frE:disabled{cursor:default}.frE b{flex:0 0 46px}.frE small{font-size:12.5px}.frIn{color:var(--good,#1a7f43)}.frOut{color:var(--bad,#c62828)}.frAdd{margin:8px 0 0!important}
+#enOp{display:flex;margin-bottom:8px}.enW{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0 10px;max-height:132px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 10px}.enW .chk{margin:5px 0}#enL{max-height:38vh;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:5px}#enL button{display:block;width:100%;text-align:left;border:2px solid transparent;background:transparent;color:var(--paperInk);font:13px/1.4 var(--script);padding:4px 8px;border-radius:6px;cursor:pointer}#enL button:hover{background:var(--panel2)}#enL button.on{border-color:var(--accent);background:var(--accentSoft);color:var(--ink)}#enL .en-c{font-weight:700;padding-left:70px}#enL .en-a,#enL .en-dr{font-style:italic}
+#bdBody .plW{overflow:auto;max-width:100%}#bdBody table.plG{border-collapse:separate;border-spacing:0}#bdBody table.plG tbody tr,#bdBody table.plG tbody tr td{cursor:default}#bdBody table.plG th.fx{position:sticky;left:0;z-index:3;background:var(--panel);min-width:124px;max-width:170px;white-space:normal;text-align:left;text-transform:none;letter-spacing:0;font:700 13px/1.3 var(--sans);color:var(--ink);border-right:1px solid var(--line);padding:9px 10px}#bdBody table.plG thead th.fx{background:var(--panel2);z-index:4}#bdBody table.plG tfoot th.fx{background:var(--panel2);border-bottom:0}#bdBody table.plG th.fx small{display:block;font-weight:400;font-size:12px}
+#bdBody table.plG thead th{text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink);background:var(--panel2);vertical-align:bottom}#bdBody table.plG .plA th{font:700 12.5px var(--sans);padding:7px 10px 2px;border-bottom:0}#bdBody table.plG thead button{border:0;background:transparent;color:var(--accent);font:700 12.5px var(--mono);padding:2px 0;cursor:pointer}#bdBody table.plG thead button:hover{text-decoration:underline}#bdBody table.plG thead small{display:block;font:400 12px/1.3 var(--sans);min-width:84px}
+#bdBody table.plG .c{text-align:center;padding:7px 3px;min-width:40px;border-left:1px solid var(--line)}#bdBody table.plG td.c{cursor:pointer;height:38px;vertical-align:middle}#bdBody table.plG .gS{border-left:2px solid var(--fr)}#bdBody table.plG .gA{border-left:3px solid var(--ink)}#bdBody table.plG th.fx+.gA,#bdBody table.plG th.fx+.gS{border-left-width:0}#bdBody table.plG .c.on{background:var(--accentSoft)}#bdBody table.plG tfoot td{background:var(--panel2);cursor:pointer}#bdBody table.plG tfoot td.on{background:var(--accentSoft)}#bdBody table.plG .e{text-align:right;border-left:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.plKey{display:flex;gap:22px;margin:-10px 0 18px;font-size:13px}.plKey span{display:flex;align-items:center;gap:8px}
+#bdBody table.plP td{border-left:1px solid var(--line);padding:0!important;height:1px;min-width:104px}#bdBody table.plP td.n{padding:9px 10px!important;min-width:0}.plX{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;height:100%;min-height:46px;text-align:left;border:0;background:transparent;color:var(--ink);font:12.5px/1.35 var(--sans);padding:8px 9px;cursor:pointer}.plX:disabled{cursor:default}.plX:hover:not(:disabled){background:var(--accentSoft)}.plX.no>b,.plX.no{color:var(--accent)}.plX.no{font-weight:700}.plX.add{align-items:center;justify-content:center;color:var(--ink);font-weight:400;opacity:0}.plX.add:hover,.plX.add:focus-visible{opacity:1}@media (hover:none){.plX.add{opacity:.55}}.plX .pc{border-bottom:2px solid var(--tc);font-weight:400;color:var(--ink)}.plX .ad{color:var(--accent)}.plX em{font:700 11px var(--sans);background:var(--accent);color:var(--accentInk);border-radius:4px;padding:2px 6px;margin-top:2px}#bdBody table.plG td.qk{background:var(--accentSoft)}
+.plSt{display:flex;gap:8px 14px;align-items:flex-start;border:1.5px solid var(--accent);border-radius:10px;background:var(--paper);padding:10px 12px;margin-bottom:12px;font-size:13px;flex-wrap:wrap}.plSt>div{display:flex;flex-wrap:wrap;gap:6px 18px;flex:1 1 240px;max-height:118px;overflow:auto;padding:2px 0}.plSt>div:empty{display:none}.plB{background:var(--accent);color:var(--accentInk);border-radius:99px;padding:4px 11px;font-size:12px;white-space:nowrap}.plSt .scLk,.plSh .scLk{border:0;background:transparent;margin:0}.plSt .scLk:disabled{color:var(--ink);cursor:default}.plQ{display:flex;align-items:center;gap:6px;white-space:nowrap;margin-left:auto}.plQ .in{width:52px;padding:3px 6px}
+.plShW{max-height:330px;overflow:auto!important}#bdBody table.plSh td{vertical-align:middle}#bdBody table.plSh tbody tr{cursor:default}.plSh small{display:block;font:400 12px var(--sans)}.plSh .in{min-width:170px}.rh+.tblWrap .in{padding:4px 6px;min-width:120px}
+@media (max-width:640px){#bdBody table.plG th.fx{min-width:92px;max-width:104px;font-size:12px;padding:8px 7px}.frE{padding:8px 6px}#enL button{padding:8px}.play .bdTabs{overflow-x:auto;scrollbar-width:none}.play .bdTabs button{flex:0 0 auto!important;padding:9px 12px!important}.plShW{max-height:none}}
+#bdBody table.plG .e{position:sticky;right:0;z-index:2;background:var(--panel);min-width:58px;padding-left:6px!important;padding-right:10px!important}#bdBody table.plG thead .e,#bdBody table.plG tfoot td:last-child{background:var(--panel2)}#bdBody table.plG thead .e{z-index:4;vertical-align:bottom}
+#bdBody table.plP tbody tr:last-child th.fx{border-bottom:0}#bdBody table.plC tbody tr:last-child td{border-bottom:1px solid var(--line)}
+.plSh td:nth-child(2){min-width:150px}@container (max-width:640px){#bdBody table.plG .e{position:static}}
+#bdBody table.plG thead th.fx,#bdBody table.plG thead th.e{position:sticky!important}@container (max-width:640px){#bdBody table.plG thead th.e{position:static!important}}
+#bdBody table.plP tr.nil td,#bdBody table.plC tr.nil td{padding:14px 12px!important;height:auto}
 .sug{border-bottom:1.6px dashed var(--accent);cursor:pointer}.sug:hover{background:var(--accentSoft)}
 .spQ{font:12.5px var(--mono);color:var(--ink);margin-bottom:7px}.spRow{display:flex;gap:6px;align-items:center}.spRow .in{flex:1;padding:4px 6px;font-size:12.5px}
 .spot{border:1.5px dashed var(--line);border-radius:10px;padding:9px 11px;margin:4px 0 14px}.spot h4{margin:0 0 7px;font:700 13px var(--sans);color:var(--ink)}.spot h4 span{display:inline;margin-left:6px;font-family:var(--mono);font:500 11.5px var(--sans);color:var(--ink);margin-top:2px}
@@ -970,7 +988,7 @@ function readBody(lines,pos,PL){const els=[],outl=[];let front=null;const T=line
   const nextOf=k=>{for(let q=k+1;q<N;q++)if(T[q])return q;return -1;};
   const bare=s=>emph(s).x.trim();const inner=s=>bare(s.replace(/^>\s*|\s*<$/g,'').replace(/^#{1,6}\s*/,''));
   const F=lookOver(T.filter(Boolean).map(inner));
-  const PLAYCUE=/^([A-Z][A-Z0-9 .'’\-&]{0,30}?)(\s*\([^)]*\))?\s*[.:](?:\s+(\S.*))?$/;const names=new Map();
+  const PLAYCUE=PL?/^((?:(?:[A-Z][A-Z'’\-]*\s+){0,2}(?:DR|MR|MRS|MS|ST|PROF|REV|SGT|CAPT|LT|COL|GEN|FR|SR|JR)\.\s+)?[A-Z][A-Z0-9 .'’\-&]{0,30}?)(\s*\([^)]*\))?\s*[.:](?:\s+(\S.*))?$/:/^([A-Z][A-Z0-9 .'’\-&]{0,30}?)(\s*\([^)]*\))?\s*[.:](?:\s+(\S.*))?$/;const names=new Map();
   if(!F.heads)T.forEach(s=>{const m=bare(s).match(PLAYCUE);if(m&&!NOTCUE.test(m[1])&&!markKind(m[1])&&!/^(SETTING|TIME|PLACE|AT RISE|NOTE|SCENE|CHARACTERS?|CAST)$/.test(m[1].trim())&&!(m[3]&&isUpper(m[3])))names.set(m[1].trim(),(names.get(m[1].trim())||0)+1);});
   const back=[...names.values()].filter(n=>n>1).reduce((a,b)=>a+b,0);const play=!F.heads&&(F.marks||F.act+F.sm>0||back>=4)||!!PL;if(play)F.marks=F.act+F.sm>0;if(PL&&T.some(s=>/^(PROLOGUE|EPILOGUE|INTERMISSION)[.:]?$/i.test(inner(s))))F.marks=true;
   let i=0;
@@ -1063,15 +1081,18 @@ function playFront(o,r){const P=r.front||{};if(P.inf)o.inf=P.inf;}
 /* Pages of a typed play, R lines each. A name is never left at the foot of a page without its words. gap: the blank lines the file has
    above a line (e.gp, taken off again here), else one above a name or a direction and two above a heading. */
 // lines a paragraph takes, broken after a hyphen as the writing apps do
-function playWrap(text,w){let n=1,len=0;String(text).split(/\s+/).forEach(wd=>{if(!wd)return;(wd.match(/[^-]*-|[^-]+$/g)||[wd]).forEach((b,q)=>{const sp=len&&!q?1:0;if(!len)len=b.length;else if(len+sp+b.length<=w)len+=sp+b.length;else{n++;len=b.length;}});});return n;}
-function playPages(els,R,geo){let abs=0,d0=-1,dEnd=0;const gapOf=(e,pv)=>e.gp!=null?e.gp:!pv?0:(e.t==='h'||e.t==='act')?2:isDl(e)&&(pv.t==='c'||isDl(pv))?0:1;
-  els.forEach((e,i)=>{const pv=els[i-1],dd=ddOf(e),gap=i?gapOf(e,pv):0;e.n=playWrap(e.x,wAt(e,geo));
+function playWrap(text,w,hang){let n=1,len=0;String(text).split(/\s+/).forEach(wd=>{if(!wd)return;(wd.match(/[^-]*-|[^-]+$/g)||[wd]).forEach((b,q)=>{const sp=len&&!q?1:0;if(!len)len=b.length;else if(len+sp+b.length<=w+(hang&&/-$/.test(b)?1:0))len+=sp+b.length;else{n++;len=b.length;}});});return n;}
+// a paragraph that runs past the foot of a page breaks after a sentence: [lines before, lines after], the last that fits in room lines
+const playWrap0=playWrap;
+function playSent(text,w,room){let at=null;const re=/[.!?]+["”’')\]]*(?=\s+\S)/g;let m;while((m=re.exec(text))){const q=m.index+m[0].length,a=playWrap(text.slice(0,q),w,true);if(a>room)break;if(a>1)at=[a,playWrap(text.slice(q).trim(),w,true)];}return at;}
+function playPages(els,R,geo,sent){const D2={c:30,d:30,p:24,ly:30},wd=e=>sent&&ddOf(e)&&D2[e.t]||wAt(e,geo),playWrap=(t,w)=>playWrap0(t,w,sent);let abs=0,d0=-1,dEnd=0;const gapOf=(e,pv)=>e.gp!=null?e.gp:!pv?0:(e.t==='h'||e.t==='act')?2:isDl(e)&&(pv.t==='c'||isDl(pv))?0:1;
+  els.forEach((e,i)=>{const pv=els[i-1],dd=ddOf(e),gap=i?gapOf(e,pv):0;e.n=playWrap(e.x,wd(e));
     if(d0>=0&&(!dd||(dd===1&&e.t==='c'&&ddOf(pv)===2))){abs=Math.max(abs,dEnd);d0=-1;}
-    if(dd===1&&d0<0){let l=0,h=0;for(let q=i;q<els.length&&ddOf(els[q])&&!(q>i&&els[q].t==='c'&&ddOf(els[q])===1&&ddOf(els[q-1])===2);q++){const n=playWrap(els[q].x,wAt(els[q],geo));if(ddOf(els[q])===1)l+=n;else h+=n;}abs+=gap;h=Math.max(h,l);if(abs%R+h>R&&h<R)abs+=R-abs%R;d0=abs;dEnd=0;}
+    if(dd===1&&d0<0){let l=0,h=0;for(let q=i;q<els.length&&ddOf(els[q])&&!(q>i&&els[q].t==='c'&&ddOf(els[q])===1&&ddOf(els[q-1])===2);q++){const n=playWrap(els[q].x,wd(els[q]));if(ddOf(els[q])===1)l+=n;else h+=n;}abs+=gap;h=Math.max(h,l);if(abs%R+h>R&&h<R)abs+=R-abs%R;d0=abs;dEnd=0;}
     else if(dd===2&&d0>=0&&ddOf(pv)===1){dEnd=abs;abs=d0;}
     else if(!dd){const was=abs%R;if(!i||was)abs+=gap;if(i&&was&&abs%R<was)abs-=abs%R;
       // what has to stay together: a name with what it says, a heading with what follows it
-      let need=1;if(e.t==='c'){need=1;for(let q=i+1;q<els.length&&isDl(els[q])&&q<i+4;q++){const n=playWrap(els[q].x,wAt(els[q],geo));if(els[q].t==='p'){need+=n;continue;}need+=n>3?2:n;break;}}else if(e.t==='h'||isOut(e))need=3;else if(e.n<=3)need=e.n;else need=2;
+      let need=1;if(e.t==='c'){need=1;for(let q=i+1;q<els.length&&isDl(els[q])&&q<i+4;q++){const n=playWrap(els[q].x,wd(els[q]));if(els[q].t==='p'){need+=n;continue;}if(sent){const room=R-abs%R-need,c=n<=room?null:playSent(els[q].x,wd(els[q]),room);const nx=els[q+1]||{};need+=c?c[0]:n;if(n===1&&nx.t==='p')need+=playWrap(nx.x,wAt(nx,geo))+1;else if(n===1&&nx.t==='d')need+=1;}else need+=n>3?2:n;break;}}else if(e.t==='h'||isOut(e))need=3;else if(e.n<=3)need=e.n;else need=2;let cut=null;const room=R-abs%R;if(sent&&(isAx(e)||e.t==='d')&&e.n>room&&e.n<R){cut=playSent(e.x,wd(e),room);need=cut?1:e.n;}if(cut){e.pg=Math.floor(abs/R)+1;e.row=abs%R;e.n=cut[0]+cut[1];abs+=room+cut[1];return;}
       if(abs%R+need>R)abs+=R-abs%R;if(e.f&&e.f.b&&i&&abs%R)abs+=R-abs%R;}
     e.pg=Math.floor(abs/R)+1;e.row=abs%R;abs+=e.n;
     // a direction or a speech that would leave a single line behind takes one with it
@@ -1080,7 +1101,7 @@ function playPages(els,R,geo){let abs=0,d0=-1,dEnd=0;const gapOf=(e,pv)=>e.gp!=n
 // a Final Draft file's columns, from its element settings: inches to characters from the page's own left margin
 function playFdxCols(root,kid){const o={};[...root.children].filter(n=>n.nodeName==='ElementSettings').forEach(n=>{const s=kid(n,'ParagraphSpec');if(s)o[String(n.getAttribute('Type')||'').toLowerCase()]={l:+s.getAttribute('LeftIndent')||1.5,r:+s.getAttribute('RightIndent')||7.5,sb:Math.round((+s.getAttribute('SpaceBefore')||0)/12)*(1),np:/^yes$/i.test(s.getAttribute('StartsNewPage')||'')};});return o;}
 function playFdxWide(root,kid){const C=playFdxCols(root,kid),d=C.dialogue,a=C.action;return !!(d&&a&&a.l-d.l>=1);}
-function playFDX(root,PS,words,kid){const C=playFdxCols(root,kid),L=(C.dialogue&&C.action)?Math.min(C.dialogue.l,C.action.l):1.5;const col=k=>{const c=C[k];return c?[Math.max(0,Math.round((c.l-L)*10)),Math.max(12,Math.round((c.r-c.l)*10+.01))]:null;};
+function playFDX(root,PS,words,kid){const C=playFdxCols(root,kid),L=(C.dialogue&&C.action)?Math.min(C.dialogue.l,C.action.l):1.5;const col=k=>{const c=C[k];return c?[Math.max(0,Math.round((c.l-L)*10)),Math.max(12,Math.floor((c.r-c.l)*10+.01)+1)]:null;};
   const geo={a:col('action')||PLAY_G.a,c:col('character')||PLAY_G.c,p:col('parenthetical')||PLAY_G.p,d:col('dialogue')||PLAY_G.d};geo.dr=geo.a;geo.ly=geo.d;
   const X=PS.map(p=>words(p).x).filter(Boolean),F=lookOver(X);F.marks=F.act+F.sm>0||X.some(x=>/^(PROLOGUE|EPILOGUE|INTERMISSION)[.:]?$/i.test(x));const els=[],outl=[];let dual=null,side=0,blank=0;
   const cues=new Map();PS.forEach(p=>{if(/^character$/i.test(p.getAttribute('Type')||'')){const n=cueName(words(p).x.toUpperCase());if(n)cues.set(n,(cues.get(n)||0)+1);}});
@@ -1100,7 +1121,7 @@ function playFDX(root,PS,words,kid){const C=playFdxCols(root,kid),L=(C.dialogue&
   let [fn,fz]=([...fc].sort((a,b)=>b[1]-a[1])[0]||['|12'])[0].split('|');fz=+fz||12;if(!fn){const es=[...root.children].find(n=>n.nodeName==='ElementSettings'&&/^dialogue$/i.test(n.getAttribute('Type')||'')),fs=es&&kid(es,'FontSpec');if(fs){fn=fs.getAttribute('Font')||'';fz=+fs.getAttribute('Size')||fz;}}
   const lh=/^courier (final draft|prime|screenplay|std)|^courier$|^$/i.test(fn)?fz:Math.round(fz*1.15),wide=/courier|mono/i.test(fn)||!fn?12/fz:1.32*12/fz;
   const R=Math.max(30,Math.min(64,Math.floor((H*72-(pl?+pl.getAttribute('TopMargin')||72:72)-(pl?+pl.getAttribute('BottomMargin')||72:72))/lh+.05)));
-  playPages(els,R,wide===1?geo:Object.fromEntries(Object.entries(geo).map(([k,v])=>[k,[v[0],Math.floor(v[1]*wide)]])));const tp=kid(root,'TitlePage'),TL=tp?[...tp.querySelectorAll('Paragraph')].map(p=>[...p.children].filter(c=>c.nodeName==='Text').map(c=>c.textContent).join('')).filter(s=>/[A-Za-z0-9]/.test(s)):[];const T=tpPlay(TL),o={els,title:T.title,ep:'',epT:'',R,tp:T.author?{author:T.author}:{},fmt:'stage',geo};
+  playPages(els,R,wide===1?geo:Object.fromEntries(Object.entries(geo).map(([k,v])=>[k,[v[0],Math.floor(v[1]*wide)]])),/^yes$/i.test((kid(root,'PageLayout')||root).getAttribute('BreakDialogueAndActionAtSentences')||''));const tp=kid(root,'TitlePage'),TL=tp?[...tp.querySelectorAll('Paragraph')].map(p=>[...p.children].filter(c=>c.nodeName==='Text').map(c=>c.textContent).join('')).filter(s=>/[A-Za-z0-9]/.test(s)):[];const T=tpPlay(TL),o={els,title:T.title,ep:'',epT:'',R,tp:T.author?{author:T.author}:{},fmt:'stage',geo};
   const P=front||{};o.chars=P.chars&&P.chars.length?P.chars:T.chars&&T.chars.length?T.chars:null;o.inf=P.inf||T.inf||null;if(outl.length)o.outl=outl;return o;}
 /* ---- a play's PDF. Its lines are told apart by where they stand: names in one column (or centered on one line down the page), words at
    the margin, directions in a column of their own. A PDF with no such columns ("EDITH. You left the door open.") is read as text. ---- */
@@ -1454,7 +1475,7 @@ function computeScenes(){const E=S.els,R=S.R||54;p3Read();dayBuild();const dayRx
   // each line's share of the page: from where it starts to where the next line starts (blank lines and the foot of a page included)
   const w=new Float64Array(E.length);E.forEach((e,i)=>{const nx=E[i+1];w[i]=OUT&&OUT[i]?0:nx?Math.max(0,OUT&&OUT[i+1]?Math.min(abs(nx)-abs(e),e.n+1):abs(nx)-abs(e)):e.n+1;});
   SC.forEach((s,k)=>{const st=S.sc[s.key]||{};s.syn=st.syn||'';s.rows=s.L.reduce((t,i)=>t+w[i],0);
-    const cast=new Map(),day=new Map();s.L.forEach(i=>{if(E[i].t==='cl'){clNames(E[i].x).forEach(n=>{n=canon('cast',n);const k=keyOf(n);if(st.noCast&&st.noCast[k])return;if(SDAY.has(k))day.set(k,SDAY.get(k));else if(!cast.has(k)&&!(S.notCast&&S.notCast[k]))cast.set(k,n);});return;}if(isAx(E[i])){dayRx.forEach(d=>{if(!day.has(d.k)&&!(st.noCast&&st.noCast[d.k])&&(d.up.test(E[i].x)||d.ti.test(E[i].x)))day.set(d.k,d.n);});return;}if(E[i].t!=='c')return;let n=cueName(E[i].x);if(n&&NOTCUE.test(n))n='';if(n)n=canon('cast',n);const k=keyOf(n);if(!n||(st.noCast&&st.noCast[k]))return;if(SDAY.has(k)){day.set(k,SDAY.get(k));return;}if(!cast.has(k)&&!(S.notCast&&S.notCast[k]))cast.set(k,n);});s.autoCast=cast;s.autoDay=day;(st.els||[]).forEach(x=>addEl(s,x.cat,x.name,true));});
+    const cast=new Map(),day=new Map();s.L.forEach(i=>{if(E[i].t==='cl'){clNames(E[i].x).forEach(n=>{n=canon('cast',n);const k=keyOf(n);if(st.noCast&&st.noCast[k])return;if(SDAY.has(k))day.set(k,SDAY.get(k));else if(!cast.has(k)&&!(S.notCast&&S.notCast[k]))cast.set(k,n);});return;}if(isAx(E[i])){dayRx.forEach(d=>{if(!day.has(d.k)&&!(st.noCast&&st.noCast[d.k])&&(d.up.test(E[i].x)||d.ti.test(E[i].x)))day.set(d.k,d.n);});return;}if(E[i].t!=='c')return;let n=cueName(E[i].x);if(n&&NOTCUE.test(n))n='';if(n)n=canon('cast',n);const k=keyOf(n);if(!n||(st.noCast&&st.noCast[k]))return;if(SDAY.has(k)){day.set(k,SDAY.get(k));return;}if(!cast.has(k)&&!(S.notCast&&S.notCast[k]))cast.set(k,n);});if(isPlay())playCast(cast,day,st);s.autoCast=cast;s.autoDay=day;(st.els||[]).forEach(x=>addEl(s,x.cat,x.name,true));});
   // Eighths, measured page by page, once per scene (all its parts together, BD14): a scene owns every line up to the next scene,
   // and the scenes on a full page always add up to 8/8. Each scene that starts on a page gets at least 1/8 there.
   const U=[];SC.forEach((s,k)=>{if(!isPart(s))U.push({k0:k,ks:[k]});else if(U.length)U[U.length-1].ks.push(k);else U.push({k0:k,ks:[k]});});
@@ -1479,7 +1500,7 @@ function computeScenes(){const E=S.els,R=S.R||54;p3Read();dayBuild();const dayRx
   {const tot={};SC.forEach(s=>{tot[s.grp]=(tot[s.grp]||0)+s.e8;});SC.forEach(s=>{s.grpE8=tot[s.grp];});}
   S.an.forEach(a=>{if(a.k!=='tag')return;const k=elSc[a.s[0]];if(k>=0)addEl(SC[k],a.cat,a.name);});
   if(cur>=SC.length)cur=Math.max(0,SC.length-1);
-  if(!computeScenes.inIc&&autoIc()){computeScenes.inIc=1;try{computeScenes();}finally{computeScenes.inIc=0;}}}
+  if(!computeScenes.inIc&&autoIc()){computeScenes.inIc=1;try{computeScenes();}finally{computeScenes.inIc=0;}}else frBuild();}
 /* ============================================================
    Stage Play (Stage Play 1, Dec 25): Act › Scene, lengths in pages, run time for the acts and the whole play.
    A play's scenes are found from its act and scene lines (findPlay), a heading typed without either, and what is marked by hand:
@@ -1488,7 +1509,7 @@ function computeScenes(){const E=S.els,R=S.R||54;p3Read();dayBuild();const dayRx
    Each scene has: at (the line its number stands beside; i can be earlier, a direction set above the heading), pA and pB (its first and
    last page), ak (its act, an index into PLA). PLA: [{t:'Act One', n, i, ks}]. Lengths are kept as tenths of a page in the same measure as
    everything else (e8 = pages × 8), so whatever adds lengths up needs to know nothing about it; lenT writes them.
-   French scenes, entrances and exits (Stage Play 2) go in as SC rows' parts with s.fr = 'I.2b', on a solid line in a color of their own.
+   French scenes, entrances and exits are worked out from these (FR, frBuild), and are never rows of SC.
    ============================================================ */
 const isPlay=o=>fmtId(o)==='stage';
 // what a script is called once it is locked: the one the shoot works from, or the one the first rehearsal does. Later files come in as colored revisions of either.
@@ -1535,7 +1556,7 @@ function findPlay(E,OUT){const K=E.map(playKind);PLA=[];const any=K.some(k=>k===
   SC.forEach((s,k)=>{s.set='';if(s.prt){const p=s.prt;delete s.prt;s.set=p.set;s.tod=p.tod;s.slug=p.slug;}else playPlace(E,s);if(PLA[s.ak])PLA[s.ak].ks.push(k);});}
 /* Where and when a scene is, from its heading ("SCENE 2: THE KITCHEN. MORNING") or the direction it opens on ("The lamp room. Night.").
    Only a short, plain place is taken; anything else is left for her to write. */
-const PL_TOD=/\b(morning|afternoon|evening|night|midnight|noon|dawn|dusk|day|daybreak|sunset|sunrise|twilight|later|earlier|the next|the same (day|night|time)|that (day|night|evening)|spring|summer|autumn|fall|winter)\b/i,PL_NOT=/^((the )?lights?\b|she|he|they|we|it|there|black|silence|darkness|curtain|sound|music|a (long |short )?(beat|pause|silence)|at rise|pause|beat|applause|slowly|suddenly|out of)\b/i,PL_VERB=/\b(is|are|was|were|has|have|stands?|sits?|enters?|exits?|walks?|runs?|rushes|moves?|moving|comes?|goes|lies|sleeps?|holds?|looks?|strikes?|burns?|opens?|begins?|rises?|speaks?|draws?|plays?)\b/i;
+const PL_TOD=/\b(morning|afternoon|evening|night|midnight|noon|dawn|dusk|day|daybreak|sunset|sunrise|twilight|later|earlier|the next|the same (day|night|time)|that (day|night|evening)|spring|summer|autumn|fall|winter)\b/i,PL_NOT=/^((the )?lights?\b|she|he|they|we|it|there|black|silence|darkness|curtain|sound|music|a (long |short )?(beat|pause|silence)|at rise|pause|beat|applause|slowly|suddenly|out of)\b/i,PL_VERB=/\b(is|are|was|were|has|have|stands?|sits?|enters?|exits?|walks?|runs?|rushes|moves?|moving|comes?|goes|lies|sleeps?|holds?|looks?|strikes?|burns?|opens?|begins?|rises?|speaks?|draws?|plays?|sneaks|creeps|storms|wanders|strolls|saunters|stumbles|staggers|crawls|crosses|carries|carrying|alarms|flashes|glows|brightens?|dims|fades|shines|flickers?|appears|turns|takes|puts|drops|wakes|waits|leans|kneels|paces)\b/i;
 function playPlace(E,s){const split=x=>String(x).replace(/^\s*[(\[]+|[)\]]+\s*$/g,'').replace(/^(AT RISE|SETTING|PLACE)\s*[:.]\s*/i,'').split(/(?<=[.!?;])\s+|\s[–—-]\s/).map(y=>y.replace(/[.;,\s]+$/,'').trim()).filter(Boolean);
   // marked by hand at a change of set: the place it changes to
   const toPl=r=>{for(let i=s.i;i<=s.end&&i<s.i+4;i++){if(E[i].t==='c')break;const m=E[i].x.match(PL_TO);if(m){r[0]=m[1].trim().replace(/^the /,'The ').replace(/\b[A-Z]{2,}\b/g,w=>w[0]+w.slice(1).toLowerCase());return;}}};
@@ -1619,7 +1640,367 @@ function setFmt(v){if(!S||!CAN.edit||v===fmtId()||!FMT_ON.includes(v))return;con
 function syncFmt(){document.querySelectorAll('[data-m^="fmt:"]').forEach(b=>{const on=b.dataset.m.slice(4)===fmtId();b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});}
 // the format of a file that was just read: acts, scenes or "NAME." cues and no INT. / EXT., wide dialogue, or a title page that says so
 function fmtGuess(res){const k=res.look||{};if(k.heads)return k.says&&k.act&&k.act+k.sm>k.heads?'stage':'film';const cues=res.els.filter(e=>e.t==='c').length;return k.act||k.sm||k.play||cues>=4&&(k.wide||k.says)?'stage':'film';}
-FORMATS.stage=Object.assign(FORMATS.stage,{find:findPlay,out:playOut,fix:playFix,measure:playMeasure,groups:playGroups,sc:['pHead','pLen','els','rv','notes','special'],bd:[['psc','Scenes'],['els','Elements']],cats:PLAY_CATS});
+FORMATS.stage=Object.assign(FORMATS.stage,{find:findPlay,out:playOut,fix:playFix,measure:playMeasure,groups:playGroups,sc:['pHead','pLen','pFr','els','rv','notes','special'],bd:[['fr','French Scenes'],['psc','Scenes'],['pprop','Props'],['pcos','Costumes'],['pset','Set & Shifts'],['els','Elements']],cats:PLAY_CATS});
+/* ============================================================
+   French scenes, entrances and exits (Stage Play 2, Dec 25). The third level under Act › Scene: a new one starts when someone enters or
+   exits. They are worked out each time the scenes are (frBuild), never rows of SC, so a scene keeps one length, one synopsis and one record.
+   FR: [{i, end, k (its row in SC), grp, l 'b', num 'I.2b', e8, pA, pB, on: Map(character key -> speaks), st (who is there when it starts), ins, outs, off}]
+   What the directions say plainly counts at once (frScan, sure); the rest waits in Review (FRW). S.ent holds what was decided by hand:
+   {id, op, s:[line, from], t:[line, to], who:[names], of}
+     in, out   an entrance or an exit marked, moved or accepted         no    one read from the script that isn't one (of: 'in' or 'out')
+     join      no new French scene at this line                         on, off   there, or not there, from this line, without an entrance or exit
+   Someone who speaks before any entrance of theirs is on from the top of the scene, and so is whoever the opening direction names. Everyone
+   clears at the end of a scene. A play that is locked keeps its letters in S.frL [{id, i, l, k: its scene}]: one added after I.2a is I.2a1 (frLetters).
+   ============================================================ */
+let FR=[],FRM={},FRW=[],FRP=new Map(),frAt=-1;
+const frOff=()=>!!SHARE_ID||!CAN.seeBd;
+const PL_ALL=/^(ALL|BOTH|EVERYONE|EVERYBODY|ALL (TWO|THREE|FOUR|FIVE|SIX)|TOGETHER|OMNES|COMPANY)$/i;
+const PN_SKIP=new Set('THE AND OF MR MRS MS MISS DR SIR LADY LORD OLD YOUNG LITTLE BIG FIRST SECOND THIRD MAN WOMAN BOY GIRL VOICE NO NUMBER ST SAINT FATHER MOTHER UNCLE AUNT HER HIS ONE TWO THREE'.split(' '));
+const frName=k=>(FRP.get(k)||{}).n||String(k).toUpperCase();
+const frNice=k=>TCASE(frName(k).toLowerCase());
+const frKey=n=>keyOf(canon('cast',String(n||'').trim()));
+// a cue for two people ("EDITH AND THOMAS", "EDITH/THOMAS") is the two of them, when both are in the play; null when it is one name
+function cueSplit(n,has){if(!/[\/&,+]|\sAND\s/i.test(n))return null;const L=n.split(/\s*(?:[\/&,+]|\bAND\b)\s*/i).map(x=>x.trim()).filter(Boolean);return L.length>1&&L.every(x=>has(frKey(x)))?L.map(x=>canon('cast',x)):null;}
+// everyone in the play: who speaks, who is in the character list, who is tagged
+function plPeople(){const m=new Map(),E=S.els||[],add=n=>{n=canon('cast',String(n||'').replace(/\s+/g,' ').trim());const k=keyOf(n);if(!n||n.length>40||m.has(k)||PL_ALL.test(n)||S.notCast&&S.notCast[k]&&!SDAY.has(k))return;m.set(k,{k,n:n.toUpperCase()});};
+  E.forEach(e=>{if(e.t!=='c')return;const n=cueName(e.x);if(n&&!NOTCUE.test(n))add(n);});(S.chars||[]).forEach(c=>add(c.n));(S.an||[]).forEach(a=>{if(a.k==='tag'&&isChar(a.cat))add(a.name);});Object.values(S.sc||{}).forEach(st=>(st&&st.els||[]).forEach(x=>{if(isChar(x.cat))add(x.name);}));
+  [...m.keys()].forEach(k=>{if(cueSplit(m.get(k).n,z=>z!==k&&m.has(z)))m.delete(k);});
+  E.forEach(e=>{if(e.t==='c'){const o=m.get(frKey(cueName(e.x)||''));if(o)o.c=(o.c||0)+1;}});return m;}
+// a name typed short once or twice ("PELLOW" for GRUMPY MR. PELLOW): [short, long]. Directions read it as the long one; Review asks whether they are one person
+const plSameId=(a,b)=>'same|'+a+'|'+b;
+function plSame(P){const L=[...P.values()],out=new Map(),words=n=>n.split(/[\s\-\/]+/);L.forEach(p=>{if(!p.c||p.c>3||/\s/.test(p.n)||p.n.length<3)return;const H=L.filter(q=>q!==p&&words(q.n).length>1&&words(q.n).includes(p.n));if(H.length===1&&(H[0].c||0)>=p.c*8&&!(S.spotNo&&S.spotNo[plSameId(p.k,H[0].k)]))out.set(p.k,H[0].k);});return out;}
+/* Names as directions write them: the whole name, or a part of it nobody else has ("Ames" for DR. AMES). A name starts with a capital, or follows "the". */
+const PL_ABB=new Set('TV OK DJ ID PA MC US AM PM UK LA NY NYC VO OS OC MOS SFX CD DVD PC II III IV VI XI'.split(' '));
+let PNX={sig:'',rx:null,map:null,memo:new Map()};
+function plNames(P){const sig=[...P.keys()].join('|')+Object.keys(S.alias||{}).join('|')+'|'+S.id+S.els.length+'|'+[...plSame(P)].join();if(PNX.sig===sig&&PNX.rx!==undefined&&PNX.map)return PNX;const map=new Map(),cnt=new Map(),clean=w=>w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'');
+  const norm=x=>x.toUpperCase().replace(/[.’]/g,c=>c==='.'?'':"'").replace(/\s+/g,' ').trim();const put=(h,k)=>{if(h&&!map.has(h))map.set(h,k);};
+  const one=plSame(P);one.forEach((l,k)=>put(norm(P.get(k).n),l));
+  P.forEach(p=>{put(norm(p.n),p.k);put(norm(p.n.replace(/^THE\s+/,'')),p.k);});Object.entries(S.alias||{}).forEach(([q,a])=>{if(q.startsWith('cast|')){const k=keyOf(canon('cast',a.to));if(P.has(k))put(norm(a.from||q.slice(5)),k);}});
+  P.forEach(p=>one.has(p.k)||new Set(p.n.split(/[\s\-\/]+/).map(clean)).forEach(w=>{if(w.length>2&&!PN_SKIP.has(w)&&!/^\d+$/.test(w))cnt.set(w,(cnt.get(w)||0)+1);}));
+  P.forEach(p=>p.n.split(/[\s\-\/]+/).map(clean).forEach(w=>{if(cnt.get(w)===1)put(norm(w),p.k);}));
+  // initials in capitals (TH for THEO HALE), and a shortened name written more than once (Marga for MARGARET), when they can only be one person
+  const abb=new Set(),ini=new Map();P.forEach(p=>{const w=p.n.replace(/^THE\s+/,'').split(/[\s\-\/]+/).map(clean).filter(Boolean),q=w.map(z=>z[0]).join('');if(w.length>1&&w.length<5&&/^[A-Z]+$/.test(q)&&!PL_ABB.has(q))ini.set(q,ini.has(q)?null:p.k);});ini.forEach((k,q)=>{if(k&&!map.has(q)){map.set(q,k);abb.add(q);}});
+  const nick=new Map();S.els.forEach(e=>{if(!isAx(e)&&!isDl(e))return;const re=/[a-z,;’]\s([A-Z][a-z]{3,})(?![A-Za-z])/g;let m;while((m=re.exec(e.x||''))){const w=m[1].toUpperCase();nick.set(w,(nick.get(w)||0)+1);}});
+  nick.forEach((n,w)=>{if(n<2||map.has(w)||PN_SKIP.has(w))return;const F=[...P.values()].filter(p=>!one.has(p.k)&&p.n.split(/[\s\-\/]+/).map(clean).some(z=>z.length>w.length&&z.startsWith(w)));if(F.length===1)map.set(w,F[0].k);});
+  const H=[...map.keys()].sort((a,b)=>b.length-a.length).map(h=>h.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\.?\\s+').replace(/'/g,"['’]"));
+  PNX={sig,map,norm,abb,memo:new Map(),rx:H.length?new RegExp(`(^|[^A-Za-z0-9'’-])(${H.join('|')})(?![A-Za-z0-9-])`,'gi'):null};return PNX;}
+function plFind(x,P){const X=plNames(P),out=[];if(!X.rx)return out;X.rx.lastIndex=0;let m;while((m=X.rx.exec(x))){const s=m.index+m[1].length,t=s+m[2].length;X.rx.lastIndex=t;const k=X.map.get(X.norm(m[2]));if(!k||X.abb.has(X.norm(m[2]))&&!/^[A-Z.]+$/.test(m[2]))continue;if(!/^([A-Z0-9]|the\s)/.test(m[2])&&!/\bthe\s+$/i.test(x.slice(0,s)))continue;
+    const pre=x.slice(0,s);out.push({k,s:/\bthe\s+$/i.test(pre)&&!/^the\b/i.test(m[2])?s-pre.match(/the\s+$/i)[0].length:s,t,poss:/^['’]s?\b/.test(x.slice(t))&&!/^['’]s\s+(?:\([^)]*\)\s*)?(?:\w+ly\s+)?\w+ing\b/.test(x.slice(t))||/^['’](\s|$)/.test(x.slice(t)),obj:/\b(to|at|with|of|for|from|toward|towards|behind|beside|past|on|after|by|near|about|into|against|follows|following|like|not)\s+(the\s+)?$/i.test(pre)});}return out;}
+/* One stretch of direction read for entrances and exits. par: words in brackets under a name or in a speech, about whoever is speaking (spk).
+   Each: {op, s, t, who:[keys] or all:1 (but:[keys]), sure}. Sure is a plain "enters" or "exits" with its people named. */
+const EV_MV='walk|walks|walking|run|runs|running|rush|rushes|rushing|burst|bursts|bursting|storm|storms|storming|hurry|hurries|hurrying|stroll|strolls|strolling|wander|wanders|wandering|step|steps|stepping|creep|creeps|creeping|sneak|sneaks|sneaking|stumble|stumbles|stumbling|stagger|staggers|staggering|march|marches|marching|slip|slips|slipping|crawl|crawls|crawling|skip|skips|skipping|dance|dances|dancing|race|races|racing|barge|barges|barging|stride|strides|striding|saunter|saunters|sauntering|roll|rolls|rolling|shuffle|shuffles|shuffling|amble|ambles|ambling|glide|glides|gliding|charge|charges|charging|dash|dashes|dashing|tiptoe|tiptoes|tiptoing|limp|limps|limping|swagger|swaggers|swaggering';
+const EV_ANY=new RegExp('\\b(?:(re-?enters?|enters?|(?:re-?)?entering)|(exits?|exiting|exeunt)|(com(?:es?|ing) (?:back )?(?:in|on|out|onstage)|(?:'+EV_MV+') (?:back )?(?:in|on|onstage|into the room)|(?:jumps?|jumping|leaps?|leaping|climbs?|climbing|bounds?|bounding|com(?:es?|ing)|'+EV_MV+') (?:back )?onto the stage|(?:'+EV_MV+'|comes?|moves?) into (?:the (?:spot)?light|view)|takes? the stage|reappears?|appears?|returns?|arrives?|emerges?)|((?:goe?s?|going|heads?|heading|'+EV_MV+') (?:back )?(?:off|out|offstage|away|out of the room)|leaves?|departs?|disappears?|vanishe?s?|(?:is|are) gone))\\b','gi');
+const EV_NOT=/\b(not|never|no longer|does ?n[’']?t|do ?n[’']?t|wo ?n[’']?t|cannot|ca ?n[’']?t|refuses? to|without|unable to|nobody|no one)\s+(?:\w+\s+)?$/i;
+const EV_IFFY=/\bto\s+(?:\w+ly\s+)?$|\b(will|would|could|might|should|can|may|must|if|before|until|once|after|whenever|when|almost|nearly|has|have|had)\s+(?:[\w.’']+\s+){0,4}$/i;
+function frScan(x,P,par,spk){const X=plNames(P),mk=(par?'p':'a')+(spk||'')+'|'+x;const had=X.memo.get(mk);if(had)return had;const out=[];X.memo.set(mk,out);if(!par)x=x.replace(/\([^()]*\d[^()]*\)/g,q=>' '.repeat(q.length));// an age and a description are not part of what happens
+  if(!/enter|exi|jump|leap|climb|bound|stage|saunter|roll|shuffl|ambl|glid|charg|dash|tiptoe|limp|swagger|view|com[ei]|runn|exeunt|come|walk|run|rush|burst|storm|hurr|stroll|wander|step|creep|sneak|stumbl|stagger|march|slip|crawl|skip|danc|rac|barg|strid|appear|return|arriv|emerg|go|head|leave|depart|vanish/i.test(x))return out;
+  const N=plFind(x,P);const cut=[0];{const re=/[.!?;:]+["”')\]]*(?=\s)|[()\[\]\n]/g;let m;while((m=re.exec(x))){if(/\b(Mr|Mrs|Ms|Dr|St|Jr|Sr)\.$/i.test(x.slice(0,m.index+1)))continue;cut.push(m.index+m[0].length);}}
+  let m;EV_ANY.lastIndex=0;while((m=EV_ANY.exec(x))){const a=m.index,b=a+m[0].length,w=m[0],strong=!!(m[1]||m[2]);let op=m[1]||m[3]?'in':'out';
+    const sa=cut.filter(c=>c<=a).pop()||0,sb=cut.find(c=>c>a)||x.length;const pre=x.slice(sa,a),post=x.slice(b,sb).replace(/[.!?;:]+["”')\]]*$/,'');
+    if(strong&&op==='out'&&(/\b(the|an?|her|his|their|this|that|emergency|fire|stage|your|my|every|nearest|no)\s+$/i.test(pre)||/^\s+(signs?|doors?|strateg|music|interview|wound|polls?|visa|rows?)\b/i.test(post)))continue;
+    if(EV_NOT.test(pre)||!strong&&/\b(?:could|would|might|may)\s+$/i.test(pre))continue;
+    if(/^com(?:es?|ing) (?:back )?(?:on|in|out)$/i.test(w)&&/\b(?:lights?|\w*lights?|lamps?|music|screens?|curtains?|sounds?|TV|television|radio|phones?|power|video|camera|voice|song|bell|alarm)\s+(?:\w+ly\s+)?$/i.test(pre))continue;
+    if(strong&&/^\s+(?:(?:the|a|an|her|his|their|into)\s+){0,2}(code|numbers?|password|pin|data|evidence|combination|mind|conversation|competition|contest|phone|app|program)\b/i.test(post))continue;
+    if(m[4]&&/^leaves?$/i.test(w)&&!/^\s*(?:$|[,)]|(?:the )?(?:room|stage|house|kitchen|apartment|building|office|shop|bar)\b|through|by\b|with\b|via|and\b|slamming|quietly|together|in a\b)/i.test(post))continue;
+    if(m[4]&&/away$/i.test(w)&&/^\s+from\b(?!\s+the\s+(?:stage|scene))/i.test(post))continue;
+    if(m[4]&&/(?:off|out)$/i.test(w)&&/^\s+(?:of\s+)?(?:(?:the|her|his|their)\s+)?(?:couch|sofa|bed|chair|stool|bench|table|desk|counter|ladder|steps?|platform|stairs?|swing|boat|bike|horse)\b/i.test(post))continue;
+    if(m[4]&&/out$/i.test(w)){if(/^\s+(?:of|from)\s+(?:behind\s+)?(?:the\s+)?(?:\w+\s+)?(?:curtains?|wings?|shadows?|dark(?:ness)?)\b/i.test(post)||/^\s+onto\b/i.test(post))op='in';else if(/^\s+into\s+the\s+(?:open|(?:spot)?light)\b/i.test(post))continue;}
+    if(m[4]&&!/^leaves?$/i.test(w)&&/^\s+(?:a|an|his|her|their|its)\s/i.test(post))continue;
+    if(m[3]&&!/stage|light|view$/i.test(w)&&/^\s+(?:to\b|as\b|a\b|an\b|his\b|her\b|their\b|its\b|the\b)/i.test(post))continue;
+    let sure=strong&&!EV_IFFY.test(pre)&&!/^\s+(?:the |a |her |his )?(?:spot)?light\b/i.test(post),who=null,all=0,but=[],s=a,t=b;
+    // "All but EDITH exit", "They all exit", "Exeunt"
+    const am=pre.match(/\b(all|everyone|everybody|the (?:whole )?(?:company|cast|ensemble))\b(?:\s+(?:but|except(?: for)?|save)\b)?/i),names=N.filter(n=>n.s>=sa&&n.t<=a&&!n.poss);
+    if(am&&(/(but|except|for|save)$/i.test(am[0])||!names.some(n=>n.s>sa+am.index)))
+      {all=1;but=names.filter(n=>n.s>sa+am.index).map(n=>n.k);s=sa+am.index;}
+    else{let L=names;const sub=[...pre.matchAll(/\b(as|while|whereupon|meanwhile)\b/gi)].pop();if(sub&&L.some(n=>n.s>=sa+sub.index))L=L.filter(n=>n.s>=sa+sub.index);
+      const G=[];L.forEach(n=>{const g=G[G.length-1],p=g&&g[g.length-1];if(p&&/^\s*(?:,\s*and|,|and|&|with|\/)?\s*$/i.test(x.slice(p.t,n.s))&&!(n.obj&&!/\bwith\s+(the\s+)?$/i.test(x.slice(0,n.s))))g.push(n);else G.push([n]);});
+      const last=G[G.length-1],gap=last?x.slice(last[last.length-1].t,a):'',near=!!last&&/^[\s,]*(?:(?:\w+ly|both|all|each|now|then|also|alone|together|re)[\s,-]*)*$/i.test(gap)&&!/\bthen\b/i.test(gap),whom=!!last&&/^\s*,?\s*who\s+(?:\w+ly\s+|then\s+)?$/i.test(gap),subj=G.filter(g=>!g[0].obj);
+      if(par&&!(near&&!last[0].obj)){who=spk?[spk]:null;if(!who)sure=false;}
+      else if(near&&!last[0].obj||whom){who=last.map(n=>n.k);s=whom?a:last[0].s;}
+      else if(subj.length===1){who=subj[0].map(n=>n.k);if(gap.length>90)sure=false;}
+      else if(subj.length>1){const l=subj[subj.length-1],mid=x.slice(subj[0][subj[0].length-1].t,l[0].s);who=(/,\s*$/.test(mid)?l:subj[0]).map(n=>n.k);sure=false;}
+      else{const pr=pre.match(/\b(he|she|they|both|the others?)\s+(?:\w+ly\s+|both\s+|then\s+)?$/i)||pre.match(/\b(he|she|they)\b[^.]*$/i),bf=N.filter(n=>n.t<=sa),before=[...new Set((bf.some(n=>!n.poss)?bf.filter(n=>!n.poss):bf).map(n=>n.k))];
+        const blank=/^[\s"'“,-]*(?:(?:and|then|as|while)\s+)?$/i.test(pre)||/\b(?:as|while|and|then)\s+$/i.test(pre);
+        if(strong&&!pr&&blank&&/^(enter|exit|re-?enter|exeunt)$/i.test(w)){// "Enter EDITH and THOMAS", "Exeunt all but EDITH"
+          const F=N.filter(n=>n.s>=b&&n.t<=sb),ex=post.match(/^\s*,?\s*(all|omnes|everyone|company)?\s*(but|except(?: for)?|save)\b/i),run=[];F.forEach(n=>{const p=run[run.length-1];if(!p?x.slice(b,n.s).length<=40&&!/\b(with|to|for)\s*$/i.test(x.slice(b,n.s)):/^\s*(?:,\s*and|,|and|&|with)?\s*$/i.test(x.slice(p.t,n.s)))run.push(n);});
+          if(ex){all=1;but=run.map(n=>n.k);t=run.length?run[run.length-1].t:b;}else if(run.length&&!(run[0].poss)){who=run.map(n=>n.k);t=run[run.length-1].t;}else if(/^exeunt$/i.test(w)||/^\s*(all|omnes)\b/i.test(post))all=1;}
+        if(!who&&!all){if(pr&&/^(they|both|the other)/i.test(pr[1])){who=/^the other/i.test(pr[1])?null:before.length>1?before:null;if(!who&&op==='out'){all=1;}sure=false;}
+          else if(before.length===1&&(pr||blank||/\band\s+$/i.test(pre)))who=before;else if((pr||blank)&&spk){who=[spk];sure=false;}
+          if(who&&!strong)sure=false;}}}
+    if(!who&&!all)continue;if(who)who=[...new Set(who)];if(all&&op==='in')sure=false;
+    out.push({op,s,t,who,all,but,sure});}
+  return out;}
+// who a direction names as doing something ("EDITH trims the wick"), which puts them on stage; open: the direction the scene opens on names whoever is there
+function frActs(x,P,ev,open){const N=plFind(x,P),out=[];N.forEach(n=>{if(n.poss||ev.some(v=>!v.all&&v.who&&v.who.includes(n.k)))return;const pre=x.slice(0,n.s),nx=x.slice(n.t);
+    const first=/(^|[.!?;:]["”)]?\s+|^[\s(\[“"]+)$/.test(pre);if(first?/^\s*,?\s*[a-z]|^\s*(?:,|and|&)\s+/.test(nx):open&&!/\b(of|for|about|from|like|without|not)\s+(the\s+)?$/i.test(pre))out.push(n.k);});return [...new Set(out)];}
+const FR_OS=/\b(V\.?\s?O|O\.?\s?S|O\.?\s?C|OFF|OFF-?STAGE|FROM OFF|PHONE|ON (THE )?PHONE|RECORD(ING|ED)|VOICE ?MAIL)\b/i;
+const frLet=n=>{let o='';n++;while(n>0){n--;o=String.fromCharCode(97+n%26)+o;n=Math.floor(n/26);}return o;};
+const frEntLine=v=>v.s?v.s[0]:-1;
+function frBuild(){FR=[];FRM={};FRW=[];if(!isPlay()||frOff()||!S.els||!SC.length){FRP=new Map();return;}const P=FRP=plPeople();for(let k=0;k<SC.length;){let q=k+1;while(q<SC.length&&SC[q].grp===SC[k].grp)q++;frScene(k,q-1,P);k=q;}
+  FR.forEach(f=>f.ins.concat(f.outs).forEach(v=>(FRM[v.i]||(FRM[v.i]=[])).push(v)));}
+function frScene(ka,kb,P){const E=S.els,R=S.R||54,abs=e=>(e.pg-1)*R+e.row,base=SC[ka].base,L=[];for(let i=SC[ka].i;i<=SC[kb].end;i++)if(elSc[i]>=ka&&elSc[i]<=kb)L.push(i);if(!L.length)return;const pos=new Map(L.map((i,p)=>[i,p]));
+  const M=(S.ent||[]).filter(v=>pos.has(frEntLine(v))),keys=v=>[...new Set((v.who||[]).map(frKey))],nos=M.filter(v=>v.op==='no'),hands=M.filter(v=>v.op==='in'||v.op==='out');
+  const cues=new Map(),acts=new Map();let spk='',opening=true;const ev=[],met=new Set();
+  // what the script says, line by line
+  L.forEach(i=>{const e=E[i],take=(txt,off,par)=>{const r=frScan(txt,P,par,spk);r.forEach(v=>ev.push(Object.assign({},v,{i,s:v.s+off,t:v.t+off,par})));return r;};
+    if(e.t==='c'){opening=false;const n=cueName(e.x);if(!n||NOTCUE.test(n)){spk='';return;}const two=cueSplit(canon('cast',n),k=>P.has(k)),all=PL_ALL.test(n);const who=all?[]:(two||[n]).map(frKey).filter(k=>P.has(k));spk=who.length===1?who[0]:'';const nx=E[i+1],ex=(e.x.match(/\(([^)]*)\)/)||[])[1]||'';
+      cues.set(i,{who,all,os:FR_OS.test(ex)||!!(nx&&nx.t==='p'&&/^\W*(?:from\s+)?(?:off\b|off-?stage)/i.test(nx.x))});if(ex)take(ex,e.x.indexOf('(')+1,true);return;}
+    if(isDl(e)){if(e.t==='p')take(e.x,0,true);else{const re=/\(([^)]{3,})\)/g;let m;while((m=re.exec(e.x)))take(m[1],m.index+1,true);}return;}
+    if(isOut(e)||e.t==='h'||isOmit(e))return;const r=take(e.x,0,false);
+    if(!opening)plFind(e.x,P).forEach(n=>{if(n.obj||n.poss&&!/^['’]s\s*\(/.test(e.x.slice(n.t))||met.has(n.k)||/[a-z]/.test(e.x.slice(n.s,n.t))||!/^(?:['’]s)?\s*\([^)]*(?:\d|,)/.test(e.x.slice(n.t))||/\b(?:office|room|house|voice|portrait|photo)\s+of\s+$/i.test(e.x.slice(0,n.s)))return;const had=ev.find(v=>v.i===i&&v.who&&v.who.includes(n.k));if(!had)ev.push({op:'in',i,s:n.s,t:n.t,who:[n.k],all:0,but:[],sure:false});});
+    plFind(e.x,P).forEach(n=>met.add(n.k));acts.set(i,frActs(e.x,P,r,opening));});
+  const sameWho=(v,ks,all)=>v.all?!!all:!all&&v.who.some(k=>ks.includes(k));
+  const auto=ev.filter(v=>!nos.some(n=>frEntLine(n)===v.i&&n.of===v.op&&sameWho(v,keys(n),(n.who||[])[0]==='*')&&(n.at==null||n.at===v.s))&&!hands.some(h=>frEntLine(h)===v.i&&h.op===v.op&&(v.all||keys(h).some(k=>v.who.includes(k)))));
+  const on0=[...auto.filter(v=>v.sure),...hands.map(h=>({op:h.op,i:h.s[0],s:h.s[1],t:h.t[0]>h.s[0]?E[h.s[0]].x.length:h.t[1],who:keys(h),all:0,but:[],hand:h.id,sure:true}))].sort((a,b)=>a.i-b.i||a.s-b.s);
+  // who is on at the top: the first thing each person does in the scene
+  const top=new Set(),seen=new Map(),note=(k,v)=>{if(!seen.has(k)||seen.get(k)==='weak'&&v!=='weak')seen.set(k,v);};
+  L.forEach(i=>{const ax=acts.get(i);if(ax)ax.forEach(k=>note(k,'weak'));on0.forEach(v=>{if(v.i===i&&v.who)v.who.forEach(k=>note(k,v.op==='in'?'in':'top'));});const c=cues.get(i);if(c&&!c.os)c.who.forEach(k=>note(k,'top'));});
+  seen.forEach((v,k)=>{if(v!=='in')top.add(k);});
+  // where each takes effect: an entrance where its direction (or the speech it is in) starts, an exit on the line after it
+  const head=i=>{let p=pos.get(i);while(p>0&&isDl(E[L[p]]))p--;return L[p];},after=i=>{let p=pos.get(i)+1;if(isDl(E[i])||E[i].t==='c')while(p<L.length&&isDl(E[L[p]]))p++;return p<L.length?L[p]:-1;};
+  const at=new Map(),put=(i,v)=>{if(i>=0)(at.get(i)||at.set(i,[]).get(i)).push(v);};
+  on0.forEach(v=>{v.at=v.op==='in'?head(v.i):on0.some(w=>w.op==='in'&&w.i===v.i&&!(w.who||[]).some(k=>(v.who||[]).includes(k)))?head(v.i):after(v.i);put(v.at,v);});
+  const side=new Map();M.forEach(v=>{if(/^(on|off|join)$/.test(v.op)){const i=frEntLine(v);(side.get(i)||side.set(i,[]).get(i)).push(v);}});
+  const on=new Set(top),gone=new Set(),spoke=new Set(),F=[],wait=auto.filter(v=>!v.sure);let f=null;
+  L.forEach((i,p)=>{let ch=false;const now=at.get(i)||[],sd=side.get(i)||[],join=sd.some(v=>v.op==='join');
+    now.filter(v=>v.op==='out').forEach(v=>{if(v.all)v.who=[...on].filter(k=>!v.but.includes(k));v.who.forEach(k=>{if(on.delete(k)){ch=true;gone.add(k);}});if(v.hand)ch=true;});
+    now.filter(v=>v.op==='in').forEach(v=>{if(v.all)v.who=[...P.keys()].filter(k=>gone.has(k)&&!v.but.includes(k));v.who.forEach(k=>{on.add(k);gone.delete(k);});ch=true;});
+    sd.forEach(v=>{if(v.op==='on')keys(v).forEach(k=>on.add(k));if(v.op==='off')keys(v).forEach(k=>on.delete(k));});
+    if(!f||ch&&p&&!join&&!(F.length===1&&!f.on.size&&!spoke.size&&!now.some(v=>v.op==='out'))){f={i,end:i,ka,grp:SC[ka].grp||SC[ka].key,on:new Map(),st:new Set(on),ins:[],outs:[],off:[]};F.push(f);}else if(ch&&p&&join)f.off.push(i);
+    on.forEach(k=>{if(!f.on.has(k))f.on.set(k,false);});f.end=i;
+    const c=cues.get(i);if(c&&!c.os){(c.all?[...on]:c.who).forEach(k=>{if(!on.has(k)){on.add(k);f.st.add(k);if(gone.has(k)&&!nos.some(n=>frEntLine(n)===i&&n.of==='in'&&keys(n).includes(k))&&!wait.some(w=>w.op==='in'&&w.i<=i&&w.who&&w.who.includes(k)&&!w.done))FRW.push({op:'in',i,s:0,t:E[i].x.length,who:[k],why:'Speaks With No Entrance Written'});gone.delete(k);}f.on.set(k,true);spoke.add(k);});}
+    // the ones that aren't plain wait in Review, unless what is already known makes them pointless
+    wait.filter(v=>v.i===i).forEach(v=>{v.done=1;if(v.all){if(v.op==='in'&&!gone.size)return;v.who=v.op==='out'?[...on].filter(k=>!v.but.includes(k)):[...gone];if(!v.who.length)return;}
+      if(v.op==='in'&&v.who.every(k=>on.has(k)&&spoke.has(k)))return;if(v.op==='out'&&v.who.every(k=>gone.has(k)))return;FRW.push({op:v.op,i,s:v.s,t:v.t,who:v.who});});});
+  const own=i=>{let r=F[0];for(const x of F)if(x.i<=i)r=x;return r;};on0.forEach(v=>{if(!v.who)v.who=[];const g=own(v.op==='in'?head(v.i):v.i);(v.op==='in'?g.ins:g.outs).push(v);});
+  // lengths: the scene's own tenths of a page, shared out by where each starts, so they add up to it
+  const T=Math.max(1,Math.round(SC.slice(ka,kb+1).reduce((t,s)=>t+s.e8,0)/.8)),lst=E[L[L.length-1]],endAt=abs(lst)+lst.n+1,rows=F.map((x,j)=>Math.max(1,(F[j+1]?abs(E[F[j+1].i]):endAt)-abs(E[x.i]))),tot=rows.reduce((a,b)=>a+b,0),raw=rows.map(r=>r*T/tot),got=raw.map(Math.floor);
+  if(T>=F.length)got.forEach((g,j)=>{if(!g)got[j]=1;});let left=T-got.reduce((a,b)=>a+b,0);while(left<0){let b=-1;got.forEach((g,j)=>{if(g>1&&(b<0||raw[j]-g<raw[b]-got[b]))b=j;});if(b<0)break;got[b]--;left++;}
+  raw.map((r,j)=>j).sort((a,b)=>(raw[b]-got[b])-(raw[a]-got[a])).forEach(j=>{if(left>0){got[j]++;left--;}});
+  frLetters(F,L);F.forEach((x,j)=>{x.k=elSc[x.i];x.num=base+x.l;x.e8=got[j]*.8;const z=E[x.end];x.pA=E[x.i].pg;x.pB=Math.max(x.pA,Math.floor(Math.max(0,abs(z)+z.n-1)/R)+1);x.n=j;x.of=F.length;FR.push(x);});}
+/* The letters. Unlocked, a, b, c… in order. Locked, each keeps the one it had; one added takes the letter before it and a number (I.2a1), and the
+   letter of one taken away isn't used again. */
+function frLetters(F,L){const lo=L[0],hi=L[L.length-1],sk=SC[elSc[lo]].grp||SC[elSc[lo]].key,H=S.lock?(S.frL||[]).filter(x=>x.i>=lo&&x.i<=hi&&(!x.k||x.k===sk)):[];if(!H.length){F.forEach((f,j)=>{f.l=frLet(j);});return;}
+  const used=new Set(H.map(x=>x.l)),took=new Set(),give=(f,x)=>{f.l=x.l;took.add(x);};F.forEach(f=>{f.l='';const x=H.find(h=>h.i===f.i&&!took.has(h));if(x)give(f,x);});F.forEach(f=>{if(f.l)return;const x=H.find(h=>!took.has(h)&&h.i>f.i&&h.i<=f.end&&!F.some(g=>g.l===h.l));if(x)give(f,x);});
+  let prev='';F.forEach((f,j)=>{if(!f.l){if(!j&&!F.some(g=>g.l==='a'))f.l='a';else{const b=(prev.match(/^[a-z]+/)||['a'])[0];let n=1;while(used.has(b+n)||F.some(g=>g.l===b+n))n++;f.l=b+n;}used.add(f.l);}prev=f.l;});}
+// locked: the letters as they stand are kept, so nothing done later moves them
+function frHold(){if(!S||!S.lock||!isPlay()||!FR.length)return;const have=new Map((S.frL||[]).map(x=>[x.i,x]));S.frL=(S.frL||[]).slice();FR.forEach(f=>{const x=have.get(f.i);if(x){if(x.l===f.l&&x.k===f.grp)return;S.frL=S.frL.filter(y=>y!==x);}S.frL.push({id:'f'+uid(),i:f.i,l:f.l,k:f.grp});});
+  // the same letter twice in a scene: the line it is on now
+  const by=new Map();S.frL.forEach(x=>{const k=x.k+'|'+x.l;const y=by.get(k);if(!k||!y||FR.some(f=>f.i===x.i&&f.l===x.l))by.set(k||x.id,x);});S.frL=[...by.values()];}
+const frOfScene=k=>{const g=SC[k]&&(SC[k].grp||SC[k].key);return FR.filter(f=>f.grp===g);};
+const frOfLine=i=>{let r=null;for(const f of FR){if(f.i>i)break;r=f;}return r;};
+const frSig=()=>FR.map(f=>f.i+f.num+[...f.on].join()+f.outs.length+f.ins.length).join('|');
+function frNow(){const L=frOfScene(cur);return L.find(f=>f.i===frAt)||L.find(f=>f.k===cur)||L[0]||null;}
+// who came on and who went off since the one before: "Ellis, Theo", then "+ Margaret", "− Theo"
+function frLine(f){const L=FR.filter(x=>x.grp===f.grp),p=L[f.n-1];if(!p)return [...f.on.keys()].map(frNice).join(', ')||'Nobody On Stage';const a=[...f.on.keys()].filter(k=>!p.on.has(k)||p.outs.some(v=>v.who.includes(k))),b=[...p.on.keys()].filter(k=>!f.on.has(k));
+  const back=f.ins.flatMap(v=>v.who).filter(k=>!a.includes(k)&&f.on.has(k));return [...a.concat(back).map(k=>'+ '+frNice(k)),...b.map(k=>'− '+frNice(k))].join(', ')||[...f.on.keys()].map(frNice).join(', ');}
+const frLen=f=>ppT(f.pA,f.pB)+' · '+playPg(f.e8);
+// the characters a cue names, and a scene's own list of them: two people for "EDITH AND THOMAS", nobody for "ALL"
+const cueNames=n=>{if(PL_ALL.test(n))return [];const has=k=>cueNames.has&&cueNames.has.has(k);if(cueNames.of!==S.els||cueNames.al!==JSON.stringify(S.alias||{})){cueNames.of=S.els;cueNames.al=JSON.stringify(S.alias||{});cueNames.has=new Set(S.els.filter(e=>e.t==='c').map(e=>frKey(cueName(e.x))).concat((S.chars||[]).map(c=>frKey(c.n))));}return cueSplit(n,has)||[n];};
+function playCast(cast,day,st){[...cast].forEach(([k,n])=>{const L=cueNames(n);if(L.length===1)return;cast.delete(k);L.forEach(x=>{x=canon('cast',x);const q=keyOf(x);if(st.noCast&&st.noCast[q])return;if(SDAY.has(q))day.set(q,SDAY.get(q));else if(!cast.has(q)&&!(S.notCast&&S.notCast[q]))cast.set(q,x);});});}
+// into a new draft: each entrance, exit, look and letter goes with its line; one whose line was cut goes with it, and a change of look moves to the next line kept
+function frCarry(N,{first,fwd,mapRange,keyMap}){const endOf=i=>elSc[i]>=0?SC[elSc[i]].end:i;N.ent=[];(S.ent||[]).forEach(v=>{const c=Object.assign({},v,{id:'e'+uid()});if(v.op==='in'||v.op==='out'){const r=mapRange(v.s,v.t,true);if(!r)return;c.s=r.s;c.t=r.t;}else{const i=v.op==='no'?first(v.s[0]):fwd(v.s[0],endOf(v.s[0]));if(i<0)return;if(v.op==='no'){const r=mapRange(v.s,v.t,false);if(r){c.s=r.s;c.t=r.t;}else{c.s=[i,0];c.t=[i,0];}delete c.at;}else{c.s=[i,0];c.t=[i,0];}}N.ent.push(c);});
+  N.wear=[];(S.wear||[]).slice().sort((a,b)=>a.i-b.i).forEach(w=>{const i=fwd(w.i,S.els.length-1);if(i<0)return;N.wear=N.wear.filter(z=>!(z.i===i&&z.c===w.c));N.wear.push(Object.assign({},w,{id:'w'+uid(),i}));});
+  N.frL=[];if(S.lock)(S.frL||[]).forEach(x=>{const f=FR.find(z=>z.i===x.i),i=fwd(x.i,f?f.end:endOf(x.i));const m=keyMap[x.k];if(i>=0&&m&&!N.frL.some(z=>z.i===i))N.frL.push({id:'f'+uid(),i,l:x.l,k:m.key});});}
+/* ---- changing them by hand. Every change goes through frDo: one step of Undo, and a locked play's letters held on both sides of it ---- */
+function frDo(fn){if(!CAN.edit)return;pushUndo();S.ent=S.ent||[];frHold();fn();SUGC=null;RVC=null;renderAll(true);frHold();scheduleSave();}
+const frMk=(op,s,t,who,o)=>Object.assign({id:'e'+uid(),op,s:s.slice(),t:t.slice(),who:who.slice()},o||{});
+const frRng=v=>[[v.i,v.s],[v.i,v.t]];
+function frTakeAway(v){frDo(()=>frDrop(v));}
+function frDrop(v){if(v.hand)S.ent=S.ent.filter(x=>x.id!==v.hand);else S.ent=S.ent.concat(frMk('no',...frRng(v),v.all?['*']:v.who.map(frName),{of:v.op,at:v.s}));}
+function frRv(add){if(!isPlay())return;plSame(FRP).forEach((l,k)=>{const i=S.els.findIndex(e=>e.t==='c'&&frKey(cueName(e.x)||'')===k);if(i<0||elSc[i]<0)return;const a=FRP.get(k).n,b=FRP.get(l).n,id=plSameId(k,l);add(elSc[i],'tag',id,'Same Character',`${a} Is ${b}`,{at:[i,0,S.els[i].x.length],yes(){pushUndo();frHold();S.alias=S.alias||{};S.alias['cast|'+k]={to:b,from:a};if(S.dayP)delete S.dayP[k];rvDone();},no(){dismissSug([id]);}});});
+  FRW.forEach(v=>{const nm=v.who.map(frNice).join(', '),x=S.els[v.i].x;add(elSc[v.i],'ent',[v.op,v.i,v.s,v.who.join('+')].join('|'),v.op==='in'?'Entrance':'Exit',nm,{at:[v.i,v.s,v.t],why:v.why||'',sub:v.why?'':x.slice(v.s,v.t).length<46?`“${x.slice(v.s,v.t)}”`:'',
+  yes(){frDo(()=>{S.ent=S.ent.concat(frMk(v.op,...frRng(v),v.who.map(frName)));});},no(){frDo(()=>{S.ent=S.ent.concat(frMk('no',...frRng(v),v.who.map(frName),{of:v.op,at:v.s}));});}});});}
+/* ---- on the page: the words that bring someone on or take them off, and a solid line where each French scene starts ---- */
+const frBar=i=>{const f=FR.find(x=>x.i===i&&x.n);return f?`<div class="frB" data-fr="${i}"><button type="button" title="French Scene ${esc(f.num)}">${esc(f.num)}</button></div>`:'';};
+const frRuns=i=>(FRM[i]||[]).map((v,n)=>({k:'fre',id:'',s:[i,v.s],t:[i,v.t],op:v.op,n}));
+$('#page').addEventListener('click',e=>{const sel=window.getSelection();if(sel&&!sel.isCollapsed)return;const b=e.target.closest('.frB');if(b){goFr(+b.dataset.fr,false);if(!V.side||V.tab!=='scene'){V.tab='scene';V.side=true;if(V.narrow)V.nav=false;applyUI();}secSet('sc.fr',true);renderSide();return;}
+  const m=e.target.closest('[data-fre]');if(m&&!e.target.closest('[data-a]')&&CAN.edit){const i=+m.closest('.el').dataset.i,v=(FRM[i]||[])[+m.dataset.fre];if(v)entDlg({v});}});
+function goFr(i,scroll){const f=FR.find(x=>x.i===i);if(!f)return;frAt=i;const was=cur;setCur(f.k,false);if(scroll){spyHold=Date.now()+900;spyLock=true;setView('script');VIEW_REST=null;const n=document.querySelector(`#page .frB[data-fr="${i}"]`)||heads[f.k];if(n)n.scrollIntoView({block:'start'});}
+  frMark();if(V.tab==='scene'&&was===cur&&V.side)renderSide();}
+function frMark(){const f=frNow();document.querySelectorAll('#sceneList .sPt.fr').forEach(n=>n.classList.toggle('cur',!!f&&+n.dataset.fr===f.i));document.querySelectorAll('#bdBody [data-frc]').forEach(n=>n.classList.toggle('on',!!f&&+n.dataset.frc===f.i));}
+// reading down the page keeps the French scene in step, as it does the scene
+$('#scriptWrap').addEventListener('scroll',()=>{if(!FR.length||frSpy||spyLock||Date.now()<spyHold)return;frSpy=requestAnimationFrame(()=>{frSpy=0;const L=frOfScene(cur);if(L.length<2)return;const y=$('#scriptWrap').getBoundingClientRect().top+120;let g=L[0];for(const f of L){const n=elNode[f.i];if(n&&n.getBoundingClientRect().top<=y)g=f;}if(g.i===frAt)return;frAt=g.i;frMark();if(V.tab==='scene'&&V.side&&!($('#panel').contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))renderSide();});},{passive:true});
+let frSpy=0;
+/* ---- the scene list's third level ---- */
+const frRows=(k,q)=>{const L=FR.filter(f=>f.k===k);return L.map(f=>`<button class="sPt fr${frNow()===f?' cur':''}" data-fr="${f.i}"><b class="n mono">${esc(f.num)}</b><span>${esc(frLine(f))}</span><span class="e">${pg1(f.e8)}</span></button>`).join('');};
+/* ---- the Scene tab: who is on stage in the French scene that is open ---- */
+const frWhere=v=>{if(v.hand&&!S.els[v.i])return '';const x=S.els[v.i].x,m=x.slice(v.t).match(/^\s*,?\s*([^.;:!?()]{2,60})/),w=m?m[1].trim().replace(/[,\s]+$/,''):'';return w&&/^(from|to|into|through|with|by|via|down|up|on|carrying|holding|in|at|left|right|behind|toward)\b/i.test(w)?w.split(/,|\band\b/)[0].trim():'';};
+SC_MORE.pFr=(s,st)=>{const L=frOfScene(cur),f=frNow();if(!f)return '';const E=CAN.edit,p=L[f.n-1],nx=L[f.n+1];const evr=(v,l,c)=>`<button type="button" class="frE" data-fx="ev" data-i="${v.i}" data-n="${(FRM[v.i]||[]).indexOf(v)}" ${E?'':'disabled'}><b class="${c}">${l}</b><span>${esc(v.who.map(frNice).join(', '))}${frWhere(v)?` <small>· ${esc(frWhere(v))}</small>`:''}</span></button>`;
+  const els=L.length>1?CATS.filter(([c])=>!isChar(c)).flatMap(([c])=>{const m=new Map();S.an.forEach(a=>{if(a.k==='tag'&&catOf(a)===c&&a.s[0]>=f.i&&a.s[0]<=f.end&&elSc[a.s[0]]===f.k){const n=canon(c,a.name);m.set(keyOf(n),n);}});return [...m].map(([k,n])=>`<button type="button" class="chip" data-fx="el" data-ck="${esc(c+'|'+k)}" style="${catSty(c)}"><i></i>${esc(n)}</button>`);}).join(''):'';
+  const off=[...FRP.keys()].filter(k=>!f.on.has(k));
+  return scSec('fr','On Stage',true,mono(esc(f.num)),`<div class="frSt"><button type="button" class="stp${p?'':' off'}" data-fx="prev" aria-label="Previous French Scene" ${p?'':'disabled'}>‹</button><b>French Scene <span class="mono">${esc(f.num)}</span></b><button type="button" class="stp${nx?'':' off'}" data-fx="next" aria-label="Next French Scene" ${nx?'':'disabled'}>›</button></div>
+   <div class="mono frLn1">${esc(frLen(f))}</div>
+   <div class="chips frOn">${[...f.on].map(([k,sp])=>`<span class="chip${sp?' sp':''}" title="${sp?'Speaks':'On Stage, Silent'}"><i class="frD${sp?' sp':''}"></i>${esc(frNice(k))}${E&&!sp?`<button type="button" class="x" data-fx="offst" data-k="${esc(k)}" aria-label="${esc(frNice(k))} Isn’t On Stage">×</button>`:''}</span>`).join('')||'<span class="pSub" style="margin:0">Nobody On Stage</span>'}</div>
+   ${f.ins.map(v=>evr(v,'Enters','frIn')).join('')}${f.outs.map(v=>evr(v,'Exits','frOut')).join('')}
+   ${E?`<div class="scBtns"><button type="button" class="btn sm" data-fx="in">Mark An Entrance</button><button type="button" class="btn sm" data-fx="out">Mark An Exit</button>${f.n?'<button type="button" class="btn sm" data-fx="join">Not A New French Scene</button>':''}${f.off.map(i=>`<button type="button" class="btn sm" data-fx="unjoin" data-i="${i}">Start One At “${esc(S.els[i].x.slice(0,26).trim())}${S.els[i].x.length>26?'…':''}”</button>`).join('')}</div>
+   ${off.length?`<div class="f frAdd"><select class="in" data-fx="onst" aria-label="Add Someone On Stage"><option value="">Add Someone On Stage</option>${off.map(k=>`<option value="${esc(k)}">${esc(frNice(k))}</option>`).join('')}</select></div>`:''}`:''}
+   ${els?`<div class="scSub" style="margin-top:10px">Elements</div><div class="chips">${els}</div>`:''}`);};
+$('#panel').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b||b.tagName==='SELECT'||b.disabled)return;const x=b.dataset.fx,L=frOfScene(cur),f=frNow();if(!f)return;
+  if(x==='prev'||x==='next'){const g=L[f.n+(x==='prev'?-1:1)];if(g){goFr(g.i,V.view==='script'&&!V.narrow);frMark();}return;}
+  if(x==='el'){openElement(b.dataset.ck);return;}if(!CAN.edit)return;
+  if(x==='ev'){const v=(FRM[+b.dataset.i]||[])[+b.dataset.n];if(v)entDlg({v});return;}
+  if(x==='in'||x==='out'){entDlg({op:x,i:x==='in'?f.i:f.end});return;}
+  if(x==='join'){const at=f.i;frAt=L[f.n-1].i;frDo(()=>{S.ent=S.ent.concat(frMk('join',[at,0],[at,0],[]));});return;}
+  if(x==='unjoin'){const at=+b.dataset.i;frAt=at;frDo(()=>{S.ent=S.ent.filter(v=>!(v.op==='join'&&v.s[0]===at));});return;}
+  if(x==='offst'){const k=b.dataset.k;frDo(()=>{const n=S.ent.length;S.ent=S.ent.filter(v=>!(v.op==='on'&&v.s[0]===f.i&&(v.who||[]).some(w=>frKey(w)===k)));if(S.ent.length===n)S.ent=S.ent.concat(frMk('off',[f.i,0],[f.i,0],[frName(k)]));});}});
+$('#panel').addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.fx!=='onst'||!t.value||!CAN.edit)return;const f=frNow(),k=t.value;if(!f)return;frDo(()=>{const n=S.ent.length;S.ent=S.ent.filter(v=>!(v.op==='off'&&v.s[0]===f.i&&(v.who||[]).some(w=>frKey(w)===k)));if(S.ent.length===n)S.ent=S.ent.concat(frMk('on',[f.i,0],[f.i,0],[frName(k)]));});});
+/* ---- one dialog adds, changes, moves and takes away an entrance or an exit. o: {v: the one to change} or {op, i, s, t: words selected} ---- */
+function entDlg(o){const v=o.v,i0=v?v.i:o.i,k=elSc[i0];if(k<0||!CAN.edit)return;const g=SC[k].grp||SC[k].key,E=S.els;let op=v?v.op:o.op,at=i0;const L=[];SC.forEach((s,q)=>{if((s.grp||s.key)===g)for(let i=s.i;i<=s.end;i++)if(elSc[i]===q)L.push(i);});
+  const guess=o.s!=null?plFind(E[i0].x.slice(o.s,o.t),FRP).map(n=>n.k):[],near=guess.length?guess:v||o.s==null?[]:plFind(E[i0].x,FRP).map(n=>n.k).slice(0,1);const who=new Set(v?v.who:near);if(!v&&!who.size&&o.s!=null){let i=i0;while(i>L[0]&&E[i].t!=='c')i--;if(isDl(E[i0])&&E[i].t==='c'){const q=frKey(cueName(E[i].x));if(FRP.has(q))who.add(q);}}
+  const ord=[...FRP.keys()],txt=e=>{const x=e.x.replace(/\s+/g,' ');return x.length>92?x.slice(0,90)+'…':x;};
+  const draw=()=>{$('#enOp').querySelectorAll('button').forEach(b=>{const y=b.dataset.op===op;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y);});$('#enGo').disabled=!who.size;document.querySelectorAll('#enL button').forEach(b=>{const y=+b.dataset.l===at;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y);});};
+  openModal(`<h3>${v?'Entrance Or Exit':op==='in'?'Mark An Entrance':'Mark An Exit'}</h3><div class="seg" id="enOp"><button type="button" data-op="in">Enters</button><button type="button" data-op="out">Exits</button></div>
+   <div class="f"><label>Who</label><div class="enW">${ord.map(q=>`<label class="chk"><input type="checkbox" data-w="${esc(q)}" ${who.has(q)?'checked':''}> ${esc(frNice(q))}</label>`).join('')}</div></div>
+   <div class="f"><label>Where</label><div id="enL">${L.map(i=>`<button type="button" data-l="${i}" class="en-${E[i].t}">${esc(txt(E[i]))||'&nbsp;'}</button>`).join('')}</div></div>
+   <div class="mFoot">${v?'<button type="button" class="btn danger" id="enX" style="margin-right:auto">Take Away</button>':''}<button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn pri" id="enGo">${v?'Save':'Mark'}</button></div>`);
+  draw();const on=document.querySelector('#enL .on');if(on){const w=$('#enL');w.scrollTop=Math.max(0,on.offsetTop-w.offsetTop-w.clientHeight/2+on.offsetHeight/2);}
+  $('#modalBox').onchange=e=>{const q=e.target.dataset.w;if(q==null)return;if(e.target.checked)who.add(q);else who.delete(q);draw();};
+  $('#modalBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.op){op=b.dataset.op;draw();return;}if(b.dataset.l){at=+b.dataset.l;draw();return;}
+    if(b.id==='enX'){closeModal();frTakeAway(v);return;}
+    if(b.id==='enGo'){const W=ord.filter(q=>who.has(q));if(!W.length)return;let s,t;const x=E[at].x;if(v&&at===v.i){s=v.s;t=v.t;}else if(!v&&o.s!=null&&at===o.i){s=o.s;t=o.t;}else{const n=plFind(x,FRP).find(n=>who.has(n.k));s=n?n.s:0;t=n?n.t:Math.min(x.length,x.length<=60?x.length:x.lastIndexOf(' ',60)>0?x.lastIndexOf(' ',60):60);}
+      closeModal();frDo(()=>{if(v)frDrop(v);S.ent=S.ent.concat(frMk(op,[at,s],[at,t],W.map(frName)));});const f=frOfLine(at);if(f){goFr(op==='in'?(FR.find(z=>z.ins.some(y=>y.i===at))||f).i:f.i,false);renderSide();}}};}
+// the pop-up beside selected words
+function frDock(op){const c=curSel;if(!c)return;const i=c.s[0],e=c.t[0]>i?S.els[i].x.length:c.t[1];window.getSelection().removeAllRanges();hideDock();if(elSc[i]<0){toast('That Text Is In No Scene');return;}entDlg({op,i,s:c.s[1],t:e});}
+
+/* ============================================================
+   A play's Breakdown: French Scenes, Props, Costumes, Set & Shifts. Scenes and Elements stay beside them; what has a tab of its own here isn't
+   listed again in Elements. Kept on the scene (st.pp, st.sh) or by line (S.wear), so a new draft carries it:
+     st.pp {prop key: {h:'set' preset | 'on' carried on, w: by whom, x: where}} · st.sh {x: how it changes from the scene before}
+     S.looks {id: {c: character key, n, x: description}} · S.wear [{id, i: from this line on, c, l: look}] · S.cosW {costume key: character key}
+     S.qc the pages offstage under which a change of costume is quick (1 when not set)
+   ============================================================ */
+const PL_TAB={props:1,wardrobe:1,setdress:1};
+function plCols(ks){const out=[],on=ks&&new Set(ks);SC.forEach((s,k)=>{const g=s.grp||s.key,o=out[out.length-1];if(o&&o.grp===g){o.ks.push(k);o.e8+=s.e8;}else out.push({grp:g,k0:k,ks:[k],s,num:s.base||s.num,ak:s.ak,e8:s.e8,act:(PLA[s.ak]||{}).t||''});});out.forEach((o,j)=>{o.j=j;});return on?out.filter(o=>o.ks.some(k=>on.has(k))):out;}
+const colFr=o=>FR.filter(f=>f.grp===o.grp);
+const plActs=C=>{const out=[];C.forEach(o=>{const a=out[out.length-1];if(a&&a.ak===o.ak)a.n++;else out.push({ak:o.ak,t:o.act,n:1});});return out;};
+const elsIn=(o,c)=>{const m=new Map();o.ks.forEach(k=>sceneEls(SC[k],c).forEach(x=>{const n=canon(c,x.name);m.set(keyOf(n),n);}));return m;};
+// everyone on the chart: Cast, then Ensemble; each with their pages on stage
+function chartPeople(F){return [...FRP.values()].map(p=>({k:p.k,n:p.n,day:SDAY.has(p.k),e8:F.reduce((t,f)=>t+(f.on.has(p.k)?f.e8:0),0),first:F.findIndex(f=>f.on.has(p.k))})).filter(p=>p.first>=0).sort((a,b)=>a.day-b.day||b.e8-a.e8||a.first-b.first);}
+const grid=(cls,h)=>`<div class="tblWrap plW"><table class="t plG ${cls}">${h}</table></div>`;
+const actRow=(C,n0,tail,span)=>C.some(a=>a.act)?`<tr class="plA"><th class="fx"></th>${plActs(C).map(a=>`<th colspan="${span?C.filter(o=>o.ak===a.ak).reduce((t,o)=>t+span(o),0):a.n}" class="gA">${esc(a.t||'')}</th>`).join('')}${tail?'<th></th>':''}</tr>`:'';
+const aS=(C,j)=>!j||C[j-1].ak!==C[j].ak?' gA':'';
+BD_MORE.fr=(ks,q,any)=>{const C=plCols(ks),F=C.flatMap(colFr),f0=bdF(),L=chartPeople(F).filter(p=>(!q||p.n.toLowerCase().includes(q))&&(!f0.cast||p.k===f0.cast)),now=frNow();if(!F.length)return grid('',`<tbody>${bdNil(1,any)}</tbody>`);
+  const cl=f=>{const o=C.find(o=>o.grp===f.grp),j=C.indexOf(o);return (f.n?'':' gS')+(f.n?'':aS(C,j));},on=f=>now===f?' on':'';
+  return grid('plC',`<thead>${actRow(C,0,1,o=>colFr(o).length)}<tr><th class="fx">Character</th>${F.map(f=>`<th class="c${cl(f)}${on(f)}" data-frc="${f.i}"><button type="button" class="mono" data-frgo="${f.i}" title="Open In Script">${esc(f.num)}</button></th>`).join('')}<th class="e">On</th></tr></thead>
+   <tbody>${L.map(p=>`<tr><th class="fx" scope="row">${esc(frNice(p.k))}${p.day?`<small>${esc(CAT.dayplayers.name)}</small>`:''}</th>${F.map(f=>`<td class="c${cl(f)}${on(f)}" data-frc="${f.i}">${f.on.has(p.k)?`<i class="frD${f.on.get(p.k)?' sp':''}" role="img" aria-label="${f.on.get(p.k)?'Speaks':'On Stage, Silent'}"></i>`:''}</td>`).join('')}<td class="n e">${pg1(p.e8)}</td></tr>`).join('')||bdNil(F.length+2,any)}</tbody>
+   <tfoot><tr><th class="fx">Pages</th>${F.map(f=>`<td class="n c${cl(f)}${on(f)}" data-frc="${f.i}">${pg1(f.e8)}</td>`).join('')}<td class="e"></td></tr></tfoot>`)+`<div class="plKey"><span><i class="frD sp"></i>Speaks</span><span><i class="frD"></i>On Stage, Silent</span></div>`;};
+/* ---- Costumes ---- */
+const looksOf=k=>Object.entries(S.looks||{}).filter(([,l])=>l&&frKey(l.c)===k).map(([id,l])=>Object.assign({id},l)).sort((a,b)=>a.n-b.n);
+const wearOf=k=>(S.wear||[]).filter(w=>frKey(w.c)===k&&(S.looks||{})[w.l]).sort((a,b)=>a.i-b.i);
+const wearAt=(W,i)=>{let r=null;for(const w of W)if(w.i<=i)r=w;return r&&r.l;};
+const lookT=l=>'Look '+l.n;
+function costCell(k,o,W){const F=colFr(o).filter(f=>f.on.has(k));if(!F.length)return null;const seq=[];F.forEach(f=>{const a=wearAt(W,f.i);if(a&&a!==seq[seq.length-1])seq.push(a);W.forEach(w=>{if(w.i>f.i&&w.i<=f.end&&w.l!==seq[seq.length-1])seq.push(w.l);});});
+  const pcs=[...elsIn(o,'wardrobe')].filter(([q])=>frKey((S.cosW||{})[q]||'')===k).map(x=>x[1]);return {F,seq,pcs};}
+const qcLim=()=>S.qc>0?S.qc:1;
+// every change of look: how many pages it has offstage. 0 when there are none; an intermission between is time enough
+function lookChanges(k,W){const on=FR.filter(f=>f.on.has(k)),out=[];W.forEach((w,j)=>{const mid=on.find(f=>f.i<w.i&&f.end>=w.i);const to=mid||on.find(f=>f.i>=w.i),from=mid||[...on].reverse().find(f=>f.end<w.i);if(!to||!from)return;const was=wearAt(W,w.i-1);if(!was||was===w.l||W.some((z,q)=>q>j&&z.i<=to.i&&!mid))return;
+    let gap=0,rest=false;if(!mid){FR.forEach(f=>{if(f.i>from.i&&f.i<to.i)gap+=f.e8;});for(let i=from.end+1;i<to.i;i++)if(/^\W*(INTERMISSION|INTERVAL)\b/i.test(S.els[i].x))rest=true;}out.push({k,from,to,mid:!!mid,pages:gap/8,rest,quick:!rest&&gap/8<qcLim(),l:w.l,was});});return out;}
+const quickAll=()=>[...FRP.keys()].flatMap(k=>lookChanges(k,wearOf(k)).filter(c=>c.quick)).sort((a,b)=>a.to.i-b.to.i);
+const secT=p=>{const s=p*60*(S.mpp||1);return s<55?`about ${Math.max(5,Math.round(s/5)*5)} sec`:`about ${Math.round(s/6)/10} min`;};
+const quickT=c=>c.mid?'changes on stage':c.pages<.05?'no pages offstage':`offstage ${playPg(c.pages*8)}, ${secT(c.pages)}`;
+const strip=(n,one,many,items,tail)=>`<div class="plSt"><b class="plB">${n} ${n===1?one:many}</b><div>${items.join('')}</div>${tail||''}</div>`;
+BD_MORE.pcos=(ks,q,any)=>{const C=plCols(ks),E=CAN.edit,f0=bdF(),Q=quickAll(),all=chartPeople(FR).filter(p=>(!q||(p.n+' '+looksOf(p.k).map(l=>l.x).join(' ')).toLowerCase().includes(q))&&(!f0.cast||p.k===f0.cast));const has=Object.keys(S.looks||{}).length>0;
+  const T=has?strip(Q.length,'Quick Change','Quick Changes',Q.map(c=>`<span><b>${esc(frNice(c.k))}</b> <button type="button" class="scLk" data-frgo="${c.to.i}" title="Open In Script">${esc(c.from.num)} → ${esc(c.to.num)}</button> ${esc(quickT(c))}</span>`),`<label class="plQ">Under <input class="in mono" id="plQc" inputmode="decimal" value="${qcLim()}" ${E?'':'disabled'} aria-label="Quick Change Under, In Pages Offstage"> ${qcLim()===1?'Page':'Pages'} Offstage</label>`):'';
+  const rows=all.map(p=>{const W=wearOf(p.k),LK=S.looks||{};let last='';return `<tr><th class="fx" scope="row">${esc(frNice(p.k))}</th>${C.map((o,j)=>{const c=costCell(p.k,o,W);if(!c)return `<td class="${aS(C,j)}"></td>`;const qk=Q.some(x=>x.k===p.k&&x.to.grp===o.grp);const h=c.seq.map(id=>{const n=id!==last;last=id;return `<b>${esc(lookT(LK[id]))}</b>${n&&LK[id].x?`<span>${esc(LK[id].x)}</span>`:''}`;}).join('')+(c.pcs.length?`<span class="pc" style="${catSty('wardrobe')}">${esc(c.pcs.join(', '))}</span>`:'')+(qk?'<em>Quick Change</em>':'');
+      return `<td class="${aS(C,j)}${qk?' qk':''}"><button type="button" class="plX${c.seq.length?'':' no'}" data-look="${esc(p.k)}" data-g="${esc(o.grp)}" ${E?'':'disabled'} aria-label="${esc(frNice(p.k))}, Scene ${esc(o.num)}">${h||(E?'+ Look':'')}${h&&!c.seq.length&&E?'<b class="ad">+ Look</b>':''}</button></td>`;}).join('')}</tr>`;}).join('');
+  // costumes tagged in the script, and whose each one is
+  const m=new Map();C.forEach(o=>elsIn(o,'wardrobe').forEach((n,key)=>{(m.get(key)||m.set(key,{n,g:[]}).get(key)).g.push(o);}));const pc=[...m].filter(([,x])=>!q||x.n.toLowerCase().includes(q)).sort((a,b)=>b[1].g.length-a[1].g.length||a[1].n.localeCompare(b[1].n));
+  return T+grid('plP',`<thead>${actRow(C)}<tr><th class="fx">Character</th>${C.map((o,j)=>`<th class="${aS(C,j)}">${colHd(o)}</th>`).join('')}</tr></thead><tbody>${rows||bdNil(C.length+1,any)}</tbody>`)+
+   (pc.length?`<h2 class="rh">Tagged In The Script</h2><div class="tblWrap"><table class="t"><thead><tr><th>Costume</th><th>Worn By</th><th>Scenes</th><th>Count</th></tr></thead><tbody>${pc.map(([key,x])=>`<tr><td><span class="elLk" data-bel="${esc('wardrobe|'+key)}" role="button" tabindex="0" title="Open In Elements">${esc(x.n)}</span></td><td><select class="in" data-cosw="${esc(key)}" ${E?'':'disabled'} aria-label="Worn By"><option value="">–</option>${[...FRP.keys()].map(k=>`<option value="${esc(k)}" ${frKey((S.cosW||{})[key]||'')===k?'selected':''}>${esc(frNice(k))}</option>`).join('')}</select></td><td class="bdSc">${bdLinks(x.g.map(o=>o.k0))}</td><td class="n">${x.g.length}</td></tr>`).join('')}</tbody></table></div>`:'');};
+const colHd=o=>`<button type="button" class="mono" data-scgo="${o.k0}" title="Open In Script">${esc(o.num)}</button><small>${esc(o.s.set||'')}</small>`;
+/* ---- Props ---- */
+const ppGet=(o,key)=>{const p=(S.sc[SC[o.k0].key]||{}).pp||{};const f=Object.keys(p).find(k=>keyOf(canon('props',k))===key);return f?p[f]:null;};
+const placeT=p=>!p||!p.h?'':p.h==='set'?'Preset':'Carried On'+(p.w?' · '+frNice(frKey(p.w)):'');
+BD_MORE.pprop=(ks,q,any)=>{const C=plCols(ks),E=CAN.edit,m=new Map();C.forEach(o=>elsIn(o,'props').forEach((n,key)=>{(m.get(key)||m.set(key,{key,n,g:new Set()}).get(key)).g.add(o);}));const L=[...m.values()].filter(x=>!q||x.n.toLowerCase().includes(q)).sort((a,b)=>[...a.g][0].j-[...b.g][0].j||b.g.size-a.g.size||a.n.localeCompare(b.n));
+  const no=L.flatMap(x=>[...x.g].filter(o=>!(ppGet(o,x.key)||{}).h).map(o=>({x,o})));
+  return `${L.length?strip(no.length,'Prop To Place','Props To Place',no.map(({x,o})=>`<span><button type="button" class="scLk" data-prop="${esc(x.key)}" data-g="${esc(o.grp)}" ${E?'':'disabled'}>${esc(o.num)}</button> ${esc(x.n)}</span>`)):''}${E?`<div class="bdAct"><button type="button" class="btn sm" data-pladd="props">Add A Prop</button></div>`:''}`+
+   grid('plP',`<thead>${actRow(C,0,1)}<tr><th class="fx">Prop</th>${C.map((o,j)=>`<th class="${aS(C,j)}">${colHd(o)}</th>`).join('')}<th class="e">Scenes</th></tr></thead><tbody>${L.map(x=>`<tr><th class="fx" scope="row"><span class="elLk" data-bel="${esc('props|'+x.key)}" role="button" tabindex="0" title="Open In Elements">${esc(x.n)}</span></th>${C.map((o,j)=>{const on=x.g.has(o),p=on?ppGet(o,x.key):null,w=p&&p.h;return `<td class="${aS(C,j)}">${on||E?`<button type="button" class="plX${w?'':' no'}${on?'':' add'}" data-prop="${esc(x.key)}" data-g="${esc(o.grp)}" ${E?'':'disabled'} aria-label="${esc(x.n)}, Scene ${esc(o.num)}">${on?(w?`<b>${esc(placeT(p))}</b>`:'<b>To Place</b>')+(p&&p.x?`<span>${esc(p.x)}</span>`:''):'+'}</button>`:''}</td>`;}).join('')}<td class="n e">${x.g.size}</td></tr>`).join('')||bdNil(C.length+2,any)}</tbody>`);};
+/* ---- Set & Shifts: a shift is wherever the setting or what stands on stage changes from one scene to the next ---- */
+function plShifts(){const C=plCols(),out=[];C.forEach((o,j)=>{if(!j)return;const p=C[j-1],a=elsIn(p,'setdress'),b=elsIn(o,'setdress'),on=[...b].filter(([k])=>!a.has(k)).map(x=>x[1]),off=[...a].filter(([k])=>!b.has(k)).map(x=>x[1]),set=keyOf(p.s.set||'')!==keyOf(o.s.set||'');const x=((S.sc[SC[o.k0].key]||{}).sh||{}).x||'';if(on.length||off.length||set&&(p.s.set||o.s.set)||x)out.push({from:p,to:o,on,off,set,x,act:p.ak!==o.ak});});return out;}
+BD_MORE.pset=(ks,q,any)=>{const C=plCols(ks),A=plCols(),E=CAN.edit,m=new Map();C.forEach(o=>elsIn(o,'setdress').forEach((n,key)=>{(m.get(key)||m.set(key,{key,n,g:new Set()}).get(key)).g.add(o.grp);}));const L=[...m.values()].filter(x=>!q||x.n.toLowerCase().includes(q)).sort((a,b)=>C.findIndex(o=>a.g.has(o.grp))-C.findIndex(o=>b.g.has(o.grp))||b.g.size-a.g.size||a.n.localeCompare(b.n));
+  const inC=new Set(C.map(o=>o.grp)),SH=plShifts().filter(s=>inC.has(s.to.grp)&&(!q||[s.from.s.set,s.to.s.set,...s.on,...s.off,s.x].join(' ').toLowerCase().includes(q)));
+  const sh=SH.length?`<div class="tblWrap plShW"><table class="t plSh"><thead><tr><th>${mono(SH.length)} ${SH.length===1?'Shift':'Shifts'}</th><th>Setting</th><th>Comes On</th><th>Goes Off</th><th>How It Changes</th></tr></thead><tbody>${SH.map(s=>`<tr><td class="n"><button type="button" class="scLk" data-scgo="${s.to.k0}" title="Open In Script">${esc(s.from.num)} → ${esc(s.to.num)}</button>${s.act?'<small>Act Break</small>':''}</td><td>${s.set?`${esc(s.from.s.set||'–')} → ${esc(s.to.s.set||'–')}`:esc(s.to.s.set||'')}</td><td>${esc(s.on.join(', '))}</td><td>${esc(s.off.join(', '))}</td><td><input class="in" data-shx="${esc(s.to.grp)}" value="${esc(s.x)}" aria-label="How It Changes, ${esc(s.from.num)} To ${esc(s.to.num)}" ${E?'':'disabled'}></td></tr>`).join('')}</tbody></table></div>`:'';
+  return sh+(E?`<div class="bdAct"><button type="button" class="btn sm" data-pladd="setdress">Add A Set Piece</button></div>`:'')+grid('plP',`<thead>${actRow(C,0,1)}<tr><th class="fx">Set Piece</th>${C.map((o,j)=>`<th class="${aS(C,j)}">${colHd(o)}</th>`).join('')}<th class="e">Scenes</th></tr></thead><tbody>${L.map(x=>`<tr><th class="fx" scope="row"><span class="elLk" data-bel="${esc('setdress|'+x.key)}" role="button" tabindex="0" title="Open In Elements">${esc(x.n)}</span></th>${C.map((o,j)=>{const on=x.g.has(o.grp),pv=A[o.j-1],nx=A[o.j+1],was=pv&&elsIn(pv,'setdress').has(x.key),stay=nx&&elsIn(nx,'setdress').has(x.key);
+      return `<td class="${aS(C,j)}">${on||E?`<button type="button" class="plX${on?'':' no add'}" data-set="${esc(x.key)}" data-g="${esc(o.grp)}" ${E?'':'disabled'} aria-label="${esc(x.n)}, Scene ${esc(o.num)}">${on?`<b>${was?'Stays':pv?'Comes On':'Preset'}</b>${nx&&!stay?'<span>Goes Off After</span>':''}`:'+'}</button>`:''}</td>`;}).join('')}<td class="n e">${x.g.size}</td></tr>`).join('')||bdNil(C.length+2,any)}</tbody>`);};
+/* ---- their dialogs ---- */
+const colOf=g=>plCols().find(o=>o.grp===g);
+function plDo(fn){if(!CAN.edit)return;pushUndo();fn();renderAll(true);scheduleSave();}
+// add an element to a scene, or take one that was added by hand out of it; one tagged in the script is changed there
+const elHand=(o,c,key)=>o.ks.some(k=>((S.sc[SC[k].key]||{}).els||[]).some(x=>x.cat===c&&keyOf(canon(c,x.name))===key)),elTags=(o,c,key)=>S.an.filter(a=>a.k==='tag'&&a.cat===c&&keyOf(canon(c,a.name))===key&&o.ks.includes(elSc[a.s[0]]));
+const elAdd=(o,c,n)=>{const st=scState(SC[o.k0]);st.els=(st.els||[]).concat({cat:c,name:n});},elOut=(o,c,key)=>o.ks.forEach(k=>{const st=S.sc[SC[k].key];if(st&&st.els)st.els=st.els.filter(x=>!(x.cat===c&&keyOf(canon(c,x.name))===key));});
+const tagGo=(o,c,key)=>{const a=elTags(o,c,key)[0];return a?`<button type="button" class="btn" id="plTag" data-l="${a.s[0]}">Show In Script</button>`:'';};
+function plTagGo(b){const i=+b.dataset.l;closeModal();const f=frOfLine(i);if(f)frAt=f.i;setCur(elSc[i],true);setTimeout(()=>{const n=elNode[i];if(n)n.scrollIntoView({block:'center'});},30);}
+const elNm=(c,key)=>{const m=allEls()[c],o=m&&m.get(key);return o?canon(c,o.name):key;};
+function propDlg(key,g){const o=colOf(g),n=elNm('props',key),on=elsIn(o,'props').has(key),p=Object.assign({h:'',w:'',x:''},ppGet(o,key)||{});if(!on){plDo(()=>elAdd(o,'props',n));return propDlg(key,g);}
+  // who most likely brings it: whoever comes on in the direction it is tagged in
+  const a=elTags(o,'props',key)[0],v=a&&(FRM[a.s[0]]||[]).find(v=>v.op==='in');let w=p.w?frKey(p.w):v&&v.who[0]||'';const here=[...new Set(colFr(o).flatMap(f=>[...f.on.keys()]))];
+  openModal(`<h3>${esc(n)} <span class="mono">${esc(o.num)}</span></h3><div class="seg" id="ppH">${[['set','Preset'],['on','Carried On']].map(([v,l])=>`<button type="button" data-h="${v}">${l}</button>`).join('')}</div>
+   <div class="f" id="ppWf"><label for="ppW">By</label><select class="in" id="ppW"><option value="">–</option>${here.map(k=>`<option value="${esc(k)}" ${k===w?'selected':''}>${esc(frNice(k))}</option>`).join('')}</select></div><div class="f"><label for="ppX">Where</label><input class="in" id="ppX" value="${esc(p.x||'')}"></div>
+   <div class="mFoot">${elHand(o,'props',key)?'<button type="button" class="btn danger" id="plRm" style="margin-right:auto">Remove From This Scene</button>':''}${tagGo(o,'props',key)}<button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn pri" id="ppGo">Save</button></div>`);
+  const draw=()=>{document.querySelectorAll('#ppH button').forEach(b=>{const y=b.dataset.h===p.h;b.classList.toggle('on',y);b.setAttribute('aria-pressed',y);});$('#ppWf').hidden=p.h!=='on';};draw();
+  $('#modalBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.h){p.h=p.h===b.dataset.h?'':b.dataset.h;draw();return;}if(b.id==='plTag')return plTagGo(b);
+    if(b.id==='plRm'){closeModal();plDo(()=>elOut(o,'props',key));return;}
+    if(b.id==='ppGo'){const r={h:p.h,w:p.h==='on'&&$('#ppW').value?frName($('#ppW').value):'',x:$('#ppX').value.trim()};closeModal();plDo(()=>{const st=scState(SC[o.k0]),q=Object.assign({},st.pp||{});Object.keys(q).forEach(k=>{if(keyOf(canon('props',k))===key)delete q[k];});if(r.h||r.x)q[key]=r;st.pp=q;});}};}
+function setPcDlg(key,g){const o=colOf(g),n=elNm('setdress',key);if(!elsIn(o,'setdress').has(key)){plDo(()=>elAdd(o,'setdress',n));return;}if(elHand(o,'setdress',key)&&!elTags(o,'setdress',key).length){plDo(()=>elOut(o,'setdress',key));return;}
+  openModal(`<h3>${esc(n)} <span class="mono">${esc(o.num)}</span></h3><p>Tagged In The Script</p><div class="mFoot">${tagGo(o,'setdress',key)}<button type="button" class="btn pri" data-close>Done</button></div>`);$('#modalBox').onclick=e=>{const b=e.target.closest('#plTag');if(b)plTagGo(b);};}
+function plAddDlg(c){const C=plCols(),w=c==='props'?'Prop':'Set Piece';if(!C.length)return;const at=C.find(o=>o.ks.includes(cur))||C[0];openModal(`<h3>Add A ${w}</h3><div class="f"><label for="paN">Name</label><input class="in" id="paN" autocomplete="off"></div><div class="f"><label for="paS">Scene</label><select class="in" id="paS">${C.map(o=>`<option value="${esc(o.grp)}" ${o===at?'selected':''}>${esc(o.num)}${o.s.set?' · '+esc(o.s.set):''}</option>`).join('')}</select></div><div class="mFoot"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn pri" id="paGo">Add</button></div>`);
+  setTimeout(()=>{const f=$('#paN');if(f)f.focus();},30);const go=()=>{const n=cleanName($('#paN').value,c);if(!n){$('#paN').focus();return;}const o=colOf($('#paS').value);closeModal();if(!elsIn(o,c).has(keyOf(canon(c,n))))plDo(()=>elAdd(o,c,n));};$('#paGo').onclick=go;$('#paN').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go();}};}
+// a look: which one, what it is, and from which French scene on. It holds until the character's next one
+function lookDlg(k,g){const o=colOf(g),W=wearOf(k),F=colFr(o).filter(f=>f.on.has(k));if(!F.length)return;const L=looksOf(k);let from=F[0].i;const inn=W.filter(w=>w.i>=SC[o.k0].i&&w.i<=SC[o.ks[o.ks.length-1]].end);if(inn.length){const f=frOfLine(inn[inn.length-1].i);if(f&&F.includes(f))from=f.i;}
+  let id=wearAt(W,F.find(f=>f.i===from).end)||(L.length?L[0].id:'new');const nx=(L.length?L[L.length-1].n:0)+1,txt={new:''};L.forEach(l=>txt[l.id]=l.x||'');
+  openModal(`<h3>${esc(frNice(k))} <span class="mono">${esc(o.num)}</span></h3><div class="f"><label for="lkL">Look</label><select class="in" id="lkL">${L.map(l=>`<option value="${esc(l.id)}">${esc(lookT(l))}${l.x?' · '+esc(l.x):''}</option>`).join('')}<option value="new">Look ${nx} (New)</option></select></div><div class="f"><label for="lkX">Description</label><input class="in" id="lkX" autocomplete="off"></div>
+   ${F.length>1?`<div class="f"><label for="lkF">From</label><select class="in" id="lkF">${F.map(f=>`<option value="${f.i}" ${f.i===from?'selected':''}>${esc(f.num)}</option>`).join('')}</select></div>`:''}
+   <div class="mFoot">${inn.length?'<button type="button" class="btn danger" id="lkRm" style="margin-right:auto">No Change Here</button>':''}<button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn pri" id="lkSv">Save</button></div>`);
+  $('#lkL').value=id;$('#lkX').value=txt[id];$('#lkX').oninput=e=>{txt[id]=e.target.value;};$('#lkL').onchange=e=>{id=e.target.value;$('#lkX').value=txt[id]||'';if(id==='new')$('#lkX').focus();};
+  const lo=SC[o.k0].i,hi=SC[o.ks[o.ks.length-1]].end;const tidy=()=>{let last='';const drop=new Set();wearOf(k).forEach(w=>{if(w.l===last)drop.add(w.id);last=w.l;});S.wear=S.wear.filter(w=>!drop.has(w.id));};
+  const save=()=>{const f=$('#lkF')?+$('#lkF').value:F[0].i;closeModal();plDo(()=>{S.looks=Object.assign({},S.looks||{});let l=id;if(id==='new'){l='k'+uid();S.looks[l]={c:frName(k),n:nx,x:txt.new.trim()};}Object.keys(txt).forEach(q=>{if(q!=='new'&&S.looks[q]&&(S.looks[q].x||'')!==txt[q].trim())S.looks[q]=Object.assign({},S.looks[q],{x:txt[q].trim()});});
+      S.wear=(S.wear||[]).filter(w=>!(frKey(w.c)===k&&w.i>=f&&w.i<=hi)).concat({id:'w'+uid(),i:f,c:frName(k),l});tidy();});};
+  $('#lkSv').onclick=save;$('#lkX').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();save();}};if($('#lkRm'))$('#lkRm').onclick=()=>{closeModal();plDo(()=>{S.wear=S.wear.filter(w=>!(frKey(w.c)===k&&w.i>=lo&&w.i<=hi));tidy();});};}
+$('#reportWrap').addEventListener('click',e=>{if(!isPlay())return;const b=e.target.closest('[data-frgo],[data-scgo],[data-prop],[data-set],[data-look],[data-pladd],[data-frc]');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.frgo!=null){goFr(+d.frgo,true);return;}if(d.scgo!=null){setCur(+d.scgo,true);return;}
+  if(d.frc!=null){goFr(+d.frc,false);if(!V.narrow&&V.side&&V.tab!=='scene'){V.tab='scene';renderSide();}return;}
+  if(!CAN.edit)return;if(d.pladd)plAddDlg(d.pladd);else if(d.prop!=null)propDlg(d.prop,d.g);else if(d.set!=null)setPcDlg(d.set,d.g);else if(d.look!=null)lookDlg(d.look,d.g);});
+$('#reportWrap').addEventListener('change',e=>{const t=e.target;if(!isPlay()||!CAN.edit)return;if(t.id==='plQc'){const v=parseFloat(t.value);if(!(v>0&&v<=50)){t.value=qcLim();return;}if(v===qcLim())return;plDo(()=>{S.qc=v===1?0:Math.round(v*100)/100;});return;}
+  if(t.dataset.cosw!=null){plDo(()=>{const m=Object.assign({},S.cosW||{});if(t.value)m[t.dataset.cosw]=frName(t.value);else delete m[t.dataset.cosw];S.cosW=m;});return;}
+  if(t.dataset.shx!=null){const o=colOf(t.dataset.shx),v=t.value.trim();if(!o||v===(((S.sc[SC[o.k0].key]||{}).sh||{}).x||''))return;plDo(()=>{const st=scState(SC[o.k0]);if(v)st.sh={x:v};else delete st.sh;});}});
+/* ---- their prints: one table that runs across as many pages as it needs, the first column on every one ----
+   g: {name, first, cols:[{t, sub, act}], rows:[{h, cells:[{dot:1 speaks|2 silent} | {b, x, em}], end}], foot:[…], endH, min (narrowest column), top:[[bold, text]], topH} */
+function gridPDF(g){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF({unit:'pt',format:'letter',orientation:'landscape'}));const W=792,H=612,L=28,R=W-28,BOT=H-44;let y=0,n=0;const f=(b,s)=>{doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(s);doc.setTextColor(0);},cf=(b,s)=>{doc.setFont('courier',b?'bold':'normal');doc.setFontSize(s);doc.setTextColor(0);};
+  const page=()=>{if(n)pdfFoot(doc,W,H),doc.addPage();n++;pdfHead(doc,S.title,g.name,n>1?'continued':g.right||'',W);y=68;};page();
+  // what needs doing first, as a list
+  if(g.top&&g.top.length){f(1,9.5);doc.text(pdfSafe(g.topH),L,y);y+=14;g.top.forEach(([a,b,c])=>{f(0,9);const ls=doc.splitTextToSize(pdfSafe(b),R-L-150);if(y+ls.length*11.5+(c?11.5:0)>BOT)page();cf(1,9);doc.text(pdfSafe(a),L+4,y);f(0,9);ls.forEach((l,i)=>doc.text(l,L+150,y+i*11.5));y+=ls.length*11.5+2;});y+=10;}
+  if(!g.rows.length||!g.cols.length){f(0,10);doc.text('Nothing Yet',L,y+6);pdfFoot(doc,W,H);return doc.output('blob');}
+  const NW=g.nameW||112,EW=g.endH?46:0,per=Math.max(1,Math.floor((R-L-NW-EW)/g.min));
+  for(let c0=0;c0<g.cols.length;c0+=per){const C=g.cols.slice(c0,c0+per),last=c0+per>=g.cols.length,cw=Math.min(g.max||1e9,(R-L-NW-EW)/Math.max(C.length,g.cols.length>per?per:0)),X=j=>L+NW+j*cw,end=X(C.length),xe=end+EW;
+    const cellL=c=>{if(!c||c.dot)return [];const o=[];const add=(t,b)=>{if(!t)return;f(b,b?8:7.6);doc.splitTextToSize(pdfSafe(t),cw-8).forEach(l=>o.push([l,b]));};add(c.b,1);add(c.x,0);add(c.em,1);return o;};
+    const subs=C.map(c=>{f(0,7);return c.sub?doc.splitTextToSize(pdfSafe(c.sub),cw-6).slice(0,2):[];}),hs=Math.max(0,...subs.map(s=>s.length));
+    const head=()=>{if(C.some(c=>c.act)){f(1,8);let j=0;while(j<C.length){let q=j;while(q<C.length&&C[q].act===C[j].act)q++;doc.text(pdfSafe(C[j].act||''),X(j)+4,y);j=q;}y+=6;}
+      const h=16+hs*8.5;doc.setFillColor(238,240,243);doc.rect(L,y,(last?xe:end)-L,h,'F');f(1,8);doc.text(pdfSafe(g.first),L+4,y+11);C.forEach((c,j)=>{let z=g.dots?8.2:9;cf(1,z);while(z>5&&doc.getTextWidth(pdfSafe(c.t))>cw-3){z-=.4;doc.setFontSize(z);}doc.text(pdfSafe(c.t),g.dots?X(j)+cw/2:X(j)+4,y+11,g.dots?{align:'center'}:undefined);f(0,7);subs[c0+j-c0].forEach((l,i)=>doc.text(l,X(j)+4,y+20+i*8.5));});if(last&&g.endH){f(1,8);doc.text(pdfSafe(g.endH),xe-4,y+11,{align:'right'});}y+=h;};
+    const lines=(a,b)=>{doc.setDrawColor(205);doc.setLineWidth(.4);doc.line(L,b,last?xe:end,b);C.forEach((c,j)=>{doc.setLineWidth(c.st||!j?.9:.3);doc.setDrawColor(c.st||!j?120:215);doc.line(X(j),a,X(j),b);});doc.setDrawColor(120);doc.setLineWidth(.9);doc.line(end,a,end,b);};
+    const row=(r,ft)=>{const T=r.cells.slice(c0,c0+per).map(cellL);f(1,8.8);const nm=doc.splitTextToSize(pdfSafe(r.h),NW-8);const h=Math.max(g.dots?17:20,nm.length*10+8,...T.map(t=>t.length*9.6+9));if(y+h>BOT){page();head();}const a=y;
+      r.cells.slice(c0,c0+per).forEach((c,j)=>{if(!c)return;if(c.em){doc.setFillColor(251,231,218);doc.rect(X(j),a,cw,h,'F');}});f(1,8.8);nm.forEach((l,i)=>doc.text(l,L+4,a+12+i*10));
+      r.cells.slice(c0,c0+per).forEach((c,j)=>{if(!c)return;if(c.dot){const q=Math.min(4.4,cw/2-1.5);doc.setLineWidth(1.3);doc.setDrawColor(189,81,3);doc.setFillColor(189,81,3);doc.circle(X(j)+cw/2,a+h/2,c.dot===1?q:q-.6,c.dot===1?'FD':'S');return;}if(c.n!=null){let z=7.6;cf(0,z);while(z>5&&doc.getTextWidth(c.n)>cw-2){z-=.3;doc.setFontSize(z);}doc.text(c.n,X(j)+cw/2,a+h/2+2.6,{align:'center'});return;}T[j].forEach(([t,b],i)=>{f(b,b?8:7.6);doc.text(t,X(j)+4,a+11+i*9.6);});});
+      if(last&&r.end!=null){cf(1,8.6);doc.text(r.end,xe-4,a+12,{align:'right'});}y+=h;lines(a,y);};
+    if(c0&&y+90>BOT)page();else if(c0)y+=20;if(y+60>BOT)page();head();g.rows.forEach(r=>row(r));if(g.foot)row({h:g.footH,cells:g.foot});}
+  if(g.key){y+=16;if(y>BOT)page();doc.setLineWidth(1.3);doc.setDrawColor(189,81,3);doc.setFillColor(189,81,3);doc.circle(L+8,y-3,4.2,'FD');f(0,8.5);doc.text('Speaks',L+17,y);doc.circle(L+66,y-3,3.6,'S');doc.text('On Stage, Silent',L+75,y);}
+  pdfFoot(doc,W,H);return doc.output('blob');}
+const colP=(C,o,j)=>({t:o.num,sub:o.s.set||'',act:o.act,st:!!j&&C[j-1].ak!==o.ak});
+const PLX={
+ frChart:{pdf(){const C=plCols(),F=C.flatMap(colFr),P=chartPeople(F);return gridPDF({name:'French Scene Chart',right:`${F.length} French Scene${F.length===1?'':'s'} · ${playPg(sceneTotal())}`,first:'Character',endH:'Pages On',min:25,max:52,dots:1,key:1,cols:F.map((f,j)=>({t:f.num,act:(PLA[SC[f.k].ak]||{}).t||'',st:!!j&&!f.n})),rows:P.map(p=>({h:frNice(p.k),cells:F.map(f=>f.on.has(p.k)?{dot:f.on.get(p.k)?1:2}:null),end:pg1(p.e8)})),footH:'Pages',foot:F.map(f=>({n:pg1(f.e8)}))});},
+  csv(){const P=chartPeople(FR);return [['Act','Scene','Setting','French Scene','Script Pages','Length In Pages','Enters','Exits'].concat(P.map(p=>frNice(p.k)))].concat(FR.map(f=>{const s=SC[f.k],nm=L=>[...new Set(L.flatMap(v=>v.who))].map(frNice).join('; ');return [(PLA[s.ak]||{}).t||'',s.base||s.num,s.set,f.num,ppT(f.pA,f.pB),pg1(f.e8),nm(f.ins),nm(f.outs)].concat(P.map(p=>f.on.has(p.k)?f.on.get(p.k)?'Speaks':'Silent':''));}));}},
+ propList:{rows(C){const m=new Map();C.forEach(o=>elsIn(o,'props').forEach((n,key)=>{(m.get(key)||m.set(key,{key,n,g:new Set()}).get(key)).g.add(o);}));return [...m.values()];},
+  pdf(){const C=plCols(),L=this.rows(C),no=L.flatMap(x=>[...x.g].filter(o=>!(ppGet(o,x.key)||{}).h).map(o=>[o.num,x.n]));return gridPDF({name:'Props List',right:`${L.length} Prop${L.length===1?'':'s'}`,first:'Prop',endH:'Scenes',min:86,top:no,topH:'Props To Place',cols:C.map((o,j)=>colP(C,o,j)),rows:L.map(x=>({h:x.n,end:String(x.g.size),cells:C.map(o=>{if(!x.g.has(o))return null;const p=ppGet(o,x.key);return {b:placeT(p)||'To Place',x:p&&p.x||''};})}))});},
+  csv(){return [['Prop','Act','Scene','Setting','Placed','By','Where']].concat(this.rows(plCols()).flatMap(x=>[...x.g].map(o=>{const p=ppGet(o,x.key)||{};return [x.n,o.act,o.num,o.s.set||'',p.h==='set'?'Preset':p.h==='on'?'Carried On':'',p.w?frNice(frKey(p.w)):'',p.x||''];})));}},
+ costPlot:{pdf(){const C=plCols(),Q=quickAll(),P=chartPeople(FR),LK=S.looks||{};return gridPDF({name:'Costume Plot',right:`${Object.keys(LK).length} Look${Object.keys(LK).length===1?'':'s'}`,first:'Character',min:86,top:Q.map(c=>[`${c.from.num} to ${c.to.num}`,`${frNice(c.k)} · ${lookT(LK[c.was])} to ${lookT(LK[c.l])} · ${quickT(c)}`]),topH:`${Q.length} Quick Change${Q.length===1?'':'s'}`,cols:C.map((o,j)=>colP(C,o,j)),
+   rows:P.map(p=>{const W=wearOf(p.k);let last='';return {h:frNice(p.k),cells:C.map(o=>{const c=costCell(p.k,o,W);if(!c)return null;const bits=c.seq.map(id=>{const nw=id!==last;last=id;return lookT(LK[id])+(nw&&LK[id].x?': '+LK[id].x:'');});return {b:bits.join(', then ')||'On Stage',x:c.pcs.join(', '),em:Q.some(q=>q.k===p.k&&q.to.grp===o.grp)?'QUICK CHANGE':''};})};})});},
+  csv(){const LK=S.looks||{},Q=quickAll();return [['Character','Act','Scene','Look','Description','Tagged Costumes','Quick Change','Pages Offstage']].concat(chartPeople(FR).flatMap(p=>{const W=wearOf(p.k);return plCols().map(o=>{const c=costCell(p.k,o,W);if(!c)return null;const q=Q.find(q=>q.k===p.k&&q.to.grp===o.grp);return [frNice(p.k),o.act,o.num,c.seq.map(id=>lookT(LK[id])).join('; '),c.seq.map(id=>LK[id].x||'').filter(Boolean).join('; '),c.pcs.join('; '),q?'Yes':'',q?pg1(q.pages*8):''];}).filter(Boolean);}));}},
+ setPlot:{pdf(){const C=plCols(),m=new Map();C.forEach(o=>elsIn(o,'setdress').forEach((n,key)=>{(m.get(key)||m.set(key,{key,n,g:new Set()}).get(key)).g.add(o);}));const L=[...m.values()],SH=plShifts();
+   return gridPDF({name:'Set & Shift Plot',right:`${SH.length} Shift${SH.length===1?'':'s'}`,first:'Set Piece',endH:'Scenes',min:86,top:SH.map(s=>[`${s.from.num} to ${s.to.num}`,[s.act?'Act break':'',s.set?`${s.from.s.set||'-'} to ${s.to.s.set||'-'}`:'',s.on.length?'On: '+s.on.join(', '):'',s.off.length?'Off: '+s.off.join(', '):'',s.x].filter(Boolean).join(' · ')]),topH:'Shifts',cols:C.map((o,j)=>colP(C,o,j)),
+    rows:L.map(x=>({h:x.n,end:String(x.g.size),cells:C.map((o,j)=>{if(!x.g.has(o))return null;const pv=C[j-1],nx=C[j+1];return {b:pv&&x.g.has(pv)?'Stays':pv?'Comes On':'Preset',x:nx&&!x.g.has(nx)?'Goes Off After':''};})}))});},
+  csv(){const by=new Map(plShifts().map(s=>[s.to.grp,s]));return [['Act','Scene','Setting','On Stage','Comes On','Goes Off','How It Changes']].concat(plCols().map(o=>{const s=by.get(o.grp)||{on:[],off:[],x:''};return [o.act,o.num,o.s.set||'',[...elsIn(o,'setdress').values()].join('; '),s.on.join('; '),s.off.join('; '),s.x];}));}}};
+const plCSV=R=>R.map(r=>r.map(x=>csvq(String(x??'').replace(/\u00a0/g,' '))).join(',')).join('\n');
+function openPlx(id){if(!SC.length){toast('Import a script with scenes first');return;}const x=PLX[id];stPane({foot:dlBtn('pxCsv','Download Spreadsheet',1)+dlBtn('pxPdf','Download PDF'),preview:{make:()=>x.pdf()},click:t=>{if(t.id==='pxPdf')saveDoc(exFile(id),'pdf',()=>x.pdf());if(t.id==='pxCsv')saveDoc(exFile(id),'csv',plCSV(x.csv()));}});}
 /* Intercuts and split screens split on their own (Dec 20, her answer: "Split automatically with the ability to edit the split /
    remove the split"). A scene whose split was removed (icOff, or an older No) stays whole until it is split again. */
 // a removed split keeps its hand corrections (who is in which part, lines moved), so splitting again brings them back (LV3)
@@ -1641,11 +2022,11 @@ const sceneTotal=()=>SC.reduce((t,s)=>t+s.e8,0);
    Rendering — script
    ============================================================ */
 let RW={};const revStyle=()=>S&&S.revStyle||'words';
-function segHTML(i){const e=S.els[i],list=(byEl[i]||[]).concat((RC.has(i)&&RW[i]||[]).map(([s,t])=>({k:'rvw',id:'',s:[i,s],t:[i,t]})));if(!list.length)return esc(e.x);const L=e.x.length;const rs=list.map(a=>({a,s:a.s[0]<i?0:Math.min(L,a.s[1]),t:a.t[0]>i?L:Math.min(L,a.t[1])})).filter(r=>r.t>r.s);if(!rs.length)return esc(e.x);
+function segHTML(i){const e=S.els[i],list=(byEl[i]||[]).concat(FR.length?frRuns(i):[],(RC.has(i)&&RW[i]||[]).map(([s,t])=>({k:'rvw',id:'',s:[i,s],t:[i,t]})));if(!list.length)return esc(e.x);const L=e.x.length;const rs=list.map(a=>({a,s:a.s[0]<i?0:Math.min(L,a.s[1]),t:a.t[0]>i?L:Math.min(L,a.t[1])})).filter(r=>r.t>r.s);if(!rs.length)return esc(e.x);
   const cuts=[...new Set([0,L].concat(...rs.map(r=>[r.s,r.t])))].sort((a,b)=>a-b);let h='';
   for(let k=0;k<cuts.length-1;k++){const a=cuts[k],b=cuts[k+1];const txt=esc(e.x.slice(a,b));const act=rs.filter(r=>r.s<=a&&r.t>=b);if(!act.length){h+=txt;continue;}
     let cls='',st='',rg='',af='';const hl=act.filter(r=>r.a.k==='hl').pop();if(hl)cls+=' hl hc'+hl.a.c;const tg=act.filter(r=>r.a.k==='tag').pop();if(tg){const tc=catOf(tg.a),mk=MARK[tc];cls+=' tg'+(mk?' mk'+mk+(mk&&'sv'.includes(mk)&&tg.s===a&&tg.a.s[0]===i?(mk==='v'?' mkv0':' mk0'):''):'');if(mk==='s'&&tg.t===b&&tg.a.t[0]===i)af=`<i class="mk1" aria-hidden="true" style="--tc:${catInk(tc)};--star:${STAR_M}${starPad(tg.a,i)}"></i>`;if(mk&&'cb'.includes(mk))rg=` data-rg="${tg.a.id}"`;st=` style="--tc:${catInk(tc)}${mk==='s'?`;--star:${STAR_M}${starPad(tg.a,i)}`:''}${mk==='v'?';--dia:'+DIA(catInk(tc)).replace(/"/g,'&quot;'):''}"`;}
-    if(act.some(r=>r.a.k==='cut'))cls+=' dcut';if(act.some(r=>r.a.k==='rvw'))cls+=' rvw';const ids=act.filter(r=>r.a.id).map(r=>r.a.id);if(!ids.length&&cls.trim()==='rvw'){h+=`<span class="rvw">${txt}</span>`;continue;}
+    if(act.some(r=>r.a.k==='cut'))cls+=' dcut';if(act.some(r=>r.a.k==='rvw'))cls+=' rvw';const fre=act.find(r=>r.a.k==='fre');if(fre)cls+=fre.a.op==='in'?' frI':' frO';const ids=act.filter(r=>r.a.id).map(r=>r.a.id);if(!ids.length&&cls.trim()==='rvw'){h+=`<span class="rvw">${txt}</span>`;continue;}if(!ids.length&&fre){h+=`<span class="${cls.trim()}" data-fre="${fre.a.n}">${txt}</span>`;continue;}
     const nt=act.filter(r=>r.a.k==='note');if(nt.length){cls+=' nt';if(nt.some(r=>r.t===b&&r.a.t[0]===i))cls+=' nend';const nc=noteColor(nt[nt.length-1].a);st=st?st.replace(' style="',` style="--ntc:${nc};`):` style="--ntc:${nc}"`;}
     h+=`<span class="${cls.trim()}"${st}${rg} data-a="${ids.join(',')}">${txt}</span>`+af;}
   return h;}
@@ -1661,7 +2042,7 @@ function elHTML(i){const e=S.els[i];if(isOmit(e))return `<div class="el t-a om" 
   if(k>=0&&!s&&SC[k].icK&&i>SC[k].r0&&elSc[i-1]!==k&&!isDl(e)){at=` data-pt="pt ${SC[k].pt}"`;cls+=' icSw';}
   if(s&&s.ico){if(elSc[i-1]!==k&&i>s.r0){at=` id="sc${k}" data-pt="pt ${s.pt}"`;cls+=' icSw';}else at=` id="sc${k}"`;s=null;}
   if(s&&s.at!=null){const h=playHead(i,k,s);at=h.at;cls+=h.cls;pre=h.pre;s=null;}
-  if(isPlay())pre=playActBar(i)+pre;
+  if(isPlay())pre=playActBar(i)+pre+(FR.length?frBar(i):'');
   // a heading shows the scene's own total; a part bar shows its part and its own length (SV43)
   if(s){const tot=s.pt&&!isPart(s)?s.grpE8:s.e8;const meta=` id="sc${k}" data-num="${esc(numPage(s))}" data-e8="${lenT(tot)}"`;
     if(e.t==='h'&&!s.manual&&!s.split)at=meta;
@@ -1742,7 +2123,7 @@ function refreshEls(a,b){for(let i=a;i<=b;i++){const n=elNode[i];if(n){n.innerHT
 // the same words elHTML puts there: a heading shows its scene's own number and total, a part bar its part and length (SV43)
 function refreshHeads(){SC.forEach((s,k)=>{const n=heads[k];if(!n||n.dataset.num==null||s.ico)return;if(s.at!=null){const l=playPg(s.pt&&!isPart(s)?s.grpE8:s.e8),b=n.classList.contains('split');n.dataset.num=b?numPage(s)+' · '+l:numPage(s);if(!b)n.dataset.e8=l;return;}const bar=n.classList.contains('split');const num=bar?numPage(s)+' · '+lenT(s.e8):numPage(s),e8=bar?'':lenT(s.pt&&!isPart(s)?s.grpE8:s.e8);if(n.dataset.e8!==e8||n.dataset.num!==num){n.dataset.e8=e8;n.dataset.num=num;PAGE.stale.add('e'+s.i);}});}
 function goEl(i,flash){setView('script');VIEW_REST=null;const n=elNode[i];if(!n)return;n.scrollIntoView({block:S.els[i].t==='h'?'start':'center'});if(flash){n.classList.remove('flash');void n.offsetWidth;n.classList.add('flash');}}
-function setCur(k,scroll){if(k<0||k>=SC.length)return;const ch=k!==cur;cur=k;document.querySelectorAll('#sceneList .cur').forEach(n=>n.classList.remove('cur'));{const R=navRows(k);R.forEach(n=>n.classList.add('cur'));if(R.length&&!scroll&&V.nav&&!V.narrow)R[R.length-1].scrollIntoView({block:'nearest'});}
+function setCur(k,scroll){if(k<0||k>=SC.length)return;if(scroll&&FR.length){const f=frOfLine(frAt);if(!f||f.k!==k)frAt=-1;}const ch=k!==cur;cur=k;document.querySelectorAll('#sceneList .cur').forEach(n=>n.classList.remove('cur'));{const R=navRows(k);R.forEach(n=>n.classList.add('cur'));if(R.length&&!scroll&&V.nav&&!V.narrow)R[R.length-1].scrollIntoView({block:'nearest'});}
   if(scroll){spyHold=Date.now()+900;spyLock=true;setView('script');VIEW_REST=null;if(heads[k])heads[k].scrollIntoView({block:'start'});}if(ch&&V.tab==='scene'){const ae=document.activeElement;const typing=$('#panel').contains(ae)&&(/INPUT|TEXTAREA|SELECT/.test(ae.tagName)||ae.isContentEditable);if(!typing)renderSide();else V.sidePend=true;}}
 let spyT=0,spyHold=0,spyLock=false;['wheel','touchstart','mousedown','keydown'].forEach(t=>$('#scriptWrap').addEventListener(t,()=>{spyLock=false},{passive:true}));
 $('#scriptWrap').addEventListener('scroll',()=>{if(spyT||spyLock||Date.now()<spyHold)return;spyT=requestAnimationFrame(()=>{spyT=0;if(!heads.length)return;const y=$('#scriptWrap').scrollTop-$('#page').offsetTop+110;let lo=0,hi=heads.length-1,k=0;if(shootOn()){let best=-1;heads.forEach((h,j)=>{const t=h?h.offsetTop:-1;if(h&&t<=y&&t>best){best=t;k=j;}});}else while(lo<=hi){const m=(lo+hi)>>1;if(heads[m].offsetTop<=y){k=m;lo=m+1;}else hi=m-1;}if(k!==cur)setCur(k,false);});},{passive:true});
@@ -1763,10 +2144,10 @@ const navSmall=s=>[s.split&&!s.ret?'continues':'',s.ask&&!s.todR?'No Time Of Day
 function renderNav(ev){if(!(ev instanceof Event))RVC=null;syncCharFilter();const q=($('#navQ').value||'').trim().toLowerCase(),on=navSt();
   const who=k=>!V.charF||sceneChars(SC[k]).some(o=>keyOf(o.name)===V.charF);let n=0,e8=0;const done=k=>(S.sc[SC[k].key]||{}).status==='shot';
   const html=sceneGroups().map(g=>{const m=new Map();g.ks.forEach(k=>{const id=SC[k].grp||SC[k].key;(m.get(id)||m.set(id,[]).get(id)).push(k);});
-    const rows=[...m].map(([id,all])=>{const ks=all.filter(who);if(!ks.length)return '';const s=SC[all[0]],sh=navShots(all),many=all.length>1;
-      const hit=k=>(SC[k].num+' '+SC[k].slug+' '+SC[k].set).toLowerCase().includes(q),hs=q&&/\d/.test(q)?sh.filter(u=>u.label.toLowerCase().startsWith(q)):[];if(q&&!ks.some(hit)&&!hs.length)return '';
-      n+=ks.length;const e=ks.reduce((t,k)=>t+SC[k].e8,0);e8+=e;const op=on.has(id)||!!q&&(many&&!hit(all[0])||hs.length>0&&!ks.some(hit)),can=many||sh.length>0,c=CAN.edit&&!SHARE_ID?rvIn(id).length:0;
-      const kids=op&&can?`<div class="sKids">${many?ks.map(k=>`<button class="sPt${k===cur?' cur':''}${SC[k].fr?' fr':''}" data-k="${k}"><b class="n mono">${esc(SC[k].fr||'pt '+(SC[k].pt||''))}</b><span>${esc(SC[k].set||SC[k].slug)}<small>${navSmall(SC[k])}</small></span><span class="e">${done(k)?'✓ ':''}${lenT(SC[k].e8)}</span></button>`).join(''):''}${sh.length?`<div class="sSh"><span>Shots</span>${sh.map(u=>`<button class="sS${isSug(u)?' sug':''}${V.shot===u.id?' on':''}" data-su="${esc(u.id)}" title="${esc([specTxt(u),u.desc].filter(Boolean).join(' · '))}">${esc(u.label)}</button>`).join('')}</div>`:''}</div>`:'';
+    const rows=[...m].map(([id,all])=>{const ks=all.filter(who);if(!ks.length)return '';const s=SC[all[0]],sh=navShots(all),many=all.length>1,fr=FR.length?frOfScene(all[0]):[],frs=fr.length>1,fq=!!q&&/\d/.test(q)&&frs&&fr.some(f=>f.num.toLowerCase()===q);
+      const hit=k=>(SC[k].num+' '+SC[k].slug+' '+SC[k].set).toLowerCase().includes(q),hs=q&&/\d/.test(q)?sh.filter(u=>u.label.toLowerCase().startsWith(q)):[];if(q&&!ks.some(hit)&&!hs.length&&!fq)return '';
+      n+=ks.length;const e=ks.reduce((t,k)=>t+SC[k].e8,0);e8+=e;const op=on.has(id)||fq||!!q&&(many&&!hit(all[0])||hs.length>0&&!ks.some(hit)),can=many||frs||sh.length>0,c=CAN.edit&&!SHARE_ID?rvIn(id).length:0;
+      const kids=op&&can?`<div class="sKids">${many?ks.map(k=>`<button class="sPt${k===cur?' cur':''}${SC[k].fr?' fr':''}" data-k="${k}"><b class="n mono">${esc(SC[k].fr||'pt '+(SC[k].pt||''))}</b><span>${esc(SC[k].set||SC[k].slug)}<small>${navSmall(SC[k])}</small></span><span class="e">${done(k)?'✓ ':''}${lenT(SC[k].e8)}</span></button>${frs?frRows(k):''}`).join(''):frs?frRows(all[0]):''}${sh.length?`<div class="sSh"><span>Shots</span>${sh.map(u=>`<button class="sS${isSug(u)?' sug':''}${V.shot===u.id?' on':''}" data-su="${esc(u.id)}" title="${esc([specTxt(u),u.desc].filter(Boolean).join(' · '))}">${esc(u.label)}</button>`).join('')}</div>`:''}</div>`:'';
       return `<div class="sRow${all.includes(cur)?' cur':''}" data-k="${all[0]}" data-ks="|${all.join('|')}|">${can?`<button class="sTw" data-tw="${esc(id)}" aria-expanded="${op}" aria-label="${op?'Close':'Open'} Scene ${esc(s.base||s.num)}">${op?'▾':'▸'}</button>`:'<i></i>'}<button class="sGo"><span class="n">${esc(many?s.base||s.num:numTxt(s))}</span><span class="s">${isPlay()?esc(s.set||playName(s))+`<small class="plPp">${[s.tod,ppOf(all)].filter(Boolean).map(esc).join(' · ')}</small>${s.syn?`<small>${esc(s.syn.slice(0,60))}</small>`:''}`:`${esc((s.ie?s.ie+'. ':'')+s.set)}<small>${many?navSmall(s).replace(/^continues( · )?/,''):navSmall(s)}</small>`}</span></button><button class="rvDot" data-rvd="${esc(id)}" title="${c} To Review" aria-label="Review Scene ${esc(s.base||s.num)}" ${c?'':'hidden'}></button><span class="e">${ks.every(done)?'✓ ':''}${lenT(e)}</span></div>${kids}`;}).join('');
     return rows?(g.t?`<div class="sDay${g.act?' sAct':''}">${esc(g.t)}<span>${g.act?playLen(g.ks).split(' · ').map(x=>`<i>${esc(x)}</i>`).join(' · '):ord8(g.ks)}</span></div>`:'')+rows:'';}).join('');
   syncOrd();$('#navCount').textContent=!SC.length?'':V.charF?isPlay()?playPg(e8):`${n} · ${lenT(e8)} pgs`:UNITS[FM().unit].sum(nScenes(),sceneTotal());
@@ -2102,7 +2483,7 @@ function bdMatch(s,f){if(f.set&&keyOf(s.set||'')!==f.set)return false;if(f.cast&
 const bdHas=(q,...x)=>!q||x.join(' ').toLowerCase().includes(q);
 function bdBarHTML(){const T=bdTab(),f=bdF();const opt=(v,l,on)=>`<option value="${esc(v)}" ${on?'selected':''}>${esc(l)}</option>`;const uniq=L=>[...new Map(L).entries()];
   const sets=uniq(SC.map(s=>[keyOf(s.set||''),s.set||''])).filter(x=>x[0]).sort((a,b)=>a[1].localeCompare(b[1]));const ppl=uniq(SC.flatMap(s=>sceneChars(s).map(o=>[keyOf(o.name),o.name]))).sort((a,b)=>a[1].localeCompare(b[1]));
-  const cats=CATS.filter(([c])=>SC.some(s=>sceneEls(s,c).length)).map(([c,n])=>[c,n]);const days=[...new Set(SC.map(sdayOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(d=>[d,/^\d/.test(d)?'Day '+d:d]);
+  const cats=CATS.filter(([c])=>!(isPlay()&&T==='els'&&PL_TAB[c])&&SC.some(s=>sceneEls(s,c).length)).map(([c,n])=>[c,n]);const days=[...new Set(SC.map(sdayOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(d=>[d,/^\d/.test(d)?'Day '+d:d]);
   const sel=(k,l,L)=>`<select class="in${f[k]?' on':''}" data-bf2="${k}" aria-label="${l}" ${L.length||f[k]?'':'disabled'}><option value="">${l}</option>${L.map(([v,n])=>opt(v,n,f[k]===v)).join('')}</select>`;const n=BD_F.filter(k=>f[k]).length;
   return `<div class="bdTabs" role="tablist">${bdTabs().map(([id,l])=>`<button role="tab" data-bt="${id}" aria-selected="${id===T}" class="${id===T?'on':''}">${l}</button>`).join('')}</div>
    <div class="bdFil${V.bdFo?' open':''}"><input class="in" type="search" id="bdQ" placeholder="Search" aria-label="Search ${bdTabs().find(x=>x[0]===T)[1]}" value="${esc(f.q||'')}"><button class="btn sm bdFo${n?' on':''}" data-bfo="1" aria-expanded="${!!V.bdFo}">Filters${n?' '+mono(n):''}</button>
@@ -2115,7 +2496,7 @@ function bdBodyHTML(){const T=bdTab(),f=bdF(),q=(f.q||'').trim().toLowerCase();c
     return tw(`<thead><tr><th>Sc</th><th>I/E</th><th>Set</th><th>Synopsis</th><th>Time</th><th>Length</th><th>Cast</th><th>Featured Extras</th><th>Elements</th><th>Script Day</th><th>Status</th><th>Pg</th></tr></thead><tbody>${rows.map(k=>{const s=SC[k];return `<tr><td class="n"><b>${esc(s.num)}</b></td><td class="n">${esc(s.ie)}</td><td class="bdSet">${esc(s.set)}${(s.mods||[]).map(m=>` <span class="bdMod">· ${esc(GroveSlug.modLabel(m))}</span>`).join('')}</td><td class="bdSyn">${esc(s.syn||'')}</td><td>${timesOf(s).map(x=>todPill(s.ie,x)).join(' ')}</td><td class="n">${lenT(s.e8)}</td><td>${esc(sceneCast(s).map(o=>o.name).join(', '))}</td><td>${esc(sceneDay(s).map(o=>o.name).join(', '))}</td><td class="bdEls">${cell(s)}</td><td class="n">${esc(sdayOf(s))}</td><td>${stOf(s)?esc((STATUS.find(x=>x[0]===stOf(s))||['',''])[1]):''}</td><td class="n">${s.pg}</td></tr>`;}).join('')||bdNil(12,anyF)}</tbody>`);}
   if(T==='loc'){const m=new Map();ks.forEach(k=>{const s=SC[k];const id=(s.ie+'|'+s.set).toLowerCase();const o=m.get(id)||{ie:s.ie,set:s.set,ks:[],g:new Set(),e:0,t:new Set()};o.ks.push(k);o.g.add(s.grp||s.key);o.e+=s.e8;timesOf(s).forEach(x=>x&&o.t.add(x));m.set(id,o);});const L=[...m.values()].filter(o=>bdHas(q,o.ie,o.set)).sort((a,b)=>b.e-a.e);
     return tw(`<thead><tr><th>I/E</th><th>Set</th><th>Time</th><th>Scenes</th><th>Count</th><th>Length</th></tr></thead><tbody>${L.map(o=>`<tr><td class="n">${esc(o.ie)}</td><td class="bdSet">${esc(o.set)}</td><td>${[...o.t].map(x=>todPill(o.ie,x)).join(' ')}</td><td class="bdSc">${bdLinks(o.ks)}</td><td class="n">${o.g.size}</td><td class="n">${lenT(o.e)}</td></tr>`).join('')||bdNil(6,anyF)}</tbody>`);}
-  if(T==='els'){const on=new Set(ks);const all=allEls();const L=CATS.filter(([c])=>all[c]&&(!f.cat||f.cat===c)).flatMap(([c,n])=>[...all[c].values()].map(o=>({c,n,o,ks:o.ks.filter(k=>on.has(k))})).filter(x=>x.ks.length&&bdHas(q,x.o.name,n)).sort((a,b)=>b.ks.length-a.ks.length||a.o.name.localeCompare(b.o.name)));
+  if(T==='els'){const on=new Set(ks);const all=allEls();const L=CATS.filter(([c])=>all[c]&&!(isPlay()&&PL_TAB[c])&&(!f.cat||f.cat===c)).flatMap(([c,n])=>[...all[c].values()].map(o=>({c,n,o,ks:o.ks.filter(k=>on.has(k))})).filter(x=>x.ks.length&&bdHas(q,x.o.name,n)).sort((a,b)=>b.ks.length-a.ks.length||a.o.name.localeCompare(b.o.name)));
     return tw(`<thead><tr><th>Category</th><th>Element</th><th>Scenes</th><th>Count</th></tr></thead><tbody>${L.map(x=>`<tr><td><span class="chip" style="${catSty(x.c)};padding:1px 8px 1px 6px"><i></i>${esc(x.n)}</span></td><td><span class="elLk" data-bel="${esc(x.c+'|'+keyOf(x.o.name))}" role="button" tabindex="0" title="Open In Elements">${esc(x.o.name)}</span></td><td class="bdSc">${bdLinks(x.ks)}</td><td class="n">${new Set(x.ks.map(k=>SC[k].grp||SC[k].key)).size}</td></tr>`).join('')||bdNil(4,anyF)}</tbody>`);}
   if(BD_MORE[T])return BD_MORE[T](ks,q,anyF);
   return prodReportHTML(ks,q,anyF);}
@@ -2141,7 +2522,7 @@ function edgeTab(q,on,n,a,b){const t=$(q);t.textContent=on?a:b;t.title=(on?'Hide
 function applyUI(){const b=document.body;b.classList.toggle('noNav',!V.nav);b.classList.toggle('noSide',!V.side);{const ae=document.activeElement;if(!V.side&&ae&&$('#side').contains(ae)){ae.blur();if(ae.isContentEditable)getSelection().removeAllRanges();}}b.classList.toggle('narrow',!!V.narrow);edgeTab('#bNav',V.nav,'Scenes','‹','›');edgeTab('#bSide',V.side,'Details','›','‹');saveUI();}
 function onResize(){const nar=window.innerWidth<980;if(nar!==V.narrow){const first=V.narrow===null;V.narrow=nar;if(nar){V.nav=false;V.side=false;}else if(!first){V.nav=true;V.side=true;}applyUI();if(V.side)renderSide();}}
 function renderAll(keepScroll){if(S&&document.body.classList.contains('play')!==isPlay())fmtSync();/* changed by someone else on the team */const w=$('#scriptWrap');const st=w.scrollTop;computeScenes();reindex();renderScript();renderNav();renderSide();renderStats();renderReport();renderExBar();if(keepScroll)w.scrollTop=st;else w.scrollTop=0;}
-function light(a,b){computeScenes();if(a!=null)refreshEls(a,b);refreshHeads();renderNav();renderSide();renderStats();renderReport();if(typeof renderLines==='function')renderLines();}
+function light(a,b){const fs=FR.length?frSig():'';computeScenes();if(isPlay()&&fs!==frSig()){reindex();renderScript();}if(a!=null)refreshEls(a,b);refreshHeads();renderNav();renderSide();renderStats();renderReport();if(typeof renderLines==='function')renderLines();}
 
 /* ============================================================
    Selection, highlights, notes, tags
@@ -2162,7 +2543,7 @@ const dkStay=()=>false;
 const dots=on=>HLN.map((n,c)=>`<button class="dot ${on===c?'on':''}" data-d="hl" data-c="${c}" style="background:var(--hl${c})" title="${n} highlight" aria-label="${n} highlight"></button>`).join('');
 const closeBtn=`<button class="ib" data-d="close" aria-label="Close" title="Close"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>`;
 // what a Commenter can't do does nothing for them, by mouse or by key (SV8)
-const DK_ED=new Set(['act','setup','tag','tagNew','scene','own','split','beat','dcut','risk','need','clear','circle']);
+const DK_ED=new Set(['enter','exit','act','setup','tag','tagNew','scene','own','split','beat','dcut','risk','need','clear','circle']);
 const dkMay=d=>DK_ED.has(d)&&d!=='circle'?CAN.edit:CAN.note;
 const DKI={note:'<path d="M3.5 3h11v8.5L11 15H3.5z"/><path d="M14.5 11.5H11V15M6 6.5h6M6 9.5h3.5"/>',shot:'<path d="M9 3v12M6 3h6M6 15h6"/>',tag:'<path d="M3 3h6l6 6-6 6-6-6z"/><circle cx="6.3" cy="6.3" r=".9"/>',more:'<path d="M4 9h.01M9 9h.01M14 9h.01" stroke-width="2.6"/>'};
 const dkI=k=>`<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DKI[k]}</svg>`;
@@ -2175,7 +2556,7 @@ function showSelDock(){dockMode='sel';const d=$('#dock');d.hidden=false;d.classN
   d.innerHTML=`<div class="dkRow dkMain"><span class="dkSlot" data-slot="markup" aria-hidden="true"></span>${main.map(k=>T[k]).join('')}${mo?pane('more','More','More'):''}</div>
   <div class="dkPane" data-pane="hl" hidden><span class="dkDots">${dots(-1)}</span></div>
   ${ed?`<div class="dkPane" data-pane="tag" hidden>${rec.length?`<div class="chips">${rec.map(c=>`<button class="chip" data-d="tag" data-cat="${c}" style="${catSty(c)}"><i></i>${esc(CAT[c].name)}</button>`).join('')}</div>`:''}<div class="tagPick"><input class="in" id="dkTag" placeholder="Tag As" aria-label="Tag As" autocomplete="off" spellcheck="false"><div class="tagList" id="dkTagList" hidden></div></div></div>`:''}
-  ${mo?`<div class="dkPane dkMore" data-pane="more" hidden>${rest.map(k=>T[k]).join('')}${ed&&isPlay()?it('act','Mark As Act')+it('scene','Mark As Scene')+it('split','Split Into Parts Here')+it('beat','Story Beat')+it('risk',NYU()?'Special Scene…':'Safety Flag…'):ed?it('scene','Mark As Scene Heading')+it('split','Split Into Parts Here')+it('own','Make Its Own Scene')+it('beat','Story Beat')+it('dcut','Cut On The Day')+it('risk',NYU()?'Special Scene…':'Safety Flag…')+it('need','Location Need')+it('clear','Clearance'):''}${curSel.ink?it('circle','Keep The Circle'):''}</div>`:''}`;
+  ${mo?`<div class="dkPane dkMore" data-pane="more" hidden>${rest.map(k=>T[k]).join('')}${ed&&isPlay()?it('enter','Mark An Entrance')+it('exit','Mark An Exit')+it('act','Mark As Act')+it('scene','Mark As Scene')+it('split','Split Into Parts Here')+it('beat','Story Beat')+it('risk',NYU()?'Special Scene…':'Safety Flag…'):ed?it('scene','Mark As Scene Heading')+it('split','Split Into Parts Here')+it('own','Make Its Own Scene')+it('beat','Story Beat')+it('dcut','Cut On The Day')+it('risk',NYU()?'Special Scene…':'Safety Flag…')+it('need','Location Need')+it('clear','Clearance'):''}${curSel.ink?it('circle','Keep The Circle'):''}</div>`:''}`;
   placeDock();}
 // one of Tag, Highlight ▾ and More opens under the row at a time
 function dkPane(p){const d=$('#dock');let on=null;d.querySelectorAll('[data-pane]').forEach(x=>{x.hidden=x.dataset.pane!==p;if(!x.hidden)on=x;});d.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-expanded',String(!!on&&b.dataset.p===p)));placeDock();
@@ -2224,6 +2605,7 @@ dock.addEventListener('click',e=>{dockTouch=Date.now();const b=e.target.closest(
   if(d==='circle'&&curSel&&curSel.ink){pushUndo();(S.ink||(S.ink=[])).push(curSel.ink);window.getSelection().removeAllRanges();hideDock();renderInk();scheduleSave();return;}
   if(d==='hl'&&curSel){V.lastHl=+b.dataset.c;saveUI();addAnno({k:'hl',c:+b.dataset.c});window.getSelection().removeAllRanges();hideDock();return;}
   if(d==='beat'&&curSel){let i=curSel.s[0];while(i>0&&isDl(S.els[i]))i--;window.getSelection().removeAllRanges();hideDock();beatDialog(null,i);return;}
+  if(isPlay()&&curSel&&(d==='enter'||d==='exit')){frDock(d==='enter'?'in':'out');return;}
   if(isPlay()&&curSel&&(d==='act'||d==='scene')){playMark(d==='act');return;}if(d==='setup'&&isPlay())return;
   if(d==='scene'&&curSel){const i=curSel.s[0];const E=S.els;const text=curSel.full.replace(' … ',' ').replace(/\s+/g,' ').trim();const whole=i===curSel.t[0]&&text.length>=E[i].x.replace(/\s+/g,' ').trim().length-2;window.getSelection().removeAllRanges();hideDock();
     if(S.unhead[i]){pushUndo();delete S.unhead[i];renderAll(true);setCur(elSc[i],false);scheduleSave();void 0;return;}
@@ -2320,7 +2702,7 @@ $('#navQ').addEventListener('input',e=>renderNav(e));
 $('#sceneList').addEventListener('click',e=>{const t=e.target,tw=t.closest('[data-tw]');
   if(tw){const on=navSt(),id=tw.dataset.tw;if(tw.getAttribute('aria-expanded')==='true')on.delete(id);else on.add(id);LS.set('sdesk.nvo.'+S.id,[...on]);renderNav(e);return;}
   const d=t.closest('[data-rvd]');if(d){rvShow(d.dataset.rvd);return;}const u=t.closest('[data-su]');if(u){navShot(u.dataset.su);return;}
-  const p=t.closest('.sPt');if(p&&CAN.seeBd&&!SHARE_ID){goSec(+p.dataset.k,'head');return;}
+  const fr=t.closest('.sPt[data-fr]');if(fr){goFr(+fr.dataset.fr,true);if(V.narrow){V.nav=false;applyUI();}return;}const p=t.closest('.sPt');if(p&&CAN.seeBd&&!SHARE_ID){goSec(+p.dataset.k,'head');return;}
   const r=t.closest('[data-k]');if(!r)return;setCur(+r.dataset.k,true);if(V.narrow){V.nav=false;applyUI();}});
 $('#reportWrap').addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){menuAct(m.dataset.m);return;}});
 $('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v);});
@@ -2487,13 +2869,13 @@ function openHelp(){openModal(`<h3>How It Works</h3><div class="helpSecs">
 <div class="mFoot"><button class="btn pri" data-close>Got It</button></div>`);
   if(isPlay()){const q=k=>$(`#modalBox [data-sec="help.${k}"]`),p=(k,h)=>{q(k).querySelector('p').innerHTML=h;};q('shots').hidden=true;q('shots').textContent='';q('e8').querySelector('summary').textContent='Lengths';
     p('mark','Select words in the script. The pop-up beside them has <b>Note</b>, <b>Tag</b>, <b>Highlight</b> and <b>More</b>. Click marked words to edit or remove them.');
-    p('tag','A tag adds its element to the scene on the <b>Scene</b> tab. The <b>Elements</b> tab is where an element is renamed, merged or moved. The <b>Breakdown</b> view has tabs for <b>Scenes</b> and <b>Elements</b>.');
-    p('review','What Script Desk spots, likely act and scene breaks included, waits on the <b>Review</b> tab. <b>✓</b> accepts, <b>×</b> dismisses. A dot in the scene list marks a scene with something to review.');
+    p('tag','A tag adds its element to the scene on the <b>Scene</b> tab. The <b>Elements</b> tab is where an element is renamed, merged or moved. The <b>Breakdown</b> view has tabs for <b>French Scenes</b>, <b>Scenes</b>, <b>Props</b>, <b>Costumes</b>, <b>Set & Shifts</b> and <b>Elements</b>.');
+    p('review','What Script Desk spots, likely breaks, entrances and exits included, waits on the <b>Review</b> tab. <b>✓</b> accepts, <b>×</b> dismisses. A dot in the scene list marks a scene with something to review.');
     p('pass','The menu at the left of the bar under the script sets the tools, layers and side panel for one job: <b>Breakdown</b>, <b>Notes</b> or <b>Revisions</b>.');
-    p('parts',"<b>Mark As Act</b> and <b>Mark As Scene</b>, under <b>More</b> with words selected, add a missed one. <b>Not An Act</b> and <b>Not A Scene</b>, in the scene's ⋯ menu, take a wrong one away. <b>Split Into Parts Here</b> makes parts of one scene.");
+    p('parts',"<b>Mark As Act</b> and <b>Mark As Scene</b>, under <b>More</b> with words selected, add a missed one. <b>Not An Act</b> and <b>Not A Scene</b>, in the scene's ⋯ menu, take a wrong one away. <b>Split Into Parts Here</b> makes parts of one scene. A French scene starts at each entrance and exit: click the marked words to change one, or use <b>Mark An Entrance</b> and <b>Mark An Exit</b>.");
     p('e8','Each scene shows the pages it falls on and its length in pages and tenths. Type a length on the Scene tab to use your own; <b>Use Measured</b> goes back. Run time is for an act and the whole play; its minutes a page are on the <b>Story</b> tab.');
     p('drafts','The draft menu beside the title holds <b>Drafts</b>, <b>Import New Draft</b>, <b>Lock As Rehearsal Script</b> and the <b>Format</b>. Your notes and tags move to the new draft after you review the matches.');
-    p('export','<b>Print &amp; Export</b> holds every PDF and file: Clean Script, Sides, Breakdown Sheets and the rest.');q('keys').querySelector('p').innerHTML=q('keys').querySelector('p').innerHTML.replace('<b>L</b> shot, ','');}}
+    p('export','<b>Print &amp; Export</b> holds every PDF and file: Clean Script, Sides, Breakdown Sheets, French Scene Chart, Costume Plot and the rest.');q('keys').querySelector('p').innerHTML=q('keys').querySelector('p').innerHTML.replace('<b>L</b> shot, ','');}}
 
 /* ============================================================
    Import
@@ -2555,7 +2937,7 @@ function finishImport(res,fallback,name){if(typeof importMode!=='undefined'&&imp
 function dayMarks(o){dfWith(o,()=>SC.filter(s=>S.els[s.i].t==='h').map(s=>[s.key,parseSlug(S.els[s.i].x).day])).forEach(([k,d])=>{if(!d)return;const st=o.sc[k]||(o.sc[k]={});if(!st.sday)st.sday=d;});}
 function makeScript(res,title,nyu,fmt){const o={v:1,id:'s'+uid(),title:title||res.title||'Untitled',ep:res.ep||'',epT:res.epT||'',tp:res.tp&&Object.keys(res.tp).length?res.tp:null,geo:res.geo||null,inf:res.inf||null,chars:res.chars||null,outl:res.outl||null,updated:Date.now(),made:Date.now(),R:res.R||54,els:res.els,sc:{},an:[],chunks:0,fmt:FMT_ON.includes(fmt)?fmt:'film',nyu:nyu==null?nyuDefault():!!nyu};
   dayMarks(o);setScript(o,false);scheduleSave();}
-function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);fdFill(S);S.fmt=fmtId(S);S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.credit=S.credit||'';S.shareOpt=S.shareOpt||null;applyCats(catsNow());document.body.classList.toggle('play',isPlay());$('#navQ').placeholder=isPlay()?'Find a scene':'Find a scene or location';applyLists();txToNotes(S);S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];U_BASE=null;U_OPEN=false;$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');passOpen();renderAll(false);if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
+function setScript(o,saved){S=o;S.ink=(S.ink||[]).filter(k=>S.els&&S.els[k.e]);fdFill(S);S.fmt=fmtId(S);S.beats=(S.beats||[]).filter(b=>S.els[b.i]);S.setups=(S.setups||[]).filter(u=>S.els[u.e0]&&S.els[u.e1]);S.credit=S.credit||'';S.shareOpt=S.shareOpt||null;applyCats(catsNow());document.body.classList.toggle('play',isPlay());$('#navQ').placeholder=isPlay()?'Find a scene':'Find a scene or location';applyLists();txToNotes(S);S.an.forEach(a=>{if(a.k!=='tag'&&!a.ly)a.ly=LY[0][0];if(a.k==='note'&&!a.ty)a.ty=tyOf(a);});$('#lyPop').hidden=true;S.R=S.R||54;bodySaved=saved!==false;undoStack=[];redoStack=[];U_BASE=null;U_OPEN=false;$('#bUndo').disabled=true;$('#bRedo').disabled=true;cur=0;hideDock();setView('script');passOpen();frAt=-1;V.bdTab='';renderAll(false);if(isPlay()&&S.els.length&&CAN.seeBd&&!SHARE_ID)setView('report');if(bodySaved)try{localStorage.setItem('sdesk.last',JSON.stringify(S.id));}catch(e){}}
 
 /* ============================================================
    Saving: this browser first, then the viewer's own account space
@@ -2579,7 +2961,8 @@ const FIELDS=[['gGone','a','copy'],['gRm','o','copy'],['rep','o','copy'],['v','f
   ['alias','o','copy',{u:1}],['notCast','o','copy',{u:1}],['dayP','o','match',{u:1}],['gIn','o','copy'],['gLk','f','keep',{f:o=>o.gLk?1:0}],['gOf','z','match'],['gAns','o','copy'],['gRen','o','copy'],['renLog','a','copy'],['minorsG','o','copy'],['minors','o','copy',{u:1,i:1}],['clear','o','copy',{u:1,i:1}],['clearNo','o','copy',{u:1}],['needNo','o','copy',{u:1}],
   ['pass','s','keep',{m:1}],['locNeeds','o','copy',{u:1}],['permits','o','copy',{u:1,i:1}],['permitNo','o','copy',{u:1}],['credit','s','keep',{r:1,l:5}],['contact','s','keep'],['ep','s','own',{u:1,r:1,l:2}],['epT','s','own',{u:1,r:1,l:3}],['tp','z','own'],['chars','z','own'],['outl','z','new'],['shareOpt','z','keep',{l:6}],['bdEdit','o','new',{u:1}],
   ['chunks','n','new',{m:1}],['example','b','new'],['fam','s','match',{m:1}],['next','s','new'],['lock','z','copy',{r:1}],['pgLab','z','new'],['pgCol','z','new'],['shotLog','a','copy'],['made','n','new'],['sum','f','new',{f:()=>dfSum()}],
-  ['geo','z','new',{r:1}],['inf','z','own',{u:1}],['mpp','n','keep',{u:1}],['catsP','r','keep'],['fmt','f','keep',{f:o=>fmtId(o),u:1,r:1}],['ser','s','keep',{u:1,r:1}],['mk','a','new',{u:'id',i:1}]];
+  ['geo','z','new',{r:1}],['inf','z','own',{u:1}],['mpp','n','keep',{u:1}],['catsP','r','keep'],['fmt','f','keep',{f:o=>fmtId(o),u:1,r:1}],['ser','s','keep',{u:1,r:1}],['mk','a','new',{u:'id',i:1}],
+  ['ent','a','match',{u:'id'}],['frL','a','match',{u:'id'}],['looks','o','copy',{u:1}],['wear','a','match',{u:'id'}],['cosW','o','copy',{u:1}],['qc','n','keep',{u:1}]];
 const FK={};FIELDS.forEach(([k,t,d,o])=>{FK[k]=Object.assign({t,d},o);});
 const fdVal=(k,o)=>{const t=FK[k].t,v=o[k];return t==='f'?FK[k].f(o):t==='r'?v:t==='b'?!!v:v||(t==='o'?{}:t==='a'?[]:t==='s'?'':t==='n'?0:null);};
 const fdPick=(q,o)=>Object.fromEntries(FIELDS.map(([k])=>k).filter(k=>q(FK[k],k)).map(k=>[k,fdVal(k,o||S)]));
@@ -2785,11 +3168,11 @@ function synSug(s){const E=S.els;if(!E||s.i==null)return '';const acts=[];for(co
  if(isPlay()&&acts.length){const nm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),no=[nm(s.set),nm(s.tod),nm([s.set,s.tod].join(' '))];/* where and when already have their own places */
   const L=acts.map(x=>x.replace(/^\(([^()]*)\)$/,'$1')).join(' ').match(/[^.!?]+[.!?]*/g)||[];while(L.length&&(!nm(L[0])||no.includes(nm(L[0]))))L.shift();acts.length=0;if(L.length)acts.push(L.join('').trim());}
  if(!acts.length){const c=sceneCast(s).map(o=>nameCase(o.name));if(!c.length)return '';return c.length===1?`${c[0]} speaks.`:`${c.slice(0,-1).join(', ')} and ${c.at(-1)} talk.`}
- let t=acts.join(' ').replace(/\s+/g,' ').trim();
+ let t=acts.join(' ').replace(/\s+/g,' ').trim();if(isPlay())t=t.replace(/\b(Dr|Mr|Mrs|Ms|Prof|Rev|St|Jr|Sr)\.(?=\s)/gi,'$1\u2024');
  t=unCap(t).replace(/\s*\((?:[^()]*\d[^()]*)\)/g,'');
  const se=(t.match(/[^.!?]+[.!?]+["”’)]?/g)||[t]).map(x=>x.trim());const names=sceneCast(s).map(o=>o.name.split(' ')[0].toLowerCase()).filter(n=>n.length>1);let k=se.slice(0,3).findIndex(x=>names.some(n=>new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(x)));if(k<0)k=0;let out=se[k];if(out.split(' ').length<6&&se[k+1])out+=' '+se[k+1];
  const w=out.split(' ');if(w.length>20)out=w.slice(0,18).join(' ').replace(/[,;:\-–—]+$/,'')+'…';else if(!/[.!?…]["”’)]?$/.test(out))out+='.';
- return out}
+ return out.replace(/\u2024/g,'.')}
 /* ---- Clementine Films account (Firebase): sign in from Saving and backups; scripts sync to users/{uid}/scriptdesk ---- */
 const ACCT_FB=!(window.claude&&window.claude.use)&&!!window.CFAccount;let ACCT_UID=null,acctStarted=false,connectTry=0;var LIST_OK=true;
 function CW(p){p.catch(()=>{});return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'pending'}),10000))]);}
@@ -2906,7 +3289,7 @@ function beatDialog(b,i){openModal(`<h3>${b?'Story Beat':'Add A Story Beat'}</h3
     if(e.target.id==='btSave'){const label=$('#btLabel').value.trim();if(!label){toast('Name The Beat Or Pick One');return;}pushUndo();if(b){b.label=label;b.x=$('#btNote').value;}else S.beats.push({id:'b'+uid(),i,label,x:$('#btNote').value});closeModal();renderAll(true);V.tab='story';saveUI();renderSide();scheduleSave();}};
   setTimeout(()=>{const f=$('#btLabel');if(f&&!b)f.focus();},30);}
 // the same characters as Cast and Day Players: merged and renamed names together, Not A Character left out
-function charStats(){const m=new Map();const E=S.els;E.forEach((e,i)=>{if(e.t!=='c')return;let n=cueName(e.x);if(!n||NOTCUE.test(n))return;n=canon('cast',n);const k=keyOf(n);const sk=elSc[i]>=0?SC[elSc[i]].key:'';const no=(S.sc[sk]||{}).noCast;if((S.notCast&&S.notCast[k]&&!SDAY.has(k))||(no&&no[k]))return;let o=m.get(k);if(!o){o={name:n,day:SDAY.has(k),sp:0,sc:new Set(),pg:e.pg,i,lines:0};m.set(k,o);}o.sp++;if(elSc[i]>=0)o.sc.add(SC[elSc[i]].grp||sk);for(let j=i+1;j<E.length&&(E[j].t==='d'||E[j].t==='p');j++)if(E[j].t==='d')o.lines+=E[j].n;});return [...m.values()].sort((a,b)=>a.day-b.day||b.sp-a.sp);}
+function charStats(){const m=new Map();const E=S.els;E.forEach((e,i)=>{if(e.t!=='c')return;const n0=cueName(e.x);if(!n0||NOTCUE.test(n0))return;(isPlay()?cueNames(n0):[n0]).forEach(n=>{n=canon('cast',n);const k=keyOf(n);const sk=elSc[i]>=0?SC[elSc[i]].key:'';const no=(S.sc[sk]||{}).noCast;if((S.notCast&&S.notCast[k]&&!SDAY.has(k))||(no&&no[k]))return;let o=m.get(k);if(!o){o={name:n,day:SDAY.has(k),sp:0,sc:new Set(),pg:e.pg,i,lines:0};m.set(k,o);}o.sp++;if(elSc[i]>=0)o.sc.add(SC[elSc[i]].grp||sk);for(let j=i+1;j<E.length&&(E[j].t==='d'||E[j].t==='p');j++)if(E[j].t==='d')o.lines+=E[j].n;});});return [...m.values()].sort((a,b)=>a.day-b.day||b.sp-a.sp);}
 function panelStory(){const E=S.els;if(!E.length)return '';const R=S.R||54,abs=e=>(e.pg-1)*R+e.row,last=E[E.length-1],tot=Math.max(1,abs(last)+last.n),pages=last.pg;
   const bs=S.beats.filter(b=>E[b.i]).sort((a,b)=>a.i-b.i).map(b=>({b,pos:abs(E[b.i])/tot,pg:E[b.i].pg,sc:elSc[b.i]>=0?SC[elSc[b.i]].num:''}));
   let h=(isPlay()?playStory():'')+`<div class="pTitle">Structure</div>
@@ -3180,6 +3563,7 @@ function buildDraft(res,label){const oldE=S.els,newE=res.els;const A=tokenize(ol
   S.gn.forEach(g=>{const was=g.by?{was0:g.id}:{},nid='g'+uid();if(g.scope==='script'){ids[g.id]=nid;N.gn.push(Object.assign({},g,{id:nid},was));return;}const m=keyMap[g.key];if(m){ids[g.id]=nid;N.gn.push(Object.assign({},g,{id:nid,key:m.key},was));}else if(g.x){cnt.lost++;N.lost.push(lostOf(g,{k:'note',x:g.x,q:'(scene note)',sc:(SC.find(s=>s.key===g.key)||{}).num||''}));}});
   N.rp=(S.rp||[]).filter(r=>ids[r.p]).map(r=>Object.assign({},r,{id:'r'+uid(),p:ids[r.p]}));
   S.beats.forEach(b=>{const k=elSc[b.i];const ne=fwd(b.i,k>=0?SC[k].end:b.i);if(ne>=0)N.beats.push(Object.assign({},b,{id:'b'+uid(),i:ne}));});
+  frCarry(N,{first,fwd,mapRange,keyMap});
   let suLost=0;S.setups.forEach(u=>{let e0=-1,e1=-1,f=null,l=null;const em={};const exact=(u.o0||0)>0||u.o1!=null;const a0=u.o0||0,a1=u.o1==null?1e9:u.o1;for(let i=u.e0;i<=u.e1;i++){const [s,t]=A.range[i];for(let k=s;k<t;k++){const tk=A.T[k];if(i===u.e0&&tk.o+tk.l<=a0)continue;if(i===u.e1&&tk.o>=a1)continue;if(ma[k]>=0){const bt=B.T[ma[k]];if(em[i]==null)em[i]=bt.e;if(e0<0){e0=bt.e;f=bt;}if(bt.e>=e1){e1=bt.e;l=bt;}}}}if(e0<0){suLost++;(N._suLost=N._suLost||[]).push({u:JSON.parse(JSON.stringify(u)),sk:(SC[elSc[u.e0]]||{}).key});return;}e1=Math.max(e0,e1);const n=Object.assign({},u,{id:u.id||'u'+uid(),e0,e1,o0:0,o1:null,off:(u.off||[]).map(i=>em[i]).filter(x=>x!=null)});if(exact&&f&&l&&f.e===e0&&l.e===e1){n.o0=f.o;const end=l.o+l.l;n.o1=end>=newE[e1].x.length?null:end;}N.setups.push(n);});
   S.days.forEach(d=>N.days.push(Object.assign({},d,{id:'d'+uid(),keys:d.keys.map(k=>keyMap[k]&&keyMap[k].key).filter(Boolean)})));
   // what changed, by paragraph
@@ -4226,7 +4610,7 @@ function spGuess(x,known){const k=keyOf(x);for(const [c,m] of Object.entries(kno
 const PLAY_STOP=new Set('LIGHT LIGHTS LIGHTING UP DOWN OUT FADE FADES RISE RISES SHIFT SHIFTS CHANGE CHANGES CUE CUES SOUND SOUNDS MUSIC BLACKOUT BLACK CURTAIN CURTAINS INTERMISSION INTERVAL ACT SCENE PROLOGUE EPILOGUE END OF PLAY TOP TRANSITION PAUSE SILENCE BEAT ENTER ENTERS EXIT EXITS EXEUNT SL SR DS US DSL DSR USL USR CS DC UC STAGE LEFT RIGHT CENTER DOWNSTAGE UPSTAGE OFFSTAGE ONSTAGE OFF ON THE AT TO IN AND ONE TWO THREE'.split(' '));
 function sugBuild(){SUGC={byEl:{},byScene:{}};if(!S)return SUGC;const ply=isPlay(),ini=new Set();
   // SM for STAGE MANAGER, and part of a longer name, are people, not props
-  if(ply)new Set(S.els.filter(e=>e.t==='c').map(e=>e.x)).forEach(x=>{const w=x.replace(/\(.*$/,'').toUpperCase().split(/[^A-Z0-9'’]+/).filter(Boolean);if(w.length<2)return;ini.add(w.map(q=>q[0]).join(''));for(let n=2;n<w.length;n++)ini.add(w.slice(0,n).join(' '));});
+  if(ply)new Set(S.els.filter(e=>e.t==='c').map(e=>e.x)).forEach(x=>{const w=x.replace(/\(.*$/,'').toUpperCase().split(/[^A-Z0-9'’]+/).filter(Boolean);if(w.length<2)return;ini.add(w.map(q=>q[0]).join(''));for(let n=2;n<w.length;n++)ini.add(w.slice(0,n).join(' '));}),['DR','MR','MRS','MS','PROF','REV','SGT','CAPT','LT','ST','JR','SR'].forEach(w=>ini.add(w));
   S.spotNo=S.spotNo||{};const caps=S.els.some(e=>e.t==='sm');/* multi-cam action is all in capitals, so capitals say nothing there */const cast=spCastWords();const known=allEls();delete known.cast;const skip=spSkip();
   const tagged=(i,a,b)=>S.an.some(x=>x.k==='tag'&&x.s[0]<=i&&x.t[0]>=i&&!(x.t[0]===i&&x.t[1]<=a)&&!(x.s[0]===i&&x.s[1]>=b));
   SC.forEach((s,k)=>{const tags=[],seen=new Map();const haz=[];const hseen=new Set();const FG=flagsOf(S.sc[s.key]);
@@ -4275,7 +4659,7 @@ function sugIn(k,w){if(!SUGC)sugBuild();return Object.values(SUGC.byEl).flat().f
    script, yes(), no(), more() the dialog with its details}. Spotted = Script Desk's own; 'plot' a change proposed in Shot Plot;
    'grove' The Grove's. Room for Markup: its suggestions are one more kind, last in RV_K, with their own look.
    ============================================================ */
-const RV_K=[['brk','Acts And Scenes'],['tag','Tags And Elements'],['split','Montages'],['syn','Synopses'],['day','Script Days'],['need','Location Needs'],['flag','Safety Flags'],['pm','Permits And Approvals'],['cl','Clearances']],RV_X=[['plot','Shot Plot'],['grove','The Grove']];
+const RV_K=[['brk','Acts And Scenes'],['ent','Entrances And Exits'],['tag','Tags And Elements'],['split','Montages'],['syn','Synopses'],['day','Script Days'],['need','Location Needs'],['flag','Safety Flags'],['pm','Permits And Approvals'],['cl','Clearances']],RV_X=[['plot','Shot Plot'],['grove','The Grove']];
 const rvKn=k=>k==='flag'&&NYU()?'Special Scenes':(RV_K.concat(RV_X).find(x=>x[0]===k)||['',''])[1];
 const CAT_ONE={dayplayers:'Featured Extra',stunts:'Stunt',props:'Prop',vehicles:'Vehicle',animals:'Animal',sfx:'Special Effect',vfx:'Visual Effect',sound:'Sound',misc:'Production Note'};
 // one of a category: "Prop". A category renamed by hand keeps its own name
@@ -4289,7 +4673,7 @@ function rvBuild(){const L=[];if(!S||!CAN.edit||SHARE_ID||!SC.length&&!LK.ask)re
   const add=(k,g,id,lab,x,o)=>{L.push(Object.assign({id:g+'~'+id,g,k,gk:rvGk(k),lab,x},o));};
   if(LK.ask&&LK.id===S.id){const a=LK.ask;add(-1,'grove','nyu|'+a.nyu,'The Grove',`Turn ${a.nyu?'On':'Off'} NYU Tisch Features`,{sub:a.t||'',yes(){LK.ask=null;setNyu(a.nyu);rvSoon();},no(){LK.ask=null;S.gAns=Object.assign({},S.gAns,{nyu:a.nyu});scheduleSave();rvSoon();}});}
   const tags={},seen=new Set();Object.values(SUGC.byEl).flat().forEach(o=>{const id=o.i+'|'+o.s;if(seen.has(id))return;seen.add(id);const k=elSc[o.i];(tags[k]||(tags[k]=[])).push(o);});
-  const PLY=isPlay();if(PLY)playRv(add);
+  const PLY=isPlay();if(PLY){playRv(add);frRv(add);}
   const needBy={},sets=new Set();if(!PLY)SC.forEach(s=>{const q=setKey(s);if(sets.has(q))return;sets.add(q);needSuggestions(s).forEach(n=>{const k=SC.findIndex(x=>x.key===n.key);(needBy[k]||(needBy[k]=[])).push(Object.assign({s:SC[k]||s},n));});});
   const pmBy={};if(!PLY)pmLocs().forEach(o=>pmSuggest(o.key).forEach(([t,why])=>{const k=SC.indexOf(o.scenes[0]);(pmBy[k]||(pmBy[k]=[])).push({o,t,why});}));
   if(minMay()&&!PLY)pmKids().forEach(o=>{if(pmSuggest(o.key).length){const k=SC.indexOf(o.scenes[0]);(pmBy[k]||(pmBy[k]=[])).push({o,t:'work'});}});
@@ -4893,6 +5277,10 @@ function exAdd(x){EXPORTS.push(x);EX[x.id]=x;STM[x.id]={g:x.fam,n:x.name};ST_OPE
  {id:'draftCh',fam:'script',name:'Draft Changes',open:()=>openDraftCh()},
  {id:'draftHist',fam:'script',name:'Draft History',open:()=>openDraftHist()},
  {id:'bdPDF',fam:'breakdown',name:'Breakdown Sheets',file:{all:'Full Breakdown'},open:()=>openBreakdownPDF()},
+ {id:'frChart',fmts:['stage'],fam:'breakdown',name:'French Scene Chart',words:'csv spreadsheet characters on stage',open:()=>openPlx('frChart')},
+ {id:'propList',fmts:['stage'],fam:'breakdown',name:'Props List',words:'csv spreadsheet preset',open:()=>openPlx('propList')},
+ {id:'costPlot',fmts:['stage'],fam:'breakdown',name:'Costume Plot',words:'csv spreadsheet quick change looks',open:()=>openPlx('costPlot')},
+ {id:'setPlot',fmts:['stage'],fam:'breakdown',name:'Set & Shift Plot',words:'csv spreadsheet scenery',open:()=>openPlx('setPlot')},
  {id:'locs',fmts:['film','tv','multi'],fam:'breakdown',name:'Locations',open:()=>openLocations()},
  {id:'csvScenes',fam:'breakdown',name:'Scene Breakdown',words:'csv',open:()=>openCSV('csvScenes')},
  {id:'csvEls',fam:'breakdown',name:'Element List',words:'csv',open:()=>openCSV('csvEls')},
@@ -5412,7 +5800,7 @@ function dfSum(){try{if(!SC.length)return null;const cast=new Set(),locs=new Set
   SC.forEach(s=>{sceneCast(s).forEach(c=>cast.add(keyOf(c.name)));if(s.set)locs.add(keyOf(s.set));if(isN(s.tod))night8+=s.e8;else day8+=s.e8;if(riskOf(s).length)sp++;});
   const ppd=gPpd()||Math.max(.5,+((S.rep||{}).ppd)||3);const tot=sceneTotal();return {e8:tot,scenes:nScenes(),cast:cast.size,locs:locs.size,day8,night8,sp,days:Math.ceil(tot/(ppd*8)),ppd};}catch(e){return null;}}
 // run fn with another script's scenes computed, then put everything back
-function dfWith(o,fn){const keep={S,SC,elSc,cur,SDAY,PLA};S=Object.assign({sc:{},an:[],splits:{},unhead:{},gn:[],setups:[],R:54},o);let r;try{computeScenes();r=fn();}finally{S=keep.S;SC=keep.SC;elSc=keep.elSc;cur=keep.cur;SDAY=keep.SDAY;PLA=keep.PLA;}return r;}
+function dfWith(o,fn){const keep={S,SC,elSc,cur,SDAY,PLA,FR,FRM,FRW,FRP};S=Object.assign({sc:{},an:[],splits:{},unhead:{},gn:[],setups:[],R:54},o);let r;try{computeScenes();r=fn();}finally{S=keep.S;SC=keep.SC;elSc=keep.elSc;cur=keep.cur;SDAY=keep.SDAY;PLA=keep.PLA;FR=keep.FR;FRM=keep.FRM;FRW=keep.FRW;FRP=keep.FRP;}return r;}
 async function dfState(id){if(S&&id===S.id)return stateOf();let st=LS.get('sdesk.a.'+id);if(COL){try{const m=await COL.doc('m_'+id).get();if(m.exists){const cs=JSON.parse(m.data().json);if(!st||(cs.updated||0)>(st.updated||0))st=cs;}}catch(e){}}return st||null;}
 async function dfChain(){const st=stateOf();const out=[st];const seen=new Set([st.id]);let p=st.prev,g=0,gap=false;
   while(p&&!seen.has(p)&&g++<80){const x=await dfState(p);if(!x){gap=true;break;}out.unshift(x);seen.add(x.id);p=x.prev;}
@@ -5507,13 +5895,13 @@ function openLock(){if(S.lock){toast('This script is already locked');return;}
    <div class="f"><label for="lkCol">Color</label>${revPick('lkCol',0)}</div>
    <div class="mFoot"><button class="btn" data-close>Cancel</button><button class="btn pri" id="lkGo">Lock As ${lkWord()}</button></div>`);
   $('#lkCol').onchange=e=>revPickDot(e.target);
-  $('#lkGo').onclick=()=>{const col=+$('#lkCol').value||0;SC.forEach(s=>{const st=S.sc[s.key]||(S.sc[s.key]={});if(!st.num){st.num=s.num;st.lk=1;}});const pl={};S.els.forEach(e=>{pl[e.pg]=String(e.pg);});S.pgLab=pl;S.pgCol={};if(col)Object.keys(pl).forEach(p=>S.pgCol[p]=col);const t=Date.now();S.lock={at:t,col,cols:{[col]:t},from:S.draft||'Draft 1'};if(!S.draft)S.draft='Draft 1';S.updated=t;renderAll(true);scheduleSave();closeModal();void 0;};}
-function dfUnlock(o,clearNums){if(clearNums)Object.values(o.sc||{}).forEach(st=>{if(st&&st.lk){delete st.num;delete st.lk;}});o.lock=null;if(clearNums){o.pgLab=null;o.pgCol=null;}}
+  $('#lkGo').onclick=()=>{const col=+$('#lkCol').value||0;SC.forEach(s=>{const st=S.sc[s.key]||(S.sc[s.key]={});if(!st.num){st.num=s.num;st.lk=1;}});const pl={};S.els.forEach(e=>{pl[e.pg]=String(e.pg);});S.pgLab=pl;S.pgCol={};if(col)Object.keys(pl).forEach(p=>S.pgCol[p]=col);const t=Date.now();S.lock={at:t,col,cols:{[col]:t},from:S.draft||'Draft 1'};if(!S.draft)S.draft='Draft 1';S.updated=t;S.frL=[];renderAll(true);frHold();U_BASE=uSnap();U_OPEN=false;scheduleSave();closeModal();void 0;};}
+function dfUnlock(o,clearNums){if(clearNums)Object.values(o.sc||{}).forEach(st=>{if(st&&st.lk){delete st.num;delete st.lk;}});o.lock=null;o.frL=[];if(clearNums){o.pgLab=null;o.pgCol=null;}}
 function openUnlock(){if(!S.lock){toast('This script isn’t locked');return;}const ply=isPlay(),days=ply?0:gDays().length,sh=ply?0:S.setups.length;
   openModal(`<h3>Unlock The ${lkWord()}</h3>
    <div class="dfWarn"><b>These use the current scene and page numbers:</b><ul>${days?`<li>${days} scheduled shoot day${days===1?'':'s'}</li>`:''}${sh?`<li>${sh} shot${sh===1?'':'s'}, and any Shot Plot setups linked to them</li>`:''}<li>Any ${ply?'sides':'sides or lined scripts'} already printed or saved</li></ul></div>
    <div class="mFoot"><button class="btn" data-close>Cancel</button><button class="btn" id="ulHere">Unlock This Version</button><button class="btn pri" id="ulNew">Unlock And Import A New Draft…</button></div>`);
-  $('#ulHere').onclick=()=>{dfUnlock(S,false);S.updated=Date.now();renderAll(true);scheduleSave();closeModal();void 0;};
+  $('#ulHere').onclick=()=>{dfUnlock(S,false);S.updated=Date.now();renderAll(true);U_BASE=uSnap();U_OPEN=false;scheduleSave();closeModal();void 0;};
   $('#ulNew').onclick=()=>openNewDraft('unlock');}
 {const _o=openNewDraft;openNewDraft=function(mode){if(inPJ()&&!CAN.manage)return;DF_COL=null;_o();DF_UNLOCK=mode==='unlock';if(!$('#ndLabel'))return;const h=$('#modalBox h3'),p=$('#modalBox h3 + .pSub');
   if(DF_UNLOCK){if(h)h.textContent='Unlock And Import A New Draft';if(p)p.innerHTML='';if(0)p.innerHTML=`The ${esc(lockName())} stays saved as its own draft. You’ll match scenes, check the breakdown and shots, and then the new draft opens unlocked, so scenes can be renumbered.`;}
@@ -5622,7 +6010,7 @@ async function dfReview(res,label){const ply=isPlay(),locked=!!S.lock&&!DF_UNLOC
     (N._cutShots||[]).forEach(u=>dfLog(N,{kind:'cut',id:u.id,label:u.label}));
     noWas(N);['_km','_cut','_tagLost','_suLost','_cutShots','_A','_B','_ma','_mb'].forEach(k=>delete N[k]);
     S.next=N.id;dirty=true;clearTimeout(saveTimer);await doSave();
-    dayMarks(N);setScript(N,false);closeModal();scheduleSave();toast(locked?`${revName(N.lock.col)} Revision Published`:`${label} Applied`);if(PJ.adding){try{await PJ.adding;}catch(x){}PJ.adding=null;}openDrafts('changes');
+    dayMarks(N);setScript(N,false);frHold();closeModal();scheduleSave();toast(locked?`${revName(N.lock.col)} Revision Published`:`${label} Applied`);if(PJ.adding){try{await PJ.adding;}catch(x){}PJ.adding=null;}openDrafts('changes');
   }catch(err){console.error(err);toast('Something went wrong applying the new file. The current draft is unchanged.',6000);const b=$('#dfGo');if(b){b.disabled=false;b.textContent='Try again';}}};
   closeModal();draw();toast('Ready to review',1500);}
 // page numbers for a revision: the locked numbers stay, new pages become A-pages, shrunk pages combine (24-25)
@@ -6658,6 +7046,7 @@ function cmDrafts(){const me=S,k=S&&S.id;if(!cmScript()||SHARE_ID)return;if(inPJ
   if(!S.prev&&!S.next)return;dfChain().then(ch=>{if(S!==me)return;CM.dr={k,at:Date.now(),L:ch.map(x=>({id:x.id,t:draftShort(x)}))};if(CM.on){CM.all=cmAll();cmDraw();}},()=>{});}
 async function cmDraft(id){if(dirty)await doSave();if(!await openScript(id))toast('Couldn’t Open That Draft',5000);}
 function cmAll(){const L=[],ed=CAN.edit&&!SHARE_ID,own=CAN.manage&&!SHARE_ID,bd=CAN.seeBd&&!SHARE_ID,sc=cmScript();const add=(t,kind,words,go,o)=>L.push(Object.assign({t,kind,w:cmN(t+' '+words).split(' '),go},o));
+  if(sc&&bd)FR.forEach(f=>{if(f.of>1)add(`${f.num} · ${frLine(f)}`,'French Scene','french scene',()=>goFr(f.i,true),{mono:1,num:cmN(f.num),p:2});});
   if(sc)SC.forEach((s,k)=>{const p=isPart(s)||s.pt;add(`${s.num} · ${scTitle(s)}`,p?'Part':'Scene','scene part',()=>p&&bd?goSec(k,'head'):setCur(k,true),{mono:1,num:cmN(s.num),p:3});});
   if(SHARE_ID)return L;
   if(sc&&bd){shotsAll().forEach(u=>{const s=SC[elSc[u.e0]];if(s)add(`Shot ${u.label}`,'Shot',[u.desc,specTxt(u)].join(' '),()=>navShot(u.id),{sub:u.desc||'',num:cmN(u.label),p:2});});
