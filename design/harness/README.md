@@ -321,3 +321,23 @@ For final fixes, from this build:
 - Words can't be picked from the keyboard in the Prompt Book as they can on the Script page (⌥K). Blocking is added on a line clicked first.
 - Two people with the same team project open when The Grove takes a prop off can, rarely, both take it in, and then the second one's Undo brings it back. Seen once in five runs of `p10team`, with two lanes of tests running;
   that code is as it was in v65.
+
+## Tests (Stage Play 5, Dec 26 2026)
+The made-up play is `orchard.txt` again; `python3 gen17.py` writes `house.txt`, a play with no act and no scene typed anywhere, and its Blue revision. :8005 is the version before, at 0282b3b (scriptdesk-v66).
+- `cmp12.mjs`: every film sample, the version before against this one: nothing differs.
+- `p17.mjs` (1440, 1280, 1024x1366, 390): 36 directions, each a sure break, one for Review or none; the untyped play at import, Review, Not A Scene, the format changed and back; the first performance date added in
+  Rehearsal, the list, clock times, late, averages, over midnight, the run time beside timed rehearsals, notes on a French scene or a cue, Send The Report, the PDF and spreadsheet of one and of all, Undo, keys, a refresh,
+  one act, three acts with a prologue and an epilogue, a play of nobody.
+- `p17lock.mjs` (all four sizes): a new draft, a lock, Blue and Pink, unlocking; the acts and scenes that were worked out go with their lines. `p17team.mjs` (1440, 390): Owner, Editor, Commenter, Viewer, two people at once, a
+  read-only link, a revision.
+- Not tested: the Share button's own sheet and a real mail app, as in Stage Play 3.
+- Changed for what moved: p13 (one more export; the untyped sample now has its acts and scenes), p13lock, p12 (the last tab needs a performance).
+
+How it is put together (the block that starts "Performances (Stage Play 5"):
+- **`S.pf`** holds each performance, changed only through `pfDo`. In a team project each is a record of its own (`bd/`, kind `pf`). A Viewer and a link never get one. `viewOk` shows the tab once there is one.
+- **Only clock times are stored**: `rep.up` and `rep.dn` by act. `pfTimes` works out the acts, the intermissions and the total, `pfAvg` the averages up to and including that performance. Acts are `pfActs`.
+- **Run time**: `pfRuns` goes into `paceNow` beside the timed rehearsals; the latest of each act counts.
+- **Notes** are `rhNote` with its last argument set, by `PF_DP`; a note can hold a cue (`q`) and follows its number.
+- **Breaks**: `playBreaks` finds them, `sure` or not. `autoBreaks` makes the sure ones when a play with nothing typed is read, marked `a` so they go if it is made a film. `plTo` reads the place, `plSamePlace` gives one place one name.
+  A play already open, and a new draft, get nothing by themselves: there they wait in Review.
+Fixed here: "(BLACKOUT.)" on a line of its own in a text file was read as a character's name.
