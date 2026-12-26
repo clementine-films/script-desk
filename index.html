@@ -1491,6 +1491,8 @@ function computeScenes(){const E=S.els,R=S.R||54;p3Read();dayBuild();const dayRx
    French scenes, entrances and exits (Stage Play 2) go in as SC rows' parts with s.fr = 'I.2b', on a solid line in a color of their own.
    ============================================================ */
 const isPlay=o=>fmtId(o)==='stage';
+// what a script is called once it is locked: the one the shoot works from, or the one the first rehearsal does. Later files come in as colored revisions of either.
+const lkWord=o=>isPlay(o||undefined)?'Rehearsal Script':'Shooting Script';
 let PLA=[];
 const NUMV={ONE:1,TWO:2,THREE:3,FOUR:4,FIVE:5,SIX:6,SEVEN:7,EIGHT:8,NINE:9,TEN:10},NUMN=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
 const romV=x=>{let t=0,l=0;for(const c of String(x).split('').reverse()){const v={I:1,V:5,X:10}[c]||0;if(v<l)t-=v;else{t+=v;l=v;}}return t;};
@@ -1498,7 +1500,7 @@ const numV=x=>{x=String(x||'').toUpperCase();return NUMV[x]||(/^\d+$/.test(x)?+x
 const romN=n=>{let o='';for(const [v,r] of [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){o+=r;n-=v;}return o;};
 const PL_ACT=new RegExp('^ACT\\s+'+NUMW.replace('(?:','(')+'\\b[\\s:.,\\-–—]*(.*)$','i'),PL_SC=new RegExp('^SCENE\\s+('+NUMW.slice(3,-1)+'|[A-Z]{1,2})\\b[\\s:.,\\-–—(]*(.*?)\\)?$','i');
 // what a line is in a play: 'act', 'both' (ACT ONE, SCENE 2), 'pro' (Prologue, Epilogue), 'sc', 'out' (END OF ACT ONE, INTERMISSION) or nothing
-function playKind(e,i){const sp=S.splits[i];if(sp&&sp.m)return sp.act?'act':sp.c?'part':'sc';if(sp)return 'part';if(S.unhead[i])return '';
+function playKind(e,i){if(isOmit(e))return 'out';/* a cut scene's line stands between the scenes, in none of them */const sp=S.splits[i];if(sp&&sp.m)return sp.act?'act':sp.c?'part':'sc';if(sp)return 'part';if(S.unhead[i])return '';
   if(e.t==='h')return /^OMITTED$/i.test(e.x)?'':'sc';if(!isOut(e))return '';const x=e.x.trim();if(/^(END\b|THE END|INTERMISSION|TAG\b)/i.test(x))return 'out';if(e.t==='sm')return 'sc';
   const m=x.match(PL_ACT);if(m)return PL_SC.test(m[2]||'')?'both':'act';return /^(PROLOGUE|EPILOGUE)/i.test(x)?'pro':'act';}
 // the lines that belong to no scene: act lines, the end of an act, an intermission
@@ -1610,7 +1612,10 @@ function catsNow(){const own=S[catsF()]||LS.get(catsKey())||fx('cats'),std=isPla
 /* ---- choosing the format, and changing it later (Undo covers it). Nothing in the script moves: the lines, notes, tags and what is kept on
    each scene stay as they are, and only the way scenes are found and measured changes ---- */
 function fmtSync(){applyCats(catsNow());SUGC=null;RVC=null;V.bdF={};document.body.classList.toggle('play',isPlay());$('#navQ').placeholder=isPlay()?'Find a scene':'Find a scene or location';if(!fx('views').some(v=>v[0]===V.view))setView('script');renderViews();if(typeof passSync==='function')passSync();syncFmt();}
-function setFmt(v){if(!S||!CAN.edit||v===fmtId()||!FMT_ON.includes(v))return;const at=SC[cur]?SC[cur].i:0;pushUndo();hideDock();clearShot();S.fmt=v;fmtSync();renderAll(true);if(elSc[at]>=0)setCur(elSc[at],false);renderSide();scheduleSave();}
+// the numbers a lock holds are a film's (12) or a play's (I.2): each format keeps its own, so changing back finds them as they were
+function lkFmt(was,v){const Z=S.sc;Object.values(Z).forEach(st=>{if(st&&st.lk){(st.lkN=st.lkN||{})[was]=st.num;delete st.num;delete st.lk;const n=st.lkN[v];if(n){st.num=n;st.lk=1;}}else if(st&&st.lkN&&st.lkN[v]&&!st.num){st.num=st.lkN[v];st.lk=1;}});
+  computeScenes();SC.forEach(s=>{const st=Z[s.key]||(Z[s.key]={});if(!st.num){st.num=s.num;st.lk=1;}});}
+function setFmt(v){if(!S||!CAN.edit||v===fmtId()||!FMT_ON.includes(v))return;const at=SC[cur]?SC[cur].i:0;pushUndo();hideDock();clearShot();const was=fmtId();S.fmt=v;if(S.lock)lkFmt(was,v);fmtSync();renderAll(true);if(elSc[at]>=0)setCur(elSc[at],false);renderSide();scheduleSave();}
 function syncFmt(){document.querySelectorAll('[data-m^="fmt:"]').forEach(b=>{const on=b.dataset.m.slice(4)===fmtId();b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});}
 // the format of a file that was just read: acts, scenes or "NAME." cues and no INT. / EXT., wide dialogue, or a title page that says so
 function fmtGuess(res){const k=res.look||{};if(k.heads)return k.says&&k.act&&k.act+k.sm>k.heads?'stage':'film';const cues=res.els.filter(e=>e.t==='c').length;return k.act||k.sm||k.play||cues>=4&&(k.wide||k.says)?'stage':'film';}
@@ -2487,7 +2492,7 @@ function openHelp(){openModal(`<h3>How It Works</h3><div class="helpSecs">
     p('pass','The menu at the left of the bar under the script sets the tools, layers and side panel for one job: <b>Breakdown</b>, <b>Notes</b> or <b>Revisions</b>.');
     p('parts',"<b>Mark As Act</b> and <b>Mark As Scene</b>, under <b>More</b> with words selected, add a missed one. <b>Not An Act</b> and <b>Not A Scene</b>, in the scene's ⋯ menu, take a wrong one away. <b>Split Into Parts Here</b> makes parts of one scene.");
     p('e8','Each scene shows the pages it falls on and its length in pages and tenths. Type a length on the Scene tab to use your own; <b>Use Measured</b> goes back. Run time is for an act and the whole play; its minutes a page are on the <b>Story</b> tab.');
-    p('drafts','The draft menu beside the title holds <b>Drafts</b>, <b>Import New Draft</b> and the <b>Format</b>. Your notes and tags move to the new draft after you review the matches.');
+    p('drafts','The draft menu beside the title holds <b>Drafts</b>, <b>Import New Draft</b>, <b>Lock As Rehearsal Script</b> and the <b>Format</b>. Your notes and tags move to the new draft after you review the matches.');
     p('export','<b>Print &amp; Export</b> holds every PDF and file: Clean Script, Sides, Breakdown Sheets and the rest.');q('keys').querySelector('p').innerHTML=q('keys').querySelector('p').innerHTML.replace('<b>L</b> shot, ','');}}
 
 /* ============================================================
@@ -3031,7 +3036,7 @@ const boldT=e=>e.t==='h'||isOut(e);
 function layRows(list,wrap){const E=S.els,ply=isPlay();let pv=null;let cur=0,base=0,far=0,was=0;return {lay:list.map(i=>{const e=E[i],dd=ddOf(e);if(was===1&&dd===2){far=cur;cur=base;}else if(was&&(!dd||(was===2&&dd===1))){cur=Math.max(cur,far);far=0;}
     const lines=wrap(e.x,wOf(e),e);let row=Math.max(e.row,cur);
     // a play typed in a narrower type wraps to more lines here: the blank line between speeches is kept, not used up by the extra line
-    if(ply&&pv&&!dd&&!was&&pv.pg===e.pg&&e.row>pv.row+(pv.n||1))row=Math.max(row,cur+1);pv=e;if(dd===1&&was!==1)base=row;was=dd;cur=row+lines.length;return {i,e,lines,row};}),rows:Math.max(cur,far)};}
+    if(ply&&pv&&!dd&&!was&&pv.pg===e.pg&&(e.row>pv.row+(pv.n||1)||isOmit(pv)||isOmit(e)))row=Math.max(row,cur+1);pv=e;if(dd===1&&was!==1)base=row;was=dd;cur=row+lines.length;return {i,e,lines,row};}),rows:Math.max(cur,far)};}
 function scriptLn(doc,e,ln,x,y,fs){const em=e.f&&e.f.em;if(!em||!ln.toks){if(e.t==='ly')doc.setFont('courier','italic');doc.text(typeof ln==='string'?ln:ln.text,x,y);if(e.t==='ly')doc.setFont('courier','normal');return;}const cw=fs*.6,fk=k=>/b/.test(k)?(/i/.test(k)?'bolditalic':'bold'):/i/.test(k)?'italic':'normal';
   ln.toks.forEach((tk,q)=>{let c=0;while(c<tk.l){const at=p=>em.filter(([a,b])=>p>=a&&p<b).map(z=>z[2]).join('');const k=at(tk.o+c);let n=1;while(c+n<tk.l&&at(tk.o+c+n)===k)n++;const w=pdfSafe(e.x.substr(tk.o+c,n)),x0=x+(tk.col+pdfSafe(e.x.substr(tk.o,c)).length)*cw;doc.setFont('courier',fk(k));doc.text(w,x0,y);if(/u/.test(k)){const nx=ln.toks[q+1];const sp=c+n>=tk.l&&nx&&/u/.test(at(nx.o))?1:0;doc.setLineWidth(fs*.05);doc.line(x0,y+fs*.12,x0+(w.length+sp)*cw,y+fs*.12);}c+=n;}});doc.setFont('courier','normal');}
 // an act line on a page is printed as its neighbors are: it is never what gets crossed out
@@ -3071,7 +3076,8 @@ function sidesPDF(o){const {jsPDF}=window.jspdf;const half=!!o.half;const doc=br
       q.lines.forEach((ln,j)=>{if(q.e.t==='tr')doc.text(ln.text||ln,X(PX.tr),Y(q.row+j),{align:'right'});else scriptLn(doc,q.e,ln,X(pxOf(q.e,ln.len||ln.length)),Y(q.row+j),12*sc);});
       if(start){doc.setFont('courier','normal');doc.setFontSize((q.e.t==='h'?12:9)*sc);const pt=half&&/^(.+?) (pt \d+)$/.exec(start.num);// in a half page's margin "4 pt 1" takes two lines
         const num=(x,al)=>{if(!pt)return doc.text(pdfSafe(start.num),x,Y(q.row),{align:al});doc.text(pdfSafe(pt[1]),x,Y(q.row),{align:al});const z=doc.getFontSize();doc.setFontSize(6);doc.text(pt[2],x,Y(q.row)+7,{align:al});doc.setFontSize(z);};
-        num(X(96),'right');if(q.e.t==='h')num(X(552),'left');}});
+        num(X(96),'right');if(q.e.t==='h')num(X(552),'left');}
+      else if(isPlay()&&isOmit(q.e)){doc.setFont('courier','normal');doc.setFontSize(9*sc);doc.text(pdfSafe(q.e.num),X(96),Y(q.row),{align:'right'});}});
     doc.setTextColor(0);if(!o.full&&o.cross!==false)crossOut(doc,lay,inSel,q=>[X(104),X(544),YY(72+q.r0*lh-2),YY(72+q.r1*lh+1)],sc);});
   return {blob:doc.output('blob'),pages:seq.length,sheets:doc.getNumberOfPages()};}
 // the whole script as plain pages: no marks, its own name at the top
@@ -3151,7 +3157,8 @@ function buildDraft(res,label){const oldE=S.els,newE=res.els;const A=tokenize(ol
   const nsOf=new Int32Array(newE.length).fill(-1);{let curH=-1;if(isPlay())dfWith({id:'n',els:newE,R:res.R||54,fmt:'stage'},()=>SC.forEach(s=>{for(let i=s.i;i<=s.end;i++)if(elSc[i]>=0)nsOf[i]=s.at;}));else newE.forEach((e,j)=>{if(e.t==='h')curH=j;nsOf[j]=isOut(e)?-1:curH;});}
   const keyMap={};const cutScenes=[];const claims=[];
   SC.forEach(s=>{if(s.ico)return;if(DF_FORCE&&(s.key in DF_FORCE)){const f=DF_FORCE[s.key];if(f==null||f<0)cutScenes.push({num:s.num,slug:s.slug,e8:s.e8});else claims.push({s,key:(isPlay()?nsOf[f]===f:newE[f]&&newE[f].t==='h')?'h'+f:'x'+f,ne:f,bc:1e9,tot:1,forced:1});return;}const a0=A.range[s.i][0],a1=A.range[s.end][1];const by={};let tot=a1-a0;for(let k=a0;k<a1;k++){if(ma[k]<0)continue;const h=nsOf[B.T[ma[k]].e];by[h]=(by[h]||0)+1;}let best=-2,bc=0;Object.keys(by).forEach(h=>{if(by[h]>bc){bc=by[h];best=+h;}});
-    if(s.manual||s.split){const ne=fwd(s.i,s.end);if(ne>=0&&bc>=Math.max(1,.3*tot))claims.push({s,key:'x'+ne,ne,bc,tot});else cutScenes.push({num:s.num,slug:s.slug,e8:s.e8});return;}
+    // so is a scene that opens an act marked by hand: no line of its own names it in the new file
+    const hAct=isPlay()&&!s.manual&&S.splits[s.i]&&S.splits[s.i].act;if(s.manual||s.split||hAct){const ne=fwd(s.i,s.end);if(ne>=0&&bc>=Math.max(1,.3*tot))claims.push({s,key:(hAct?'h':'x')+ne,ne,bc,tot});else cutScenes.push({num:s.num,slug:s.slug,e8:s.e8});return;}
     const [hs,ht]=A.range[s.at==null?s.i:s.at];let hm=0;for(let k=hs;k<ht;k++)if(ma[k]>=0&&B.T[ma[k]].e===best)hm++;const headSame=best>=0&&ht>hs&&hm>=.8*(ht-hs);
     if(best>=0&&(bc>=.3*tot||headSame))claims.push({s,key:'h'+best,ne:best,bc,tot});else cutScenes.push({num:s.num,slug:s.slug,e8:s.e8});});
   claims.sort((x,y)=>y.bc-x.bc).forEach(c=>{if(!c.forced&&Object.values(keyMap).some(m=>m.key===c.key)){cutScenes.push({num:c.s.num,slug:c.s.slug,e8:c.s.e8});return;}keyMap[c.s.key]={key:c.key,ne:c.ne,old:c.s,bc:c.bc,tot:c.tot,forced:!!c.forced};});
@@ -3250,6 +3257,7 @@ function linedPDF(opt){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF
           if(a.k==='hl'){doc.setFillColor(...nc);doc.rect(x0,yy-9,x1-x0,11.5,'F');}else{doc.setDrawColor(...nc);doc.setLineWidth(1.2);doc.line(x0,yy+2,x1,yy+2);if((a.x||'').trim()&&!pNotes.some(z=>z.a===a)&&(a.s[0]===o.i||E[a.s[0]].pg<pg&&!all.includes(E[a.s[0]].pg)))pNotes.push({a,y:yy-8,nc});}});});
       doc.setTextColor(ink);doc.setDrawColor(ink);o.lines.forEach((ln,j)=>{if(o.e.t==='tr')doc.text(ln.text,PX.tr,Y(o.row+j),{align:'right'});else scriptLn(doc,o.e,ln,bX(ln),Y(o.row+j),12);});
       if(start){doc.setFont('courier','normal');doc.setFontSize(o.e.t==='h'?12:9);doc.text(pdfSafe(start.num),96,Y(o.row),{align:'right'});if(o.e.t==='h')doc.text(pdfSafe(start.num),552,Y(o.row));}
+      else if(isPlay()&&isOmit(o.e)){doc.setFont('courier','normal');doc.setFontSize(9);doc.text(pdfSafe(o.e.num),96,Y(o.row),{align:'right'});}
       if(sel)cuts.forEach(a=>{if(a.s[0]>o.i||a.t[0]<o.i)return;const c0=a.s[0]<o.i?0:a.s[1],c1=a.t[0]>o.i?1e9:a.t[1];doc.setDrawColor(200,40,40);doc.setLineWidth(1);
         o.lines.forEach((ln,j)=>{const hit=ln.toks.filter(t=>t.o<c1&&t.o+t.l>c0);if(!hit.length)return;const yy=Y(o.row+j)-3.2;if(o.e.t==='tr'){doc.line(PX.tr-ln.len*CW,yy,PX.tr,yy);return;}const a0=hit[0],a1=hit[hit.length-1];doc.line(bX(ln)+a0.col*CW-1,yy,bX(ln)+(a1.col+pdfSafe(o.e.x.substr(a1.o,a1.l)).length)*CW+1,yy);});});});
     doc.setTextColor(0);if(opt.keys&&opt.cross!==false)crossOut(doc,lay,inSel,r=>[104,544,72+r.r0*lh-2,72+r.r1*lh+1]);
@@ -3421,6 +3429,7 @@ function annotatedPDF(opt){const {jsPDF}=window.jspdf||{};let doc=null;if(!opt.p
     lay.forEach(o=>{const k=elSc[o.i];const start=k>=0&&SC[k].i===o.i?SC[k]:null;doc.setFontSize(12*SCL);doc.setTextColor(0);doc.setDrawColor(0);doc.setFont('courier',boldT(o.e)?'bold':'normal');
       o.lines.forEach((ln,j)=>{if(o.e.t==='tr')doc.text(ln.text,X(PX.tr),Y(o.row+j),{align:'right'});else scriptLn(doc,o.e,ln,X(pxOf(o.e,ln.len)),Y(o.row+j),12*SCL);});
       if(start){doc.setFont('courier','normal');doc.setFontSize(o.e.t==='h'?12*SCL:8);doc.text(pdfSafe(start.num),X(96),Y(o.row),{align:'right'});}
+      else if(isPlay()&&isOmit(o.e)){doc.setFont('courier','normal');doc.setFontSize(8);doc.text(pdfSafe(o.e.num),X(96),Y(o.row),{align:'right'});}
       if(RVS.has(o.i)){doc.setFont('courier','bold');doc.setFontSize(11);doc.setTextColor(194,65,12);doc.text('*',NX-15,Y(o.row)+1);doc.setTextColor(0);}
       tags.forEach(a=>{if(a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);const EM=12*SCL;const tc=catOf(a),mk=MARK[tc];const c=rgbOf((CAT[tc]||{}).color||'#868e96');doc.setDrawColor(c[0],c[1],c[2]);doc.setLineWidth(1.1);let j0=1;o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(!sp)return;const y=Y(o.row+j);if(mk==='c'||mk==='b'){(o.rg=o.rg||new Map()).set(a,(o.rg.get(a)||[]).concat({l:sp[0]/EM,r:sp[1]/EM,y:(y-EM*.24)/EM}));}else if(mk==='s'){const star=x=>{const u=SCL*2.9,m=y-SCL*5.4;doc.setLineWidth(SCL*1.3);doc.line(x,m-u,x,m+u);doc.line(x-u*.87,m-u/2,x+u*.87,m+u/2);doc.line(x+u*.87,m-u/2,x-u*.87,m+u/2);doc.setLineWidth(1.1);};const SO=starOff(a,o.i),G=ringAt(a,o.i),X0s=v=>v+(a.s[1]-G.s-SO[0])*CW,X1s=v=>v-Math.max(0,G.e-a.t[1]-SO[1])*CW;if(j0&&a.s[0]===o.i)star(X0s(sp[0])-SCL*2.6);if(a.t[0]===o.i&&!o.lines.slice(j+1).some(q=>span(o,q,c0,c1)))star(X1s(sp[1])+SCL*2.6);}else{doc.line(sp[0],y+2.2,sp[1],y+2.2);if(mk==='v'&&j0){pdfDia(doc,sp[0]-3.8,y-3.6,5,c);doc.setLineWidth(1.1);}}j0=0;});if(o.rg&&o.rg.has(a)){const g=ringAt(a,o.i);doc.setLineWidth(SCL*1.05);doc.setLineCap('round');doc.setLineJoin('round');ringSeg(g.k,o.rg.get(a),g.eL,g.eR,Math.min(.57,lh/EM*.47)).forEach(P=>doc.lines(P.map(q=>[(q[2]-q[0])*EM,(q[3]-q[1])*EM,(q[4]-q[0])*EM,(q[5]-q[1])*EM,(q[6]-q[0])*EM,(q[7]-q[1])*EM]),P[0][0]*EM,P[0][1]*EM,[1,1],'S',false));doc.setLineCap('butt');doc.setLineJoin('miter');}});
       cuts.forEach(a=>{if(a.s[0]>o.i||a.t[0]<o.i)return;const [c0,c1]=rng(a,o.i);doc.setDrawColor(200,40,40);doc.setLineWidth(.9);o.lines.forEach((ln,j)=>{const sp=span(o,ln,c0,c1);if(sp)doc.line(sp[0]-1,Y(o.row+j)-2.6,sp[1]+1,Y(o.row+j)-2.6);});});
@@ -5393,8 +5402,8 @@ const dfDate=t=>{const d=new Date(t||Date.now());return (d.getMonth()+1)+'/'+d.g
 const dfDateY=t=>{const d=new Date(t||Date.now());return (d.getMonth()+1)+'/'+d.getDate()+'/'+String(d.getFullYear()).slice(2);};
 function pgL(pg){return (S&&S.pgLab&&S.pgLab[pg])||String(pg);}
 function pgTxt(pg){const c=S&&S.lock&&S.pgCol&&S.pgCol[pg];const h=c?`${revName(c)} Rev. ${dfDateY((S.lock.cols||{})[c]||S.lock.at)}     `:'';return pdfSafe(h+pgL(pg)+'.');}
-function lockName(o){o=o||S;if(!o||!o.lock)return '';const c=o.lock.col||0;return c?revName(c)+' Revision':'White (Shooting Script)';}
-function verLabel(){if(!S||!S.els||!S.els.length)return '';if(S.lock){const c=S.lock.col||0;return (c?revName(c)+' Rev':'Shooting Script')+' · '+dfDate((S.lock.cols||{})[c]||S.lock.at);}return (S.draft||'Draft 1')+' · '+dfDate(S.made||(S.rev&&S.rev.at)||S.updated);}
+function lockName(o){o=o||S;if(!o||!o.lock)return '';const c=o.lock.col||0;return c?revName(c)+' Revision':`White (${lkWord(o)})`;}
+function verLabel(){if(!S||!S.els||!S.els.length)return '';if(S.lock){const c=S.lock.col||0;return (c?revName(c)+' Rev':lkWord())+' · '+dfDate((S.lock.cols||{})[c]||S.lock.at);}return (S.draft||'Draft 1')+' · '+dfDate(S.made||(S.rev&&S.rev.at)||S.updated);}
 const isOmit=e=>e&&e.t==='a'&&e.num&&e.x==='OMITTED';
 let DF_FORCE=null,DF_COL=null,DF_UNLOCK=false,DF_SKIPLOG=false,DF_SEEN=null;
 
@@ -5403,7 +5412,7 @@ function dfSum(){try{if(!SC.length)return null;const cast=new Set(),locs=new Set
   SC.forEach(s=>{sceneCast(s).forEach(c=>cast.add(keyOf(c.name)));if(s.set)locs.add(keyOf(s.set));if(isN(s.tod))night8+=s.e8;else day8+=s.e8;if(riskOf(s).length)sp++;});
   const ppd=gPpd()||Math.max(.5,+((S.rep||{}).ppd)||3);const tot=sceneTotal();return {e8:tot,scenes:nScenes(),cast:cast.size,locs:locs.size,day8,night8,sp,days:Math.ceil(tot/(ppd*8)),ppd};}catch(e){return null;}}
 // run fn with another script's scenes computed, then put everything back
-function dfWith(o,fn){const keep={S,SC,elSc,cur,SDAY};S=Object.assign({sc:{},an:[],splits:{},unhead:{},gn:[],setups:[],R:54},o);let r;try{computeScenes();r=fn();}finally{S=keep.S;SC=keep.SC;elSc=keep.elSc;cur=keep.cur;SDAY=keep.SDAY;}return r;}
+function dfWith(o,fn){const keep={S,SC,elSc,cur,SDAY,PLA};S=Object.assign({sc:{},an:[],splits:{},unhead:{},gn:[],setups:[],R:54},o);let r;try{computeScenes();r=fn();}finally{S=keep.S;SC=keep.SC;elSc=keep.elSc;cur=keep.cur;SDAY=keep.SDAY;PLA=keep.PLA;}return r;}
 async function dfState(id){if(S&&id===S.id)return stateOf();let st=LS.get('sdesk.a.'+id);if(COL){try{const m=await COL.doc('m_'+id).get();if(m.exists){const cs=JSON.parse(m.data().json);if(!st||(cs.updated||0)>(st.updated||0))st=cs;}}catch(e){}}return st||null;}
 async function dfChain(){const st=stateOf();const out=[st];const seen=new Set([st.id]);let p=st.prev,g=0,gap=false;
   while(p&&!seen.has(p)&&g++<80){const x=await dfState(p);if(!x){gap=true;break;}out.unshift(x);seen.add(x.id);p=x.prev;}
@@ -5425,12 +5434,12 @@ async function openDrafts(tab){if(!S||!S.els.length){toast('Import a script firs
   const run=++DT.run,title=`Drafts · ${esc(S.title||'This Script')}`;if(!mdOn('.dtS'))openModal(`<h3>${title}</h3><div class="pSub">Loading…</div>`,true);if(dirty)await doSave();
   const ch=await dfChain(),sums=[];for(const st of ch)sums.push(await dfSumOf(st));if(run!==DT.run||!$('#modal').classList.contains('open'))return;
   DT.ch=ch;DT.sums=sums;const me=ch.findIndex(x=>x.id===S.id);if(DT.open!==S.id||!dtOf(DT.a)||!dtOf(DT.b)){DT.open=S.id;const p=ch.findIndex(x=>x.id===S.prev);DT.b=S.id;DT.a=p>=0?S.prev:me>0?ch[me-1].id:'';if(!DT.a&&ch.length>1){DT.a=S.id;DT.b=ch[me+1].id;}}
-  if(DT.tab==='shots'&&!CAN.seeBd)DT.tab='changes';DT.pair=null;dtDraw(title);}
+  if(DT.tab==='shots'&&(!CAN.seeBd||isPlay()))DT.tab='changes';DT.pair=null;dtDraw(title);}
 function dtDraw(title){const ch=DT.ch;title=title||`Drafts · ${esc(S.title||'This Script')}`;const opt=sel=>ch.map(x=>`<option value="${esc(x.id)}" ${x.id===sel?'selected':''}>${esc(dtName(x))} · ${esc(dtDay(x))}</option>`).join('');
   const node=x=>{const on=x.id===S.id;return `<button type="button" class="dtN" ${x.lock?`style="--rc:${revHex(x.lock.col||0)};--rt:#111"`:''} data-dopen="${esc(x.id)}" ${on?'aria-current="true"':`title="Open ${esc(dtName(x))}"`}>${esc(dtName(x))}<time>${esc(dtDay(x))}</time></button>`;};
   openModal(`<h3>${title}</h3><div class="dtS">${ch.gap?'<span class="dtGap">Earlier Drafts Not Saved</span><i class="dtL"></i>':''}${ch.map(node).join('<i class="dtL"></i>')}</div>
    ${ch.length>1?`<div class="dtC"><span>Compare</span><select class="in" id="dtA" aria-label="First Draft">${opt(DT.a)}</select><button class="btn sm" id="dtSwap" title="Swap" aria-label="Swap">⇄</button><select class="in" id="dtZ" aria-label="Second Draft">${opt(DT.b)}</select><button class="btn pri" id="dtSide">Side By Side</button></div>`:''}
-   <div class="shTabs" role="tablist">${[['changes','Changes'],['shots','Shots'],['length','Length']].filter(t=>t[0]!=='shots'||CAN.seeBd).map(([k,n])=>`<button role="tab" data-dtab="${k}" class="${DT.tab===k?'on':''}" aria-selected="${DT.tab===k}">${n}</button>`).join('')}</div>
+   <div class="shTabs" role="tablist">${[['changes','Changes'],['shots','Shots'],['length','Length']].filter(t=>t[0]!=='shots'||CAN.seeBd&&!isPlay()).map(([k,n])=>`<button role="tab" data-dtab="${k}" class="${DT.tab===k?'on':''}" aria-selected="${DT.tab===k}">${n}</button>`).join('')}</div>
    <div id="dtB"></div><div class="mFoot"><button class="btn pri" data-close>Done</button></div>`,true);
   const on=$('.dtN[aria-current]');if(on){const s=$('.dtS');s.scrollLeft=on.offsetLeft-s.clientWidth/2+on.offsetWidth/2;}dtBody();
   const mb=$('#modalBox');mb.onchange=e=>{const t=e.target;if(t.id!=='dtA'&&t.id!=='dtZ')return;const k=t.id==='dtA'?'a':'b',o=k==='a'?'b':'a';if(DT[o]===t.value)DT[o]=DT[k];DT[k]=t.value;DT.pair=null;dtDraw();};
@@ -5489,26 +5498,26 @@ function dtShots(){const L=(S.shotLog||[]).slice().reverse(),kind={cut:'Cut',mer
   return `${ed?'<div class="dfActs"><button class="btn" id="dtMerge">Merge Shots…</button><button class="btn" id="dtSplit">Split A Shot…</button></div>':''}${L.length?`<div class="tblWrap"><table class="t"><thead><tr><th>Draft</th><th>Date</th><th>What</th><th>Shots</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.where||'')}</td><td>${new Date(x.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</td><td>${kind[x.kind]||esc(x.kind)}</td><td>${x.kind==='cut'?esc(x.label):x.kind==='merge'?esc((x.from||[]).join(' + '))+' → <b>'+esc(x.to)+'</b>':esc(x.from||'')+' → <b>'+esc((x.to||[]).join(', '))+'</b>'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="dtF">No Shots Cut, Merged Or Split</div>'}`;}
 function dtLength(){const rows=[];DT.ch.forEach((st,i)=>{if(DT.sums[i])rows.push({st,s:DT.sums[i]});});TREND={rows,title:S.title};const mx=Math.max(1,...rows.map(r=>r.s.e8));
   return `<div class="trBars">${rows.map(r=>`<div class="trBar"><i style="height:${Math.max(4,Math.round(r.s.e8/mx*70))}px;background:${r.st.lock?revHex(r.st.lock.col||0):'var(--accent)'}"></i><b>${lenT(r.s.e8)}</b><span>${esc(dtName(r.st))}</span></div>`).join('')}</div>
-   <div class="tblWrap"><table class="t"><thead><tr><th>Draft</th>${TREND_COLS.map(c=>`<th>${trCol(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr${r.st.id===S.id?' class="dfCur"':''}><td><b>${esc(dtName(r.st))}</b></td>${TREND_COLS.map(c=>{const p=i?c[2](rows[i-1].s):null,v=c[2](r.s);return `<td class="n">${c[1](r.s)}${p==null||v===p?'':v>p?' <span class="trUp">▲</span>':' <span class="trDn">▼</span>'}</td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;}
+   <div class="tblWrap"><table class="t"><thead><tr><th>Draft</th>${trCols().map(c=>`<th>${trCol(c)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr${r.st.id===S.id?' class="dfCur"':''}><td><b>${esc(dtName(r.st))}</b></td>${trCols().map(c=>{const p=i?c[2](rows[i-1].s):null,v=c[2](r.s);return `<td class="n">${c[1](r.s)}${p==null||v===p?'':v>p?' <span class="trUp">▲</span>':' <span class="trDn">▼</span>'}</td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;}
 
 /* ---- lock and unlock ---- */
 function openLock(){if(S.lock){toast('This script is already locked');return;}
-  openModal(`<h3>Lock ${esc(S.draft||'This Draft')} As The Shooting Script</h3>
+  openModal(`<h3>Lock ${esc(S.draft||'This Draft')} As The ${lkWord()}</h3>
    <div class="tiles" style="margin:12px 0"><div class="tile"><small>Scenes</small><b>${nScenes()}</b><span></span></div><div class="tile"><small>Pages</small><b>${S.els.length?S.els[S.els.length-1].pg:0}</b><span>${lenT(sceneTotal())} pages of scenes</span></div></div>
    <div class="f"><label for="lkCol">Color</label>${revPick('lkCol',0)}</div>
-   <div class="mFoot"><button class="btn" data-close>Cancel</button><button class="btn pri" id="lkGo">Lock As Shooting Script</button></div>`);
+   <div class="mFoot"><button class="btn" data-close>Cancel</button><button class="btn pri" id="lkGo">Lock As ${lkWord()}</button></div>`);
   $('#lkCol').onchange=e=>revPickDot(e.target);
   $('#lkGo').onclick=()=>{const col=+$('#lkCol').value||0;SC.forEach(s=>{const st=S.sc[s.key]||(S.sc[s.key]={});if(!st.num){st.num=s.num;st.lk=1;}});const pl={};S.els.forEach(e=>{pl[e.pg]=String(e.pg);});S.pgLab=pl;S.pgCol={};if(col)Object.keys(pl).forEach(p=>S.pgCol[p]=col);const t=Date.now();S.lock={at:t,col,cols:{[col]:t},from:S.draft||'Draft 1'};if(!S.draft)S.draft='Draft 1';S.updated=t;renderAll(true);scheduleSave();closeModal();void 0;};}
 function dfUnlock(o,clearNums){if(clearNums)Object.values(o.sc||{}).forEach(st=>{if(st&&st.lk){delete st.num;delete st.lk;}});o.lock=null;if(clearNums){o.pgLab=null;o.pgCol=null;}}
-function openUnlock(){if(!S.lock){toast('This script isn’t locked');return;}const days=gDays().length,sh=S.setups.length;
-  openModal(`<h3>Unlock The Shooting Script</h3>
-   <div class="dfWarn"><b>These use the current scene and page numbers:</b><ul>${days?`<li>${days} scheduled shoot day${days===1?'':'s'}</li>`:''}${sh?`<li>${sh} shot${sh===1?'':'s'}, and any Shot Plot setups linked to them</li>`:''}<li>Any sides or lined scripts already printed or saved</li></ul></div>
+function openUnlock(){if(!S.lock){toast('This script isn’t locked');return;}const ply=isPlay(),days=ply?0:gDays().length,sh=ply?0:S.setups.length;
+  openModal(`<h3>Unlock The ${lkWord()}</h3>
+   <div class="dfWarn"><b>These use the current scene and page numbers:</b><ul>${days?`<li>${days} scheduled shoot day${days===1?'':'s'}</li>`:''}${sh?`<li>${sh} shot${sh===1?'':'s'}, and any Shot Plot setups linked to them</li>`:''}<li>Any ${ply?'sides':'sides or lined scripts'} already printed or saved</li></ul></div>
    <div class="mFoot"><button class="btn" data-close>Cancel</button><button class="btn" id="ulHere">Unlock This Version</button><button class="btn pri" id="ulNew">Unlock And Import A New Draft…</button></div>`);
   $('#ulHere').onclick=()=>{dfUnlock(S,false);S.updated=Date.now();renderAll(true);scheduleSave();closeModal();void 0;};
   $('#ulNew').onclick=()=>openNewDraft('unlock');}
 {const _o=openNewDraft;openNewDraft=function(mode){if(inPJ()&&!CAN.manage)return;DF_COL=null;_o();DF_UNLOCK=mode==='unlock';if(!$('#ndLabel'))return;const h=$('#modalBox h3'),p=$('#modalBox h3 + .pSub');
   if(DF_UNLOCK){if(h)h.textContent='Unlock And Import A New Draft';if(p)p.innerHTML='';if(0)p.innerHTML=`The ${esc(lockName())} stays saved as its own draft. You’ll match scenes, check the breakdown and shots, and then the new draft opens unlocked, so scenes can be renumbered.`;}
-  else if(S.lock){DF_COL=revNext();const lab=c=>`${S.lock.from||S.draft||'Shooting Script'} · ${revName(c)}`,name=()=>{if(h)h.textContent=`Import The ${revName(DF_COL)} Revision`;};name();$('#ndLabel').value=lab(DF_COL);
+  else if(S.lock){DF_COL=revNext();const lab=c=>`${S.lock.from||S.draft||lkWord()} · ${revName(c)}`,name=()=>{if(h)h.textContent=`Import The ${revName(DF_COL)} Revision`;};name();$('#ndLabel').value=lab(DF_COL);
     $('#ndLabel').closest('.f').insertAdjacentHTML('beforebegin',`<div class="f"><label for="ndCol">Color</label>${revPick('ndCol',DF_COL)}</div>`);
     $('#ndCol').onchange=e=>{const was=lab(DF_COL);DF_COL=+e.target.value;revPickDot(e.target);name();const n=$('#ndLabel');if(n.value===was)n.value=lab(DF_COL);};}
 };}
@@ -5516,9 +5525,9 @@ function openUnlock(){if(!S.lock){toast('This script isn’t locked');return;}co
 /* ---- the review: match scenes, breakdown, shots, your call, publish ---- */
 function dfNorm(x){return String(x||'').toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
 function nextNum(n){if(/[A-Z]$/i.test(n)){const c=n.slice(-1).toUpperCase();return c==='Z'?n+'A':n.slice(0,-1)+String.fromCharCode(c.charCodeAt(0)+1);}return n+'A';}
-async function dfReview(res,label){const locked=!!S.lock&&!DF_UNLOCK,unlock=DF_UNLOCK&&!!S.lock;DF_UNLOCK=false;const revCol=locked?(DF_COL!=null?DF_COL:revNext()):0;DF_COL=null;
+async function dfReview(res,label){const ply=isPlay(),locked=!!S.lock&&!DF_UNLOCK,unlock=DF_UNLOCK&&!!S.lock;DF_UNLOCK=false;const revCol=locked?(DF_COL!=null?DF_COL:revNext()):0;DF_COL=null;
   // a printed "12 OMITTED 12" in the file is the omitted scene itself
-  res.els.forEach(e=>{if(e.t==='h')return;const m=String(e.x).match(/^\s*([A-Z]{0,2}\d+[A-Z]{0,2})\.?\s+OMITTED\b/i)||(/^\s*OMITTED\s*$/i.test(e.x)&&e.num?[0,e.num]:null);if(m){e.t='a';e.x='OMITTED';e.num=m[1];delete e.f;}});
+  res.els.forEach(e=>{if(e.t==='h')return;const m=String(e.x).match(ply?/^\s*((?:[IVX]+\.|[PE]\.)?[A-Z]{0,2}\d+[A-Z]{0,2})\.?\s+OMITTED\b/i:/^\s*([A-Z]{0,2}\d+[A-Z]{0,2})\.?\s+OMITTED\b/i)||(/^\s*OMITTED\s*$/i.test(e.x)&&e.num?[0,e.num]:null);if(m){e.t='a';e.x='OMITTED';e.num=m[1];delete e.f;}});
   let force=null,extra={},N=null;const tagCh={},shotCh={},cls={};let step=0,note='',onlyCheck=true;
   const build=f=>{DF_FORCE=f||null;try{N=buildDraft(res,label);}finally{DF_FORCE=null;}};
   try{build(null);}catch(err){console.error(err);toast('The drafts could not be compared. The current draft is unchanged.',6000);return;}
@@ -5529,7 +5538,7 @@ async function dfReview(res,label){const locked=!!S.lock&&!DF_UNLOCK,unlock=DF_U
   const tagId=t=>t.sk+'|'+t.cat+'|'+keyOf(t.name||'');
   const tagsLost=()=>{const seen=new Set();return (N._tagLost||[]).filter(t=>{const id=tagId(t);if(seen.has(id))return false;seen.add(id);return true;});};
   const newSc=()=>dfWith(N,()=>SC.map(s=>({key:s.key,i:s.i,end:s.end,slug:s.slug,e8:s.e8,num:s.num,cast:sceneChars(s).map(c=>keyOf(c.name))})));
-  const steps=locked?['Match Scenes','Breakdown','Shots','Your Call','Publish']:isPlay()?['Match Scenes','Breakdown','Apply']:['Match Scenes','Breakdown','Shots','Apply'];
+  const callAt=ply?2:3,steps=locked?ply?['Match Scenes','Breakdown','Your Call','Publish']:['Match Scenes','Breakdown','Shots','Your Call','Publish']:isPlay()?['Match Scenes','Breakdown','Apply']:['Match Scenes','Breakdown','Shots','Apply'];
   // what changed, scene by scene, and why it may matter to production
   const changes=()=>{const ns=newSc();const rev=N.rev;const A=new Set(rev.add),C=new Set(rev.chg);const back={};Object.entries(N._km).forEach(([ok,m])=>{(back[m.key]=back[m.key]||[]).push(ok);});
     const oldBy={};SC.forEach(s=>oldBy[s.key]=s);const tl=tagsLost(),sl=N._suLost||[];
@@ -5541,7 +5550,7 @@ async function dfReview(res,label){const locked=!!S.lock&&!DF_UNLOCK,unlock=DF_U
         const gone=tl.filter(t=>olds.some(z=>z.key===t.sk));if(gone.length){why.push(`Tagged ${gone.slice(0,3).map(t=>'“'+t.name+'”').join(', ')}${gone.length>3?' and more':''} cut`);prod=true;}
         const sg=sl.filter(q=>olds.some(z=>z.key===q.sk));if(sg.length){why.push(`Lines for shot${sg.length>1?'s':''} ${sg.map(q=>q.u.label).join(', ')} cut`);prod=true;}
         const o8=olds.reduce((t,z)=>t+z.e8,0);if(o8!==x.e8){why.push(`${lenT(o8)} → ${lenT(x.e8)} pages`);if(Math.abs(o8-x.e8)>=4)prod=true;}}
-      if(!isNew&&!a&&!c&&!why.length)return null;if(!why.length)why.push(a||c?`${a?a+' new':''}${a&&c?', ':''}${c?c+' rewritten':''} paragraph${a+c===1?'':'s'}; same cast, location and elements`:'Wording only');
+      if(!isNew&&!a&&!c&&!why.length)return null;if(!why.length)why.push(a||c?`${a?a+' new':''}${a&&c?', ':''}${c?c+' rewritten':''} paragraph${a+c===1?'':'s'}; same cast, ${ply?'setting':'location'} and elements`:'Wording only');
       return {key:x.key,num:isNew?'new':olds.map(z=>z.num).join('/'),slug:x.slug,why,prod};}).filter(Boolean);};
   const draw=()=>{const map=mapOf();const used={};Object.values(map).forEach(v=>{if(v>=0)used[v]=(used[v]||0)+1;});Object.values(extra).forEach(a=>a.forEach(v=>{if(v>=0)used[v]=(used[v]||0)+1;}));
     const opts=sel=>`<option value="-1" ${sel<0?'selected':''}>Cut${locked?' (OMITTED)':''}</option>`+newH.map(j=>`<option value="${j}" ${j===sel?'selected':''}>${esc(newNum(j))} · ${esc(newT(j).slice(0,60))}</option>`).join('')+(sel>=0&&!newH.includes(sel)?`<option value="${sel}" selected>(Part Of A Scene)</option>`:'');
@@ -5554,10 +5563,10 @@ async function dfReview(res,label){const locked=!!S.lock&&!DF_UNLOCK,unlock=DF_U
        ${unclaimed.length?`<h2 class="rh">New Scenes In This File</h2><div class="pSub">${unclaimed.map(j=>`<b>${esc(newNum(j))}</b> ${esc(newT(j))}`).join('<br>')}</div>`:''}`;}
     else if(step===1){const tl=tagsLost();body=(isPlay()?`<div class="pSub" style="margin-bottom:12px">Notes And Highlights · ${N.rev.notes.kept} Carried · ${N.rev.notes.flag} Rewritten · ${N.rev.notes.lost} Cut</div>`:'')+(tl.length?`<div class="tblWrap"><table class="t"><thead><tr><th>Element</th><th>Was In</th><th>Now</th><th></th></tr></thead><tbody>${tl.map(t=>{const id=tagId(t);const m=N._km[t.sk];const os=SC.find(s=>s.key===t.sk);const def=m?'keep':'drop';const v=tagCh[id]||def;return `<tr><td><b>${esc(t.name)}</b> <span class="pSub" style="margin:0">${esc(CAT[t.cat]?CAT[t.cat].name:t.cat)}</span><div class="q">“${esc(t.q||'')}”</div></td><td class="n">Sc ${esc(os?os.num:'?')}</td><td>${m?'':'scene cut'}</td><td><div class="seg dfSeg"><button data-tg="${esc(id)}" data-v="keep" class="${v==='keep'?'on':''}" ${m?'':'disabled'}>Keep On Scene</button><button data-tg="${esc(id)}" data-v="drop" class="${v==='drop'?'on':''}">Remove</button></div></td></tr>`;}).join('')}</tbody></table></div>`:'');}
     else if(step===2&&!isPlay()){const sl=N._suLost||[];const n=N.rev.notes;body=``+(sl.length?`<div class="tblWrap"><table class="t"><thead><tr><th>Shot</th><th>Was In</th><th>Now</th><th></th></tr></thead><tbody>${sl.map(q=>{const m=N._km[q.sk];const os=SC.find(s=>s.key===q.sk);const v=shotCh[q.u.id]||(m?'keep':'cut');return `<tr><td><b>${esc(q.u.label)}</b> ${esc(q.u.desc||'')}</td><td class="n">Sc ${esc(os?os.num:'?')}</td><td>${m?'':'scene cut'}</td><td><div class="seg dfSeg"><button data-sh="${esc(q.u.id)}" data-v="keep" class="${v==='keep'?'on':''}" ${m?'':'disabled'}>Keep</button><button data-sh="${esc(q.u.id)}" data-v="cut" class="${v==='cut'?'on':''}">Cut</button></div></td></tr>`;}).join('')}</tbody></table></div>`:'')+`<div class="pSub" style="margin-top:12px">Notes And Highlights · ${n.kept} Carried · ${n.flag} Rewritten · ${n.lost} Cut</div>`;}
-    else if(locked&&step===3){const ch=changes();body=``+(ch.length?ch.map(x=>{const v=cls[x.key]||(x.prod?'p':'w');return `<div class="dfRow"><div><b>${esc(x.num)} · ${esc(x.slug)}</b> <span class="pill ${x.prod?'rvC':'rvA'}">Reads As ${x.prod?'Production':'Wording Only'}</span><div class="dfWhy">${x.why.map(esc).join(' · ')}</div></div><div class="seg dfSeg"><button data-ycall="${x.key}" data-v="w" class="${v==='w'?'on':''}">Wording Only</button><button data-ycall="${x.key}" data-v="p" class="${v==='p'?'on':''}">Production</button></div></div>`;}).join(''):'<p>No Scene Changed</p>')+(N._cut.length?`<div class="dfRow"><div><b>${N._cut.map(c=>esc(c.num)).join(', ')} · OMITTED</b></div></div>`:'');}
+    else if(locked&&step===callAt){const ch=changes();body=``+(ch.length?ch.map(x=>{const v=cls[x.key]||(x.prod?'p':'w');return `<div class="dfRow"><div><b>${esc(x.num)} · ${esc(x.slug)}</b> <span class="pill ${x.prod?'rvC':'rvA'}">Reads As ${x.prod?'Production':'Wording Only'}</span><div class="dfWhy">${x.why.map(esc).join(' · ')}</div></div><div class="seg dfSeg"><button data-ycall="${x.key}" data-v="w" class="${v==='w'?'on':''}">Wording Only</button><button data-ycall="${x.key}" data-v="p" class="${v==='p'?'on':''}">Production</button></div></div>`;}).join(''):'<p>No Scene Changed</p>')+(N._cut.length?`<div class="dfRow"><div><b>${N._cut.map(c=>esc(c.num)).join(', ')} · OMITTED</b></div></div>`:'');}
     else{const ch=locked?changes():[];const pn=ch.filter(x=>(cls[x.key]||(x.prod?'p':'w'))==='p').length;const tl=tagsLost(),sl=N._suLost||[];
       body=`<div class="tiles" style="margin:6px 0 12px"><div class="tile"><small>Scenes</small><b>${dfWith(N,()=>nScenes())}</b><span>${N._cut.length} cut · ${newH.filter(j=>!Object.values(mapOf()).includes(j)).length} new</span></div><div class="tile"><small>Tags</small><b>${tl.filter(t=>(tagCh[tagId(t)]||(N._km[t.sk]?'keep':'drop'))==='keep').length} kept</b><span>of ${tl.length} that lost their words</span></div>${isPlay()?'':`<div class="tile"><small>Shots</small><b>${sl.filter(q=>(shotCh[q.u.id]||(N._km[q.sk]?'keep':'cut'))==='cut').length} cut</b><span>of ${sl.length} that lost their lines</span></div>`}${locked?`<div class="tile"><small>Your call</small><b>${pn} production</b><span>${ch.length-pn} wording only</span></div>`:''}</div>
-       ${locked?`<div class="pSub">Publishing makes this the <b>${esc(revName(revCol))} Revision</b>. The ${esc(lockName())} stays saved as its own draft.</div><div class="f"><label for="dfNote">Note For The Team (Optional)</label><textarea class="in" id="dfNote" style="height:70px" placeholder="Sc 14 moves inside: no roof permit needed.">${esc(note)}</textarea></div>`:`<div class="pSub">Applying opens <b>${esc(label)}</b>${unlock?', unlocked':''}. The ${esc(S.draft||'current draft')} stays saved as its own draft.</div>`}`;}
+       ${locked?`<div class="pSub">Publishing makes this the <b>${esc(revName(revCol))} Revision</b>. The ${esc(lockName())} stays saved as its own draft.</div><div class="f"><label for="dfNote">Note For The Team (Optional)</label><textarea class="in" id="dfNote" style="height:70px" placeholder="${ply?'I.2 now ends in the kitchen: the table stays on.':'Sc 14 moves inside: no roof permit needed.'}">${esc(note)}</textarea></div>`:`<div class="pSub">Applying opens <b>${esc(label)}</b>${unlock?', unlocked':''}. The ${esc(S.draft||'current draft')} stays saved as its own draft.</div>`}`;}
     openModal(`<h3>${locked?esc(revName(revCol))+' Revision':unlock?'Unlock: '+esc(label):esc(label)} · Review Before ${locked?'Publishing':'Applying'}</h3>
      <div class="dfSteps">${steps.map((n,i)=>`<button class="${i===step?'on':''}" data-step="${i}">${i+1} ${esc(n)}</button>`).join('')}</div>${body}
      <div class="mFoot"><button class="btn" id="dfCancel">Cancel</button>${step?'<button class="btn" id="dfBack">Back</button>':''}${step<steps.length-1?'<button class="btn pri" id="dfNext">Next</button>':`<button class="btn pri" id="dfGo">${locked?'Publish '+esc(revName(revCol)):'Apply'}</button>`}</div>`,true);
@@ -5582,10 +5591,10 @@ async function dfReview(res,label){const locked=!!S.lock&&!DF_UNLOCK,unlock=DF_U
     const ins=[];let insertedAny=false;
     const ownPg=res.src==='pdf'||!!res.pinned;// the file's own pages hold: the line goes in where the scene stood and no page moves
     if(locked){const ns=newSc();const nsBy={};ns.forEach(x=>nsBy[x.key]=x);const up=x=>String(x).toUpperCase();const have=new Set(res.els.filter(isOmit).map(e=>up(e.num)));
-      const at=k=>{for(let q=k-1;q>=0;q--){const m=N._km[SC[q].key];if(m&&nsBy[m.key])return nsBy[m.key].end+1;}return ns.length?ns[0].i:res.els.length;};
-      SC.forEach((s,k)=>{if(s.ico||isPart(s)||map[s.key]>=0||have.has(up(s.num)))return;have.add(up(s.num));ins.push({p:at(k),k:s.i,num:s.num});});
+      const at=(k,i)=>{for(let q=k-1;q>=0;q--){const m=N._km[SC[q].key];if(m&&nsBy[m.key]){let p=nsBy[m.key].end+1;/* the first scene of an act was cut: its line stands under the act's own */if(ply&&(k<SC.length?SC[k].ak!==SC[q].ak&&PLA[SC[k].ak].i<i:PLA.some(a=>a.i>SC[q].i&&a.i<i)))while(p<res.els.length&&isOut(res.els[p])&&res.els[p].t!=='sm')p++;return p;}}return ns.length?ns[0].i:res.els.length;};
+      SC.forEach((s,k)=>{if(s.ico||isPart(s)||map[s.key]>=0||have.has(up(s.num)))return;have.add(up(s.num));ins.push({p:at(k,s.i+.5),k:s.i,num:s.num});});
       // one cut in an earlier color stays OMITTED too
-      S.els.forEach((e,i)=>{if(!isOmit(e)||have.has(up(e.num)))return;have.add(up(e.num));let k=SC.findIndex(s=>s.i>i);if(k<0)k=SC.length;ins.push({p:at(k),k:i,num:e.num});});}
+      S.els.forEach((e,i)=>{if(!isOmit(e)||have.has(up(e.num)))return;have.add(up(e.num));let k=SC.findIndex(s=>s.i>i);if(k<0)k=SC.length;ins.push({p:at(k,i),k:i,num:e.num});});}
     let R2=res,shift=j=>j;
     if(ins.length){ins.sort((a,b)=>a.p-b.p||a.k-b.k);const els=res.els.map(e=>Object.assign({},e));for(let q=ins.length-1;q>=0;q--){const p=ins[q].p,a=els[p-1],b=els[p];els.splice(p,0,Object.assign({t:'a',x:'OMITTED',num:ins[q].num,pg:1,row:0,n:1},a?{pg:a.pg,row:a.row+(a.n||1)+1}:b?{pg:b.pg,row:b.row}:{}));}if(!ownPg&&!isPlay())paginate(els,res.R||54);R2=Object.assign({},res,{els});shift=j=>j+ins.filter(x=>x.p<=j).length;insertedAny=true;noWas(N);
       const f={};Object.entries(map).forEach(([k,v])=>f[k]=v<0?-1:shift(v));const ex={};Object.entries(extra).forEach(([k,a])=>ex[k]=a.map(v=>v<0?v:shift(v)));
@@ -5600,8 +5609,10 @@ async function dfReview(res,label){const locked=!!S.lock&&!DF_UNLOCK,unlock=DF_U
     Object.entries(extra).forEach(([ok,arr])=>arr.forEach(ne=>{if(ne<0)return;const k='h'+ne;if(S.sc[ok]&&!N.sc[k]){const v=JSON.parse(JSON.stringify(S.sc[ok]));delete v.num;delete v.lk;N.sc[k]=v;}S.days.forEach((d,i)=>{if((d.keys||[]).includes(ok)&&N.days[i]&&!N.days[i].keys.includes(k))N.days[i].keys.push(k);});}));
     if(locked){const col=revCol,t=Date.now();N.lock=Object.assign({},JSON.parse(JSON.stringify(S.lock)),{col});N.lock.cols=Object.assign({},S.lock.cols||{},{[col]:t});
       // scene numbers: old ones stay; new scenes get A-numbers after the scene before them
-      const L=dfWith(N,()=>SC.map(s=>s.key));const usedN=new Set();L.forEach(k=>{const st=N.sc[k];if(st&&st.num)usedN.add(String(st.num).toUpperCase());});SC.forEach(s=>usedN.add(String(s.num).toUpperCase()));let prev='';const firstNum=(SC[0]&&SC[0].num)||'1';
-      const anew=[];L.forEach(k=>{const st=N.sc[k]||(N.sc[k]={});if(st.num){prev=String(st.num);return;}let c=prev?nextNum(prev):'A'+firstNum;while(usedN.has(c.toUpperCase()))c=nextNum(c);st.num=c;st.lk=1;usedN.add(c.toUpperCase());prev=c;anew.push(c);});
+      const L=dfWith(N,()=>SC.map(s=>s.key)),pw=ply?dfWith(N,()=>SC.map(s=>({n:s.num,ak:s.ak,p:(PLA[s.ak]||{}).n?romN(PLA[s.ak].n)+'.':''}))):[];const usedN=new Set();L.forEach(k=>{const st=N.sc[k];if(st&&st.num)usedN.add(String(st.num).toUpperCase());});SC.forEach(s=>usedN.add(String(s.num).toUpperCase()));let prev='';const firstNum=(SC[0]&&SC[0].num)||'1';
+      const anew=[];L.forEach((k,q)=>{const st=N.sc[k]||(N.sc[k]={});if(ply&&q&&pw[q].ak!==pw[q-1].ak)prev='';if(st.num){prev=String(st.num);return;}let c=prev?nextNum(prev):'A'+firstNum;
+        // a play counts by act: II.A1 before II.1, and a scene added after the last one simply takes the next number
+        if(ply){const nx=L.slice(q+1).find((z,j)=>pw[q+1+j].ak===pw[q].ak&&(N.sc[z]||{}).num);if(!nx){const m=prev.match(/^(.*?)(\d+)[A-Z]*$/),up=m&&m[1]+(+m[2]+1);c=up&&!usedN.has(up.toUpperCase())?up:!prev&&!usedN.has(String(pw[q].n).toUpperCase())?String(pw[q].n):prev?nextNum(prev):pw[q].p+'A1';}else if(!prev){const m=String(N.sc[nx].num).match(/^((?:[IVXPE]+\.)?)(.*)$/);c=m[1]+'A'+m[2];}}while(usedN.has(c.toUpperCase()))c=ply&&/\.A\d+$/.test(c)?c.replace(/A(\d+)$/,'AA$1'):nextNum(c);st.num=c;st.lk=1;usedN.add(c.toUpperCase());prev=c;anew.push(c);});
       // pages: keep the locked numbers, add A-pages, combine pages that shrank
       const pr=dfPages(N,old.els,col);N.pgLab=pr.lab;N.pgCol=pr.col;
       const clsN={};chg.forEach(x=>{const nk=x.key.startsWith('h')?'h'+shift(+x.key.slice(1)):x.key;clsN[nk]=cls[x.key]||(x.prod?'p':'w');});
@@ -5617,6 +5628,8 @@ async function dfReview(res,label){const locked=!!S.lock&&!DF_UNLOCK,unlock=DF_U
 // page numbers for a revision: the locked numbers stay, new pages become A-pages, shrunk pages combine (24-25)
 function dfPages(N,oldE,col){const A=N._A,B=N._B,mb=N._mb;const pages=[...new Set(N.els.map(e=>e.pg))].sort((a,b)=>a-b);const firstOld={};
   N.els.forEach((e,j)=>{if(firstOld[e.pg]!=null||!B.range[j])return;const [s,t]=B.range[j];for(let k=s;k<t;k++)if(mb[k]>=0){firstOld[e.pg]=oldE[A.T[mb[k]].e].pg;return;}});
+  // a play's pages follow the lines most of each came from, so a break that moves by a line adds no page 2A
+  if(isPlay())pages.forEach(p=>{const c={};N.els.forEach((e,j)=>{if(e.pg!==p||!B.range[j])return;const [s,t]=B.range[j];for(let k=s;k<t;k++)if(mb[k]>=0){const o=oldE[A.T[mb[k]].e].pg;c[o]=(c[o]||0)+1;}});const b=Object.keys(c).sort((x,y)=>c[y]-c[x]||x-y)[0];if(b!=null)firstOld[p]=+b;});
   const oldLab=p=>(S.pgLab&&S.pgLab[p])||String(p);const oldMax=oldE.length?oldE[oldE.length-1].pg:1;const usedL=new Set(Object.values(S.pgLab||{}).map(String));
   const lab={},colr={},isA=new Set();let lastOld=0,curLab='',nA=0,nC=0,warn=false;
   pages.forEach((p,i)=>{const op=firstOld[p];if(op!=null&&op>lastOld){const nx=pages.slice(i+1).map(q=>firstOld[q]).find(v=>v!=null&&v>op);const end=i===pages.length-1?oldMax:nx!=null?nx-1:op;lab[p]=end>op?oldLab(op)+'-'+oldLab(end):oldLab(op);if(end>op)nC++;lastOld=end;curLab=oldLab(end);}
@@ -5627,12 +5640,13 @@ function dfPages(N,oldE,col){const A=N._A,B=N._B,mb=N._mb;const pages=[...new Se
 
 /* ---- trend across drafts ---- */
 const TREND_COLS=[['Pages',s=>lenT(s.e8),s=>s.e8],['Scenes',s=>s.scenes,s=>s.scenes],['Speaking Cast',s=>s.cast,s=>s.cast],['Locations',s=>s.locs,s=>s.locs],['Day / Night',s=>lenT(s.day8)+' / '+lenT(s.night8),s=>s.night8],[()=>NYU()?'Special Scenes':'Safety',s=>s.sp,s=>s.sp],['Est. Days',s=>s.days,s=>s.days]];
+const trCols=()=>isPlay()?[TREND_COLS[0],TREND_COLS[1],TREND_COLS[2],['Settings',s=>s.locs,s=>s.locs],TREND_COLS[5],['Run Time',s=>runT(s.e8),s=>s.e8]]:TREND_COLS;
 const trCol=c=>typeof c[0]==='function'?c[0]():c[0];
 let TREND=null;
 function trendPDF(){const {jsPDF}=window.jspdf;const doc=brandFonts(new jsPDF({unit:'pt',format:'letter',orientation:'landscape'}));const W=792,L=36,R=W-36;const rows=(TREND&&TREND.rows)||[];
   doc.setFont('garamond','normal');doc.setFontSize(22);doc.setTextColor(0);doc.text(pdfSafe((S.title||'Untitled')+' · Draft History'),L,56);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pdfSafe(`${rows.length} draft${rows.length===1?'':'s'} · printed ${new Date().toLocaleDateString()}`),L,72);
-  const cw=[150,...TREND_COLS.map(()=>(R-L-150)/TREND_COLS.length)];let y=100;const row=(cells,bold)=>{let x=L;doc.setFont('helvetica',bold?'bold':'normal');cells.forEach((c,i)=>{doc.text(pdfSafe(String(c)),i?x+cw[i]-6:x,y,i?{align:'right'}:undefined);x+=cw[i];});y+=18;doc.setDrawColor(200);doc.setLineWidth(.4);doc.line(L,y-12,R,y-12);};
-  doc.setFontSize(9.5);row(['Draft',...TREND_COLS.map(trCol)],true);rows.forEach(r=>row([(r.st.draft||'Draft 1')+(r.st.lock?' · '+revName(r.st.lock.col||0):''),...TREND_COLS.map(c=>c[1](r.s))]));
+  const cw=[150,...trCols().map(()=>(R-L-150)/trCols().length)];let y=100;const row=(cells,bold)=>{let x=L;doc.setFont('helvetica',bold?'bold':'normal');cells.forEach((c,i)=>{doc.text(pdfSafe(String(c)),i?x+cw[i]-6:x,y,i?{align:'right'}:undefined);x+=cw[i];});y+=18;doc.setDrawColor(200);doc.setLineWidth(.4);doc.line(L,y-12,R,y-12);};
+  doc.setFontSize(9.5);row(['Draft',...trCols().map(trCol)],true);rows.forEach(r=>row([(r.st.draft||'Draft 1')+(r.st.lock?' · '+revName(r.st.lock.col||0):''),...trCols().map(c=>c[1](r.s))]));
   cfDraw(doc,26,580,8);return {blob:doc.output('blob')};}
 
 /* ---- shots: permanent ids, merge, split, history ---- */
@@ -5674,10 +5688,10 @@ function openSplitShot(){const groups=shotOpts();if(!groups.length){toast('There
 
 /* ---- chrome: the draft chip, the menu, the studio ---- */
 // a draft's short name: "Blue Rev" for a revision, its own name otherwise; the phone drops "Rev"
-function draftShort(x){const c=x&&x.lock?x.lock.col||0:0,d=String(x&&x.draft||'');if(c&&(!d||d.endsWith('· '+revName(c))))return revName(c)+' Rev';return d||(x&&x.lock?'Shooting Script':'Draft 1');}
+function draftShort(x){const c=x&&x.lock?x.lock.col||0:0,d=String(x&&x.draft||'');if(c&&(!d||d.endsWith('· '+revName(c))))return revName(c)+' Rev';return d||(x&&x.lock?lkWord(x):'Draft 1');}
 {const _rs=renderStats;renderStats=function(){_rs.apply(this,arguments);const dl=$('#draftLbl');if(dl&&S){const t=draftShort(S);dl.innerHTML=(S.lock?`<i class="revDot" style="--rc:${revHex(S.lock.col||0)}"></i>`:'')+esc(t).replace(/ Rev$/,'<span class="rv"> Rev</span>');$('#bScript').title=t;}
   const nd=document.querySelector('#scriptMenu [data-m="newDraft"]');if(nd&&S)nd.textContent=S.lock?`Import ${revName(revNext())} Revision`:'Import New Draft';
-  const lk=document.querySelector('#scriptMenu [data-m="lockT"]');if(lk&&S){lk.textContent=S.lock?'Unlock':'Lock As Shooting Script';lk.hidden=!S.lock&&isPlay();}};}
+  const lk=document.querySelector('#scriptMenu [data-m="lockT"]');if(lk&&S){lk.textContent=S.lock?'Unlock':'Lock As '+lkWord();}};}
 {const _ma=menuAct;menuAct=function(m){if(m==='drafts')return openDrafts();if(m==='lockT')return S.lock?openUnlock():openLock();if(m==='newDraft')return openNewDraft();return _ma(m);};}
 // a version label on every PDF
 {const _bf=brandFonts;brandFonts=function(doc){const ver=verLabel(),half=WM_HALF;const d=_bf(doc);if(!ver)return d;const o=d.output.bind(d);let on=0;d.output=function(){if(!on){on=1;const n=d.getNumberOfPages(),W=d.internal.pageSize.getWidth(),H=d.internal.pageSize.getHeight();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(half?6:7.5);d.setTextColor(0);(half?[W/4,W*3/4]:[W/2]).forEach(x=>d.text(pdfSafe(ver),x,H-(half?12:14),{align:'center'}));}}return o.apply(null,arguments);};return d;};}
@@ -6671,9 +6685,8 @@ function cmAll(){const L=[],ed=CAN.edit&&!SHARE_ID,own=CAN.manage&&!SHARE_ID,bd=
   return L;}
 // locking, and bringing in a revision, by its color: "lock blue"
 function menuItemsLock(){const out=[];const pick=(id,c)=>{const n=$('#'+id);if(n){n.value=String(c);n.dispatchEvent(new Event('change',{bubbles:true}));if(n.onchange&&id==='ndCol')n.focus();else n.focus();}};
-  if(!S.lock&&isPlay())out.push({t:'Import New Draft',words:'revision',go:()=>openNewDraft()});
-  else if(!S.lock){out.push({t:'Lock As Shooting Script',words:'',go:()=>openLock()});REVC.forEach(([n],c)=>out.push({t:`Lock As Shooting Script · ${n}`,words:'color revision',need:n.toLowerCase(),go:()=>{openLock();pick('lkCol',c);}}));out.push({t:'Import New Draft',words:'revision',go:()=>openNewDraft()});}
-  else{const used=S.lock.cols||{},nx=revNext();out.push({t:`Import ${revName(nx)} Revision`,words:'new draft lock',go:()=>openNewDraft()});for(let c=0;c<18;c++)if(!used[c]&&c!==nx)out.push({t:`Import ${revName(c)} Revision`,words:'new draft lock color',need:cmN(revName(c)),go:()=>{openNewDraft();pick('ndCol',c);}});out.push({t:'Unlock',words:'shooting script lock',go:()=>openUnlock()});}
+  if(!S.lock){out.push({t:'Lock As '+lkWord(),words:'',go:()=>openLock()});REVC.forEach(([n],c)=>out.push({t:`Lock As ${lkWord()} · ${n}`,words:'color revision',need:n.toLowerCase(),go:()=>{openLock();pick('lkCol',c);}}));out.push({t:'Import New Draft',words:'revision',go:()=>openNewDraft()});}
+  else{const used=S.lock.cols||{},nx=revNext();out.push({t:`Import ${revName(nx)} Revision`,words:'new draft lock',go:()=>openNewDraft()});for(let c=0;c<18;c++)if(!used[c]&&c!==nx)out.push({t:`Import ${revName(c)} Revision`,words:'new draft lock color',need:cmN(revName(c)),go:()=>{openNewDraft();pick('ndCol',c);}});out.push({t:'Unlock',words:lkWord().toLowerCase()+' lock',go:()=>openUnlock()});}
   return out;}
 // how well one result answers the words typed, 0 = not at all
 function cmHit(x,T){let n=0;if(x.need&&!x.need.split(' ').every(w=>T.some(t=>t.length>2&&w.startsWith(t))))return 0;for(const t of T){const num=/^\d+$/.test(t);let b=0;for(const w of x.w){const v=w===t?3:num?(w.startsWith(t)&&/^\d+[a-z]/.test(w)?1.5:0):w.startsWith(t)?2:0;if(v>b)b=v;}if(!b)return 0;n+=b;}

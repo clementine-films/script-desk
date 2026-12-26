@@ -227,6 +227,8 @@ team project closed while it was sending threw an error. In one browser context 
   spotted breaks, the format changed twice with Undo and a refresh, tags, both Breakdown tabs, every export, a new draft, a play of one line and of none. `PRIV=<folder>` also reads every script in a
   folder outside the repo: a real play is tested that way and never copied here, nor any words from it.
 - `p13team.mjs` (1440, 390): a play in a team project, the format changed for everyone, a Viewer, a read-only link and its PDF, a new team draft.
+- `p13lock.mjs` (1440, 1280, 1024x1366, 390): Lock As Rehearsal Script: its names, colored revisions with scenes added first, in the middle and last in an act and scenes cut, Final Draft and PDF files as
+  revisions, prints, exports, Drafts, the format changed while locked, both ways to unlock, an act marked by hand.
 - `p13grove.mjs` (1440), the real Grove and Shot Plot: a play is in neither list; a linked film made a play leaves both and they keep their last copy; a film again, it sends again.
 - Changed for what moved: p7 (the sample play has scenes now), p12 (both formats offered; the later stage play tabs are checked on a stand-in format), p12grove.
 
@@ -237,8 +239,11 @@ How a play is put together:
   come from `playBreaks` and wait in Review (`brk`). A scene marked before a typed "SCENE 2" is part 2 of Scene 1, so no two scenes share a number.
 - **Lengths**: `e8` underneath, as on a film, in steps of .8, so tenths of a page add up exactly. `pg1` prints them, `ppOf(ks)` gives the page range, `runT` the run time.
 - **Never sent**: a play's line in the account is `kind:'mp'`, a film's `'m'`. The Grove and Shot Plot list only `'m'`, so neither needed a change. `l_` stays as the last copy.
+- **The lock**: a film's is the Shooting Script, a play's the Rehearsal Script (`lkWord`). Numbers count by act: `II.A1` before `II.1`, `II.1A` after it, a scene added last takes the next number. A cut scene's
+  OMITTED line is in no scene (`playKind` 'out'). Each format keeps its own locked numbers (`st.lkN`). A revision's page takes the locked number of the page most of its lines came from (`dfPages`).
 - **Room for Stage Play 2**: French scenes are the third level (`s.fr`, a solid line of its own); Breakdown tabs go in `FORMATS.stage.bd` and `BD_MORE`, Scene tab sections in `sc` and `SC_MORE`. Rehearsal,
   Prompt Book and Performances join `FORMATS.stage.views` when built. A play opens on Script until the Breakdown is built, then on Breakdown.
 
 Final fixes, found here and there before this build:
 - In a team project a Viewer can type in the Scene tab's boxes (Scene Number, Length, Synopsis), on a film too. Nothing is saved or reaches anyone, but the words stay on their screen until a refresh.
+- A film's prints show OMITTED without its scene number beside it; the page on screen shows it. A play's prints show it.
