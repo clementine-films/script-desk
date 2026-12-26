@@ -6,7 +6,7 @@ const imp = async f => { await p.setInputFiles('#fileIn', f); await p.waitForSel
 const ra = async (a, x) => { await p.click(`#rhWrap [data-ra="${a}"]${x || ''}`); await wait(p, 120); }, txt = q => ev(q => { const n = document.querySelector(q); return n ? n.innerText.replace(/\s+/g, ' ').trim() : ''; }, q);
 const calls = () => ev(() => rhCalls(rhGet(rhSel())).on.map(p => `${p.n} ${rhT(p.a)}-${rhT(p.b)}`).join('; ')), D = '2027-01-12';
 await imp('samples/orchard.txt');
-ok('three tabs: Prompt Book and Performances stay hidden', await ev(() => [...document.querySelectorAll('#views button')].map(b => b.textContent).join()) === 'Script,Breakdown,Rehearsal');
+ok('the tabs: Performances stays hidden', await ev(() => [...document.querySelectorAll('#views button')].map(b => b.textContent).join()) === 'Script,Breakdown,Rehearsal,Prompt Book');
 // Call These French Scenes
 ok('nothing ticked: the button is off', await p.isDisabled('#plCall')); for (const n of [3, 4]) await p.click(`[data-frp] >> nth=${n}`); await p.click('[data-frp] >> nth=6', { modifiers: ['Shift'] }); ok('Shift ticks a run', await ev(() => frPkL().map(f => f.num).join()) === 'I.2a,I.2b,I.2c,I.2d');
 ok('a column still opens its French scene', await (async () => { await p.click('td[data-frc] >> nth=1'); return ev(() => frNow().num === 'I.1b' && V.view === 'report'); })());

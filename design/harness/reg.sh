@@ -31,3 +31,4 @@ run cmp12 1440 900; run p12 1440 900; run p12 1280 800; run p12 1024 1366; run p
 run p13 1440 900; run p13 1280 800; run p13 1024 1366; run p13 390 844; run p13team 1440 900; run p13team 390 844; run p13grove 1440 900; run p13lock 1440 900; run p13lock 1280 800; run p13lock 1024 1366; run p13lock 390 844
 run p14scan 1440 900; run p14real 1440 900; run p14real 390 844; run p14 1440 900; run p14 1280 800; run p14 1024 1366; run p14 390 844; run p14lock 1440 900; run p14lock 1280 800; run p14lock 1024 1366; run p14lock 390 844; run p14team 1440 900; run p14team 390 844
 run p15 1440 900; run p15 1280 800; run p15 1024 1366; run p15 390 844; run p15lock 1440 900; run p15lock 1280 800; run p15lock 1024 1366; run p15lock 390 844; run p15team 1440 900; run p15team 390 844
+run p16 1440 900; run p16 1280 800; run p16 1024 1366; run p16 390 844; run p16lock 1440 900; run p16lock 1280 800; run p16lock 1024 1366; run p16lock 390 844; run p16team 1440 900; run p16team 390 844

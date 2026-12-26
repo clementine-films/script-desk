@@ -294,3 +294,30 @@ How Rehearsal is put together (the block that starts "Rehearsal (Stage Play 3"):
 - **Run time**: `runMin` and `paceNow`. The latest run of each act counts; an act never timed takes the pace of the others; a rate typed in the Story tab (`S.mpp`) wins. `S.pc` is the pace for Viewers and links.
 - **Actors** are `S.ply`; their emails `S.plyE`, kept with a team's Contacts (`sens/con`), and never in a link.
 - **Room for the rest**: a performance's run times should go through `paceNow` too. Notes by department (`RH_DP`), `rhNote` and `rhDoc` can serve the show report.
+
+## Tests (Stage Play 4, Dec 26 2026)
+The made-up play is `orchard.txt` again; `gen16.py` makes `samples/duet.pdf` (`pip install pymupdf reportlab` first). :8005 is the version before, at 2ea1d9a (scriptdesk-v65).
+- `cmp12.mjs`: every film sample, the version before against this one: nothing differs.
+- `p16.mjs` (1440, 1280, 1024x1366, 390): cues from a picked word in all five departments, point cues, moving, editing and deleting; standbys placed, shared, dragged, merged, split, deleted and switched off; blocking notes
+  and sketches with every tool, a scene's ground plan, Copy From; the Cues tab and its filters; the prompt book (one page, facing pages) and the cue sheets, PDF and spreadsheet; keys, Undo, everything twice, leaving and
+  coming back, a refresh, the format changed and back, a play of one line and a blank one; two speeches side by side in a PDF.
+- `p16lock.mjs` (all four sizes): a new draft, a lock, Blue and Pink, a line cut and brought back, unlocking. `p16team.mjs` (1440, 390): Owner, Editor, Commenter, Viewer, two people at once, a read-only link, a revision.
+- Not tested: a real iPad with an Apple Pencil, and picking words with a finger on a real phone (the harness works both with a mouse).
+- Changed for what moved: p13 (two more exports), p15 (one more tab).
+
+How the Prompt Book is put together (the block that starts "Prompt Book (Stage Play 4"):
+- **`S.pb`** holds every cue (`q`), standby someone touched (`sb`), blocking (`bl`) and a scene's ground plan (`gp`), changed only through `pbDo`. In a team project each is a record of its own (`bd/`, kind `pb`).
+- **A cue** is on a line and a place in it, with the words it was put on, so it follows them through edits, a lock and a revision (`pbCarry`). Words that are cut leave it at the top of Cues, waiting to be placed.
+- **Standbys** nobody touched are never stored: `pbSbs` works them out from the cues each time, half a page before, and never before the act. One that was touched (`pbOwn`) is stored and never moved again. `S.pbs.off` turns them off.
+- **Sketches** are flat lists of points (Firestore can't hold a list in a list). A blocking sketch is drawn over its scene's ground plan and doesn't hold a copy of it.
+- **`may:`** on an export hides it from someone whose role can't see what it prints.
+- **Room for Performances**: a show report's calling notes can point at a cue by its `id`; `pbNum` gives its name.
+
+Fixed here: a fading message with a button still caught clicks where it had been; the Rehearsal documents were offered, empty, to a Viewer; in a play's PDF, the end of a right-hand speech that ran on after the left one
+went to the left speaker.
+
+For final fixes, from this build:
+- A film's PDF reads side-by-side dialogue the same old way (`Math.min(...rx)-6`), so the same slip can happen there. Left alone: films had to read exactly as before.
+- Words can't be picked from the keyboard in the Prompt Book as they can on the Script page (⌥K). Blocking is added on a line clicked first.
+- Two people with the same team project open when The Grove takes a prop off can, rarely, both take it in, and then the second one's Undo brings it back. Seen once in five runs of `p10team`, with two lanes of tests running;
+  that code is as it was in v65.
