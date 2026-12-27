@@ -1065,7 +1065,7 @@ function headEl(s,raw){const m=s.match(HEAD);if(!m){const mh=GroveSlug.montageHe
 // a heading typed in any case: "int. house - day", "Int./Ext. car - night" (AS27). Headings show in capitals
 const HEADLOW=/^(?:[A-Za-z]{0,2}\d+[A-Za-z]{0,2}\.?\s+)?(?:(?:int|ext)\.?\s*\/\s*(?:int|ext)\.?|i\/e\.?|int\.|ext\.|(?:int|ext)(?=\s.*\s[-–—]{1,2}\s))\s*\S/i;
 function headAny(s,raw){const h=headEl(s,raw);if(h||!HEADLOW.test(s)||s.length>140)return h;return headEl(s.toUpperCase(),raw?raw.toUpperCase():raw);}
-function parseSlug(x){const p=GroveSlug.parseHead(typeof S!=='undefined'&&S&&S.fmt==='tv'?tvHead(x):x);return {ie:p.ie,set:p.set,tod:p.tod||p.rel,rel:p.rel,mods:p.mods,todW:p.tod,other:p.other,day:p.day||''};}
+function parseSlug(x){const p=GroveSlug.parseHead(typeof S!=='undefined'&&S&&(S.fmt==='tv'||S.fmt==='multi')?tvHead(x):x);return {ie:p.ie,set:p.set,tod:p.tod||p.rel,rel:p.rel,mods:p.mods,todW:p.tod,other:p.other,day:p.day||''};}
 const cueName=x=>x.replace(/\s*\([^)]*\)\s*/g,' ').replace(/\^\s*$/,'').replace(/\s+CONT['’]?D\.?\s*$/i,'').replace(/\s+/g,' ').trim();
 const NOTCUE=/^(CONTINUED|CONT['’]?D|MORE|(SMASH |MATCH |JUMP )?CUT TO|FADE (IN|OUT|TO)( BLACK)?|DISSOLVE TO|BACK TO( SCENE)?|INTERCUT|SUPER|TITLE( CARD)?|INSERT|MONTAGE|END (OF )?MONTAGE|SERIES OF SHOTS|THE END|END|LATER|CONTINUOUS|FLASHBACK|END (OF )?FLASHBACK|OMITTED|BLACK|CREDITS?)\b/i;
 /* Act lines and scene markers. A weak one (THE END, TAG, PROLOGUE) counts only in a script that has acts or scene markers, so a
@@ -1195,9 +1195,9 @@ const wOf=e=>wAt(e,S&&S.geo);
 function wrapCount(text,w){let lines=1,len=0;text.split(/\s+/).forEach(wd=>{if(!wd)return;if(!len)len=wd.length;else if(len+1+wd.length<=w)len+=1+wd.length;else{lines++;len=wd.length;}});return lines;}
 /* Rows and pages by measure, R lines a page. pin {line: page} holds the pages a Final Draft file stores for its headings (AS31):
    the heading goes to that page, and the lines before it, back to the last stored one, are fitted to it. */
-function paginate(els,R,pin){R=R||54;let abs=0,d0=-1,dEnd=0,pi0=0,pa0=0;els.forEach((e,i)=>{const pv=els[i-1];const gap=!i?0:(e.t==='h'||e.t==='act')?2:isDl(e)&&(!pv||pv.t==='c'||isDl(pv))?0:1;
+function paginate(els,R,pin,sp){R=R||54;let abs=0,d0=-1,dEnd=0,pi0=0,pa0=0;els.forEach((e,i)=>{const pv=els[i-1];const gap=!i?0:(e.t==='h'||e.t==='act')?2:isDl(e)&&(!pv||pv.t==='c'||isDl(pv))?(sp?1:0):1;
     const dd=ddOf(e);if(d0>=0&&(!dd||(dd===1&&e.t==='c'&&ddOf(pv)===2))){abs=Math.max(abs,dEnd);d0=-1;}
-    abs+=gap;e.n=wrapCount(e.x,wAt(e));
+    abs+=gap;e.n=wrapCount(e.x,wAt(e));if(sp&&isDl(e))e.n=e.n*2-1;
     if(dd===1&&d0<0){let h=0,l=0;for(let q=i;q<els.length&&ddOf(els[q])&&!(q>i&&els[q].t==='c'&&ddOf(els[q])===1&&ddOf(els[q-1])===2);q++){const n=wrapCount(els[q].x,wAt(els[q]));if(ddOf(els[q])===1)l+=n;else h+=n;}h=Math.max(h,l);if(abs%R+h>R&&h<R)abs+=R-abs%R;d0=abs;dEnd=0;}
     if(dd===2&&d0>=0&&ddOf(pv)===1){dEnd=abs;abs=d0;}
     else if(!dd){const row=abs%R;if(((e.t==='h'||isOut(e))&&row>=R-2)||(e.t==='c'&&row>=R-1))abs+=R-row;if(abs%R<gap&&i)abs-=abs%R;if(e.f&&e.f.b&&i&&abs%R)abs+=R-abs%R;}
@@ -1380,7 +1380,7 @@ async function parsePDF(buf,onProgress,fmt){
     const r=readBody(T,pos);const p0=r.els.length?r.els[0].pg-1:0;r.els.forEach(e=>{e.pg-=p0;});const P=r.front||{};const o={els:r.els,title:P.title||'',ep:P.ep||'',epT:P.epT||'',R:rowsR(),pages:out.length-p0,tp:P.author?{author:P.author}:{},look};if(P.chars&&P.chars.length)o.chars=P.chars;return o;}
   let TP={title:'',ep:'',epT:''};if(first>0&&out[0].length)TP=tpRead(out[0].map(l=>l.s));
   // double-spaced dialogue (multi-cam): the next line of a speech is two rows down
-  let c1=0,c2=0;out.slice(first).forEach(pl=>{for(let j=1;j<pl.length;j++){const d=pl[j].x-L,d0=pl[j-1].x-L;if(d>=30&&d<115&&(d0>=30&&d0<115||d0>=115&&d0<225&&isCue(pl[j-1].s))){const g=rowOf(pl[j])-rowOf(pl[j-1]);if(g===1)c1++;else if(g===2)c2++;}}});const STEP=c2>3&&c2>c1*2?2:1;
+  let c1=0,c2=0;out.slice(first).forEach(pl=>{for(let j=1;j<pl.length;j++){const d=pl[j].x-L,d0=pl[j-1].x-L;if(d>=30&&d<115&&(d0>=30&&d0<115||d0>=115&&d0<225&&isCue(pl[j-1].s))){const g=rowOf(pl[j])-rowOf(pl[j-1]);if(g===1)c1++;else if(g===2)c2++;}}});const STEP=c2>3&&c2>c1*2?2:1,one=c1+c2>0;
   const els=[];
   out.slice(first).forEach((pl,pi)=>{let prevT=null,prevRow=-9,mr=0;for(let li=0;li<pl.length;li++){const ln=pl[li];const row=rowOf(ln);mr=Math.max(mr,row);
       // side by side dialogue: two cues on one line, then two columns until the blank line (AS29)
@@ -1404,7 +1404,7 @@ async function parsePDF(buf,onProgress,fmt){
       if(t===prevT&&((adj&&(t==='a'||t==='cl'))||(adjD&&(t==='d'||t==='p')))&&!ddOf(last)){last.x+=' '+x;last.n+=row-prevRow;}
       else els.push({t,x,pg:pi+1,row,n:1,num});
       prevT=t;prevRow=row;}maxRows.push(mr+1);});
-  return {els,title:TP.title,ep:TP.ep,epT:TP.epT,tp:TP.author?{author:TP.author}:{},R:rowsR(),pages:out.length-first,look};}
+  return {els,title:TP.title,ep:TP.ep,epT:TP.epT,tp:TP.author?{author:TP.author}:{},R:rowsR(),pages:out.length-first,look,step:one?STEP:0};}
 /* ============================================================
    Script Desk — model
    ============================================================ */
@@ -1443,7 +1443,7 @@ const FORMATS={film:{name:'Film',find:(E,OUT)=>findHeads(E,OUT),groups:null,unit
 FORMATS.tv=Object.assign({},FORMATS.film,{name:'TV Single-Cam',cats:null,eps:true});
 FORMATS.multi=Object.assign({},FORMATS.film,{name:'TV Multi-Cam',find:null,cats:null,eps:true,views:FORMATS.film.views.concat([['rehearse','Rehearsal']])});
 FORMATS.stage={name:'Stage Play',find:null,groups:null,unit:'pg',views:FORMATS.film.views.concat([['rehearse','Rehearsal'],['prompt','Prompt Book'],['shows','Performances']]),sc:null,bd:null,cats:null,send:false,days:false,eps:false};
-const FMT_ON=['film','tv','stage'],fmtId=o=>{o=o||S;return o&&o.fmt||'film';};
+const FMT_ON=['film','tv','multi','stage'],fmtId=o=>{o=o||S;return o&&o.fmt||'film';};
 const FM=()=>FORMATS[fmtId()]||FORMATS.film,fx=k=>FM()[k]||FORMATS.film[k];
 const lenT=e=>UNITS[FM().unit].txt(e),lenR=t=>UNITS[FM().unit].read(t);
 // asked before anything goes to The Grove or Shot Plot; a format this version doesn't know is never sent
@@ -1630,20 +1630,20 @@ function computeScenes(){const E=S.els,R=S.R||54;p3Read();dayBuild();const dayRx
   if(FM().fix)FM().fix();
   // a scene carved out of another, or a set of an intercut, has no heading on the page: its heading is the one set for it
   SC.forEach(s=>{if(!s.carve&&!s.ico)return;const ie=String(s.ie||'');s.slug=((ie?(ie==='INT/EXT'?'INT./EXT.':ie+'.')+' ':'')+(s.set||'')+(s.todR?' - '+s.todR:'')+((s.mods||[]).length?' ('+s.mods.join(', ')+')':'')).trim();});
-  const abs=e=>(e.pg-1)*R+e.row;
-  const foot=i=>{let v=abs(E[i])+E[i].n;for(let j=i;j>0&&ddOf(E[j])&&ddOf(E[j-1]);j--)v=Math.max(v,abs(E[j-1])+E[j-1].n);return v;};// where a line's words end (the longer side of dual dialogue)
+  const M=FM().lay?FM().lay(E):E,RM=M===E?R:54,abs=e=>(e.pg-1)*RM+e.row;
+  const foot=i=>{let v=abs(M[i])+M[i].n;for(let j=i;j>0&&ddOf(E[j])&&ddOf(E[j-1]);j--)v=Math.max(v,abs(M[j-1])+M[j-1].n);return v;};// where a line's words end (the longer side of dual dialogue)
   // each line's share of the page: from where it starts to where the next line starts (blank lines and the foot of a page included)
-  const w=new Float64Array(E.length);E.forEach((e,i)=>{const nx=E[i+1];w[i]=OUT&&OUT[i]?0:nx?Math.max(0,OUT&&OUT[i+1]?Math.min(abs(nx)-abs(e),e.n+1):abs(nx)-abs(e)):e.n+1;});
+  const w=new Float64Array(E.length);M.forEach((e,i)=>{const nx=M[i+1];w[i]=OUT&&OUT[i]?0:nx?Math.max(0,OUT&&OUT[i+1]?Math.min(abs(nx)-abs(e),e.n+1):abs(nx)-abs(e)):e.n+1;});
   SC.forEach((s,k)=>{const st=S.sc[s.key]||{};s.syn=st.syn||'';s.rows=s.L.reduce((t,i)=>t+w[i],0);
     const cast=new Map(),day=new Map();s.L.forEach(i=>{if(E[i].t==='cl'){clNames(E[i].x).forEach(n=>{n=canon('cast',n);const k=keyOf(n);if(st.noCast&&st.noCast[k])return;if(SDAY.has(k))day.set(k,SDAY.get(k));else if(!cast.has(k)&&!(S.notCast&&S.notCast[k]))cast.set(k,n);});return;}if(isAx(E[i])){dayRx.forEach(d=>{if(!day.has(d.k)&&!(st.noCast&&st.noCast[d.k])&&(d.up.test(E[i].x)||d.ti.test(E[i].x)))day.set(d.k,d.n);});return;}if(E[i].t!=='c')return;let n=cueName(E[i].x);if(n&&NOTCUE.test(n))n='';if(n)n=canon('cast',n);const k=keyOf(n);if(!n||(st.noCast&&st.noCast[k]))return;if(SDAY.has(k)){day.set(k,SDAY.get(k));return;}if(!cast.has(k)&&!(S.notCast&&S.notCast[k]))cast.set(k,n);});if(isPlay())playCast(cast,day,st);s.autoCast=cast;s.autoDay=day;(st.els||[]).forEach(x=>addEl(s,x.cat,x.name,true));});
   // Eighths, measured page by page, once per scene (all its parts together, BD14): a scene owns every line up to the next scene,
   // and the scenes on a full page always add up to 8/8. Each scene that starts on a page gets at least 1/8 there.
   const U=[];SC.forEach((s,k)=>{if(!isPart(s))U.push({k0:k,ks:[k]});else if(U.length)U[U.length-1].ks.push(k);else U.push({k0:k,ks:[k]});});
-  U.forEach((u,j)=>{const f=SC[u.k0];u.a0=abs(E[f.i]);const nx=U[j+1];let end;if(nx)end=abs(E[SC[nx.k0].i]);else end=foot(Math.max(...u.ks.map(k=>SC[k].end)))+1;u.a1=Math.max(u.a0+1,end);u.meas=0;u.seg=[[u.a0,u.a1]];
+  U.forEach((u,j)=>{const f=SC[u.k0];u.a0=abs(M[f.i]);const nx=U[j+1];let end;if(nx)end=abs(M[SC[nx.k0].i]);else end=foot(Math.max(...u.ks.map(k=>SC[k].end)))+1;u.a1=Math.max(u.a0+1,end);u.meas=0;u.seg=[[u.a0,u.a1]];
     // with act lines in it or after it, the scene is measured by its own lines only: not the act line, nor the blank rest of the page before a new act
-    if(OUT){const lo=f.i,hi=nx?SC[nx.k0].i-1:E.length-1;if(OUT.slice(lo,hi+1).some(Boolean)){u.seg=[];let a=-1;for(let i=lo;i<=hi+1;i++){const o=i>hi||OUT[i];if(!o&&a<0)a=i;else if(o&&a>=0){const st=abs(E[a]);const cap=i>hi?u.a1:abs(E[i]);u.seg.push([st,Math.max(st+1,i>hi?cap:Math.min(cap,foot(i-1)+1))]);a=-1;}}}}});
-  {const byP={};U.forEach((u,k)=>u.seg.forEach(([a,b],q)=>{for(let p=Math.floor(a/R);p*R<b;p++){const lo=Math.max(a,p*R),hi=Math.min(b,(p+1)*R);if(hi>lo){const L=byP[p]||(byP[p]=[]),had=q&&L.find(f=>f.k===k);if(had)had.r+=hi-lo;else L.push({k,r:hi-lo,start:!q&&lo===a});}}}));
-   Object.values(byP).forEach(F=>{const occ=F.reduce((t,f)=>t+f.r,0);const T=Math.min(8,Math.max(1,Math.round(occ*8/R)));const raw=F.map(f=>f.r*T/occ);const got=raw.map(Math.floor);let left=T-got.reduce((a,b)=>a+b,0);
+    if(OUT){const lo=f.i,hi=nx?SC[nx.k0].i-1:E.length-1;if(OUT.slice(lo,hi+1).some(Boolean)){u.seg=[];let a=-1;for(let i=lo;i<=hi+1;i++){const o=i>hi||OUT[i];if(!o&&a<0)a=i;else if(o&&a>=0){const st=abs(M[a]);const cap=i>hi?u.a1:abs(M[i]);u.seg.push([st,Math.max(st+1,i>hi?cap:Math.min(cap,foot(i-1)+1))]);a=-1;}}}}});
+  {const byP={};U.forEach((u,k)=>u.seg.forEach(([a,b],q)=>{for(let p=Math.floor(a/RM);p*RM<b;p++){const lo=Math.max(a,p*RM),hi=Math.min(b,(p+1)*RM);if(hi>lo){const L=byP[p]||(byP[p]=[]),had=q&&L.find(f=>f.k===k);if(had)had.r+=hi-lo;else L.push({k,r:hi-lo,start:!q&&lo===a});}}}));
+   Object.values(byP).forEach(F=>{const occ=F.reduce((t,f)=>t+f.r,0);const T=Math.min(8,Math.max(1,Math.round(occ*8/RM)));const raw=F.map(f=>f.r*T/occ);const got=raw.map(Math.floor);let left=T-got.reduce((a,b)=>a+b,0);
      F.forEach((f,j)=>{if(f.start&&!got[j]&&left>0){got[j]=1;left--;}});
      const ord=F.map((f,j)=>j).sort((a,b)=>(raw[b]-got[b])-(raw[a]-got[a]));for(let j=0;left>0&&j<ord.length;j++,left--)got[ord[j]]++;
      F.forEach((f,j)=>U[f.k].meas+=got[j]);});
@@ -1655,7 +1655,7 @@ function computeScenes(){const E=S.els,R=S.R||54;p3Read();dayBuild();const dayRx
     const order=g.map((x,j)=>j).sort((a,b)=>(raw[b]-got[b])-(raw[a]-got[a]));for(let j=0;left>0&&j<order.length;j++,left--)got[order[j]]++;
     g.forEach((x,j)=>{x.meas=got[j];});});
   if(FM().measure)FM().measure(E,R,abs,foot,OUT);
-  SC.forEach(s=>{const st=S.sc[s.key]||{};s.e8=st.ov||s.meas;s.a0=abs(E[s.i]);s.sid=sidOf(s);s.ep=FM().eps&&S.ep||'';});
+  SC.forEach(s=>{const st=S.sc[s.key]||{};s.e8=st.ov||s.meas;s.a0=abs(M[s.i]);s.sid=sidOf(s);s.ep=FM().eps&&S.ep||'';});
   // a scene's total, for its heading (SV43)
   {const tot={};SC.forEach(s=>{tot[s.grp]=(tot[s.grp]||0)+s.e8;});SC.forEach(s=>{s.grpE8=tot[s.grp];});}
   S.an.forEach(a=>{if(a.k!=='tag')return;const k=elSc[a.s[0]];if(k>=0)addEl(SC[k],a.cat,a.name);});
@@ -1825,7 +1825,7 @@ function lkFmt(was,v){const Z=S.sc;Object.values(Z).forEach(st=>{if(st&&st.lk){(
 function setFmt(v){if(!S||!CAN.edit||v===fmtId()||!FMT_ON.includes(v))return;const at=SC[cur]?SC[cur].i:0;pushUndo();hideDock();clearShot();const was=fmtId();S.fmt=v;exFmt(was,v);if(v==='tv')S.geo=S.geo&&S.geo.st?S.geo:fdCopy(TV_G);else if(was==='tv')S.geo=null;if(v==='stage'){if(!S.lock)autoBreaks(S);}else if(!S.lock)Object.keys(S.splits).forEach(i=>{if((S.splits[i]||{}).a)delete S.splits[i];});if(S.lock)lkFmt(was,v);fmtSync();renderAll(true);if(elSc[at]>=0)setCur(elSc[at],false);renderSide();scheduleSave();}
 function syncFmt(){document.querySelectorAll('[data-m^="fmt:"]').forEach(b=>{const on=b.dataset.m.slice(4)===fmtId();b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});}
 // the format of a file that was just read: acts, scenes or "NAME." cues and no INT. / EXT., wide dialogue, or a title page that says so
-function fmtGuess(res){const k=res.look||{};if(k.heads)return k.says&&k.act&&k.act+k.sm>k.heads?'stage':tvSays(res)?'tv':'film';const cues=res.els.filter(e=>e.t==='c').length;return k.act||k.sm||k.play||cues>=4&&(k.wide||k.says)?'stage':'film';}
+function fmtGuess(res){const k=res.look||{};if(k.heads)return k.says&&k.act&&k.act+k.sm>k.heads?'stage':mcSays(res)?'multi':tvSays(res)?'tv':'film';if(!k.says&&mcSays(res))return 'multi';const cues=res.els.filter(e=>e.t==='c').length;return k.act||k.sm||k.play||cues>=4&&(k.wide||k.says)?'stage':'film';}
 FORMATS.stage=Object.assign(FORMATS.stage,{find:findPlay,out:playOut,fix:playFix,measure:playMeasure,groups:playGroups,sc:['pHead','pLen','pFr','els','rv','notes','special'],bd:[['fr','French Scenes'],['psc','Scenes'],['pprop','Props'],['pcos','Costumes'],['pset','Set & Shifts'],['els','Elements']],cats:PLAY_CATS});
 
 /* ============================================================
@@ -1842,9 +1842,9 @@ const epNum=v=>{v=String(v||'').trim().toUpperCase();return EPN[v]||v;};
 const ep101=(v,sea)=>{v=epNum(v);return /^\d{1,2}$/.test(v)?String((+sea||1)*100+ +v):v;};
 // Final Draft's own page: columns in characters from the left margin (a parenthesis hangs one out), and which lines are bold or underlined
 const TV_G={a:[0,60],c:[20,38],p:[14,26],d:[10,35],st:{h:'',act:'bu'}};
-function tvFdx(root,kid){const o={},E={};[...root.children].forEach(n=>{if(n.nodeName!=='ElementSettings')return;const s=kid(n,'ParagraphSpec'),f=kid(n,'FontSpec');E[String(n.getAttribute('Type')||'').toLowerCase()]={l:+(s&&s.getAttribute('LeftIndent'))||1.5,r:+(s&&s.getAttribute('RightIndent'))||7.5,fi:+(s&&s.getAttribute('FirstIndent'))||0,np:/^yes$/i.test(s&&s.getAttribute('StartsNewPage')||''),st:f&&f.getAttribute('Style')||''};});
+function tvFdx(root,kid){const o={},E={};[...root.children].forEach(n=>{if(n.nodeName!=='ElementSettings')return;const s=kid(n,'ParagraphSpec'),f=kid(n,'FontSpec');E[String(n.getAttribute('Type')||'').toLowerCase()]={l:+(s&&s.getAttribute('LeftIndent'))||1.5,r:+(s&&s.getAttribute('RightIndent'))||7.5,fi:+(s&&s.getAttribute('FirstIndent'))||0,np:/^yes$/i.test(s&&s.getAttribute('StartsNewPage')||''),st:f&&f.getAttribute('Style')||'',sp:+(s&&s.getAttribute('Spacing'))||0};});
   const L=(E.action||{l:1.5}).l,col=(k,d)=>{const c=E[k];if(!c)return d;const h=Math.round(c.fi*10);return [Math.max(0,Math.round((c.l-L)*10)+Math.min(0,h)),Math.max(12,Math.floor((c.r-c.l)*10+.01)-Math.min(0,h))];},sty=(k,d)=>E[k]?(/bold/i.test(E[k].st)?'b':'')+(/underline/i.test(E[k].st)?'u':''):d;
-  o.geo={a:col('action',TV_G.a),c:col('character',TV_G.c),p:col('parenthetical',TV_G.p),d:col('dialogue',TV_G.d),st:{h:sty('scene heading',''),act:sty('new act','bu')}};o.np=!!(E['new act']&&E['new act'].np);
+  o.geo={a:col('action',TV_G.a),c:col('character',TV_G.c),p:col('parenthetical',TV_G.p),d:col('dialogue',TV_G.d),st:{h:sty('scene heading',''),act:sty('new act','bu')}};o.np=!!(E['new act']&&E['new act'].np);o.sp=(E.dialogue||{}).sp||0;
   // a title page can open with a line that holds no words, only a mark to space it down the page
   const tp=kid(root,'TitlePage');o.t=tp?tpRead([...tp.querySelectorAll('Paragraph')].map(p=>[...p.children].filter(c=>c.nodeName==='Text').map(c=>c.textContent).join('')).filter(x=>/[A-Za-z0-9]/.test(x))):null;return o;}
 // "EPISODE TWO: "THE BREAKWATER"" on a line of its own, however it was styled
@@ -1874,8 +1874,59 @@ const tvActAt=i=>{const a=S.acts&&S.acts[i];if(a===0||a===false)return '';if(a)r
 function tvActs(){const L=[];S.els.forEach((e,i)=>{const t=tvActAt(i);if(t)L.push({t,i,ks:[]});});if(!L.length)return [];const pre={t:'Before '+L[0].t,i:-1,ks:[]};SC.forEach((s,k)=>{let g=pre;for(const a of L)if(a.i<=s.i)g=a;else break;g.ks.push(k);});return (pre.ks.length?[pre]:[]).concat(L);}
 const tvGroups=()=>{const L=tvActs().filter(g=>g.ks.length);return L.length?L.map((g,q)=>({t:g.t,ks:g.ks,id:'act'+q,tv:g})):null;};
 FORMATS.tv.groups=tvGroups;
+/* ============================================================
+   TV Multi-Cam (TV 2, Dec 27). Read as an episode is, after mcRead has told its own lines apart: the scene's letter on a line of its own (SCENE B),
+   the cast list under the heading, SFX: lines, and the act and scene a page repeats at its top. Dialogue is double spaced: S.geo.sp is 2, or 1 where
+   the file says single. Lengths are measured on the same lines set single spaced (mcLay), so a page typed double isn't counted twice and a
+   Final Draft file, its PDF and its text all measure the same.
+   ============================================================ */
+const MC_LET='([A-Z]{1,2}\\d{0,2}|\\d{1,3}[A-Z]{0,2})',MC_SM=new RegExp('^SCENE\\s+'+MC_LET+'(?=$|[\\s:.,\\-–—(])\\s*[:.,\\-–—]*\\s*(.*)$','i');
+const MC_BOTH=new RegExp('^\\(?((?:THE )?(?:TEASER|COLD OPEN(?:ING)?|TAG|ACT '+NUMW+'))[\\s:.,/\\-–—]+(?:SCENE\\s+)'+MC_LET+'\\)?[.:]?$','i');
+// the letter a scene line gives its scene, exactly as written; '' for END OF SCENE B
+const mcLetter=x=>{x=String(x).trim();const m=x.match(MC_SM)||x.match(MC_BOTH);if(!m)return '';const v=(x.match(MC_BOTH)?m[2]:m[1]).toUpperCase();return EPW[v]||v;};
+// a sound, music, light or effects line: [what it is called, what happens]
+const SE_RX=/^(SFX|SPFX|SP\.? ?FX|VFX|FX|SOUNDS?(?: (?:EFFECTS?|FX|CUE))?|SPECIAL EFFECTS?|VISUAL EFFECTS?|EFFECTS?|MUSIC(?: CUE)?|LIGHT(?:ING|S)?(?: CUE)?)\s*:\s*(\S.*)$/i;
+const seOf=e=>{if(!e||!isAx(e))return null;const m=e.x.trim().match(SE_RX);return m?[m[1].toUpperCase(),m[2].replace(/[.\s]+$/,'')]:null;};
+const seCat=k=>/^(SPFX|SP\.? ?FX|FX|SPECIAL|EFFECT)/.test(k)?'sfx':/^(VFX|VISUAL)/.test(k)?'vfx':/^LIGHT/.test(k)?'':'sound';
+const isMc=o=>fmtId(o)==='multi';
+function mcSays(res){const L=new Set(),A=[];let cl=0;res.els.forEach(e=>{if(e.t==='cl')cl++;if(e.t==='sm'||e.t==='act'||e.t==='a'||e.t==='c'){const v=mcLetter(e.x);if(v)L.add(v);else if(isAx(e))A.push(e.x);}});
+  const own=[...L].filter(v=>/^[A-Z]/.test(v)),heads=(res.look||{}).heads;if(!heads)return own.filter(v=>!/^[IVX]+$/.test(v)).length>1;
+  const caps=A.length>=5&&A.filter(isUpper).length>=A.length*.85;return own.length>1||caps&&(L.size>1||cl>1||res.step===2);}
+function mcRead(res){const src=res.els,cues=new Set(),out=[],at=[];src.forEach((e,i)=>{const n=src[i+1],m=src[i+2];if(e.t==='c'&&n&&(n.t==='d'||n.t==='p'&&m&&m.t==='d'))cues.add(cueName(e.x).toUpperCase());});const HD=/^\(?(?:SCENE\s+)?([A-Z]{1,2}\d{0,2})\)?$/;
+  // the act and scene typed at the top of every page of a PDF are not lines of the script
+  const top=e=>res.pages&&e.row<=2&&!isDl(e),seen={};src.forEach(e=>{if(top(e)){const v=e.x.trim().toUpperCase();seen[v]=(seen[v]||0)+1;}});
+  let act='',let_='';const put=(e,i)=>{out.push(e);if(at[i]==null)at[i]=out.length-1;};const known=L=>L.length>0&&L.every(n=>cues.has(n));
+  src.forEach((e0,i)=>{const e=Object.assign({},e0,e0.f?{f:fdCopy(e0.f)}:null),x=e.x.trim(),pv=out[out.length-1],both=x.match(MC_BOTH),L=!isDl(e)&&e.t!=='h'&&e.t!=='cl'?mcLetter(x):'',nx=src[i+1];
+    if(top(e)&&out.length){const m=x.match(HD);if(m&&(m[1].toUpperCase()===let_||seen[x.toUpperCase()]>2))return;if(both&&actName(both[1])===act&&L===let_)return;if(e.t==='act'&&actName(x)===act)return;if(e.t==='sm'&&L&&L===let_&&!(nx&&nx.t==='h'))return;}
+    if(both&&L){const a=actName(both[1]);let_=L;if(a!==act){act=a;put(Object.assign({},e,{t:'act',x:both[1].toUpperCase()}),i);}delete e.num;put(Object.assign(e,{t:'sm',x:a===act&&out[out.length-1]&&out[out.length-1].t==='act'?'SCENE '+both[2].toUpperCase():x}),i);return;}
+    if(L){let_=L;const r=(x.match(MC_SM)||[])[2]||'';delete e.num;if(HEAD.test(r)||HEADLOW.test(r)){put(Object.assign({},e,{t:'sm',x:x.slice(0,x.length-r.length).replace(/[\s:.,\-–—]+$/,'')}),i);const h=headAny(r)||{x:r};put({t:'h',x:h.x,num:'',pg:e.pg,row:e.row,n:e.n},i);return;}put(Object.assign(e,{t:'sm'}),i);return;}
+    if(e.t==='act'&&!/^(THE )?END\b/i.test(x))act=actName(x);
+    if(e.t==='sm')e.t='a';if(e.t==='dr')e.t='a';
+    // "B  INT. DINER - DAY": the letter beside the heading
+    if(e.t==='a'||e.t==='c'){const m=x.match(/^([A-Z]{1,2}\d{0,2})[.):]?\s+((?:INT|EXT|I\/E)[.\s\/].*)$/);const h=m&&headAny(m[2]);if(h){put(Object.assign(e,{t:'h',x:h.x,num:m[1]}),i);let_=m[1];return;}}
+    // a scene with a letter and a set, and no INT. or EXT.
+    if(pv&&pv.t==='sm'&&(e.t==='a'||e.t==='c')&&!(nx&&nx.t==='h')&&isUpper(x)&&x.length<70&&x[0]!=='('&&!SE_RX.test(x)&&(/\s[-–—]\s/.test(x)||!/[.!?]$/.test(x))&&!known(x.split(/\s*,\s*/))){e.t='h';e.num='';put(e,i);return;}
+    // the cast list under a heading, in parentheses or not
+    if(pv&&(pv.t==='h'||pv.t==='cl'&&/^\(/.test(pv.x)&&!/\)$/.test(pv.x))&&(e.t==='a'||e.t==='p'||e.t==='c')&&isUpper(x)){const N=clNames(x),par=/^\(.*\)$/.test(x);if(pv.t==='cl'){pv.x+=' '+x;return;}if(par&&N.length||(x.includes(',')&&N.length>1&&known(N)&&!/[.!?]$/.test(x))){e.t='cl';put(e,i);return;}}
+    put(e,i);});
+  const o=Object.assign({},res,{els:out});if(res.outl)o.outl=res.outl.map(q=>Object.assign({},q,{i:at[q.i]!=null?at[q.i]:Math.min(q.i,out.length)}));return o;}
+function mcOf(res){const fd=res.fd||{},sp=res.pages?(res.step===1?1:2):fd.sp===1?1:2;const T=tvOf(mcRead(res));const fin=p=>{p.fmt='multi';p.geo=Object.assign(fdCopy(p.geo),{sp});if(!res.fd)p.geo.st=Object.assign({},p.geo.st,{h:'u'});if(!res.pages&&!res.pinned)paginate(p.els,p.R||54,null,sp===2);return p;};T.parts.forEach(fin);fin(T);T.again=res.again;return T;}
+// the same lines set single spaced, for measuring only
+function mcLay(E){const L=E.map(e=>{const n={t:e.t,x:e.x};if(ddOf(e))n.f={dd:ddOf(e)};return n;});paginate(L,54);return L;}
+// a scene line with no heading before the next one is the scene itself
+const mcLone=(E,i)=>{if(E[i].t!=='sm'||!mcLetter(E[i].x))return false;for(let j=i+1;j<E.length;j++){if(E[j].t==='h'&&!S.unhead[j])return false;if(isOut(E[j]))return !/^(THE )?END\b/i.test(E[i+1].x)&&j>i+1;}return i<E.length-1;};
+function mcOut(E){const O=outside(E);if(O)E.forEach((e,i)=>{if(mcLone(E,i))O[i]=false;});return O;}
+function findMulti(E,OUT){findHeads(E,OUT);if(!E.some(e=>e.t==='sm'&&mcLetter(e.x)))return;
+  E.forEach((e,i)=>{if(!mcLone(E,i)||SC.some(s=>s.i===i))return;SC.push({i,key:'h'+i,num:'',base:'',slug:e.x,ie:'',set:'',tod:'',mods:[],pg:e.pg,end:i,el:{},lone:true});});SC.sort((a,b)=>a.i-b.i);
+  let n=0,was=null;SC.forEach((s,k)=>{const nx=SC[k+1];let z=s.i;for(let i=s.i;i<(nx?nx.i:E.length);i++)if(!(OUT&&OUT[i]))z=i;s.end=z;
+    if(isPart(s)&&!s.cont)return;let v=s.lone?mcLetter(E[s.i].x):'',act=false;if(!v&&E[s.i].t==='h')for(let i=s.i-1;i>=0&&(isOut(E[i])||E[i].t==='tr');i--){v=mcLetter(E[i].x);if(v)break;}
+    if(!v&&/^[A-Z]/.test(E[s.i].num||''))v=E[s.i].num;if(!v&&was)for(let i=was.i;i<s.i;i++)if(E[i].t==='act')act=true;
+    // another set under the same letter is the next part of that scene
+    if(!v&&was&&!act&&!s.manual){s.cont=true;s.num=s.base=was.base;return;}delete s.cont;if(!s.manual||v)s.num=s.base=v||String(++n);was=s;});}
+FORMATS.multi=Object.assign(FORMATS.multi,{find:findMulti,out:mcOut,lay:mcLay,groups:tvGroups});
 // the file's own heading and act styles, on the page and in the script prints
-const tvSt=()=>fmtId()==='tv'&&S.geo&&S.geo.st||null;
+const isEp=o=>!!(FORMATS[fmtId(o)]||{}).eps;
+const tvSt=()=>isEp()&&S.geo&&S.geo.st||null;
 function tvLook(p){const t=tvSt();p.classList.toggle('tvPg',fmtId()==='tv');p.classList.toggle('hPl',!!t&&!/b/.test(t.h));p.classList.toggle('hUn',!!t&&/u/.test(t.h));p.classList.toggle('aUn',!!t&&/u/.test(t.act));}
 /* ============================================================
    French scenes, entrances and exits (Stage Play 2, Dec 25). The third level under Act › Scene: a new one starts when someone enters or
