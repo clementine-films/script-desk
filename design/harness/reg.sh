@@ -39,3 +39,4 @@ python3 gen20.py; run p20 1440 900; run p20 1280 800; run p20 1024 1366; run p20
 run p21 1440 900; run p21 1280 800; run p21 1024 1366; run p21 390 844
 
 run p22 1440 900; run p22 1280 800; run p22 1024 1366; run p22 390 844; run p22team 1440 900; run p22team 390 844
+run p23 1440 900; run p23 1280 800; run p23 1024 1366; run p23 390 844; run p23team 1440 900; run p23team 390 844; run p23grove 1440 900

@@ -125,6 +125,7 @@ b.mono{font-family:var(--mono)}
 .stB{display:inline-block;font:700 11px/1.3 var(--sans);border-radius:4px;padding:2px 7px;white-space:nowrap;border:1.5px solid transparent;color:#111}.st-o{border-color:var(--ink);color:var(--ink);background:transparent}.st-p{background:#ffd8a8}.st-g{background:#b2f2bb}.st-b{background:#bcdcff}.st-r{background:#c92a2a;color:#fff}.st-n{background:#e3e6ea}
 .heldL .kv span:last-child{font-family:var(--sans);text-align:right;overflow-wrap:anywhere;min-width:0}.pacT{max-height:56vh;overflow:auto}tr.nil,tr.nil td{cursor:default!important}.bdRO{border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:12.5px;line-height:1.5}
 .eRow2 .eTop{align-items:center}.eRow2.on{background:var(--panel2);margin:0 -8px;padding:8px;border-radius:8px;border-bottom-color:transparent}.eSc{display:flex;flex-wrap:wrap;gap:3px 4px}.scLk{font:600 12px var(--mono);color:var(--accent);cursor:pointer;padding:1px 4px;margin:0 0 0 -4px;border-radius:4px;white-space:nowrap}.eSc .scLk,.bdSc .scLk{margin:0 6px 0 -4px}.scLk:hover,.elLk:hover{text-decoration:underline}.elLk{font-weight:600;cursor:pointer}
+.exUb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.exUb .chip{max-width:100%}.exUb .exNo{border-style:dashed}.elEd .exSel{width:auto;flex:0 0 auto;max-width:170px}.exSc{border:1px solid var(--line);border-radius:8px;background:var(--paper);margin:8px 0}.elEd .exSc>.f{margin:0 10px 10px}.exH{display:flex;align-items:center;gap:4px;padding-right:4px}.exTg{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--ink);font:12.5px var(--sans);text-align:left;padding:9px 10px;cursor:pointer}.exTg b{white-space:nowrap}.exTg span:not(.mono){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#exAdd{margin:2px 0 4px}
 .elEd{margin-top:8px}.elEd .f{margin:8px 0}.elEd .danger{margin-top:10px}.elSt,#elStep{display:flex;align-items:center;gap:6px}.stp{display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;border:1px solid var(--line);border-radius:7px;background:var(--paper);font-size:16px;cursor:pointer;flex:none}.stp.off{cursor:default;border-style:dashed;background:transparent}.stT{flex:1;text-align:center;font-size:12.5px}
 #elStep{position:absolute;left:8px;right:8px;top:8px;z-index:7;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:5px 6px}#elStep .elNm{border:0;background:transparent;font:700 12.5px var(--sans);color:var(--ink);max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 4px}#elStep .stp{width:38px;height:36px}
 #chMenu{position:fixed;min-width:210px;z-index:60}
@@ -1821,7 +1822,7 @@ function fmtSync(){applyCats(catsNow());SUGC=null;RVC=null;V.bdF={};document.bod
 // the numbers a lock holds are a film's (12) or a play's (I.2): each format keeps its own, so changing back finds them as they were
 function lkFmt(was,v){const Z=S.sc;Object.values(Z).forEach(st=>{if(st&&st.lk){(st.lkN=st.lkN||{})[was]=st.num;delete st.num;delete st.lk;const n=st.lkN[v];if(n){st.num=n;st.lk=1;}}else if(st&&st.lkN&&st.lkN[v]&&!st.num){st.num=st.lkN[v];st.lk=1;}});
   computeScenes();SC.forEach(s=>{const st=Z[s.key]||(Z[s.key]={});if(!st.num){st.num=s.num;st.lk=1;}});}
-function setFmt(v){if(!S||!CAN.edit||v===fmtId()||!FMT_ON.includes(v))return;const at=SC[cur]?SC[cur].i:0;pushUndo();hideDock();clearShot();const was=fmtId();S.fmt=v;if(v==='tv')S.geo=S.geo&&S.geo.st?S.geo:fdCopy(TV_G);else if(was==='tv')S.geo=null;if(v==='stage'){if(!S.lock)autoBreaks(S);}else if(!S.lock)Object.keys(S.splits).forEach(i=>{if((S.splits[i]||{}).a)delete S.splits[i];});if(S.lock)lkFmt(was,v);fmtSync();renderAll(true);if(elSc[at]>=0)setCur(elSc[at],false);renderSide();scheduleSave();}
+function setFmt(v){if(!S||!CAN.edit||v===fmtId()||!FMT_ON.includes(v))return;const at=SC[cur]?SC[cur].i:0;pushUndo();hideDock();clearShot();const was=fmtId();S.fmt=v;exFmt(was,v);if(v==='tv')S.geo=S.geo&&S.geo.st?S.geo:fdCopy(TV_G);else if(was==='tv')S.geo=null;if(v==='stage'){if(!S.lock)autoBreaks(S);}else if(!S.lock)Object.keys(S.splits).forEach(i=>{if((S.splits[i]||{}).a)delete S.splits[i];});if(S.lock)lkFmt(was,v);fmtSync();renderAll(true);if(elSc[at]>=0)setCur(elSc[at],false);renderSide();scheduleSave();}
 function syncFmt(){document.querySelectorAll('[data-m^="fmt:"]').forEach(b=>{const on=b.dataset.m.slice(4)===fmtId();b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});}
 // the format of a file that was just read: acts, scenes or "NAME." cues and no INT. / EXT., wide dialogue, or a title page that says so
 function fmtGuess(res){const k=res.look||{};if(k.heads)return k.says&&k.act&&k.act+k.sm>k.heads?'stage':tvSays(res)?'tv':'film';const cues=res.els.filter(e=>e.t==='c').length;return k.act||k.sm||k.play||cues>=4&&(k.wide||k.says)?'stage':'film';}
@@ -2043,7 +2044,7 @@ const frMk=(op,s,t,who,o)=>Object.assign({id:'e'+uid(),op,s:s.slice(),t:t.slice(
 const frRng=v=>[[v.i,v.s],[v.i,v.t]];
 function frTakeAway(v){frDo(()=>frDrop(v));}
 function frDrop(v){if(v.hand)S.ent=S.ent.filter(x=>x.id!==v.hand);else S.ent=S.ent.concat(frMk('no',...frRng(v),v.all?['*']:v.who.map(frName),{of:v.op,at:v.s}));}
-function frRv(add){if(!isPlay())return;plSame(FRP).forEach((l,k)=>{const i=S.els.findIndex(e=>e.t==='c'&&frKey(cueName(e.x)||'')===k);if(i<0||elSc[i]<0)return;const a=FRP.get(k).n,b=FRP.get(l).n,id=plSameId(k,l);add(elSc[i],'tag',id,'Same Character',`${a} Is ${b}`,{at:[i,0,S.els[i].x.length],yes(){pushUndo();frHold();S.alias=S.alias||{};S.alias['cast|'+k]={to:b,from:a};if(S.dayP)delete S.dayP[k];rvDone();},no(){dismissSug([id]);}});});
+function frRv(add){if(!isPlay())return;plSame(FRP).forEach((l,k)=>{const i=S.els.findIndex(e=>e.t==='c'&&frKey(cueName(e.x)||'')===k);if(i<0||elSc[i]<0)return;const a=FRP.get(k).n,b=FRP.get(l).n,id=plSameId(k,l);add(elSc[i],'tag',id,'Same Character',`${a} Is ${b}`,{at:[i,0,S.els[i].x.length],yes(){pushUndo();frHold();S.alias=S.alias||{};S.alias['cast|'+k]={to:b,from:a};exMove('dayplayers',k,'dayplayers',keyOf(b));exWho(k,b);if(S.dayP)delete S.dayP[k];rvDone();},no(){dismissSug([id]);}});});
   FRW.forEach(v=>{const nm=v.who.map(frNice).join(', '),x=S.els[v.i].x;add(elSc[v.i],'ent',[v.op,v.i,v.s,v.who.join('+')].join('|'),v.op==='in'?'Entrance':'Exit',nm,{at:[v.i,v.s,v.t],why:v.why||'',sub:v.why?'':x.slice(v.s,v.t).length<46?`“${x.slice(v.s,v.t)}”`:'',
   yes(){frDo(()=>{S.ent=S.ent.concat(frMk(v.op,...frRng(v),v.who.map(frName)));});},no(){frDo(()=>{S.ent=S.ent.concat(frMk('no',...frRng(v),v.who.map(frName),{of:v.op,at:v.s}));});}});});}
 /* ---- on the page: the words that bring someone on or take them off, and a solid line where each French scene starts ---- */
@@ -2973,7 +2974,7 @@ function carryState(fromKey,toKey){if(!fromKey||!toKey||fromKey===toKey)return;c
   if(S.bdEdit&&S.bdEdit[fromKey]){if(!S.bdEdit[toKey])S.bdEdit[toKey]=S.bdEdit[fromKey];delete S.bdEdit[fromKey];}
   (S.gn||[]).forEach(n=>{if(n.scope==='scene'&&n.key===fromKey)n.key=toKey;});
   (S.days||[]).forEach(d=>{if(!d.keys||!d.keys.includes(fromKey))return;d.keys=d.keys.map(k=>k===fromKey?toKey:k).filter((k,i,A)=>A.indexOf(k)===i);});
-  delete S.sc[fromKey];}
+  exScene(fromKey,toKey);delete S.sc[fromKey];}
 // the scene a part's lines fall back into: the one holding the line just above it (an intercut's part gives way to its scene)
 function rowAbove(s){for(let i=s.i-1;i>=0;i--){const k=elSc[i];if(k>=0){const r=SC[k];return r.ico?SC.find(x=>x.key===r.icOf)||r:r;}}return null;}
 function carryIc(s){SC.filter(x=>x.icOf===s.key).forEach(x=>carryState(x.key,s.key));}
@@ -3163,12 +3164,82 @@ const scLink=k=>`<span class="scLk" data-ego="${k}" role="button" tabindex="0" t
 function elPos(o){const i=o.ks.indexOf(cur);return {i,prev:o.ks.filter(k=>k<cur).pop(),next:o.ks.find(k=>k>cur)};}
 function elStepHTML(o){const p=elPos(o);const b=(k,t,l)=>`<span class="stp${k==null?' off':''}" ${k==null?'aria-disabled="true"':`data-ego="${k}" tabindex="0"`} role="button" title="${l}" aria-label="${l}">${t}</span>`;
   return `${b(p.prev,'‹','Previous Scene')}<span class="stT">${p.i>=0?`Scene ${mono(esc(SC[cur].num))} · ${mono(p.i+1)} Of ${mono(o.ks.length)}`:nOf(o.ks.length,'Place')}</span>${b(p.next,'›','Next Scene')}`;}
+/* Used By and Notes on an element (Dec 27). S.elx = [{id, c, k, s, n, ub}]: one record per element (s '') and one per element in one scene
+   (s = the scene's key). n = the note; ub = the people, by name. In a scene's record ub is there only when it differs, and [] is nobody.
+   A person covers each scene of the element they are in, and all of them when they are tagged in none. A Featured Extra or Background element has a note and no people; Cast has neither
+   (The Grove has no Notes on a cast member); a play's costume has a note only, Worn By (S.cosW) being the one place for who wears it.
+   The records follow a rename, a merge, a move and a joined scene (exMove, exWho, exScene) and are records of their own in a team project. */
+const EX_P=['cast','dayplayers','extras'],exC=c=>isChar(c)?'dayplayers':c,exId=(c,k,s)=>'ex|'+exC(c)+'|'+k+'|'+(s||'');
+const exGet=(c,k,s)=>{const id=exId(c,k,s);return (S.elx||[]).find(x=>x.id===id)||null;};
+const exHasP=c=>!EX_P.includes(c)&&!(isPlay()&&c==='wardrobe'),exMay=c=>c!=='cast'&&!SHARE_ID;
+const exNice=n=>TCASE(String(n).toLowerCase());
+const exIn=(s,c,k)=>sceneEls(s,c).some(o=>keyOf(o.name)===k);
+// a scene's own record; when the scene has been split and the element is in another part, that part's
+function exAt(s,c,k){const x=exGet(c,k,s.key);if(x||!isPart(s))return x;const q=scGroup(s).find(z=>z!==s&&exGet(c,k,z.key)&&!exIn(z,c,k));return q?exGet(c,k,q.key):null;}
+function exPut(c,k,s,f,v){S.elx=S.elx||[];const s0=s?exAt(s,c,k):null,id=exId(c,k,s?s.key:'');if(s0&&s0.id!==id)S.elx=S.elx.map(x=>x===s0?Object.assign({},x,{id,s:s.key}):x);
+  let x=S.elx.find(z=>z.id===id);if(!x){x={id,c:exC(c),k,s:s?s.key:''};S.elx.push(x);}if(v==null||v===''||!s&&Array.isArray(v)&&!v.length)delete x[f];else x[f]=v;if(!x.n&&!x.ub)S.elx=S.elx.filter(z=>z!==x);}
+const exJoin=(a,b)=>{const n=!b.n?a.n:!a.n||a.n.includes(b.n)?a.n||b.n:b.n.includes(a.n)?b.n:a.n+'\n'+b.n;const o=Object.assign({},a);if(n)o.n=n;if(a.ub||b.ub){const u=(a.ub||[]).slice();(b.ub||[]).forEach(q=>{if(!u.some(z=>keyOf(z)===keyOf(q)))u.push(q);});o.ub=u;}return o;};
+// records given new places (null = gone); two that land on the same one are joined
+function exRe(L,f){const m=new Map();L.forEach(x=>{const y=f(x);if(!y)return;const z=y===x?x:Object.assign({},x,y);z.id=exId(z.c,z.k,z.s);m.set(z.id,m.has(z.id)?exJoin(m.get(z.id),z):z);});return [...m.values()];}
+function exMove(c,k,nc,nk){const a=exC(c),b=exC(nc);if(a===b&&k===nk)return;const L=S.elx||[];if(L.some(x=>x.c===a&&x.k===k)){const at=x=>x.c===a&&x.k===k,to=x=>x.c===b&&x.k===nk;S.elx=exRe(L.filter(x=>!at(x)).concat(L.filter(at)),x=>at(x)?{c:b,k:nk}:x);}
+  // what a play keeps by the same name: who wears a costume, where a prop is placed
+  if(c==='wardrobe'&&S.cosW&&S.cosW[k]){const v=S.cosW[k];S.cosW=Object.assign({},S.cosW);delete S.cosW[k];if(nc==='wardrobe'&&!S.cosW[nk])S.cosW[nk]=v;}
+  if(c==='props')Object.values(S.sc).forEach(st=>{if(!st.pp)return;Object.keys(st.pp).filter(q=>keyOf(q)===k).forEach(q=>{const v=st.pp[q];delete st.pp[q];if(nc==='props'&&!Object.keys(st.pp).some(z=>keyOf(z)===nk))st.pp[nk]=v;});});}
+// a person renamed or merged (to = the name now), or no longer a person (to = null), wherever they are picked
+function exWho(k,to){S.elx=(S.elx||[]).map(x=>{if(!(x.ub||[]).some(n=>keyOf(n)===k))return x;const u=[];x.ub.forEach(n=>{const m=keyOf(n)===k?to:n;if(m&&!u.some(z=>keyOf(z)===keyOf(m)))u.push(m);});const y=Object.assign({},x,{ub:u});if(!u.length&&!x.s)delete y.ub;return y;}).filter(x=>x.n||x.ub);}
+const exScene=(a,b)=>{if((S.elx||[]).some(x=>x.s===a))S.elx=exRe(S.elx,x=>x.s===a?{s:b}:x);};
+const exDel=(c,k)=>{S.elx=(S.elx||[]).filter(x=>!(x.c===exC(c)&&x.k===k));};
+// the last tag moved to another category takes the element's record with it
+function exTag(c,k,nc,nk){computeScenes();const m=allEls()[c];if(!m||!m.has(k)){exMove(c,k,nc,nk);if(EX_P.includes(c)&&!EX_P.includes(nc))exWho(k,null);}}
+const exPers=s=>EX_P.flatMap(c=>sceneEls(s,c).map(o=>keyOf(o.name)));
+// is this person tagged in any of the element's scenes
+function exNear(c,k,q){const A=allElsC(),o=A[c]&&A[c].get(k);return !!o&&EX_P.some(z=>{const m=A[z]&&A[z].get(q);return !!m&&m.ks.some(i=>o.ks.includes(i));});}
+// who has it in this scene, and what is noted for this scene alone
+function exSee(s,c,k){const w=exGet(c,k,''),x=exAt(s,c,k);let ub=[];if(exHasP(c)){if(x&&x.ub)ub=x.ub;else if(w&&w.ub){const P=new Set(exPers(s));ub=w.ub.filter(n=>P.has(keyOf(n))||!exNear(c,k,keyOf(n)));}}return {ub,n:(x&&x.n)||''};}
+// what The Grove takes: exn on the script [{c, n, x}], exs on each scene [{c, n, ub: [{c, n}], x}] (the people in it, worked out)
+function exLink(s){const L=[];if(!(S.elx||[]).length)return L;const P=new Map();EX_P.forEach(c=>{const m=allElsC()[c];if(m)m.forEach((o,k)=>{if(!P.has(k))P.set(k,{c:wireCat(c),n:o.name});});});
+  CATS.forEach(([c])=>{if(c==='cast')return;sceneEls(s,c).forEach(o=>{const v=exSee(s,c,keyOf(o.name)),ub=v.ub.map(n=>P.get(keyOf(n))).filter(Boolean);if(ub.length||v.n){const r={c:wireCat(c),n:o.name,ub};if(v.n)r.x=v.n;L.push(r);}});});return L;}
+let ELSC={sc:null,m:null};const allElsC=()=>{if(ELSC.sc!==SC)ELSC={sc:SC,m:allEls()};return ELSC.m;};
+function exNotes(){const A=allElsC(),L=[];(S.elx||[]).forEach(x=>{const o=!x.s&&x.n&&x.c!=='cast'&&A[x.c]&&A[x.c].get(x.k);if(o)L.push({c:wireCat(x.c),n:o.name,x:x.n});});return L;}
+// a film's Used By and a play's Worn By are the same fact: a change of format takes it across
+function exFmt(was,v){if(v==='stage')(S.elx||[]).forEach(x=>{if(x.c==='wardrobe'&&!x.s&&(x.ub||[]).length&&!x.ub.some(n=>keyOf(n)===keyOf((S.cosW||{})[x.k]||'')))S.cosW=Object.assign({},S.cosW,{[x.k]:x.ub[0]});});
+  else if(was==='stage')Object.entries(S.cosW||{}).forEach(([k,n])=>{const w=exGet('wardrobe',k,'');if(n&&!((w&&w.ub)||[]).some(q=>keyOf(q)===keyOf(n)))exPut('wardrobe',k,null,'ub',[n]);});}
+// into a new draft: a scene's records go with their scene; a note whose scene was cut waits in From The Last Draft
+function exCarry(N,keyMap,lost){const at=s=>{const m=keyMap[s];if(m)return m.key;const tl=s.match(/^(.*)(~\d+)$/);return tl&&keyMap[tl[1]]?keyMap[tl[1]].key+tl[2]:null;};
+  const nm=x=>{const m=allEls()[x.c],o=m&&m.get(x.k);return o?o.name:x.k;};N.elx=exRe((S.elx||[]).map(fdCopy),x=>{if(!x.s)return x;const s=at(x.s);if(s)return {s};if(x.n)lost(nm(x),x.n,(SC.find(z=>z.key===x.s)||{}).num||'');return null;});}
+const exSt=(c,k,s)=>{const id=exId(c,k,s.key);return V.exT&&V.exT.id===id?V.exT:null;};
+function exPeople(c,k,s,ub,ks){const E=CAN.edit,sk=s?s.key:'',id=s?'exU2':'exU',A=allEls(),near=[],far=[],here=new Set(EX_P);
+  EX_P.forEach(q=>A[q]&&[...A[q].values()].sort((a,b)=>b.n-a.n||a.name.localeCompare(b.name)).forEach(o=>{here.add('k'+keyOf(o.name));if(!ub.some(n=>keyOf(n)===keyOf(o.name)))(o.ks.some(z=>ks.includes(z))?near:far).push(o.name);}));
+  const op=L=>L.map(n=>`<option value="${esc(n)}">${esc(exNice(n))}</option>`).join('');if(!E&&!ub.length)return '';
+  return `<div class="f"><label for="${id}">Used By</label><div class="exUb">${ub.map(n=>`<span class="chip${here.has('k'+keyOf(n))?'':' exNo'}"${here.has('k'+keyOf(n))?'':' title="Not In This Draft"'}><span>${esc(exNice(n))}</span>${E?`<button class="x" data-exrm="${esc(keyOf(n))}" data-exs="${esc(sk)}" aria-label="Remove ${esc(exNice(n))}">×</button>`:''}</span>`).join('')}${E?`<select class="in exSel" id="${id}" data-exub="1" data-exs="${esc(sk)}"><option value="">Add</option>${near.length?`<optgroup label="${s?'In This Scene':'In Its Scenes'}">${op(near)}</optgroup>`:''}${far.length?`<optgroup label="Everyone Else">${op(far)}</optgroup>`:''}</select>`:''}</div></div>`;}
+const exNote=(id,l,v,sk)=>!CAN.edit&&!v?'':`<div class="f"><label for="${id}">${l}</label><textarea class="in" id="${id}" data-exn="1" data-exs="${esc(sk)}" rows="2" ${CAN.edit?'':'readonly'}>${esc(v)}</textarea></div>`;
+function exHTML(c,k,o){if(!exMay(c))return '';const w=exGet(c,k,'')||{},P=exHasP(c),E=CAN.edit;let add='';
+  const box=o.ks.map(q=>{const s=SC[q],x=exAt(s,c,k),t=exSt(c,k,s);if(!x&&!(t&&t.nw&&q===cur&&E)){if(q===cur&&E&&o.ks.length>1)add=`<button class="btn sm" id="exAdd">+ Only In Scene ${mono(esc(s.num))}</button>`;return '';}
+    const on=t?t.on:q===cur,v=exSee(s,c,k);
+    return `<div class="exSc${on?' on':''}"><div class="exH"><button type="button" class="exTg" data-ext="${esc(s.key)}" aria-expanded="${on}"><b>Only In Scene ${mono(esc(s.num))}</b>${on?'':`<span>${esc([x&&x.ub&&P?x.ub.map(exNice).join(', ')||'No One':'',(x&&x.n)||''].filter(Boolean).join(' · '))}</span>`}</button>${on&&E?`<button type="button" class="ib" data-exoff="${esc(s.key)}" aria-label="Remove Only In Scene ${esc(s.num)}">×</button>`:''}</div>${on?(P?exPeople(c,k,s,v.ub,[q]):'')+exNote('exN2','Note',v.n,s.key):''}</div>`;}).join('');
+  return (P?exPeople(c,k,null,w.ub||[],o.ks):'')+exNote('exN','Notes',w.n||'','')+box+add;}
+const exScOf=k=>k?SC.find(s=>s.key===k):null;
+// drawn after the focus has moved on, then the same field has it back
+const exDraw=(f,sv)=>setTimeout(()=>{V.exLate=0;renderSide();if(sv!==false)scheduleSave();const n=f&&(document.getElementById(f)||document.getElementById('exN'));if(n)n.focus({preventScroll:true});},0);
+function exUb(x,s,f){const cur0=s?exSee(s,x.c,x.k).ub:(exGet(x.c,x.k,'')||{}).ub||[],u=f(cur0.slice());pushUndo();
+  if(s){const own=exAt(s,x.c,x.k),n=own&&own.n;exPut(x.c,x.k,s,'ub',null);const all=exSee(s,x.c,x.k).ub,same=all.length===u.length&&all.every(q=>u.some(z=>keyOf(z)===keyOf(q)));if(!same)exPut(x.c,x.k,s,'ub',u);if(!same||n||V.exT&&V.exT.nw){V.exT={id:exId(x.c,x.k,s.key),on:true,nw:1};}}else exPut(x.c,x.k,null,'ub',u);
+  exDraw(s?'exU2':'exU');}
+$('#panel').addEventListener('input',e=>{const t=e.target;if(!t.dataset.exn)return;e.stopPropagation();const x=elGet(V.elOpen);if(!x||!CAN.edit)return;const s=exScOf(t.dataset.exs);if(t.dataset.exs&&!s)return;if(!t._u){pushUndo();t._u=1;}if(s)V.exT={id:exId(x.c,x.k,s.key),on:true,nw:1};exPut(x.c,x.k,s,'n',t.value.trim()?t.value:'');scheduleSave();},true);
+$('#panel').addEventListener('change',e=>{const t=e.target;if(t.dataset.exn){e.stopPropagation();t._u=0;return;}if(!t.dataset.exub)return;e.stopPropagation();const x=elGet(V.elOpen),v=t.value;t.value='';if(!x||!v||!CAN.edit)return;const s=exScOf(t.dataset.exs);if(t.dataset.exs&&!s)return;exUb(x,s,u=>u.some(n=>keyOf(n)===keyOf(v))?u:u.concat(v));},true);
+$('#panel').addEventListener('focusout',e=>{if(!e.target.dataset||e.target.dataset.exs==null)return;if(e.target.dataset.exn)e.target._u=0;if(V.exLate)setTimeout(()=>{if(!V.exLate||document.activeElement&&document.activeElement.dataset.exs!=null)return;V.exLate=0;elSync();},0);});
+$('#panel').addEventListener('click',e=>{const q=a=>e.target.closest(a);let b=q('[data-exrm]')||q('[data-ext]')||q('[data-exoff]')||q('#exAdd');if(!b)return;const x=elGet(V.elOpen);if(!x)return;e.stopPropagation();
+  if(b.dataset.ext!=null){const s=exScOf(b.dataset.ext);if(s){V.exT={id:exId(x.c,x.k,s.key),on:b.getAttribute('aria-expanded')!=='true'};exDraw('',false);}return;}
+  if(!CAN.edit)return;
+  if(b.dataset.exrm!=null){const s=exScOf(b.dataset.exs);if(!b.dataset.exs||s)exUb(x,s,u=>u.filter(n=>keyOf(n)!==b.dataset.exrm));return;}
+  if(b.dataset.exoff!=null){const s=exScOf(b.dataset.exoff),r=s&&exAt(s,x.c,x.k);V.exT=null;if(r){pushUndo();S.elx=S.elx.filter(z=>z!==r);}exDraw('exAdd',!!r);return;}
+  if(SC[cur]){V.exT={id:exId(x.c,x.k,SC[cur].key),on:true,nw:1};exDraw(exHasP(x.c)?'exU2':'exN2',false);}},true);
 function elEditHTML(c,k,o){const others=[...allEls()[c].values()].filter(x=>keyOf(x.name)!==k).sort((a,b)=>a.name.localeCompare(b.name));const mg=mergedInto(c,k);
   return `<div class="elEd"><div class="elSt">${elStepHTML(o)}</div>
    <div class="f"><label for="elName">Name</label><input class="in" id="elName" value="${esc(o.name)}" maxlength="60"></div>
    <div class="f"><label for="elCat">Category</label><select class="in" id="elCat">${CATS.map(([cc,n])=>`<option value="${cc}" ${cc===c?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
    ${kidCat(c)&&minMay()?`<label class="chk"><input type="checkbox" id="elMinor" ${isMinor(o.name)?'checked':''}> Minor (Under 18)</label>`:''}
    ${srElHTML(c,k)}
+   ${exHTML(c,k,o)}
    ${others.length?`<div class="f"><label for="elInto">Merge Into</label><select class="in" id="elInto"><option value=""></option>${others.map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('')}</select></div>`:''}
    ${mg.length?`<div class="scSub">Merged With</div>${mg.map(m=>`<div class="eRow"><b style="cursor:default">${esc(m.from)}</b><button class="btn sm" data-unmerge="${esc(m.q)}">Separate</button></div>`).join('')}`:''}
    <button class="btn sm danger" id="elDel">${isChar(c)?'Not A Character':'Remove Everywhere'}</button></div>`;}
@@ -3177,7 +3248,7 @@ function panelEls(){const all=allEls();const first=['cast','dayplayers','extras'
     return `<details class="sec scs elS" data-sec="el.${esc(c)}" ${secOpen('el.'+c,first.includes(c))?'open':''}><summary><span class="scT"><i style="${catSty(c)}"></i>${esc(n)}</span><span class="scV keep">${mono(rows.length)}</span></summary><div class="scB">${rows.map(o=>{const k=keyOf(o.name),ck=c+'|'+k,op=V.elOpen===ck,mg=mergedInto(c,k).length;
       return `<div class="eRow2${op?' on':''}"><div class="eTop"><b data-el="${esc(ck)}" aria-expanded="${op}">${esc(o.name)}${mg?` <small style="font-weight:500">+${mono(mg)} Merged</small>`:''}</b>${kidCat(c)&&isMinor(o.name)?'<b class="minTag">Minor</b>':''}<span>${nOf(o.n,'Scene')}</span></div><div class="eSc">${o.ks.map(scLink).join('')}</div>${op?elEditHTML(c,k,o):''}</div>`;}).join('')}</div></details>`;}).join('');}
 // open an element in Elements, from anywhere: a chip, a tag's card, the Breakdown view
-function openElement(ck,focus){const x=elGet(ck);if(!x)return;V.elOpen=ck;V.elStep=false;secSet('el.'+x.c,true);V.tab='els';V.side=true;if(V.narrow)V.nav=false;applyUI();renderSide();elStepBar();
+function openElement(ck,focus){const x=elGet(ck);if(!x)return;V.elOpen=ck;V.exT=null;V.exLate=0;V.elStep=false;secSet('el.'+x.c,true);V.tab='els';V.side=true;if(V.narrow)V.nav=false;applyUI();renderSide();elStepBar();
   const r=[...document.querySelectorAll('#panel [data-el]')].find(b=>b.dataset.el===ck);if(r)r.closest('.eRow2').scrollIntoView({block:'nearest'});if(focus){const f=$('#elName');if(f){f.focus();f.select();}}}
 // jump to one of its scenes; the element stays open
 function elJump(k){if(!SC[k])return;setCur(k,true);if(V.narrow){if(V.elOpen)V.elStep=true;V.side=false;applyUI();}if(V.tab==='els'&&V.side)renderSide();elStepBar();}
@@ -3185,7 +3256,10 @@ function elStepBar(){let b=$('#elStep');const x=V.narrow&&V.elStep&&!V.side&&V.v
   if(!b){b=document.createElement('div');b.id='elStep';$('#main').appendChild(b);b.addEventListener('click',e=>{const g=e.target.closest('[data-ego]');if(g){elJump(+g.dataset.ego);return;}if(e.target.closest('[data-elb]')){openElement(V.elOpen);return;}if(e.target.closest('[data-elx]')){V.elStep=false;elStepBar();}});}
   b.hidden=false;b.innerHTML=`<button class="elNm" data-elb="1">${esc(x.o.name)}</button>${elStepHTML(x.o)}<button class="ib" data-elx="1" aria-label="Close">×</button>`;}
 // keep the place shown in step as the script scrolls to another scene
-function elSync(){if(!V.elOpen)return;elStepBar();const n=$('#panel .elSt');const x=n&&elGet(V.elOpen);if(x)morph(n,elStepHTML(x.o));}
+function elSync(){if(!V.elOpen)return;elStepBar();const n=$('#panel .elSt');const x=n&&elGet(V.elOpen);if(!x)return;const a=document.activeElement;
+  // a box being typed in stays as it is; its scene catches up when it is left
+  if(a&&a.dataset&&a.dataset.exs!=null&&n.parentNode.contains(a)){V.exLate=1;morph(n,elStepHTML(x.o));return;}
+  V.exT=null;V.exLate=0;const t=document.createElement('template');t.innerHTML=elEditHTML(x.c,x.k,x.o);morphKids(n.parentNode,t.content.firstElementChild);}
 {const _sc=setCur;setCur=function(){const was=cur;const r=_sc.apply(this,arguments);if(cur!==was)elSync();return r;};}
 {const _au=applyUI;applyUI=function(){const r=_au.apply(this,arguments);if(S)elStepBar();return r;};}
 {const _sv=setView;setView=function(){const r=_sv.apply(this,arguments);if(S)elStepBar();return r;};}
@@ -3201,7 +3275,7 @@ const elDone=ck=>{V.elOpen=ck;SUGC=null;const id=()=>{const a=document.activeEle
   setTimeout(()=>{const f=id();renderAll(true);scheduleSave();if(f&&!id()){const n=document.getElementById(f);if(n)n.focus({preventScroll:true});}},0);};
 function elRename(x,v){const {c,k,o}=x;const n=cleanName(v,c);if(!n||n===o.name)return false;const nk=keyOf(n);pushUndo();
   const hit=y=>(isChar(c)?isChar(y.cat):y.cat===c)&&elKeyOf(y)===k;S.an.forEach(a=>{if(a.k==='tag'&&hit(a))a.name=n;});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(y=>{if(hit(y))y.name=n;}));
-  renNote(c,c,o.name,n);const ac=aliasCat(c);
+  exMove(c,k,c,nk);if(EX_P.includes(c))exWho(k,n);renNote(c,c,o.name,n);const ac=aliasCat(c);
   if(nk!==k){Object.entries(S.alias).forEach(([q,a])=>{if((q.startsWith(ac+'|')||q.startsWith(c+'|'))&&keyOf(a.to)===k)a.to=n;});if(isChar(c))S.alias[ac+'|'+k]={to:n,from:o.name};delete S.alias[ac+'|'+nk];
     if(kidCat(c))kidMove(k,nk);
     if(isChar(c)){if(S.dayP&&c==='dayplayers'){Object.keys(S.dayP).forEach(q=>{if(q===k)delete S.dayP[q];});S.dayP[nk]=n;}}}
@@ -3213,18 +3287,18 @@ function elRecat(x,nc){const {c,k,o}=x;if(nc===c)return;pushUndo();
   if(isChar(c)){const auto=SC.filter(z=>z.autoCast.has(k)||(z.autoDay&&z.autoDay.has(k)));if(auto.length){S.notCast[k]=o.name;auto.forEach(z=>{const st=scState(z);(st.els||(st.els=[])).push({cat:nc,name:nm});});}if(S.dayP)delete S.dayP[k];}if(!kidCat(nc)&&S.minors)delete S.minors[k];
   S.an.forEach(a=>{if(a.k==='tag'&&hit(a)){a.cat=nc;a.name=nm;}});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(y=>{if(hit(y)){y.cat=nc;y.name=nm;}}));
   if(nc==='dayplayers')S.dayP[k]=nm;if(isChar(nc))delete S.notCast[k];
-  renNote(c,nc,o.name,nm);Object.entries(S.alias).forEach(([q,a])=>{if(q.startsWith(aliasCat(c)+'|')&&keyOf(a.to)===k)delete S.alias[q];});secSet('el.'+nc,true);elDone(nc+'|'+k);}
+  exMove(c,k,nc,keyOf(nm));if(EX_P.includes(c)&&!EX_P.includes(nc))exWho(k,null);renNote(c,nc,o.name,nm);Object.entries(S.alias).forEach(([q,a])=>{if(q.startsWith(aliasCat(c)+'|')&&keyOf(a.to)===k)delete S.alias[q];});secSet('el.'+nc,true);elDone(nc+'|'+k);}
 $('#panel').addEventListener('change',e=>{const t=e.target;if(!/^el(Name|Cat|Minor|Into)$/.test(t.id||''))return;e.stopPropagation();const x=elGet(V.elOpen);if(!x||!CAN.edit)return;
   if(t.id==='elName'){if(!elRename(x,t.value))t.value=x.o.name;}
   else if(t.id==='elCat')elRecat(x,t.value);
   else if(t.id==='elMinor'){pushUndo();setMinor(x.k,t.checked);elDone(V.elOpen);}
-  else if(t.id==='elInto'&&t.value){pushUndo();if(kidCat(x.c))kidMove(x.k,keyOf(canon(x.c,t.value)));const ac=aliasCat(x.c);S.alias[ac+'|'+x.k]={to:t.value,from:x.o.name};delete S.alias[ac+'|'+keyOf(t.value)];if(S.dayP)delete S.dayP[x.k];elDone(x.c+'|'+keyOf(canon(x.c,t.value)));}},true);
+  else if(t.id==='elInto'&&t.value){pushUndo();{const to=canon(x.c,t.value);exMove(x.c,x.k,x.c,keyOf(to));if(EX_P.includes(x.c))exWho(x.k,to);}if(kidCat(x.c))kidMove(x.k,keyOf(canon(x.c,t.value)));const ac=aliasCat(x.c);S.alias[ac+'|'+x.k]={to:t.value,from:x.o.name};delete S.alias[ac+'|'+keyOf(t.value)];if(S.dayP)delete S.dayP[x.k];elDone(x.c+'|'+keyOf(canon(x.c,t.value)));}},true);
 $('#panel').addEventListener('keydown',e=>{if(e.target.id==='elName'&&e.key==='Enter'){e.preventDefault();e.target.blur();}
   if(e.key==='Escape'&&V.tab==='els'&&V.elOpen&&e.target.closest&&e.target.closest('.elEd')){e.preventDefault();e.stopPropagation();if(e.target.id==='elName'){const x=elGet(V.elOpen);if(x)e.target.value=x.o.name;}const ck=V.elOpen;V.elOpen=null;renderSide();const b=[...document.querySelectorAll('#panel [data-el]')].find(n=>n.dataset.el===ck);if(b)b.focus();}});
 $('#panel').addEventListener('click',e=>{const g=e.target.closest('[data-ego]');if(g){e.stopPropagation();elJump(+g.dataset.ego);return;}
   const x=elGet(V.elOpen);if(!x||V.tab!=='els')return;
   const um=e.target.closest('[data-unmerge]');if(um){e.stopPropagation();pushUndo();delete S.alias[um.dataset.unmerge];elDone(V.elOpen);return;}
-  if(e.target.id==='elDel'){e.stopPropagation();const {c,k,o}=x;pushUndo();if(isChar(c)){S.notCast[k]=o.name;if(S.dayP)delete S.dayP[k];}const hit=y=>(isChar(c)?isChar(y.cat):y.cat===c)&&elKeyOf(y)===k;S.an=S.an.filter(a=>!(a.k==='tag'&&hit(a)));Object.values(S.sc).forEach(st=>{if(st.els)st.els=st.els.filter(y=>!hit(y));});
+  if(e.target.id==='elDel'){e.stopPropagation();const {c,k,o}=x;pushUndo();exDel(c,k);if(EX_P.includes(c))exWho(k,null);if(isChar(c)){S.notCast[k]=o.name;if(S.dayP)delete S.dayP[k];}const hit=y=>(isChar(c)?isChar(y.cat):y.cat===c)&&elKeyOf(y)===k;S.an=S.an.filter(a=>!(a.k==='tag'&&hit(a)));Object.values(S.sc).forEach(st=>{if(st.els)st.els=st.els.filter(y=>!hit(y));});
     if(!isChar(c))Object.entries(S.alias).forEach(([q,a])=>{if(q.startsWith(c+'|')&&keyOf(a.to)===k)delete S.alias[q];});elDone(null);}},true);
 // a character's chip in a scene: its own small menu (SV55)
 function chMenu(ck,at){const x=elGet(ck);if(!x)return;let m=$('#chMenu');if(!m){m=document.createElement('div');m.id='chMenu';m.className='menu';m.setAttribute('role','menu');document.body.appendChild(m);
@@ -3436,7 +3510,7 @@ dock.addEventListener('input',e=>{const t=e.target;if(t.dataset.nf){const a=S.an
 dock.addEventListener('change',e=>{const t=e.target;if(t.dataset.nf){if(V.tab==='notes')renderSide();return;}
   if(t.dataset.min!=null){if(!minMay())return;pushUndo();setMinor(t.dataset.min,t.checked);SUGC=null;renderAll(true);scheduleSave();return;}
   if(t.dataset.ly){const n=S.an.find(x=>x.id===t.dataset.ly);if(!n)return;pushUndo();n.ly=t.value;reindex();light(n.s[0],n.t[0]);if(!vis(n))hideDock();scheduleSave();return;}
-  const id=t.dataset.tc;const a=id&&S.an.find(x=>x.id===id);if(!a)return;pushUndo();const c=catOf(a);if(isChar(c)&&isChar(t.value)){charMove(elKeyOf(a),t.value);renderAll(true);}else{a.cat=t.value;if(isChar(t.value))a.name=a.name.toUpperCase();if(t.value==='cast'&&SDAY.has(elKeyOf(a))===false&&S.notCast)delete S.notCast[elKeyOf(a)];light(a.s[0],a.t[0]);}scheduleSave();openCard(cardIds);});
+  const id=t.dataset.tc;const a=id&&S.an.find(x=>x.id===id);if(!a)return;pushUndo();const c=catOf(a),k0=elKeyOf(a);if(isChar(c)&&isChar(t.value)){charMove(elKeyOf(a),t.value);renderAll(true);}else{a.cat=t.value;if(isChar(t.value))a.name=a.name.toUpperCase();if(t.value==='cast'&&SDAY.has(elKeyOf(a))===false&&S.notCast)delete S.notCast[elKeyOf(a)];exTag(c,k0,t.value,elKeyOf(a));light(a.s[0],a.t[0]);}scheduleSave();openCard(cardIds);});
 $('#page').addEventListener('click',e=>{const sel=window.getSelection();if(sel&&!sel.isCollapsed)return;const bt=e.target.closest('.beat');if(bt){const b=S.beats.find(x=>x.id===bt.dataset.b);if(b)beatDialog(b);return;}const sp=e.target.closest('[data-a]');if(sp){openCard(sp.dataset.a.split(','),false);return;}if(dockMode==='card')hideDock();const h=e.target.closest('.t-h');if(h)setCur(elSc[+h.dataset.i],false);const sp2=e.target.closest('.split');if(sp2)setCur(+sp2.dataset.k,false);});
 
 /* ============================================================
@@ -3470,7 +3544,7 @@ $('#panel').addEventListener('click',e=>{const s=SC[cur];
   const hx=e.target.closest('[data-hdx]');if(hx&&s){const m=(s.mods||[])[+hx.dataset.hdx];const host=s.ico?SC.find(x=>x.key===s.icOf):s;
     if(/^(INTERCUT|SPLIT SCREEN|INTERCUT · PHONE)$/.test(m||'')&&host&&host.icK){pushUndo();scGroup(host).filter(x=>x.key===host.key||x.icOf===host.key).forEach(x=>{const st=scState(x);st.hd=Object.assign({},st.hd||{},{mods:(x.mods||[]).filter(z=>!/^(INTERCUT|SPLIT SCREEN|INTERCUT · PHONE)$/.test(z)),ed:Date.now()});});carryIc(host);icOff(scState(host));afterScEdit(host.key);return;}
     pushUndo();hdSet(s,'modx',hx.dataset.hdx);renderAll(true);scheduleSave();return;}
-  const el=e.target.closest('[data-el]');if(el){const ck=el.dataset.el;if(V.tab==='els'){V.elOpen=V.elOpen===ck?null:ck;V.elStep=false;renderSide();}else if(kidCat(ck.split('|')[0])&&CAN.edit){e.stopPropagation();chMenu(ck,el);if(e.detail===0){const f=$('#chMenu button');if(f)f.focus();}}else openElement(ck);return;}
+  const el=e.target.closest('[data-el]');if(el){const ck=el.dataset.el;if(V.tab==='els'){V.elOpen=V.elOpen===ck?null:ck;V.exT=null;V.exLate=0;V.elStep=false;renderSide();}else if(kidCat(ck.split('|')[0])&&CAN.edit){e.stopPropagation();chMenu(ck,el);if(e.detail===0){const f=$('#chMenu button');if(f)f.focus();}}else openElement(ck);return;}
   const uc=e.target.closest('[data-uncast]');if(uc&&s){const [kind,k]=uc.dataset.uncast.split('|');pushUndo();if(kind==='sc'){const st=scState(s);if(st.noCast)delete st.noCast[k];}else delete S.notCast[k];renderAll(true);scheduleSave();return;}
   const rm=e.target.closest('[data-rm]');if(rm&&s){const [c,k]=rm.dataset.rm.split('|');pushUndo();const h=scElOff(s,c,k);if(h.au)renderAll(true);if(h.an){reindex();light(s.i,s.end);}else light();scheduleSave();return;}
   const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
@@ -3544,7 +3618,11 @@ function uDiff(A,B){const step={};let any=false;
 function uCommit(){if(!S)return;if(!U_BASE){U_BASE=uSnap();U_OPEN=false;return;}if(!U_OPEN)return;const now=uSnap();const st=uDiff(U_BASE,now);if(st){const was=U_BASE.ren,L=(S.renLog||[]).filter(r=>!was.has(JSON.stringify(r)));if(L.length)Object.defineProperty(st,'ren',{value:L,writable:true});}U_BASE=now;U_OPEN=false;if(st){undoStack.push(st);if(undoStack.length>100)undoStack.shift();}}
 function uRebase(){if(S)U_BASE=uSnap();}
 function undoBtns(){$('#bUndo').disabled=!(undoStack.length||U_OPEN);$('#bRedo').disabled=!redoStack.length;}
-function pushUndo(){if(!S)return;uCommit();if(!U_BASE)U_BASE=uSnap();U_OPEN=true;redoStack=[];undoBtns();setTimeout(()=>{uCommit();undoBtns();},0);}
+function pushUndo(){if(!S)return;uCommit();if(!U_BASE)U_BASE=uSnap();U_OPEN=true;redoStack=[];undoBtns();setTimeout(()=>{
+    // typing in a box is one step: it stays open until the box is left, or something else is done
+    const a=document.activeElement;if(a&&a._u&&U_OPEN){a.addEventListener('blur',()=>{uCommit();undoBtns();},{once:true});return;}uCommit();undoBtns();},0);}
+// typing on in a box after its step was closed (left and come back to, or a teammate's change landed) starts a new one
+document.addEventListener('input',e=>{if(e.target._u&&!U_OPEN&&S)pushUndo();},true);
 /* One record taken from `from` to `to` when something else in it has changed since (a teammate's edit, or one from The Grove): only
    this step's own parts move, the rest stays as it is now. undefined = the same part was changed since, so the step doesn't fit. */
 const U_NO={};
@@ -3757,7 +3835,7 @@ const unpack=b=>b.map(a=>Object.assign({t:a[0],x:a[1],pg:a[2],row:a[3],n:a[4],nu
 const FIELDS=[['gGone','a','copy'],['gRm','o','copy'],['rep','o','copy'],['v','f','new',{f:()=>1}],['spotNo','o','match',{u:1}],['sugHidden','b','keep',{m:1}],['ink','a','match',{u:'id',i:1}],['id','r','new'],['title','r','keep',{r:1,l:1}],['nyu','r','keep',{u:1}],
   ['updated','r','new',{m:1}],['R','r','new',{r:1}],['sc','o','match',{u:1,i:1}],['an','a','match',{u:'id',i:1}],['splits','o','match',{u:1,r:1}],['unhead','o','match',{u:1,r:1}],['cats','r','keep'],['ntypes','r','keep'],['layers','r','keep',{m:1}],['lyv','n','keep'],['lyHidden','o','copy',{m:1}],['lyActive','r','keep',{m:1}],['tagsHidden','b','keep',{m:1}],
   ['gn','a','match',{u:'id',i:1}],['beats','a','match',{u:'id'}],['setups','a','match',{u:'id',i:1}],['days','a','match',{i:1}],['linesHidden','b','keep',{m:1}],['draft','r','new',{r:1,l:4}],['prev','r','new'],['rev','r','new'],['revHidden','b','new',{m:1}],['revStyle','s','keep',{m:1}],['lost','a','match',{u:'id'}],
-  ['alias','o','copy',{u:1}],['notCast','o','copy',{u:1}],['dayP','o','match',{u:1}],['gIn','o','copy'],['gLk','f','keep',{f:o=>o.gLk?1:0}],['gOf','z','match'],['gAns','o','copy'],['gRen','o','copy'],['renLog','a','copy'],['minorsG','o','copy'],['minors','o','copy',{u:1,i:1}],['clear','o','copy',{u:1,i:1}],['clearNo','o','copy',{u:1}],['needNo','o','copy',{u:1}],['synX','o','copy',{u:1}],
+  ['alias','o','copy',{u:1}],['notCast','o','copy',{u:1}],['dayP','o','match',{u:1}],['gIn','o','copy'],['gLk','f','keep',{f:o=>o.gLk?1:0}],['gOf','z','match'],['gAns','o','copy'],['gRen','o','copy'],['renLog','a','copy'],['minorsG','o','copy'],['minors','o','copy',{u:1,i:1}],['elx','a','match',{u:'id',i:1}],['clear','o','copy',{u:1,i:1}],['clearNo','o','copy',{u:1}],['needNo','o','copy',{u:1}],['synX','o','copy',{u:1}],
   ['pass','s','keep',{m:1}],['locNeeds','o','copy',{u:1}],['permits','o','copy',{u:1,i:1}],['permitNo','o','copy',{u:1}],['credit','s','keep',{r:1,l:5}],['contact','s','keep'],['ep','s','own',{u:1,r:1,l:2}],['epT','s','own',{u:1,r:1,l:3}],['tp','z','own'],['chars','z','own'],['outl','z','new'],['shareOpt','z','keep',{l:6}],['bdEdit','o','new',{u:1}],
   ['chunks','n','new',{m:1}],['example','b','new'],['fam','s','match',{m:1}],['next','s','new'],['lock','z','copy',{r:1}],['pgLab','z','new'],['pgCol','z','new'],['shotLog','a','copy'],['made','n','new'],['sum','f','new',{f:()=>dfSum()}],
   ['geo','z','new',{u:1,r:1}],['inf','z','own',{u:1}],['mpp','n','keep',{u:1}],['catsP','r','keep'],['fmt','f','keep',{f:o=>fmtId(o),u:1,r:1}],['ser','s','keep',{u:1,r:1}],['epk','s','keep',{u:1,r:1}],['acts','o','match',{u:1,r:1}],['tc','o','match',{u:1,r:1}],['mk','a','new',{u:'id',i:1}],['rp','a','match',{u:'id',i:1}],
@@ -4386,6 +4464,7 @@ function buildDraft(res,label){const oldE=S.els,newE=res.els;const A=tokenize(ol
   S.gn.forEach(g=>{const was=g.by?{was0:g.id}:{},nid='g'+uid();if(g.scope==='script'){ids[g.id]=nid;N.gn.push(Object.assign({},g,{id:nid},was));return;}const m=keyMap[g.key];if(m){ids[g.id]=nid;N.gn.push(Object.assign({},g,{id:nid,key:m.key},was));}else if(g.x){cnt.lost++;N.lost.push(lostOf(g,{k:'note',x:g.x,q:'(scene note)',sc:(SC.find(s=>s.key===g.key)||{}).num||''}));}});
   N.rp=(S.rp||[]).filter(r=>ids[r.p]).map(r=>Object.assign({},r,{id:'r'+uid(),p:ids[r.p]}));
   S.beats.forEach(b=>{const k=elSc[b.i];const ne=fwd(b.i,k>=0?SC[k].end:b.i);if(ne>=0)N.beats.push(Object.assign({},b,{id:'b'+uid(),i:ne}));});
+  exCarry(N,keyMap,(nm,x,sc)=>{cnt.lost++;N.lost.push({id:'l'+uid(),from:fromLabel,k:'note',x,q:nm,sc,ex:1});});
   frCarry(N,{first,fwd,mapRange,keyMap});pbCarry(N,{first,fwd,mapRange});pfCarry(N);
   let suLost=0;S.setups.forEach(u=>{let e0=-1,e1=-1,f=null,l=null;const em={};const exact=(u.o0||0)>0||u.o1!=null;const a0=u.o0||0,a1=u.o1==null?1e9:u.o1;for(let i=u.e0;i<=u.e1;i++){const [s,t]=A.range[i];for(let k=s;k<t;k++){const tk=A.T[k];if(i===u.e0&&tk.o+tk.l<=a0)continue;if(i===u.e1&&tk.o>=a1)continue;if(ma[k]>=0){const bt=B.T[ma[k]];if(em[i]==null)em[i]=bt.e;if(e0<0){e0=bt.e;f=bt;}if(bt.e>=e1){e1=bt.e;l=bt;}}}}if(e0<0){suLost++;(N._suLost=N._suLost||[]).push({u:JSON.parse(JSON.stringify(u)),sk:(SC[elSc[u.e0]]||{}).key});return;}e1=Math.max(e0,e1);const n=Object.assign({},u,{id:u.id||'u'+uid(),e0,e1,o0:0,o1:null,off:(u.off||[]).map(i=>em[i]).filter(x=>x!=null)});if(exact&&f&&l&&f.e===e0&&l.e===e1){n.o0=f.o;const end=l.o+l.l;n.o1=end>=newE[e1].x.length?null:end;}N.setups.push(n);});
   S.days.forEach(d=>N.days.push(Object.assign({},d,{id:'d'+uid(),keys:d.keys.map(k=>keyMap[k]&&keyMap[k].key).filter(Boolean)})));
@@ -4418,7 +4497,7 @@ async function finishDraft(res){const label=importMode.label;importMode=null;if(
   toast('Comparing drafts…',20000);await new Promise(r=>setTimeout(r,30));
   if(!S.draft){S.draft='Draft 1';dirty=true;}if(dirty||!bodySaved){clearTimeout(saveTimer);await doSave();}
   dfReview(res,label);}
-function revNotesHTML(){const fl=S.an.filter(a=>a.flag&&vis(a));const lost=(S.lost||[]).filter(l=>!inPJ()||!pjRoute(l)||l.ly===PEN||myLayer(l.ly)||!pjLayer(l.ly));if(!fl.length&&!lost.length)return '';
+function revNotesHTML(){const fl=S.an.filter(a=>a.flag&&vis(a));const lost=(S.lost||[]).filter(l=>!(l.ex&&!CAN.seeBd)).filter(l=>!inPJ()||!pjRoute(l)||l.ly===PEN||myLayer(l.ly)||!pjLayer(l.ly));if(!fl.length&&!lost.length)return '';
   return `<div class="cat revBox"><h4>From The Last Draft</h4>${fl.length?`<details class="sec" data-sec="revRw" ${secOpen('revRw',false)?'open':''}><summary>Rewritten Lines <b class="mono">${fl.length}</b></summary>${fl.map(a=>{const s=annoScene(a);return `<div class="nItem" data-go="${a.id}"><div class="m"><span class="pill rvC">${S.lock&&S.lock.col?'changed in '+esc(revName(S.lock.col)):'text changed'}</span><span>${s?'Sc '+esc(s.num):'Front'} · p.${S.els[a.s[0]].pg}</span></div><div class="q">was “${esc(a.was||'')}”</div><div class="q">now “${esc(a.q)}”</div>${a.k==='note'&&a.x?`<div class="t">${esc(a.x)}</div>`:''}</div>`;}).join('')}</details>`:''}
     ${lost.length?`<details class="sec" data-sec="revCut" ${secOpen('revCut',false)?'open':''}><summary>Cut Lines <b class="mono">${lost.length}</b></summary>${lost.map(l=>`<div class="nItem" style="cursor:default"><div class="m"><span class="pill rvD">line cut</span><span>${l.sc?'was Sc '+esc(l.sc):''} · ${esc(l.from||'')}</span></div><div class="q">“${esc(l.q)}”</div>${l.x?`<div class="t">${esc(l.x)}</div>`:''}${(l.rp||[]).map(r=>`<div class="t"><b>${esc(nameOf(r.by,r.byN))}</b> ${esc(r.x)}</div>`).join('')}${!lostMay(l)?'':`<div style="display:flex;gap:6px;margin-top:6px">${l.x?`<button class="btn sm" data-act="lostKeep" data-id="${l.id}">Keep As A Script Note</button>`:''}<button class="btn sm danger" data-act="lostDrop" data-id="${l.id}">Discard</button></div>`}</div>`).join('')}</details>`:''}</div>`;}
 const lostMay=l=>!inPJ()||isOwnerPJ()||(l.by?l.by===pjUid():CAN.edit);
@@ -4577,7 +4656,7 @@ function sceneLinkText(s){const E=S.els;let t='';const off={};const a0=s.r0??s.i
 const LK_F=()=>{const o={};FIELDS.filter(([k])=>FK[k].l).sort((a,b)=>FK[a[0]].l-FK[b[0]].l).forEach(([k])=>{o[k]=k==='title'?S.title:fdVal(k,S)||(k==='shareOpt'?null:'');});if(fmtId()!=='film'){o.fmt=fmtId();o.ser=S.ser||'';}return o;};
 function linkData(scope,withText){const IE={'INT':'INT.','EXT':'EXT.','INT/EXT':'INT./EXT.','EXT/INT':'INT./EXT.','EST':'EXT.'};let pick;
   if(scope==='all')pick=()=>true;else if(scope.startsWith('day:')){const d=gDays().find(x=>x.id===scope.slice(4));const ks=new Set(d?d.keys:[]);pick=s=>ks.has(s.key);}else pick=(s,k)=>S.setups.some(u=>elSc[u.e0]===k);
-  const scenes=[];SC.forEach((s,k)=>{if(!pick(s,k)||/^OMITTED$/i.test(String(s.slug).trim()))return;const {t,off}=sceneLinkText(s);const st1=S.sc[s.key]||{};const ofS=s.of&&SC.find(x=>x.key===s.of);const o={key:s.key,sid:s.sid,sids:(st1.sidWas||[]).slice(),num:s.num,ie:IE[s.ie]||'',loc:s.set,tod:s.todR||'',rel:s.rel||'',mods:(s.mods||[]).slice(),inh:!!s.inh,ask:!!s.ask,sday:st1.sday||'',hdEd:(st1.hd&&st1.hd.ed)||0,of:s.pt?s.base:'',base:s.base||s.num,pt:s.pt||0,pts:s.pts||0,part:s.icK?s.icK:s.carve?((S.splits[s.i]||{}).mon?'beat':'own'):s.ret?'back':s.split?'part':(s.cont||s.own)?'head':s.pt?'first':'',tods:(s.tods||[]).slice(),minors:minorsIn(s),slug:s.slug,syn:s.syn||'',pages:fmt8(s.e8),cast:sceneCast(s).map(c=>c.name),status:stOf(s),setups:[],pg:String(s.pg??''),pgEnd:String(((S.els[s.end]||{}).pg)??s.pg??''),bd:CATS.filter(([c])=>c!=='cast').map(([c])=>[wireCat(c),sceneEls(s,c).map(x=>x.name)]).filter(x=>x[1].length)};Object.assign(o,flagsOut(S.sc[s.key]));if(s.ep)o.ep=s.ep;{const dc=dayCh(s);if(dc.note)o.dayNote=dc.note;if(dc.lines.length)o.dayL=dc.lines;}{const cl=((S.clear||{})[s.key]||[]).map(c=>({id:c.id,x:c.x,type:c.type,plan:c.plan,status:c.status,note:c.note||''}));if(cl.length)o.cl=cl;}if(withText){o.text=t;const br=[];let last=null;for(let i=s.r0??s.i;i<=s.end;i++){const pg=(S.els[i]||{}).pg;if(off[i]&&pg!=null&&pg!==last){br.push([off[i][0],String(pg)]);last=pg;}}o.pgBreaks=br;}
+  const scenes=[];SC.forEach((s,k)=>{if(!pick(s,k)||/^OMITTED$/i.test(String(s.slug).trim()))return;const {t,off}=sceneLinkText(s);const st1=S.sc[s.key]||{};const ofS=s.of&&SC.find(x=>x.key===s.of);const o={key:s.key,sid:s.sid,sids:(st1.sidWas||[]).slice(),num:s.num,ie:IE[s.ie]||'',loc:s.set,tod:s.todR||'',rel:s.rel||'',mods:(s.mods||[]).slice(),inh:!!s.inh,ask:!!s.ask,sday:st1.sday||'',hdEd:(st1.hd&&st1.hd.ed)||0,of:s.pt?s.base:'',base:s.base||s.num,pt:s.pt||0,pts:s.pts||0,part:s.icK?s.icK:s.carve?((S.splits[s.i]||{}).mon?'beat':'own'):s.ret?'back':s.split?'part':(s.cont||s.own)?'head':s.pt?'first':'',tods:(s.tods||[]).slice(),minors:minorsIn(s),slug:s.slug,syn:s.syn||'',pages:fmt8(s.e8),cast:sceneCast(s).map(c=>c.name),status:stOf(s),setups:[],pg:String(s.pg??''),pgEnd:String(((S.els[s.end]||{}).pg)??s.pg??''),bd:CATS.filter(([c])=>c!=='cast').map(([c])=>[wireCat(c),sceneEls(s,c).map(x=>x.name)]).filter(x=>x[1].length)};Object.assign(o,flagsOut(S.sc[s.key]));if(s.ep)o.ep=s.ep;{const dc=dayCh(s);if(dc.note)o.dayNote=dc.note;if(dc.lines.length)o.dayL=dc.lines;}{const cl=((S.clear||{})[s.key]||[]).map(c=>({id:c.id,x:c.x,type:c.type,plan:c.plan,status:c.status,note:c.note||''}));if(cl.length)o.cl=cl;}{const L=exLink(s);if(L.length)o.exs=L;}if(withText){o.text=t;const br=[];let last=null;for(let i=s.r0??s.i;i<=s.end;i++){const pg=(S.els[i]||{}).pg;if(off[i]&&pg!=null&&pg!==last){br.push([off[i][0],String(pg)]);last=pg;}}o.pgBreaks=br;}
     setupsIn(k).forEach(u=>{const a=Math.max(u.e0,s.i),b=Math.min(u.e1,s.end);o.setups.push({id:u.id,label:u.label,desc:u.desc||specTxt(u,true),sz:u.sz||'',ang:u.ang||'',mv:u.mv||'',lens:u.lens||'',grp:u.grp||0,shot:!!u.shot,pages:fmt8(setupE8(u)),s:off[a]?off[a][0]+(a===u.e0?suO0(u):0):0,e:off[b]?(b===u.e1?off[b][0]+suO1(u):off[b][1]):0});});scenes.push(o);});
   /* Location needs per set (Dec 14): The Grove offers them on that set's location in the Producer's Brief and reads them in Scouting.
      Both tools can add, reword and remove (see linkPull); ed = reworded here at, gEd = the newest Grove edit taken in. */
@@ -4589,7 +4668,7 @@ function linkData(scope,withText){const IE={'INT':'INT.','EXT':'EXT.','INT/EXT':
       L:P.map(p=>({id:p.id,type:ty(p.type),name:pmName(p),by:p.by||'',status:p.status||'Not started',from:p.from||'',to:p.to||'',contact:p.contact||'',note:p.note||'',ed:p.ed||0})),need:sg.map(([t,why])=>({type:ty(t),name:PMT[t]||t,why}))});});}
   /* renames made here (Dec 16, P10): The Grove renames its cast member or element in place (keeping its number, actor, details and every link) */
   const ren=[];{const cn=wireCat;for(const [q,a] of Object.entries(S.alias||{})){const i=q.indexOf('|');const c=q.slice(0,i);if(a&&a.from&&a.to&&keyOf(a.from)!==keyOf(a.to))ren.push({c:cn(c),tc:cn(c),from:a.from,to:canon(c,a.to),at:0});}for(const r of (S.renLog||[]))ren.push(r);}
-  return {kind:'scriptdesk-link',v:1,ren,permits,nyu:NYU(),...LK_F(),exported:new Date().toISOString(),scenes,ids:S.setups.map(u=>u.id),shotLog:S.shotLog||[],needs,needsGone:(S.gGone||[]).slice(-300)};}
+  return {kind:'scriptdesk-link',v:1,ren,permits,nyu:NYU(),...LK_F(),exported:new Date().toISOString(),scenes,ids:S.setups.map(u=>u.id),shotLog:S.shotLog||[],needs,needsGone:(S.gGone||[]).slice(-300),...(L=>L.length?{exn:L}:{})(exNotes())};}
 // Shot Plot holds 900,000 characters in one plan. Only a file bigger than that loses script text, from the last scene back
 const SPLOT_MAX=900000;
 function linkFile(scope,withText){const d=linkData(scope,withText),left=[];let n=JSON.stringify(d).length;for(let i=d.scenes.length-1;i>=0&&n>SPLOT_MAX;i--){const x=d.scenes[i];if(typeof x.text!=='string')continue;n-=JSON.stringify({text:x.text,pgBreaks:x.pgBreaks}).length-1;delete x.text;delete x.pgBreaks;left.unshift(x.num);}return {d,left,json:JSON.stringify(d)};}
@@ -5878,7 +5957,7 @@ function gScene(x,bySid,by,later){return x.sid&&bySid[x.sid]||(!later&&(x.num!=n
 function lkTodo(o,later){const S2=S.gRm=S.gRm||{},out=[],by={},bySid=lkBySid();SC.forEach(s=>{by[String(s.num).toUpperCase()]=s;});const once=k=>{if(S2[k])return false;S2[k]=1;return true;};
   for(const r of (Array.isArray(o.rm)?o.rm:[])){if(!r||!r.n)continue;const c=unwireCat(r.c);if(!c)continue;const mk=['rm',r.sid||r.num||r.k,c,keyOf(r.n),r.at||0].join('|');if(S2[mk])continue;const s=gScene(r,bySid,by,later);if(!s)continue;once(mk);const k=keyOf(canon(c,r.n));
     const inC=isChar(c)?sceneChars(s):sceneEls(s,c);if(inC.some(e=>keyOf(e.name)===k))out.push({at:r.at||0,go:()=>{const z=SC.find(x=>x.key===s.key);if(z){scElOff(z,c,k);rvOff(z,c,k);}}});else out.push(null);}
-  for(const r of (Array.isArray(o.mrg)?o.mrg:[])){if(!r||!r.from||!r.to)continue;const c=unwireCat(r.c);if(!c||!once(['mrg',c,keyOf(r.from),keyOf(r.to),r.at||0].join('|')))continue;const k=keyOf(r.from);if(k===keyOf(canon(c,r.to))){out.push(null);continue;}out.push({at:r.at||0,go:()=>{const E=allEls(),has=isChar(c)?['cast','dayplayers'].some(z=>E[z]&&E[z].has(k)):E[c]&&E[c].has(k);if(!has)return;const to=canon(c,r.to);if(kidCat(c))kidMove(k,keyOf(to));const ac=aliasCat(c);S.alias=S.alias||{};S.alias[ac+'|'+k]={to:r.to,from:r.from};delete S.alias[ac+'|'+keyOf(r.to)];if(S.dayP)delete S.dayP[k];}});}
+  for(const r of (Array.isArray(o.mrg)?o.mrg:[])){if(!r||!r.from||!r.to)continue;const c=unwireCat(r.c);if(!c||!once(['mrg',c,keyOf(r.from),keyOf(r.to),r.at||0].join('|')))continue;const k=keyOf(r.from);if(k===keyOf(canon(c,r.to))){out.push(null);continue;}out.push({at:r.at||0,go:()=>{const E=allEls(),has=isChar(c)?['cast','dayplayers'].some(z=>E[z]&&E[z].has(k)):E[c]&&E[c].has(k);if(!has)return;const to=canon(c,r.to);exMove(c,k,c,keyOf(to));if(EX_P.includes(c))exWho(k,to);if(kidCat(c))kidMove(k,keyOf(to));const ac=aliasCat(c);S.alias=S.alias||{};S.alias[ac+'|'+k]={to:r.to,from:r.from};delete S.alias[ac+'|'+keyOf(r.to)];if(S.dayP)delete S.dayP[k];}});}
   return out;}
 function lkBySid(){const m={};SC.forEach(s=>((S.sc[s.key]||{}).sidWas||[]).forEach(x=>{if(!m[x])m[x]=s;}));SC.forEach(s=>{if(s.sid)m[s.sid]=s;});return m;}
 function lkApply(T){const L=T.filter(Boolean).sort((a,b)=>a.at-b.at);if(!L.length)return;pushUndo();L.forEach(x=>{x.go();computeScenes();});reindex();uCommit();undoBtns();}
@@ -5928,7 +6007,7 @@ function lkTake(o,home,R,later){let ch=false;
     if(keyOf(r.from)===keyOf(r.to))continue;S.gRen=S.gRen||{};const rk=ck+'|'+keyOf(r.from)+'|'+(r.at||0);if(S.gRen[rk])continue;S.gRen[rk]=1;
     const k=keyOf(r.from),nn=r.to;let hit=false;S.an.forEach(a=>{if(a.k==='tag'&&(isChar(ck)?isChar(a.cat):a.cat===ck)&&keyOf(a.name)===k){a.name=nn;hit=true;}});Object.values(S.sc).forEach(st=>(st.els||[]).forEach(x=>{if((isChar(ck)?isChar(x.cat):x.cat===ck)&&keyOf(x.name)===k){x.name=nn;hit=true;}}));
     if(isChar(ck)){if(S.dayP&&S.dayP[k]){delete S.dayP[k];S.dayP[keyOf(nn)]=nn;}S.alias=S.alias||{};S.alias['cast|'+k]={to:nn,from:r.from};kidMove(k,keyOf(nn));hit=true;}else if(ck==='extras')kidMove(k,keyOf(nn));
-    if(hit)ch=true;}
+    if(hit){exMove(ck,k,ck,keyOf(nn));if(EX_P.includes(ck))exWho(k,nn);ch=true;}}
   /* scene headings corrected in The Grove (Dec 16): h = {sceneKey:{ie,set,tod,mods,sday,ed}}; the newer edit wins, same record both ways.
      An intercut's part (key~2) is a scene row of its own: its heading is corrected like any other.
      A key is a place in one draft, so a later draft finds the scene by its id (lkScenes); one it can't place is left alone. */
@@ -6851,7 +6930,7 @@ async function dfReview(res,label){const ply=isPlay(),locked=!!S.lock&&!DF_UNLOC
     // shots that lost their lines
     (N._suLost||[]).forEach(q=>{const m=N._km[q.sk];const v=shotCh[q.u.id]||(m?'keep':'cut');if(v==='keep'&&m){N.setups.push(Object.assign({},q.u,{e0:m.ne,e1:m.ne,o0:0,o1:null,off:[]}));}else N._cutShots=(N._cutShots||[]).concat([q.u]);});
     // splits: the extra scenes get the old scene's details and its shoot days
-    Object.entries(extra).forEach(([ok,arr])=>arr.forEach(ne=>{if(ne<0)return;const k='h'+ne;if(S.sc[ok]&&!N.sc[k]){const v=JSON.parse(JSON.stringify(S.sc[ok]));delete v.num;delete v.lk;N.sc[k]=v;}S.days.forEach((d,i)=>{if((d.keys||[]).includes(ok)&&N.days[i]&&!N.days[i].keys.includes(k))N.days[i].keys.push(k);});}));
+    Object.entries(extra).forEach(([ok,arr])=>arr.forEach(ne=>{if(ne<0)return;const k='h'+ne;if(S.sc[ok]&&!N.sc[k]){const v=JSON.parse(JSON.stringify(S.sc[ok]));delete v.num;delete v.lk;N.sc[k]=v;}(S.elx||[]).forEach(x=>{const id=exId(x.c,x.k,k);if(x.s===ok&&!N.elx.some(z=>z.id===id))N.elx.push(Object.assign(fdCopy(x),{id,s:k}));});S.days.forEach((d,i)=>{if((d.keys||[]).includes(ok)&&N.days[i]&&!N.days[i].keys.includes(k))N.days[i].keys.push(k);});}));
     if(locked){const col=revCol,t=Date.now();N.lock=Object.assign({},JSON.parse(JSON.stringify(S.lock)),{col});N.lock.cols=Object.assign({},S.lock.cols||{},{[col]:t});
       // scene numbers: old ones stay; new scenes get A-numbers after the scene before them
       const L=dfWith(N,()=>SC.map(s=>s.key)),pw=ply?dfWith(N,()=>SC.map(s=>({n:s.num,ak:s.ak,p:(PLA[s.ak]||{}).n?romN(PLA[s.ak].n)+'.':''}))):[];const usedN=new Set();L.forEach(k=>{const st=N.sc[k];if(st&&st.num)usedN.add(String(st.num).toUpperCase());});SC.forEach(s=>usedN.add(String(s.num).toUpperCase()));let prev='';const firstNum=(SC[0]&&SC[0].num)||'1';
@@ -7007,7 +7086,7 @@ function pjDocsOf(o,did,lmap){const D=pjD(did),P=pjP(),m=new Map();const cur=o==
     if(L){const rec={kind,d,by:d.by||pjUid(),byN:d.byN||pjName(),at:d.at||Date.now()};if(d.res)rec.res=d.res;delete d.by;delete d.byN;delete d.at;delete d.res;m.set(`${L===PEN?penP(did):`${P}/layers/${L}`}/it/${it.id}`,rec);}
     else m.set(`${D}/bd/${it.id}`,{kind,d});};
   (o.an||[]).map(a=>a.txo||a).forEach(a=>{if(a.k==='tag')m.set(`${D}/bd/${a.id}`,{kind:'an',d:JSON.parse(JSON.stringify(a))});else put('an',a);});
-  (o.gn||[]).forEach(n=>put('gn',n));(o.ink||[]).forEach(k=>put('ink',k));(o.rp||[]).forEach(r=>put('rp',r));(o.mk||[]).forEach(m=>put('mk',m));(o.rh||[]).forEach(x=>m.set(`${D}/bd/${x.id}`,{kind:'rh',d:JSON.parse(JSON.stringify(x))}));(o.pb||[]).forEach(x=>m.set(`${D}/bd/${x.id}`,{kind:'pb',d:JSON.parse(JSON.stringify(x))}));(o.pf||[]).forEach(x=>m.set(`${D}/bd/${x.id}`,{kind:'pf',d:JSON.parse(JSON.stringify(x))}));(o.lost||[]).forEach(l=>{if(lostHome(l,did,lmap))put('lo',l);});
+  (o.gn||[]).forEach(n=>put('gn',n));(o.ink||[]).forEach(k=>put('ink',k));(o.rp||[]).forEach(r=>put('rp',r));(o.mk||[]).forEach(m=>put('mk',m));(o.rh||[]).forEach(x=>m.set(`${D}/bd/${x.id}`,{kind:'rh',d:JSON.parse(JSON.stringify(x))}));(o.pb||[]).forEach(x=>m.set(`${D}/bd/${x.id}`,{kind:'pb',d:JSON.parse(JSON.stringify(x))}));(o.elx||[]).forEach(x=>m.set(`${D}/bd/${enc(x.id)}`,{kind:'ex',d:JSON.parse(JSON.stringify(x))}));(o.pf||[]).forEach(x=>m.set(`${D}/bd/${x.id}`,{kind:'pf',d:JSON.parse(JSON.stringify(x))}));(o.lost||[]).forEach(l=>{if(lostHome(l,did,lmap))put('lo',l);});
   (o.setups||[]).forEach((u,i)=>m.set(`${D}/su/${u.id}`,Object.assign({},u,{o:i})));
   (o.days||[]).forEach((d,i)=>m.set(`${D}/dy/${d.id}`,Object.assign({},d,{o:i})));
   Object.entries(o.sc||{}).forEach(([k,v])=>m.set(`${D}/sc/${enc(k)}`,{k,v}));
@@ -7017,10 +7096,10 @@ function pjDocsOf(o,did,lmap){const D=pjD(did),P=pjP(),m=new Map();const cur=o==
   if(!inPJ()||sensOf('con')!=='h')m.set(`${D}/sens/con`,Object.assign({v:con},Object.keys(o.plyE||{}).length?{e:o.plyE}:{}));
   return m;}
 // back from documents to a script
-function pjAssemble(M,base){const D=pjD(),P=pjP();const o=Object.assign({},base);o.an=[];o.gn=[];o.ink=[];o.rp=[];o.mk=[];o.rh=[];o.pb=[];o.pf=[];o.plyE=(M.get(D+'/sens/con')||{}).e||{};o.sc={};o.permits={};o.clear={};const su=[],dy=[];
+function pjAssemble(M,base){const D=pjD(),P=pjP();const o=Object.assign({},base);o.an=[];o.gn=[];o.ink=[];o.rp=[];o.mk=[];o.rh=[];o.pb=[];o.pf=[];o.elx=[];o.plyE=(M.get(D+'/sens/con')||{}).e||{};o.sc={};o.permits={};o.clear={};const su=[],dy=[];
   const meta=M.get(D);if(meta)Object.keys(meta).forEach(k=>{if(!PJ_PERS.includes(k))o[k]=meta[k];});o.lost=((meta&&meta.lost)||[]).slice();
   const con=(M.get(D+'/sens/con')||{}).v||{};const mD=M.get(D+'/sens/min')||{};o.minors=mD.v||{};Object.entries(mD.p||{}).forEach(([k,v])=>{o.permits[k]=(v||[]).map(q=>Object.assign({},q,con[q.id]?{contact:con[q.id]}:{}));});
-  const push=(kind,d)=>{(kind==='gn'?o.gn:kind==='ink'?o.ink:kind==='rp'?o.rp:kind==='mk'?o.mk:kind==='rh'?o.rh:kind==='pb'?o.pb:kind==='pf'?o.pf:kind==='lo'?o.lost:o.an).push(d);};const PP=penP()+'/it/';
+  const push=(kind,d)=>{(kind==='gn'?o.gn:kind==='ink'?o.ink:kind==='rp'?o.rp:kind==='mk'?o.mk:kind==='rh'?o.rh:kind==='pb'?o.pb:kind==='pf'?o.pf:kind==='ex'?o.elx:kind==='lo'?o.lost:o.an).push(d);};const PP=penP()+'/it/';
   for(const [p,v] of M){if(!v)continue;
     if(p.startsWith(PP))push(v.kind,Object.assign({},v.d,{ly:PEN,by:v.by,byN:v.byN,at:v.at},v.res?{res:v.res}:{}));
     else if(p.startsWith(D+'/bd/'))push(v.kind||'an',Object.assign({},v.d));
@@ -7541,7 +7620,7 @@ async function pjLink(){if(inPJ()&&S&&!fmtSends(S)){pjPlay(S.id);return;}if(!inP
     if((PJ.doc.grove||[]).length){if(PJ.linkJ||PJ.linkTN){const b=db.batch();b.delete(db.doc(base+'link'));for(let k=0;k<(PJ.linkTN||0);k++)b.delete(db.doc(base+'t'+k));await CW(b.commit());PJ.linkJ='';PJ.linkTH='';PJ.linkTN=0;}lkDraw();return;}
     const o=linkData('all',true);const tx={};o.scenes.forEach(x=>{tx[x.num]=typeof x.text==='string'?x.text:'';delete x.text;const s=SC.find(z=>z.key===x.key);if(s){x.i=s.i;x.key=s.key;}});delete o.exported;o.did=did;
     // one record holds a megabyte: a very long script leaves out what Shot Plot doesn't read, then synopses
-    let j=JSON.stringify(o);for(const L of [['pgBreaks','bd','cl','risk','safe','minors'],['syn']])if(lkBytes(j)>900000){o.scenes.forEach(x=>L.forEach(k=>delete x[k]));if(L[0]!=='syn'){delete o.needs;delete o.permits;delete o.ren;}j=JSON.stringify(o);}
+    let j=JSON.stringify(o);for(const L of [['pgBreaks','bd','cl','risk','safe','minors','exs'],['syn']])if(lkBytes(j)>900000){o.scenes.forEach(x=>L.forEach(k=>delete x[k]));if(L[0]!=='syn'){delete o.needs;delete o.permits;delete o.ren;delete o.exn;}j=JSON.stringify(o);}
     const tj=JSON.stringify(tx),th=pjHash(tj);if(j===PJ.linkJ&&th===PJ.linkTH)return;const b=db.batch();let tn=PJ.linkTN||0;
     if(th!==PJ.linkTH){const parts=[];for(let k=0;k<tj.length;k+=700000)parts.push(tj.slice(k,k+700000));parts.forEach((p,k)=>b.set(db.doc(base+'t'+k),{j:p,th}));for(let k=parts.length;k<tn;k++)b.delete(db.doc(base+'t'+k));tn=parts.length;}
     const at=Date.now();b.set(db.doc(base+'link'),{j,at,th,tn});await CW(b.commit());if(PJ.id!==pid||PJ.did!==did)return;PJ.linkJ=j;PJ.linkTH=th;PJ.linkTN=tn;LK.sp={at,err:''};}
@@ -7685,7 +7764,7 @@ function actItem(p,o,prev){const sh=p.split('/');
     return {g:'L'+sh[3],e:{w,sc:k>=0&&SC[k]?String(SC[k].num):'',t:HCLIP(d.x||'')}};}
   const i=sh.indexOf('drafts');if(i<0)return null;const c=sh[i+2];if(!c)return null;const v=o||prev||{};
   if(c==='su')return {g:'S',e:{w:'shot',t:HCLIP(v.label||'',20),sc:(()=>{const k=elSc[v.e0];return k>=0&&SC[k]?String(SC[k].num):'';})()}};
-  if(c==='bd'){const d=v.d||{};if(v.kind==='rh')return {g:'S',e:{w:'rehearsal',t:d.d?dShort(d.d):''}};if(v.kind==='pf')return {g:'S',e:{w:'performance',t:d.d?dShort(d.d):''}};if(v.kind==='pb')return {g:'S',e:{w:d.k==='q'?'cue':d.k==='sb'?'standby':'blocking',t:d.k==='q'?pbName(d):''}};return {g:'S',e:{w:'tag',t:HCLIP(d.name||d.q||'',30),c:(CAT[d.cat]||{}).name||''}};}
+  if(c==='bd'){const d=v.d||{};if(v.kind==='rh')return {g:'S',e:{w:'rehearsal',t:d.d?dShort(d.d):''}};if(v.kind==='ex')return {g:'S',e:{w:d.n?'element note':'used by',t:HCLIP(exNice(d.k||''),30),c:(CAT[d.c]||{}).name||''}};if(v.kind==='pf')return {g:'S',e:{w:'performance',t:d.d?dShort(d.d):''}};if(v.kind==='pb')return {g:'S',e:{w:d.k==='q'?'cue':d.k==='sb'?'standby':'blocking',t:d.k==='q'?pbName(d):''}};return {g:'S',e:{w:'tag',t:HCLIP(d.name||d.q||'',30),c:(CAT[d.cat]||{}).name||''}};}
   if(c==='dy')return {g:'S',e:{w:'day',t:HCLIP(v.label||'',20)}};
   if(c==='sc'){const k=SC.findIndex(s=>s.key===v.k);return {g:'S',e:{w:'scene',sc:k>=0?String(SC[k].num):''}};}
   if(c==='pm')return {g:'S',e:{w:'permit',t:HCLIP(dec(sh[i+3]||''),30)}};

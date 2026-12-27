@@ -433,3 +433,14 @@ Agreed with Arsh Dhillon, Dec 27. `p22.mjs` (1440, 390) and `p22team.mjs` (1440,
 - Changed for what moved: p4 (the menu's new item), p6 (synSug), p11 (synopses are imported first).
 - `offline.mjs` copies what git knows: `git add` a new file before running it.
 Found, with a home: Ledger IM9. The Grove replaces a synopsis typed there when a different one is accepted here (Stage B (9), in The Grove).
+
+## Element Notes And Used By (Dec 27 2026; live as scriptdesk-v72)
+Agreed with Arsh Dhillon, Dec 27. `p23.mjs` (1440, 1280, 1024, 390), `p23team.mjs` (1440, 390) and `p23grove.mjs`, on made-up words. :8005 for `cmp12.mjs` is the version before, at dabb444 (scriptdesk-v71).
+- **An open element** has Used By, Notes and + Only In Scene, between Category and Merge Into. Cast has none of them; Featured Extras and Background have Notes; a play's costume has Notes, because **Worn By (`S.cosW`) stays the one place** for who wears it. Nothing moved or left.
+- **`S.elx`**: `[{id:'ex|<cat>|<key>|<scene key>', c, k, s, n, ub:[names]}]`, one record per element (`s` empty) and one per element in one scene. A scene's `ub` is there only when it differs; `[]` is nobody. In a team project each is a record of its own under `bd/` (kind `ex`), so a Viewer never gets one.
+- **Who counts where** (`exSee`): a person picked once counts in each of the element's scenes they are tagged in, and in all of them when they are tagged in none.
+- Whatever renames, merges, moves or removes an element or a person calls `exMove`, `exWho` or `exDel`; a joined scene calls `exScene`. **A new way to do any of these has to call them too.** Merging joins the notes and combines the people; Separate doesn't take them apart again (⌘Z does).
+- `exMove` also carries a play's Worn By and a prop's placing (`st.pp`) through a rename, which lost them before. A change of format turns Used By into Worn By and back.
+- A new draft keeps them; the note of a scene that was cut waits in From The Last Draft.
+- **To The Grove**, only when there is something: `exn` on the script `[{c, n, x: note}]`, `exs` on each scene `[{c, n, ub:[{c, n}], x: that scene's note}]`; `c` is a category's name there, or `cast`. The people are worked out per scene already. The Grove doesn't read them yet: Ledger IM11 (its own Notes and Used By), IM12 (a Note line in a scene's Item Details) and IM13 (the Producer's Brief). Shot Plot reads neither.
+- **Undo in a box you type in** (any of them: a synopsis, Changed On The Day, a note) skipped what was typed after the first letter and said a teammate had edited it. The step now stays open until the box is left (`pushUndo`).
