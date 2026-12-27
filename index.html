@@ -1029,7 +1029,9 @@ body.shareView #passWrap,body.shareView #bCmp{display:none!important}
 <input type="file" id="fileIn" accept=".pdf,.fdx,.fountain,.spmd,.txt,.json,application/pdf" hidden>
 <script src="pdf.min.js"></script>
 <script src="cf-account.js?v=9"></script>
-<script src="slug.js?v=4"></script>
+<script src="slug.js?v=5"></script>
+<script src="spot-words.js?v=1"></script>
+<script src="spot.js?v=1"></script>
 <script>
 /* ============================================================
    Parsing: text / Fountain, Final Draft (.fdx), PDF
@@ -1550,7 +1552,9 @@ function sidOf(s){const st=S.sc[s.key]||(S.sc[s.key]={});if(!st.sid)st.sid=sidHa
 /* An intercut's lines, side by side (BD14, LV3). Each speaking character belongs to the part whose set they are in: read from the
    action (a line that names one set, and who it names), the "INTERCUT WITH" switch and where their cues fall. Someone heard on
    the phone or as a voice over is in their own set's part, not the one they are heard in; O.S. is off-screen in the same set.
-   A character moved by hand (ic.castFix) and a line moved by hand (ic.own) hold through every re-split. */
+   A character moved by hand (ic.castFix) and a line moved by hand (ic.own) hold through every re-split.
+   A bare INTERCUT ("INTERCUT - PHONE CALL") says both sets are live from there, not where anyone is (IM5): whoever was on the page before it is in
+   this scene's set, and whoever the scene before leaves in the other set is still there. */
 const ICW=new Set(['INT','EXT','THE','AND','OF','A','AN','TO','IN','AT','ON','NIGHT','DAY']);
 function icAssign(s,ic){const E=S.els,n=ic.sides.length,a0=s.i,a1=s.end;const out={};const fix=ic.castFix||{},own=ic.own||{};
   const words=ic.sides.map(d=>String(d.set||'').toUpperCase().split(/[^A-Z0-9']+/).filter(w=>w.length>1&&!ICW.has(w)));
@@ -1559,10 +1563,15 @@ function icAssign(s,ic){const E=S.els,n=ic.sides.length,a0=s.i,a1=s.end;const ou
   const swTo=x=>{const m=String(x).match(/^(?:INTERCUT|SPLIT ?SCREEN)(?:\s+WITH)?\s*[:\-–—]?\s*(.*)$/i);if(!m)return -2;if(!m[1].trim())return -3;const j=sideIn(m[1]);return j>=0?j:-3;};
   const speakers=new Map();for(let i=a0;i<=a1;i++){const e=E[i];if(e.t==='c'){let nm=cueName(e.x);if(nm&&!NOTCUE.test(nm)){nm=canon('cast',nm);speakers.set(keyOf(nm),nm);}}}
   const vote={};const V=(k,j,w)=>{if(j<0||j>=n)return;const o=vote[k]||(vote[k]=new Array(n).fill(0));o[j]+=w;};
+  let bare=0;{const at=SC.findIndex(x=>x.key===s.key);for(let j=1;j<n;j++){const q=SC.slice(Math.max(0,at-2),Math.max(0,at)).reverse().find(x=>x.set&&x.set===ic.sides[j].set&&x.i<a0);if(!q)continue;
+    for(let i=q.i;i<=q.end;i++){const e=E[i];if(e.t==='c'){const nm=cueName(e.x);if(nm&&!NOTCUE.test(nm)&&!OFFCUE.test(e.x)&&speakers.has(keyOf(canon('cast',nm))))V(keyOf(canon('cast',nm)),j,5);}
+      else if(isAx(e)){const U=' '+e.x.toUpperCase().replace(/[^A-Z0-9']+/g,' ')+' ';speakers.forEach((nm,k)=>{if(U.includes(' '+nm.toUpperCase()+' '))V(k,j,1);});}}}}
+  // before the bare INTERCUT, once a line: enough to outweigh the scene before
+  const pre=[];{let i=a0+1;for(;i<=a1&&!((isAx(E[i])||E[i].t==='tr')&&swTo(E[i].x)!==-2);i++)pre.push(i);if(i<=a1&&swTo(E[i].x)===-3)pre.forEach(i=>{const e=E[i];if(isAx(e)){const U=' '+e.x.toUpperCase().replace(/[^A-Z0-9']+/g,' ')+' ';speakers.forEach((nm,k)=>{if(U.includes(' '+nm.toUpperCase()+' '))V(k,0,100);});}else if(e.t==='c'&&!OFFCUE.test(e.x)){const nm=cueName(e.x);if(nm&&!NOTCUE.test(nm))V(keyOf(canon('cast',nm)),0,100);}});}
   let ctx=0;for(let i=a0;i<=a1;i++){const e=E[i];if(i===a0)continue;
-    if(isAx(e)||e.t==='tr'){const sw=swTo(e.x);if(sw>=0){ctx=sw;continue;}if(sw===-3){ctx=Math.min(n-1,ctx+1);continue;}const j=sideIn(e.x);const U=' '+e.x.toUpperCase().replace(/[^A-Z0-9']+/g,' ')+' ';
-      speakers.forEach((nm,k)=>{if(U.includes(' '+nm.toUpperCase()+' '))V(k,j>=0?j:ctx,j>=0?3:2);});if(j>=0)ctx=j;}
-    else if(e.t==='c'){let nm=cueName(e.x);if(!nm||NOTCUE.test(nm))continue;const k=keyOf(canon('cast',nm));if(!OFFCUE.test(e.x)||/\(O\.?\s?S\.?\)/i.test(e.x))V(k,ctx,1);}}
+    if(isAx(e)||e.t==='tr'){const sw=swTo(e.x);if(sw>=0){ctx=sw;continue;}if(sw===-3){ctx=Math.min(n-1,ctx+1);bare=1;continue;}const j=sideIn(e.x);if(j>=0)bare=0;const U=' '+e.x.toUpperCase().replace(/[^A-Z0-9']+/g,' ')+' ';
+      speakers.forEach((nm,k)=>{if(U.includes(' '+nm.toUpperCase()+' '))V(k,j>=0?j:ctx,j>=0?3:bare?.02:2);});if(j>=0)ctx=j;}
+    else if(e.t==='c'){let nm=cueName(e.x);if(!nm||NOTCUE.test(nm))continue;const k=keyOf(canon('cast',nm));if(!OFFCUE.test(e.x)||/\(O\.?\s?S\.?\)/i.test(e.x))V(k,ctx,bare?.01:1);}}
   const sideOfK=k=>{if(fix[k]!=null&&fix[k]<n)return +fix[k];const v=vote[k];if(!v)return -1;let b=0;v.forEach((x,j)=>{if(x>v[b])b=j;});return v[b]>0?b:-1;};
   const chars={};speakers.forEach((nm,k)=>{chars[k]=sideOfK(k);});
   // the lines: a cue and its dialogue go with the speaker; action with the set it names, else the characters it names, else where the scene is
@@ -1570,7 +1579,7 @@ function icAssign(s,ic){const E=S.els,n=ic.sides.length,a0=s.i,a1=s.end;const ou
     if(i===a0)j=0;
     else if(e.t==='c'){const nm=cueName(e.x);const k=nm&&!NOTCUE.test(nm)?keyOf(canon('cast',nm)):'';j=k&&chars[k]>=0?chars[k]:ctx;spk=j;}
     else if(isDl(e))j=spk>=0?spk:ctx;
-    else{const sw=swTo(e.x);if(sw>=0){ctx=sw;j=sw;}else if(sw===-3){ctx=Math.min(n-1,ctx+1);j=ctx;}else{const k2=sideIn(e.x);if(k2>=0)j=k2;else{const U=' '+e.x.toUpperCase().replace(/[^A-Z0-9']+/g,' ')+' ';const hs=new Set();speakers.forEach((nm,k)=>{if(chars[k]>=0&&U.includes(' '+nm.toUpperCase()+' '))hs.add(chars[k]);});j=hs.size===1?[...hs][0]:ctx;}ctx=j;}spk=-1;}
+    else{const sw=swTo(e.x);if(sw>=0){ctx=sw;j=sw;}else if(sw===-3){j=ctx;ctx=Math.min(n-1,ctx+1);}else{const k2=sideIn(e.x);if(k2>=0)j=k2;else{const U=' '+e.x.toUpperCase().replace(/[^A-Z0-9']+/g,' ')+' ';const hs=new Set();speakers.forEach((nm,k)=>{if(chars[k]>=0&&U.includes(' '+nm.toUpperCase()+' '))hs.add(chars[k]);});j=hs.size===1?[...hs][0]:ctx;}ctx=j;}spk=-1;}
     if(own[i]!=null&&+own[i]<n){j=+own[i];if(e.t==='c')spk=j;}
     out[i]=j;}
   return {lines:out,chars};}
@@ -2592,7 +2601,7 @@ function pbCarry(N,{first,fwd,mapRange}){const top=i=>elSc[i]>=0?SC[elSc[i]].i:0
    ============================================================ */
 let PBN=[],PBP={ch:[],nodes:[]},PBU={on:null,mode:'',sel:null,pick:null},PBSEL={};
 const pbNar=()=>$('#pbWrap').clientWidth<=640;
-function pbLine(i,Q){const b=byEl,t=beatAt,a=RA,c=RC;byEl={[i]:Q||[]};beatAt={};RA=RC=new Set();try{return elHTML(i).replace(/ id="sc\d+"/g,'').replace(/ data-fre="[^"]*"/g,'');}finally{byEl=b;beatAt=t;RA=a;RC=c;}}
+function pbLine(i,Q){const b=byEl,t=beatAt,a=RA,c=RC,sp=SUGC;SUGC={byEl:{},byScene:{}};/* nothing spotted here */byEl={[i]:Q||[]};beatAt={};RA=RC=new Set();try{return elHTML(i).replace(/ id="sc\d+"/g,'').replace(/ data-fre="[^"]*"/g,'');}finally{SUGC=sp;byEl=b;beatAt=t;RA=a;RC=c;}}
 const pbCueH=c=>`<button type="button" class="pbC" data-pb="${c.id}" ${pbQs(c.d)} title="${esc(c.x||'')}"><b>${esc(pbName(c))}</b><i>GO</i></button>`;
 const pbSbH=s=>`<button type="button" class="pbS" data-pb="${esc(s.id)}" ${CAN.edit?'':'disabled'} aria-label="Standby ${esc(pbSbT(s.ids))}">SB ${esc(pbSbT(s.ids).split(' · ').map(x=>x.replace(/ /g,'\u00a0')).join('\u00a0· '))}</button>`;
 const pbBlH=(x,P)=>`<button type="button" class="pbK" data-pb="${x.id}" ${CAN.edit?'':'disabled'} aria-label="Blocking">${(x.sk||[]).length?pbSvg(x.sk,P(x.i)):''}<span>${esc(x.x||'')}</span></button>`;
@@ -5366,16 +5375,11 @@ setPen(false);
    Auto-spotting. Nothing is tagged or flagged until you
    accept it. Spotted words show with a dashed orange underline, the
    look of everything spotted (dashed violet is Markup's); everything spotted is answered in Review.
-   S.spotNo = {key:1} for what you turned down. A spotted tag is turned down one place at a time (SV12): its key is the word, its line
-   and which time the word comes up in that line, so it holds through a new draft while the line does.
+   What a word is comes from its sentence, not its capitals: spot.js reads it (IM7, Dec 27), films, episodes and plays alike.
+   S.spotNo = {key:1} for what you turned down. A spotted tag turned down is turned down in the whole script ('t|' and the word), and one
+   answered as another category is that category from then on (spLearn reads it from the tags). Answers given one place at a time
+   before Dec 27 ('p|', the word, its line and which time it comes up there) still hold.
    ============================================================ */
-const SP_STOP=new Set('INT EXT INT. EXT. I/E DAY NIGHT CONTINUOUS LATER MORNING EVENING AFTERNOON DUSK DAWN SUNSET SUNRISE CUT TO FADE IN OUT V.O. O.S. O.C. CONT CONT\'D POV INSERT ANGLE CLOSE WIDE ON BACK SCENE FLASHBACK MONTAGE SUPER SUPERIMPOSE TITLE END THE A AN OF AND OR OK I ME WE US HE SHE IT IS NO YES SMASH MATCH DISSOLVE INTERCUT SERIES SHOTS SAME TIME BEAT PAUSE MORE OPEN CLOSED HRS WITH'.split(' '));
-const SP_WORDS={sound:/^(BANG|BOOM|CRASH|THUD|SLAM|SLAMS|THUMP|KNOCK|KNOCKS|RING|RINGS|RINGING|BUZZ|BUZZES|BUZZING|BEEP|BEEPS|HONK|HONKS|SCREAM|SCREAMS|CLICK|CLICKS|CLATTER|CLATTERS|SHATTER|SHATTERS|SIREN|SIRENS|GUNSHOT|GUNSHOTS|THUNDER|WHISTLE|POP|SNAP|CREAK|CREAKS|HUM|HUMS|RUMBLE|SPLASH)$/,
-  vehicles:/\b(CAR|CARS|TRUCK|BUS|TAXI|CAB|VAN|MOTORCYCLE|BIKE|BICYCLE|SCOOTER|TRAIN|SUBWAY|FERRY|BOAT|AMBULANCE|COP CAR|POLICE CAR|SEDAN|PICKUP|JEEP|LIMO|HELICOPTER)$/,
-  animals:/\b(DOG|DOGS|CAT|CATS|HORSE|HORSES|BIRD|BIRDS|GULL|GULLS|PIGEON|PIGEONS|RAT|RATS|FISH|COW|CHICKEN|SNAKE|PUPPY)$/,
-  wardrobe:/\b(JACKET|COAT|DRESS|SUIT|HAT|CAP|SCARF|GLOVES|BOOTS|SHOES|SNEAKERS|UNIFORM|HOODIE|SWEATER|TIE|VEIL|APRON|RAINCOAT|SHIRT|JEANS|GOWN)$/,
-  makeup:/\b(BLOOD|BRUISE|SCAR|WOUND|TEARS|SWEAT|WIG|TATTOO)$/,
-  extras:/\b(MAN|MEN|WOMAN|WOMEN|BOY|GIRL|KID|KIDS|CHILD|CHILDREN|BABY|MOTHER|FATHER|GRANDMOTHER|GRANDFATHER|GRANDMA|GRANDPA|SISTER|BROTHER|AUNT|UNCLE|OFFICER|OFFICERS|COP|COPS|GUARD|GUARDS|WAITER|WAITRESS|BARTENDER|DRIVER|CLERK|NURSE|DOCTOR|PASSENGER|PASSENGERS|COMMUTERS|CROWD|TOURISTS|STRANGER|NEIGHBOR|DOCKHAND|DECKHAND|CAPTAIN|CREW|PATRONS|CUSTOMERS|STUDENTS|TEENS|VENDOR)$/};
 const SP_HAZ=[['weapons',/\b(gun|guns|pistol|revolver|rifle|shotgun|handgun|firearm|knife|knives|blade|sword|machete|switchblade|bullets?|holster)\b/i],
   ['fire',/\b(fire|flames?|burn(s|ing)?|smoke|smoking|cigarettes?|cigars?|lighter|matches|candles?|haze|explo(des|sion)|fireworks?)\b/i],
   ['water',/\b(pool|river|ocean|sea|lake|bathtub|underwater|swim(s|ming)?|drown(s|ing)?|waves?|surf)\b/i],
@@ -5394,13 +5398,18 @@ const HAZ_N=[['weapons',/uniform/i,'weapons','d'],['weapons',/./,'weapons','a'],
 function hazPre(h){const x=HAZ_N.find(([c,re])=>c===h.cat&&re.test(h.word));return {gen:h.cat,cat:x?x[2]:'misc',sub:x?x[3]:'b'};}
 function hazLab(h){if(!NYU())return SAFEM[h.cat]||h.cat;const p=hazPre(h);const l=(RISKM[p.cat].subs[p.sub]||{}).lvl;return `${TCASE(RISK_SHORT[p.cat]||RISKM[p.cat].name)} · ${lvlTxt(l)}`;}
 {const _ri=reindex;reindex=function(){_ri.apply(this,arguments);SUGC=null;RVC=null;};}
-const spKey=x=>'t|'+keyOf(x);// a word turned down everywhere, before Dec 21; still honored
+const spKey=x=>'t|'+keyOf(x);// a word turned down everywhere
 const spN=x=>String(x||'').toUpperCase().replace(/[’']/g,'').replace(/[^A-Z0-9]+/g,' ').trim();
 // never spotted: words from a scene heading, a set's name, the title or the title page, and room or unit numbers (LV6)
 function spSkip(){const P=new Set();const add=x=>{x=spN(x);if(x)P.add(x);};add(S.title);add(S.credit);S.els.forEach((e,i)=>{if(e.t==='h'||elSc[i]<0)add(e.x);});SC.forEach(s=>{add(s.slug);add(s.set);});const all=' '+[...P].join(' | ')+' ';return x=>all.includes(' '+spN(x)+' ');}
 const SP_ROOM=/^(ROOM|RM|UNIT|APT|APARTMENT|SUITE|CABIN|BUNGALOW|FLOOR|LOT|GATE|BAY|SLIP|DOOR|TRAILER|STALL|NO)\.?(\s*#?\s*\d+[A-Z]?)?$/;
 function spCastWords(){const w=new Set();S.els.forEach(e=>{(e.t==='c'?[cueName(e.x).toUpperCase()]:e.t==='cl'?clNames(e.x):[]).forEach(n=>{w.add(n);n.split(' ').forEach(p=>p.length>1&&w.add(p));});});return w;}
-function spGuess(x,known){const k=keyOf(x);for(const [c,m] of Object.entries(known))if(m.has(k))return c;const last=x.split(' ').pop();for(const [c,re] of Object.entries(SP_WORDS))if(re.test(x)||re.test(last))return c;return 'props';}
+/* What her answers have said about words: down(x), turned down; cat(x), the category it was given last. The last word alone is the same thing:
+   "heron" after "wooden heron". */
+function spLearn(){const D=new Set(),M=new Map(),tail=(x,put)=>{const w=x.split(/[\s-]+/);if(w.length>1){const l=w[w.length-1];if(l.length>2)put(l);}};
+  Object.keys(S.spotNo||{}).forEach(k=>{if(k.startsWith('t|')){const x=k.slice(2);D.add(x);tail(x,l=>D.add(l));}});
+  const T=new Map();S.an.forEach(a=>{if(a.k!=='tag'||!a.q)return;const x=keyOf(a.q).replace(/\s+/g,' ');M.set(x,a.cat);tail(x,l=>T.set(l,a.cat));});T.forEach((c,l)=>{if(!M.has(l))M.set(l,c);});
+  return {down:x=>D.has(keyOf(x))&&!M.has(keyOf(x)),cat:x=>M.get(keyOf(x)),props:[...M].filter(([x,c])=>c==='props').map(([x])=>x)};}
 /* What a play's directions put in capitals that is no one's prop (Stage Play 6): what the audience does, a color, a light, a word that only describes,
    what someone does ("NELL TRIPS"), the crew. A sound is offered as Sound. */
 const PLAY_AUD=/^(APPLAU(D|DS|SE)|LAUGHS?|LAUGHTER|LAUGH TRACK|BOO(S|ED|ING)?|CHEER(S|ING)?|GASPS?|CLAP(S|PING)?|OO+H+S?|AA+H+S?|AW+W*|JEERS?|CHANT(S|ING)?|GROANS?|SNAPS|STAND(ING OVATION)?|SIT|QUIET|HUSH)$/,PLAY_COL=/^((DARK|LIGHT|PALE|BRIGHT|DEEP|HOT) )?(RED|ORANGE|YELLOW|GREEN|BLUE|PURPLE|VIOLET|PINK|WHITE|BLACK|GOLD|SILVER|BROWN|GR[AE]Y|AMBER|TEAL)$/,PLAY_LIT=/\b(SPOT|FLOOD|BACK|BLACK|HOUSE)?LIGHTS?$|\bSPOTS?$|\bGLOW$/,
@@ -5411,24 +5420,34 @@ function playNoProp(txt,x,a,b,cast){const w=txt.split(/[\s-]+/).filter(Boolean);
   if(w.length===1&&/^[A-Z]{3,}$/.test(txt)){const m=x.slice(0,a).match(/(?:^|[\s(“"])([A-Za-z][\w.’']*)(?: \w+ly)? $/),p=m&&m[1];if(p&&(/^(he|she|they|it|who|we|you|i|everyone|everybody|both|someone|nobody)$/i.test(p)||/^(assistants?|stagehands?|crew|company|ensemble)$/i.test(p)||!/['’]s$/.test(p)&&cast.has(p.toUpperCase().replace(/\.$/,''))))return true;}return false;}
 // stage words a play's directions put in capitals: cues, not props
 const PLAY_STOP=new Set('LIGHT LIGHTS LIGHTING UP DOWN OUT FADE FADES RISE RISES SHIFT SHIFTS CHANGE CHANGES CUE CUES SOUND SOUNDS MUSIC BLACKOUT BLACK CURTAIN CURTAINS INTERMISSION INTERVAL ACT SCENE PROLOGUE EPILOGUE END OF PLAY TOP TRANSITION PAUSE SILENCE BEAT ENTER ENTERS EXIT EXITS EXEUNT SL SR DS US DSL DSR USL USR CS DC UC STAGE LEFT RIGHT CENTER DOWNSTAGE UPSTAGE OFFSTAGE ONSTAGE OFF ON THE AT TO IN AND ONE TWO THREE'.split(' '));
+// who and what the script names, for spot.js; read again only when the lines change
+let SPX=null;function spCtx(cast){const sig=[...cast].join();if(!SPX||SPX.els!==S.els||SPX.n!==S.els.length||SPX.sig!==sig)SPX={els:S.els,n:S.els.length,sig,C:Spot.ctx(S.els.filter(e=>isAx(e)||isDl(e)).map(e=>e.x),cast)};return SPX.C;}
 function sugBuild(){SUGC={byEl:{},byScene:{}};if(!S)return SUGC;const ply=isPlay(),ini=new Set();
   // SM for STAGE MANAGER, and part of a longer name, are people, not props
   if(ply)new Set(S.els.filter(e=>e.t==='c').map(e=>e.x)).forEach(x=>{const w=x.replace(/\(.*$/,'').toUpperCase().split(/[^A-Z0-9'’]+/).filter(Boolean);if(w.length<2)return;ini.add(w.map(q=>q[0]).join(''));for(let n=2;n<w.length;n++)ini.add(w.slice(0,n).join(' '));}),['DR','MR','MRS','MS','PROF','REV','SGT','CAPT','LT','ST','JR','SR'].forEach(w=>ini.add(w));
-  S.spotNo=S.spotNo||{};const caps=S.els.some(e=>e.t==='sm');/* multi-cam action is all in capitals, so capitals say nothing there */const cast=spCastWords();const known=allEls();delete known.cast;const skip=spSkip();
+  S.spotNo=S.spotNo||{};const caps=S.els.some(e=>e.t==='sm');/* multi-cam action is all in capitals, so capitals say nothing there */const cast=spCastWords();const skip=spSkip();
   const tagged=(i,a,b)=>S.an.some(x=>x.k==='tag'&&x.s[0]<=i&&x.t[0]>=i&&!(x.t[0]===i&&x.t[1]<=a)&&!(x.s[0]===i&&x.s[1]>=b));
-  SC.forEach((s,k)=>{const tags=[],seen=new Map();const haz=[];const hseen=new Set();const FG=flagsOf(S.sc[s.key]);
+  // every line of action, and what is done in parentheses under a name
+  const known2=spLearn(),LN=[];S.els.forEach((e,i)=>{if(elSc[i]>=0&&(isAx(e)&&!(caps&&isUpper(e.x))||e.t==='p')&&e.x&&e.x.trim())LN.push({i,x:e.x});});
+  const RD=new Map((typeof Spot==='undefined'||!window.SPOT_WORDS?[]:Spot.scan(LN,spCtx(cast),known2.props)).map((R,j)=>[LN[j].i,R]));const setAt=new Map();
+  const PC={extras:'dayplayers',vehicles:'props',animals:'misc'};
+  SC.forEach((s,k)=>{const tags=[],seen=new Map(),low=new Set();const haz=[];const hseen=new Set();const FG=flagsOf(S.sc[s.key]);
+    const has=new Set();s.L.forEach(i=>(byEl[i]||[]).forEach(a=>{if(a.k==='tag'&&a.q)has.add(Spot.one(keyOf(a.q).split(/[\s-]+/).pop()));}));
+    s.L.forEach(i=>{const e=S.els[i],R=RD.get(i);if(!R||!R.length)return;const nth={};let lh='';
+      R.forEach(g=>{const txt=g.text.replace(/\s+/g,' '),a=g.s,b=g.t,up=g.use==='c',words=txt.toUpperCase().split(' ');let cat=g.cat;
+        if(ply){if(cat==='setdress')return;/* Set & Shifts is where a play keeps it */cat=PC[cat]||cat;}
+        if(up){if(cast.has(txt)||words.every(w=>cast.has(w))||ini.has(txt)||ply&&(words.every(w=>PLAY_STOP.has(w))||cat!=='sound'&&playNoProp(txt,e.x,a,b,cast)))return;
+          if(!(cat==='extras'||cat==='dayplayers')&&skip(txt))return; // a set, a heading or the title
+          const r=txt.match(SP_ROOM);if(r&&(r[2]||/^\s*#?\d/.test(e.x.slice(b))))return;} // ROOM 9, UNIT 4B
+        const w=keyOf(txt),n=nth[w]=(nth[w]||0)+1;if(known2.down(txt)||tagged(i,a,b))return;
+        // in small letters a thing is offered once a scene, and not where it is already tagged; "a second bottle" is another one
+        const again=/\b(second|another|other|third)\s+$/i.test(e.x.slice(0,a));if(g.text!==g.text.toUpperCase()&&!again&&(low.has(cat+'|'+g.head)||has.has(g.head)))return;
+        lh=lh||linkHash(e.x);const key='p|'+w+'|'+lh+'|'+n;if(S.spotNo[key])return;low.add(cat+'|'+g.head);cat=known2.cat(txt)||cat;if(!CAT[cat])cat='misc';
+        const o={i,s:a,t:b,text:g.text,cat,key,w,n:1};
+        // the set's furniture is offered once for the set; its tag goes on every scene there that has it
+        if(g.cat==='setdress'&&cat==='setdress'){const q=(s.set?setKey(s):s.key)+'|'+g.head,f=setAt.get(q);if(f){f.also.push(o);return;}o.also=[];setAt.set(q,o);}
+        (SUGC.byEl[i]||(SUGC.byEl[i]=[])).push(o);const f=seen.get(w);if(f)f.n++;else{seen.set(w,o);tags.push(o);}});});
     for(let i=s.i;i<=s.end;i++){const e=S.els[i];if(!e)continue;
-      if(isAx(e)&&!(caps&&isUpper(e.x))){const nth={};let lh='';const re=/\b[A-Z][A-Z0-9'’&.-]*[A-Z0-9](?:\s+[A-Z][A-Z0-9'’&.-]*[A-Z0-9])*\b/g;let m;
-        while((m=re.exec(e.x))){const words=m[0].split(/\s+/);const stop=w=>SP_STOP.has(w)||SP_STOP.has(w.replace(/[.']/g,''));
-          while(words.length&&stop(words[0]))words.shift();while(words.length&&stop(words[words.length-1]))words.pop();
-          const txt=words.join(' ');if(!txt||txt.length<2||/^\d+$/.test(txt)||ply&&(words.every(w=>PLAY_STOP.has(w))||ini.has(txt)||playNoProp(txt,e.x,m.index+Math.max(0,m[0].indexOf(txt)),m.index+Math.max(0,m[0].indexOf(txt))+txt.length,cast)))continue;const rel=m[0].indexOf(txt);if(rel<0)continue;const a=m.index+rel,b=a+txt.length;
-          if(cast.has(txt)||words.every(w=>cast.has(w)))continue; // a character's name
-          if(!ply&&/^CAMERA$/.test(words.join(' ').replace(/['’]S?$/,'')))continue; // the lens, not a prop
-          if(/^\s*\(\s*\d/.test(e.x.slice(b)))continue; // NAME (30s): a character introduced
-          if(skip(txt))continue; // a set, a heading or the title
-          {const r=txt.match(SP_ROOM);if(r&&(r[2]||/^\s*#?\d/.test(e.x.slice(b))))continue;} // ROOM 9, UNIT 4B
-          const w=keyOf(txt);const n=nth[w]=(nth[w]||0)+1;if(S.spotNo[spKey(txt)]||tagged(i,a,b))continue;lh=lh||linkHash(e.x);const key='p|'+w+'|'+lh+'|'+n;if(S.spotNo[key])continue;
-          const cat=ply&&PLAY_SND.test(txt)&&!Object.values(known).some(q=>q.has(keyOf(txt)))?'sound':spGuess(txt,known);const o={i,s:a,t:b,text:txt,cat,key,w,n:1};(SUGC.byEl[i]||(SUGC.byEl[i]=[])).push(o);const f=seen.get(w);if(f)f.n++;else{seen.set(w,o);tags.push(o);}}}
       if(isAx(e)||e.t==='h'||e.t==='p'){SP_HAZ.forEach(([cat,re])=>{if(hseen.has(cat))return;const m=e.x.match(re);if(!m)return;const key='h|'+s.key+'|'+cat;if(S.spotNo[key])return;if(FG.some(r=>genOf(r)===cat))return;hseen.add(cat);haz.push({cat,word:m[0],q:e.x,key});});}}
     if(/\bEXT\b/.test(s.slug)&&/\bNIGHT\b/.test(s.slug)&&!hseen.has('night')){const key='h|'+s.key+'|night';if(!S.spotNo[key]&&!FG.some(r=>genOf(r)==='night'))haz.push({cat:'night',word:'EXT. NIGHT',q:s.slug,key});}
     if(/\bMOVING\b/.test(s.slug)&&!hseen.has('vehicles')){const key='h|'+s.key+'|vehicles';if(!S.spotNo[key]&&!FG.some(r=>genOf(r)==='vehicles'))haz.push({cat:'vehicles',word:'MOVING',q:s.slug,key});}
@@ -5450,7 +5469,7 @@ function emWrap(h,em){let o='',at=0;const cls=p=>{const k=new Set();em.forEach((
   for(const m of h.matchAll(/<[^>]*>|[^<]+/g)){if(m[0][0]==='<'){o+=m[0];continue;}let run='',c0=null;const put=()=>{if(run)o+=c0?`<span class="${c0}">${run}</span>`:run;run='';};for(const u of m[0].match(/&#?\w+;|[\s\S]/g)){const c=cls(at++);if(c!==c0){put();c0=c;}run+=u;}put();}return o;}
 {const _sg=segHTML;segHTML=function(i){const h=_sg(i),e=S.els[i];return e&&e.f&&e.f.em?emWrap(h,e.f.em):h;};}
 function sugFind(i,s,t){return (SUGC&&SUGC.byEl[i]||[]).find(o=>o.s===s&&o.t===t);}
-function acceptSug(list,catOver){if(!list.length)return;pushUndo();list.forEach(o=>{const cat=catOver||o.cat;const name=cleanName(o.text,cat)||o.text;S.an.push({id:'a'+uid(),k:'tag',cat,name,s:[o.i,o.s],t:[o.i,o.t],q:o.text});});S.tagsHidden=false;reindex();renderAll(true);scheduleSave();}
+function acceptSug(list,catOver){if(!list.length)return;pushUndo();list.forEach(o=>{const cat=catOver||o.cat;const name=cleanName(o.text,cat)||o.text;[o].concat(cat==='setdress'&&o.also||[]).forEach(z=>S.an.push({id:'a'+uid(),k:'tag',cat,name,s:[z.i,z.s],t:[z.i,z.t],q:z.text}));});S.tagsHidden=false;reindex();renderAll(true);scheduleSave();}
 function dismissSug(keys){pushUndo();S.spotNo=S.spotNo||{};keys.forEach(k=>S.spotNo[k]=1);SUGC=null;renderAll(true);scheduleSave();}
 // every place a spotted word (or, with no word, any spotted tag) comes up in one scene
 function sugIn(k,w){if(!SUGC)sugBuild();return Object.values(SUGC.byEl).flat().filter(x=>elSc[x.i]===k&&(!w||x.w===w));}
@@ -5485,7 +5504,7 @@ function rvBuild(){const L=[];if(!S||!CAN.edit||SHARE_ID||!SC.length&&!LK.ask)re
   const plot=k=>(plBy[k]||[]).forEach(p=>{const d=p.d;add(k,'plot',p.id,'Shot Plot',d.kind==='rename'?`Rename ${d.from} To ${d.to}`:d.kind==='add'?`Add ${d.to}`:`Cut ${d.from||d.to}`,{sub:k<0?'Scene '+d.sc:d.desc||'',p,yes:()=>plAnswer(p,true),no:()=>plAnswer(p,false)});});
   plot(-1);
   SC.forEach((s,k)=>{const st=S.sc[s.key]||{};
-    (tags[k]||[]).sort((a,b)=>a.i-b.i||a.s-b.s).forEach(o=>{const c=(V.rvCats||{})[o.key]||o.cat;add(k,'tag',o.key,catOne(c),o.text,{mono:1,cat:c,o,at:[o.i,o.s,o.t],yes(){acceptSug([o],c);},no(){dismissSug([o.key]);}});});
+    (tags[k]||[]).sort((a,b)=>a.i-b.i||a.s-b.s).forEach(o=>{const c=(V.rvCats||{})[o.key]||o.cat;add(k,'tag',o.key,catOne(c),o.text,{mono:1,cat:c,o,at:[o.i,o.s,o.t],sub:c==='setdress'&&o.also&&o.also.length?'Scenes '+[...new Set([o].concat(o.also).map(z=>SC[elSc[z.i]].num))].join(', '):'',yes(){acceptSug([o],c);},no(){dismissSug([spKey(o.text)]);}});});
     const cx=cxSug(s),twin=h=>cx.find(c=>c.kind==='sf'?c.cat===h.cat:c.kind==='rk'&&c.cat===hazPre(h).cat&&c.sub===hazPre(h).sub);const cxNo=c=>()=>{pushUndo();const t=scState(s);t.cxNo=(t.cxNo||[]).concat(c.id);rvDone();};
     cx.filter(c=>c.kind==='el').forEach(c=>add(k,'tag',s.key+'|'+c.id,catOne(c.cat),c.name,{cat:c.cat,yes(){pushUndo();const t=scState(s);t.els=(t.els||[]).concat({cat:c.cat,name:c.name});rvDone();},no:cxNo(c)}));
     {const bt=beatsOf(s);if(bt&&!st.monNo&&!bt.B.some(b=>S.splits[b.i]))add(k,'split',s.key,hasMod(s,/SERIES OF SHOTS/)?'Series Of Shots':'Montage',`Break Up Into ${bt.B.length} Parts`,{at:[bt.B[0].i,0,0],yes(){monDialog(s);},no(){pushUndo();scState(s).monNo=1;rvDone();}});}
@@ -5554,7 +5573,7 @@ let rvT=0;function rvSoon(){RVC=null;clearTimeout(rvT);rvT=setTimeout(()=>{if(!S
 document.addEventListener('click',e=>{const sp=e.target.closest&&e.target.closest('#page .sug');if(!sp||!CAN.edit)return;const sel=window.getSelection();if(sel&&!sel.isCollapsed)return;
   const [i,s,t]=sp.dataset.sug.split(':').map(Number);const o=sugFind(i,s,t);if(!o)return;e.stopPropagation();hideDock();rvShow(rvGk(elSc[i]),'tag~'+o.key);},true);
 // taken off a scene in The Grove: its words there aren't spotted again
-function rvOff(s,c,k){SUGC=null;sugBuild();Object.values(SUGC.byEl).flat().forEach(o=>{if(o.i>=s.i&&o.i<=s.end&&(o.w===k||keyOf(canon(c,o.text))===k))S.spotNo[o.key]=1;});SUGC=null;}
+function rvOff(s,c,k){for(let g=0,n=1;n&&g<40;g++){n=0;SUGC=null;sugBuild();Object.values(SUGC.byEl).flat().flatMap(o=>[o].concat(o.also||[])).forEach(o=>{if(o.i>=s.i&&o.i<=s.end&&(o.w===k||keyOf(canon(c,o.text))===k)&&!S.spotNo[o.key]){S.spotNo[o.key]=1;n++;}});}/* the next time it is named in the scene, too */SUGC=null;}
 
 /* ============================================================
    Production snapshot: one page a producer can hand around.

@@ -36,3 +36,4 @@ run p17 1440 900; run p17 1280 800; run p17 1024 1366; run p17 390 844; run p17l
 run p18 1440 900; run p18 1280 800; run p18 1024 1366; run p18 390 844; run p18lock 1440 900; run p18lock 1280 800; run p18lock 1024 1366; run p18lock 390 844; run p18team 1440 900; run p18team 390 844; run p18caps 1440 900
 python3 gen19.py; run p19 1440 900; run p19 1280 800; run p19 1024 1366; run p19 390 844; run p19lock 1440 900; run p19lock 1280 800; run p19lock 1024 1366; run p19lock 390 844; run p19team 1440 900; run p19team 390 844
 python3 gen20.py; run p20 1440 900; run p20 1280 800; run p20 1024 1366; run p20 390 844
+run p21 1440 900; run p21 1280 800; run p21 1024 1366; run p21 390 844

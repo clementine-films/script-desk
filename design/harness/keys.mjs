@@ -10,7 +10,7 @@ const hls = () => ev(() => S.an.filter(a => a.k === 'hl').map(a => a.c));
 const act = await ev(() => { const out = []; S.els.forEach((e, i) => { if (e.t === 'a' && e.x.length > 60) out.push(i); }); return out; });
 async function dbl(i, nth = 2) {
   await ev(i => { elNode[i].scrollIntoView({ block: 'center' }); }, i); await wait(p, 200);
-  const pt = await ev(([i, nth]) => { const n = elNode[i]; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); const t = w.nextNode(); const m = [...t.nodeValue.matchAll(/[A-Za-z]{4,}/g)][nth]; const r = document.createRange(); r.setStart(t, m.index + 1); r.setEnd(t, m.index + 2); const q = r.getBoundingClientRect(); return { x: q.left + 1, y: q.top + q.height / 2 }; }, [i, nth]);
+  const pt = await ev(([i, nth]) => { const n = elNode[i]; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let t, m, z = nth; while ((t = w.nextNode())) { const L = [...t.nodeValue.matchAll(/[A-Za-z]{4,}/g)]; if ((m = L[z])) break; z -= L.length; } const r = document.createRange(); r.setStart(t, m.index + 1); r.setEnd(t, m.index + 2); const q = r.getBoundingClientRect(); return { x: q.left + 1, y: q.top + q.height / 2 }; }, [i, nth]);
   await p.mouse.dblclick(pt.x, pt.y); await wait(p, 450);
 }
 const dockSel = () => ev(() => dockMode === 'sel' && !!curSel && !$('#dock').hidden);

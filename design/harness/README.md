@@ -400,4 +400,21 @@ For final fixes, from this build:
 - Films, from a PDF: a name that ends in an initial and a period ("NELL R.") is read as dialogue. The .fdx is right.
 - Films, from a PDF: a heading that runs onto a second line can lose its last word to the action below, and Script Desk's own "12 pt 1" numbers aren't read back.
 - Films: Final Draft's capitals, name and parenthesis columns, plain headings and act style, as episodes have now.
-- Films: a heading typed with a double dash ("PIER--DAWN.") has no time of day. `slug.js` is shared with The Grove, whose own Final Draft import has the same gap.
+- Films: a heading typed with a double dash: fixed in `slug.js` (Script Import Fixes, below); The Grove's copy still has the gap.
+
+## Script Import Fixes (Dec 27 2026; live as scriptdesk-v70)
+Rows IM3, IM5, IM6 and IM7 of the Reconciliation Ledger's Schedule tab. `p21.mjs` (1440, 390) tests all four, on made-up words. :8005 for `cmp12.mjs` is the version before, at 4131209 (scriptdesk-v69).
+- **`spot.js`** reads one line and says what each thing in it is, from its sentence: `Spot.read(line, ctx)`. `Spot.scan(lines, ctx, props)` reads the script twice, because what is handled or worn in one scene decides what it is in all of them.
+  Films, episodes and plays use the same reader. What it can't tell is left out; there is no default.
+- **`spot-words.js`** is what common English words are (an object, clothing, furniture, a person, a sound …), made by `genwords.py` from WordNet 3.1, whose license is in its header. It is built, never edited; a word it has wrong is
+  corrected in `genwords.py`. Nothing in the script leaves the browser.
+- **Agreed with Arsh Dhillon, Dec 27**: handled by someone is a prop, in small letters too, once a scene. Worn is Wardrobe; taken out but not worn is Wardrobe when someone wears it anywhere, else a prop. Untouched furniture and objects are Set Dressing,
+  offered once for a set (`o.also` holds its other scenes, and accepting tags them all); an object someone handles anywhere is a prop everywhere. Doors, windows, walls and floors aren't offered. A play has no Set Dressing offers: Set & Shifts keeps its set.
+- **Answers hold through the script** (`spLearn`): turned down is `S.spotNo['t|word']`; moved to another category is read from the tags. This replaces SV12's one place at a time; answers given that way before still hold.
+- **CAMERA** is never offered, alone or in a longer phrase. A camera someone could point at is (`CAMS` in spot.js: SECURITY CAMERA, VIDEO CAMERA).
+- **An intercut called under the second heading** ("INTERCUT - PHONE CALL"): `icAssign` puts whoever was on the page before the line in this set, and whoever the scene before leaves in the other set there.
+- **Headings**: `slug.js` splits on "--" and a long dash with no spaces. **The Grove's `grove-slug.js` still needs the same change**; the exact lines are in the Ledger's IM3 row.
+- Changed for what moved: p5 (× is for the whole script), p18caps and p20 (one or two more things offered), cmp12 (leaves out the To Review count), keys (finds a word in a line with dashes).
+
+What it still misses, for final fixes: things only named in dialogue; vehicles, sounds, people and makeup in small letters; a word in capitals that is also part of a character's name (TV, with a TV ANNOUNCER in the cast).
+Found while testing (Ledger IM8), there before this build: a Final Draft file with an OMITTED heading opened as a new script counts it as a scene of 1/8; the PDF of the same draft doesn't.
