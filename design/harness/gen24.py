@@ -72,3 +72,13 @@ def actline(t,x):
     return f"{A['v']}, {x}" if t=='sm' else x
 txt(D+'fern-103-actline.txt',False,actline)
 txt(D+'fern-103-nosets.txt',False,lambda t,x:re.sub(r'^(INT|EXT)\. ','',x) if t=='h' and 'CONTINUOUS' not in x else x)
+# the next episode, one of the series shot single-camera, and a Blue revision: SCENE D comes in, SCENE E is cut, a line of H changes
+full=list(S)
+def ep(n,t):
+    global TP;TP=f'Title: FERN & SONS\nEpisode: {n} - "{t}"\nAuthor: Bea Lark\n\n'
+ep(104,'The Wreath');S[:]=[x if x!=('a','THE LADDER WEARS A WREATH.') else ('a','THE WREATH WEARS A LADDER.') for x in full];txt(D+'fern-104.fountain',False)
+S[:]=[('act','TEASER'),('h','EXT. HIGHWAY - DAY'),('a','A flower van coasts to a stop. OSCAR (50s) gets out and looks at it.'),('c','OSCAR'),('d','It was fine this morning.'),('end','END OF TEASER'),('act','ACT ONE'),('h','INT. GAS STATION - DAY'),('a','Ruth buys a map from a rack of maps.'),('c','RUTH'),('d','Which way is home?'),('end','END OF ACT ONE')]
+ep(105,'The Van');txt(D+'fern-105-single.fountain',False)
+ep(103,'The Ladder');i=full.index(('sm','SCENE E'));j=full.index(('sm','SCENE H'));k=full.index(('act','ACT TWO'));e=full.index(('end','END OF ACT ONE'))
+S[:]=full[:e]+[('sm','SCENE D'),('h','INT. STOCK ROOM - NIGHT'),('cl','(JUNIE)'),('a','JUNIE COUNTS VASES.'),('c','JUNIE'),('d','Nineteen. There were twenty.')]+full[e:k+1]+[x if x!=('d','I would like to complain about the wreath.') else ('d','I would like to compliment the wreath.') for x in full[j:]]
+txt(D+'fern-103-blue.fountain',False);S[:]=full

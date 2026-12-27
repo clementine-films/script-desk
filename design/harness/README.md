@@ -442,5 +442,25 @@ Agreed with Arsh Dhillon, Dec 27. `p23.mjs` (1440, 1280, 1024, 390), `p23team.mj
 - Whatever renames, merges, moves or removes an element or a person calls `exMove`, `exWho` or `exDel`; a joined scene calls `exScene`. **A new way to do any of these has to call them too.** Merging joins the notes and combines the people; Separate doesn't take them apart again (⌘Z does).
 - `exMove` also carries a play's Worn By and a prop's placing (`st.pp`) through a rename, which lost them before. A change of format turns Used By into Worn By and back.
 - A new draft keeps them; the note of a scene that was cut waits in From The Last Draft.
-- **To The Grove**, only when there is something: `exn` on the script `[{c, n, x: note}]`, `exs` on each scene `[{c, n, ub:[{c, n}], x: that scene's note}]`; `c` is a category's name there, or `cast`. The people are worked out per scene already. The Grove doesn't read them yet: Ledger IM11 (its own Notes and Used By), IM12 (a Note line in a scene's Item Details) and IM13 (the Producer's Brief). Shot Plot reads neither.
+- **To The Grove**, only when there is something: `exn` on the script `[{c, n, x: note}]`, `exs` on each scene `[{c, n, ub:[{c, n}], x: that scene's note}]`; `c` is a category's name there, or `cast`. The people are worked out per scene already. The Grove reads them since board-v1798401034 (Ledger IM11, IM12), and `p23grove` checks it. IM13 (the Producer's Brief) is The Grove's Stage B (12). Shot Plot reads neither.
 - **Undo in a box you type in** (any of them: a synopsis, Changed On The Day, a note) skipped what was typed after the first letter and said a teammate had edited it. The step now stays open until the box is left (`pushUndo`).
+
+## TV 2, Multi-Cam (Dec 27 2026; live as scriptdesk-v73)
+Approved by Arsh Dhillon, Dec 27, as long as it follows industry standard; boards on page "TV 2 · Multi-Cam" of the canvas. `p24.mjs` (1440, 1280, 1024, 390), `p24lock.mjs` (the same), `p24team.mjs` (1440, 390), `p24grove.mjs` (the real Grove and Shot Plot) and `cmp24.mjs`,
+on a made-up episode, "Fern & Sons" 103, typed eight ways by `gen24.py`. :8005 for `cmp12.mjs` and `cmp24.mjs` is the version before, at 36a48fe (scriptdesk-v72). The block "TV Multi-Cam (TV 2" in `index.html` holds most of it.
+- **`FORMATS.multi`** is the fourth format. `isMc()` is multi-cam; `isEp()` is any format that sits in a series (`eps`). A film, a play or a single-cam episode goes through none of it.
+- **Lengths**: a scene is measured by `mcLay`, the same lines laid out single spaced, 54 to a page, so a double-spaced page counts as half and .fdx, PDF, Fountain and text agree. The page itself stays double spaced (`S.geo.sp`). The scene list shows corrected eighths; the import step and the series page show typed pages.
+- **Scene letters** are kept as typed. Shots are B1, B2 (A1-1 when a letter ends in a digit). A scene added after Z is AA; one added after a lock keeps the letter it was typed with (`mcN`). A new scene or act starts a new page when the file gives no page breaks.
+- **Lines**: sound and effects lines stay action (`a`) and are recognised by `seOf`; they are underlined. Underlining the writer typed on entrances and exits is kept, never added. A cast list (`cl`) is checked against who speaks, in Review (`cl2`). Capitals in action suggest nothing.
+- **Rehearsal** is the play's tab with a multi-cam week's words (`MC_K`): Producer and Network Run-Through, Camera Blocking, Pre-Shoot, Show, Pick-Ups. A show, pre-shoot or pick-up marks Shot, Pick-Up Needed or Not Shot; the rest Blocked, Rehearsed or Not Reached.
+  A mark belongs to its block (`v[].b`), because a scene is rehearsed in the afternoon and shot that night. A play's marks belong to the day, as before.
+- An interior is a set built on the stage, so no location agreement, insurance or permit is suggested for it. An exterior still gets them.
+- **To The Grove**: the same link as a single-cam episode; no TV production type there.
+- `cmp24.mjs` with `PRIV=<folder outside the repo>` compares private scripts between the two versions. They are never copied here.
+- Changed for what moved: p4 (the menu's new item), p7 (the lettered sample keeps its letters), p12 and p13 (four formats offered).
+- Sources: how a multi-cam page and week work was checked against published guides (No Film School, Scriptnotes 653, the Writers Guild Foundation, Final Draft).
+
+For final fixes, from this build:
+- Films: a scene can differ by 1/8 between Script Desk and a page count done by hand, and between the .fdx and the PDF of one draft (4 of 36 scenes in the test film). Shown to Arsh Dhillon; nothing changed.
+- Films: a Final Draft heading typed as action is still read as a heading. That is right, but nothing says so in Review.
+- Still untested anywhere: a Clean Script .fdx opened in Final Draft itself, and multi-cam on a real iPad and iPhone (the harness uses their sizes in Chromium).

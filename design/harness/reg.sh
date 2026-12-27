@@ -40,3 +40,4 @@ run p21 1440 900; run p21 1280 800; run p21 1024 1366; run p21 390 844
 
 run p22 1440 900; run p22 1280 800; run p22 1024 1366; run p22 390 844; run p22team 1440 900; run p22team 390 844
 run p23 1440 900; run p23 1280 800; run p23 1024 1366; run p23 390 844; run p23team 1440 900; run p23team 390 844; run p23grove 1440 900
+python3 gen24.py; run p24 1440 900; run p24 1280 800; run p24 1024 1366; run p24 390 844; run p24lock 1440 900; run p24lock 1280 800; run p24lock 1024 1366; run p24lock 390 844; run p24team 1440 900; run p24team 390 844; run p24grove 1440 900; run cmp24 1440 900
