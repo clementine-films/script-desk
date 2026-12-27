@@ -418,3 +418,18 @@ Rows IM3, IM5, IM6 and IM7 of the Reconciliation Ledger's Schedule tab. `p21.mjs
 
 What it still misses, for final fixes: things only named in dialogue; vehicles, sounds, people and makeup in small letters; a word in capitals that is also part of a character's name (TV, with a TV ANNOUNCER in the cast).
 Found while testing (Ledger IM8), there before this build: a Final Draft file with an OMITTED heading opened as a new script counts it as a scene of 1/8; the PDF of the same draft doesn't.
+
+## Synopses (Dec 27 2026; live as scriptdesk-v71)
+Agreed with Arsh Dhillon, Dec 27. `p22.mjs` (1440, 390) and `p22team.mjs` (1440, 390), on made-up words. :8005 for `cmp12.mjs` is the version before, at 2acbd67 (scriptdesk-v70).
+- **The automatic synopsis is gone** (`synSug`, a scene's first line of action). One already accepted stays.
+- **Import Synopses**, in the draft menu and Go To: one box, one button. She asked for it this simple, so nothing is sorted or counted there; everything is answered in Review, with the same ✓ and ×.
+- **`syn.js`**: `Syn.parse(text, scenes)` matches a pasted list by scene number (21A, 17 pt 1, II.1, Act Two, Scene One). A line for a scene in parts goes to every part; a line for one part goes to that one.
+  `Syn.act(lines, o)` is one clear physical action in a scene, or null. **A wrong name is a failed build**: it names someone only when it is certain, and otherwise offers nothing. Its header has the rules. Nothing leaves the browser.
+- **Records**: `S.sc[key].synIn {x}` waits for its scene, beside `syn` if the scene has one. `S.synX {id: line}` are lines that match no scene. `st.synRej` is the rule's sentence that was turned down. All three undo, save, go to a team and into a new draft;
+  one waiting for a scene that a new draft cuts goes to No Match. Only `syn` goes to The Grove and Shot Plot.
+- Review: `cur` on an item is the scene's own synopsis, shown under the new one as Current; × keeps it. Accept All leaves those alone. While a synopsis is being changed there, Review isn't redrawn (`rvSoon`), so the cursor stays.
+- Something handed over isn't offered in a scene with more words of dialogue than action. A montage with several beats gets nothing.
+- The scene list ends a long synopsis at a word, with an ellipsis (`synCut`).
+- Changed for what moved: p4 (the menu's new item), p6 (synSug), p11 (synopses are imported first).
+- `offline.mjs` copies what git knows: `git add` a new file before running it.
+Found, with a home: Ledger IM9. The Grove replaces a synopsis typed there when a different one is accepted here (Stage B (9), in The Grove).
