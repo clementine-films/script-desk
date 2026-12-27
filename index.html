@@ -854,6 +854,15 @@ body.shareView #passWrap,body.shareView #bCmp{display:none!important}
 @media (min-width:641px){.srTb{display:none}}
 @media (max-width:980px){.srP{padding:20px 16px 50px}.srKs{gap:8px}.srK{padding:11px 12px}}
 @media (max-width:640px){.srP{padding:12px 12px 60px}#srName{font-size:16px;flex:1;padding-left:4px}#srTop{flex:1}#srMenu{width:auto}body.vSeries #bUndo{display:none}.srTb{display:flex!important;margin-bottom:12px}.srTb button{flex:1;padding:11px 4px}.srH{margin-bottom:10px;gap:8px}.srH h1{font-size:22px}.srH .in{width:100%}.srC{display:block;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px;margin-bottom:9px;text-align:left;color:var(--ink);font:13px/1.4 var(--sans)}.srC>span{display:block;margin-top:5px}.srC>.srCt{display:flex;gap:8px;align-items:baseline;margin-top:0}.srCt b{font-size:15px}.srCt b:not(.mono){flex:1;min-width:0}.srC summary{font-weight:700;cursor:pointer}.srC .srKs{margin:12px 0 0}.srKs{grid-template-columns:1fr 1fr}.srX{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px}.srX>span{text-align:center;min-width:32px}.srX>span small{display:block;font-size:11px}.srX small:not(.mono){font-size:10px}.srOk{width:36px;height:34px}.srL{padding:7px 12px}.srFb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}.srFb button{flex:none}.srF{display:block}.srF>.btn{margin-top:10px}.srB{padding:14px}.srRs>div,.srBn>summary{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);list-style:none;cursor:default}.srBn>summary{cursor:pointer}.srBn>summary::after{content:'▸'}.srBn[open]>summary::after{content:'▾'}.srBn>summary b{flex:1}.srCh button{padding:4px 6px}#crSeries,.crG{display:none}.imFmt:has(button:nth-child(3)){grid-template-columns:1fr}.imFmt button{min-height:44px!important}.srIm td,.srIm th{padding:7px 4px!important;letter-spacing:0!important}.srIm .in{padding:7px 6px;min-width:0}.srIm thead th{font-size:10px!important}.imNs .seg button{flex:1}.srIv{grid-template-columns:1fr 1fr!important}.srIv .in:first-child{grid-column:1/-1}.srPp{min-width:560px}.imNs{grid-template-columns:1fr}}
+/* To Camera */
+.tcT{display:inline-block;border-radius:99px;padding:2px 8px;font:700 11px/1.4 var(--sans);background:#1c2128;color:#fff;border:1px solid #1c2128;white-space:nowrap}.tcT .mono{font-size:11px}.tcT.q{background:#fff;color:#8a3a02;border:1.5px dashed var(--accent)}
+.tcM{height:0;position:relative;-webkit-user-select:none;user-select:none;z-index:2}.tcM button{position:absolute;right:-2.7em;top:1.15em;cursor:pointer;font-size:10.5px;padding:1px 7px}.tcM.ax button{top:-.05em}
+@container (max-width:640px){.tcM button{right:0;font-size:9px;padding:1px 6px}.tcM button::after{content:'';position:absolute;inset:-12px -8px}}
+#navFil{display:flex;gap:6px;margin:0 10px 8px}#navFil>*{margin:0}#navFil #navChar{flex:1;min-width:0;width:auto}#navTc{flex:none;padding:6px 9px;font-size:13px}#navTc[hidden]{display:none}#navTc.on,.bdSel [data-btc].on{background:var(--accentSoft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.tcL{display:flex;align-items:flex-start;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}.tcL:last-child{border-bottom:0}.tcG{flex:1;min-width:0;border:0;background:none;padding:2px 0;text-align:left;color:inherit;font:13px/1.35 var(--sans);cursor:pointer}.tcG b,.tcG span{display:block}.tcA{margin:6px 0 10px}
+.tcSh{padding:8px 0 4px;font-size:12px}.tcSh>div{margin-top:5px}
+.bdFil:has([data-btc]) :is([data-bf2=cat],[data-bf2=dn],[data-bf2=day]){flex-grow:1.5}.bdFil:has([data-btc])>#bdQ{flex:1 1 60px;min-width:64px}.bdSel [data-btc]{flex:none;padding:6px 8px;font-size:13px}.bdFil:has([data-btc]) .bdSel{flex-grow:12;gap:4px}.bdFil:has([data-btc]) .bdSel select{padding-left:6px;padding-right:14px}
+@container (max-width:680px){.bdFil:has([data-btc])>#bdQ{flex:1 1 90px}.bdFil:has([data-btc]) .bdSel{gap:6px}}
 </style>
 </head>
 <body>
@@ -1039,7 +1048,10 @@ const ddOf=e=>e&&e.f&&e.f.dd||0;
 const HEAD=/^(?:([A-Z]{0,2}\d+[A-Z]{0,2})\.?\s+)?((?:INT|EXT|EST|I\/E)(?:\.|(?=[\s\/]))(?:\s*\/\s*(?:INT|EXT)\.?)?)\s*(.*?)\s*$/;
 var RELTOD=/^(CONT(INUOUS|INUED|\.|'D)?|SAME( TIME)?|LATER|MOMENTS? LATER|A? ?MOMENT LATER|SECONDS LATER|MINUTES LATER|HOURS LATER|SHORTLY AFTER|IMMEDIATELY AFTER|SIMULTANEOUS)$/i;
 const isUpper=s=>s===s.toUpperCase()&&/[A-Z]/.test(s);
-const isCue=s=>isUpper(s)&&s.length<=42&&!/[.!?,:;]$/.test(s.replace(/\(.*?\)\s*\^?$/,'').trim())&&!HEAD.test(s);
+/* A name in capitals with a direction in small letters beside it, NELL (to camera), is a name too (Arsh Dhillon, Dec 26). Not in a play, and not an age: NELL REYES (40s). */
+let CUE_LO=true;
+const cueLo=s=>{if(!CUE_LO)return s;const m=String(s).match(/^([^()]*[A-Z][^()]*?)(?:\s*\([^)]*\))*\s*\((?!\s*\d)[^)]*[a-z][^)]*\)\s*\^?$/);return m&&isUpper(m[1])&&!NOTCUE.test(m[1])?m[1]:s;};
+const isCue=q=>{const s=cueLo(q);return isUpper(s)&&s.length<=42&&!/[.!?,:;]$/.test(s.replace(/\(.*?\)\s*\^?$/,'').trim())&&!HEAD.test(s);};
 // CONTINUED and MORE lines, with or without the scene numbers a shooting script prints on them (AS28)
 const JUNK=/^(?:[A-Z]{0,2}\d+[A-Z]{0,2}\.?\s+)?(\(?CONTINUED:?\)?:?(\s*\(\d+\))?|\(MORE\)|\(CONT(INUED|['’]D)\)|CONT['’]D:?)(?:\s+[A-Z]{0,2}\d+[A-Z]{0,2}\.?)?$/i;
 function headEl(s,raw){const m=s.match(HEAD);if(!m){const mh=GroveSlug.montageHead(s);return mh?{t:'h',x:mh.x,num:mh.num}:null;}let x=(m[2]+' '+m[3]).replace(/\s+/g,' ').trim(),num=m[1]||'';
@@ -1108,7 +1120,7 @@ function emph(s){s=String(s);if(!/[*_\\]/.test(s))return {x:s,em:null};let x='';
 const setF=(e,k,v)=>{(e.f=e.f||{})[k]=v;return e;};
 
 /* ---- plain text / Fountain ---- */
-function parseText(txt,fmt){const PL=fmt==='stage';let t=String(txt).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\t/g,'    ');
+function parseText(txt,fmt){const PL=fmt==='stage';CUE_LO=!PL;let t=String(txt).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\t/g,'    ');
   // boneyard and notes aren't on the page; a line that held nothing else goes with them
   if(/\/\*[\s\S]*?\*\/|\[\[/.test(t))t=t.replace(/\/\*[\s\S]*?\*\//g,'\u0001').replace(/\[\[(?:(?!\n[ \t]*\n)[\s\S])*?\]\]/g,'\u0001').split('\n').filter(l=>!(l.includes('\u0001')&&!l.replace(/\u0001/g,'').trim())).map(l=>l.replace(/\s*\u0001/g,'')).join('\n');
   let lines=t.split('\n');const T=tpFountain(lines);if(T)lines=lines.slice(T.n);
@@ -1350,7 +1362,7 @@ async function parsePDF(buf,onProgress,fmt){
         s+=it.s;prev=it;if(lx===null&&it.x>=L-10&&!/^\*+$/.test(it.s.trim()))lx=it.x;});
       s=s.replace(/\s+\*+\s*$/,'').replace(/^\*+\s+/,'');const raw=s;s=s.replace(/\s+/g,' ').trim();if(!s||JUNK.test(s))return;if(lx===null)lx=ln.items[0].x;seg.forEach(g=>g.s=g.s.replace(/\s+/g,' ').trim());pl.push({s,raw,x:lx,y:ln.y,seg:seg.filter(g=>g.s&&!JUNK.test(g.s))});});
     out.push(pl);});
-  const F=lookOver(out.flat().map(l=>l.s));const playCues=out.flat().filter(l=>/^[A-Z][A-Z .'’\-]{0,30}[.:](\s|$)/.test(l.s)&&!NOTCUE.test(l.s)).length;
+  CUE_LO=fmt!=='stage';const F=lookOver(out.flat().map(l=>l.s));const playCues=out.flat().filter(l=>/^[A-Z][A-Z .'’\-]{0,30}[.:](\s|$)/.test(l.s)&&!NOTCUE.test(l.s)).length;
   const look={heads:F.heads,act:F.act,sm:F.sm,play:playCues>=6,wide:playPdfWide(out,L),says:playSays(out.slice(0,2).flat().slice(0,30).map(l=>l.s).join('\n'))};
   // skip front matter (title pages)
   const starts=l=>HEAD.test(l.s)||/^FADE IN/.test(l.s)||(F.act+F.sm>0&&['act','sm'].includes(markKind(l.s)));
@@ -2815,7 +2827,7 @@ function elHTML(i){const e=S.els[i];if(isOmit(e))return `<div class="el t-a om" 
     else pre=`<div class="split" id="sc${k}" data-num="${esc(numPage(s))+' · '+lenT(s.e8)}" data-e8="" data-k="${k}">${esc(s.slug)}${s.split?' <span>Continues</span>':''}</div>`;}
   if(beatAt[i])pre=beatAt[i].map(b=>`<div class="beat" data-b="${b.id}"><span>${esc(beatName(b))}</span></div>`).join('')+pre;
   if(RA.has(i)||RC.has(i)){if(revStyle()==='full')cls+=RA.has(i)?' rv-add':' rv-chg';else pre+=`<div class="rvStar m-${S.unhead[i]?'a':e.t}" title="${RA.has(i)?'New in this draft':'Rewritten in this draft'}" aria-hidden="true"></div>`;}
-  return pre+`<div class="el ${cls}" data-i="${i}"${at}>${segHTML(i)}</div>`;}
+  return pre+tcPill(i)+`<div class="el ${cls}" data-i="${i}"${at}>${segHTML(i)}</div>`;}
 function renderScript(){const E=S.els;const ch=[];let pg=E.length?E[0].pg:1;E.forEach((e,i)=>{let pre='';if(e.pg!==pg){pg=e.pg;pre=`<div class="pb" data-pg="${esc(pgL(pg))}"${S.lock&&S.pgCol&&S.pgCol[pg]?` data-rc="${esc(revName(S.pgCol[pg]))}" style="--rc:${revHex(S.pgCol[pg])}"`:''}></div>`;}ch.push(['e'+i,pre+elHTML(i)]);});
   pagePaint(ch);}
 /* The page redraws only what changed (SV50). Each paragraph, with its page break, beat and split lines, is one piece; a piece is
@@ -2905,17 +2917,17 @@ function sizeTitle(){const t=$('#title');if(!t)return;const c=sizeTitle.c||(size
    the list, so its length is the whole scene's; under a shoot day, only the parts shot that day. */
 const navSt=()=>{if(!V.navO||V.navO.id!==S.id)V.navO={id:S.id,on:new Set(LS.get('sdesk.nvo.'+S.id)||[])};return V.navO.on;};
 const navShots=ks=>CAN.seeBd&&!SHARE_ID?ks.flatMap(k=>shotsIn(k)).sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true})):[];
-const navSmall=s=>[s.split&&!s.ret?'continues':'',s.ask&&!s.todR?'No Time Of Day':esc(todShow(s))+(s.ask?` From ${esc(s.from)}`:''),(s.mods||[]).length?esc(s.mods.map(GroveSlug.modLabel).join(' · ')):'',s.syn?esc(s.syn.slice(0,60)):''].filter(Boolean).join(' · ');
-function renderNav(ev){if(!(ev instanceof Event))RVC=null;syncCharFilter();const q=($('#navQ').value||'').trim().toLowerCase(),on=navSt();
-  const who=k=>!V.charF||sceneChars(SC[k]).some(o=>keyOf(o.name)===V.charF);let n=0,e8=0;const done=k=>(S.sc[SC[k].key]||{}).status==='shot';
+const navSmall=s=>[s.split&&!s.ret?'continues':'',s.ask&&!s.todR?'No Time Of Day':esc(todShow(s))+(s.ask?` From ${esc(s.from)}`:''),(s.mods||[]).length?esc(s.mods.map(GroveSlug.modLabel).join(' · ')):'',tcIn(SC.indexOf(s),'y').length?TC_N:'',s.syn?esc(s.syn.slice(0,60)):''].filter(Boolean).join(' · ');
+function renderNav(ev){if(!(ev instanceof Event))RVC=null;syncCharFilter();tcFilter();const q=($('#navQ').value||'').trim().toLowerCase(),on=navSt();
+  const who=k=>(!V.charF||sceneChars(SC[k]).some(o=>keyOf(o.name)===V.charF))&&(!V.tcF||tcIn(k,'y').length>0);let n=0,e8=0;const done=k=>(S.sc[SC[k].key]||{}).status==='shot';
   const html=sceneGroups().map(g=>{const m=new Map();g.ks.forEach(k=>{const id=SC[k].grp||SC[k].key;(m.get(id)||m.set(id,[]).get(id)).push(k);});
     const rows=[...m].map(([id,all])=>{const ks=all.filter(who);if(!ks.length)return '';const s=SC[all[0]],sh=navShots(all),many=all.length>1,fr=FR.length?frOfScene(all[0]):[],frs=fr.length>1,fq=!!q&&/\d/.test(q)&&frs&&fr.some(f=>f.num.toLowerCase()===q);
       const hit=k=>(SC[k].num+' '+SC[k].slug+' '+SC[k].set).toLowerCase().includes(q),hs=q&&/\d/.test(q)?sh.filter(u=>u.label.toLowerCase().startsWith(q)):[];if(q&&!ks.some(hit)&&!hs.length&&!fq)return '';
       n+=ks.length;const e=ks.reduce((t,k)=>t+SC[k].e8,0);e8+=e;const op=on.has(id)||fq||!!q&&(many&&!hit(all[0])||hs.length>0&&!ks.some(hit)),can=many||frs||sh.length>0,c=CAN.edit&&!SHARE_ID?rvIn(id).length:0;
       const kids=op&&can?`<div class="sKids">${many?ks.map(k=>`<button class="sPt${k===cur?' cur':''}${SC[k].fr?' fr':''}" data-k="${k}"><b class="n mono">${esc(SC[k].fr||'pt '+(SC[k].pt||''))}</b><span>${esc(SC[k].set||SC[k].slug)}<small>${navSmall(SC[k])}</small></span><span class="e">${done(k)?'✓ ':''}${lenT(SC[k].e8)}</span></button>${frs?frRows(k):''}`).join(''):frs?frRows(all[0]):''}${sh.length?`<div class="sSh"><span>Shots</span>${sh.map(u=>`<button class="sS${isSug(u)?' sug':''}${V.shot===u.id?' on':''}" data-su="${esc(u.id)}" title="${esc([specTxt(u),u.desc].filter(Boolean).join(' · '))}">${esc(u.label)}</button>`).join('')}</div>`:''}</div>`:'';
       return `<div class="sRow${all.includes(cur)?' cur':''}" data-k="${all[0]}" data-ks="|${all.join('|')}|">${can?`<button class="sTw" data-tw="${esc(id)}" aria-expanded="${op}" aria-label="${op?'Close':'Open'} Scene ${esc(s.base||s.num)}">${op?'▾':'▸'}</button>`:'<i></i>'}<button class="sGo"><span class="n">${esc(many?s.base||s.num:numTxt(s))}</span><span class="s">${isPlay()?esc(s.set||playName(s))+`<small class="plPp">${[s.tod,ppOf(all)].filter(Boolean).map(esc).join(' · ')}</small>${s.syn?`<small>${esc(s.syn.slice(0,60))}</small>`:''}`:`${esc((s.ie?s.ie+'. ':'')+s.set)}<small>${many?navSmall(s).replace(/^continues( · )?/,''):navSmall(s)}</small>`}</span></button><button class="rvDot" data-rvd="${esc(id)}" title="${c} To Review" aria-label="Review Scene ${esc(s.base||s.num)}" ${c?'':'hidden'}></button><span class="e">${ks.every(done)?'✓ ':''}${lenT(e)}</span></div>${kids}`;}).join('');
-    if(g.tv&&rows){const shut=!q&&!V.charF&&tvShut().has(g.id);return `<button class="sDay sTv" data-tva="${g.id}" aria-expanded="${!shut}"><span>${shut?'▸':'▾'} ${esc(g.t)}</span><b class="mono">${ord8(g.ks)}</b></button>${shut?'':rows}`;}return rows?(g.t?`<div class="sDay${g.act?' sAct':''}">${esc(g.t)}<span>${g.act?playLen(g.ks).split(' · ').map(x=>`<i>${esc(x)}</i>`).join(' · '):ord8(g.ks)}</span></div>`:'')+rows:'';}).join('');
-  syncOrd();$('#navCount').textContent=!SC.length?'':V.charF?isPlay()?playPg(e8):`${n} · ${lenT(e8)} pgs`:UNITS[FM().unit].sum(nScenes(),sceneTotal());
+    if(g.tv&&rows){const shut=!q&&!V.charF&&!V.tcF&&tvShut().has(g.id);return `<button class="sDay sTv" data-tva="${g.id}" aria-expanded="${!shut}"><span>${shut?'▸':'▾'} ${esc(g.t)}</span><b class="mono">${ord8(g.ks)}</b></button>${shut?'':rows}`;}return rows?(g.t?`<div class="sDay${g.act?' sAct':''}">${esc(g.t)}<span>${g.act?playLen(g.ks).split(' · ').map(x=>`<i>${esc(x)}</i>`).join(' · '):ord8(g.ks)}</span></div>`:'')+rows:'';}).join('');
+  syncOrd();$('#navCount').textContent=!SC.length?'':V.charF||V.tcF?isPlay()?playPg(e8):`${n} · ${lenT(e8)} pgs`:UNITS[FM().unit].sum(nScenes(),sceneTotal());
   const L=$('#sceneList');morph(L,html||`<div class="pSub" style="padding:10px">${SC.length?'No Matches':'0 Scenes'}</div>`);rvPaint();}
 // the rows that stand for scene k: its scene's, and its own part's when that is open
 const navRows=k=>[document.querySelector(`#sceneList .sRow[data-ks*="|${k}|"]`),document.querySelector(`#sceneList .sPt[data-k="${k}"]`)].filter(Boolean);
@@ -3045,7 +3057,7 @@ function panelScene(){const s=SC[cur];if(!s)return '';const st=S.sc[s.key]||{};c
     needs:()=>scSec('needs','Location Needs',false,N.length?mono(N.length):'',needs),
     pac:()=>scSec('pac','Permits, Approvals, Clearances',false,pac.n?mono(pac.n):'',pac.html),
     special:()=>scSec('special',NYU()?'Special Scenes':'Safety',false,R.length?(NYU()?'Level '+mono(lv):nOf(R.length,'Flag')):'',special)};
-  return head+fx('sc').map(id=>P[id]?P[id]():SC_MORE[id]?SC_MORE[id](s,st,cur):'').join('');}
+  return head+fx('sc').map(id=>id==='els'?P.els()+tcPart(cur):P[id]?P[id]():SC_MORE[id]?SC_MORE[id](s,st,cur):'').join('');}
 /* What heading tags DO (Dec 16, 08:28–08:42). Script Desk suggests, she confirms or says no, the same as tagging.
    - Intercut (phone too) and Split Screen: a part per set, each its own strip, shooting location and the cast physically
      there (st.ic = {k:'ic'|'ss', on:1, sides:[{ie,set,cast:[names]}]}). For timing each side carries the whole scene's
@@ -3238,7 +3250,7 @@ document.addEventListener('focusout',e=>{const t=e.target;if(t)t._typing=false;i
    filters, one row (folded behind Filters when the view is narrow); they hold while you work and clear with Clear. The bar is brought
    up to date in place, so typing in Search keeps the cursor; only the tables are redrawn. */
 // the tabs are the format's (BD74)
-const bdTabs=()=>fx('bd');const BD_F=['set','cast','cat','dn','day','st'];
+const bdTabs=()=>fx('bd');const BD_F=['set','cast','cat','dn','day','st','tc'];
 const bdTab=()=>bdTabs().some(x=>x[0]===V.bdTab)?V.bdTab:bdTabs()[0][0];
 const bdF=()=>{V.bdF=V.bdF||{};return V.bdF[bdTab()]||(V.bdF[bdTab()]={q:''});};
 const isNightT=t=>/NIGHT|EVENING|DUSK|MIDNIGHT/i.test(t||'');const isDayT=t=>!isNightT(t)&&/DAY|MORNING|AFTERNOON|DAWN|NOON|SUNRISE|SUNSET|MAGIC/i.test(t||'');
@@ -3246,7 +3258,7 @@ const timesOf=s=>s.tods&&s.tods.length>1?s.tods:[s.todR||s.tod||''];
 // a time of day in the production's strip colors (BD47), its words dark or light so they read on it
 function todPill(ie,tm){if(!tm)return '';const bg=stripColor(ie,tm);const [r,g,b]=[1,3,5].map(i=>parseInt(bg.slice(i,i+2),16)||0);return `<span class="pill tod" style="background:${esc(bg)};color:${(r*299+g*587+b*114)/1000>140?'#111':'#fff'}">${esc(TCASE(tm.toLowerCase()))}</span>`;}
 function bdMatch(s,f){if(f.set&&keyOf(s.set||'')!==f.set)return false;if(f.cast&&!sceneChars(s).some(o=>keyOf(o.name)===f.cast))return false;if(f.cat&&!sceneEls(s,f.cat).length)return false;
-  if(f.dn&&!timesOf(s).some(f.dn==='d'?isDayT:isNightT))return false;if(f.day&&sdayOf(s)!==f.day)return false;if(f.st&&(stOf(s)||'none')!==f.st)return false;return true;}
+  if(f.dn&&!timesOf(s).some(f.dn==='d'?isDayT:isNightT))return false;if(f.day&&sdayOf(s)!==f.day)return false;if(f.st&&(stOf(s)||'none')!==f.st)return false;if(f.tc&&!tcIn(SC.indexOf(s),'y').length)return false;return true;}
 const bdHas=(q,...x)=>!q||x.join(' ').toLowerCase().includes(q);
 function bdBarHTML(){const T=bdTab(),f=bdF();const opt=(v,l,on)=>`<option value="${esc(v)}" ${on?'selected':''}>${esc(l)}</option>`;const uniq=L=>[...new Map(L).entries()];
   const sets=uniq(SC.map(s=>[keyOf(s.set||''),s.set||''])).filter(x=>x[0]).sort((a,b)=>a[1].localeCompare(b[1]));const ppl=uniq(SC.flatMap(s=>sceneChars(s).map(o=>[keyOf(o.name),o.name]))).sort((a,b)=>a[1].localeCompare(b[1]));
@@ -3254,13 +3266,13 @@ function bdBarHTML(){const T=bdTab(),f=bdF();const opt=(v,l,on)=>`<option value=
   const sel=(k,l,L)=>`<select class="in${f[k]?' on':''}" data-bf2="${k}" aria-label="${l}" ${L.length||f[k]?'':'disabled'}><option value="">${l}</option>${L.map(([v,n])=>opt(v,n,f[k]===v)).join('')}</select>`;const n=BD_F.filter(k=>f[k]).length;
   return `<div class="bdTabs" role="tablist">${bdTabs().map(([id,l])=>`<button role="tab" data-bt="${id}" aria-selected="${id===T}" class="${id===T?'on':''}">${l}</button>`).join('')}</div>
    <div class="bdFil${V.bdFo?' open':''}"><input class="in" type="search" id="bdQ" placeholder="Search" aria-label="Search ${bdTabs().find(x=>x[0]===T)[1]}" value="${esc(f.q||'')}"><button class="btn sm bdFo${n?' on':''}" data-bfo="1" aria-expanded="${!!V.bdFo}">Filters${n?' '+mono(n):''}</button>
-   <div class="bdSel">${sel('set',isPlay()?'Setting':'Set',sets)}${sel('cast',isPlay()?'Character':'Cast',ppl)}${sel('cat','Category',cats)}${isPlay()?'':sel('dn','Day/Night',[['d','Day'],['n','Night']])+sel('day','Script Day',days)+sel('st','Status',STATUS.map(([v,l])=>[v||'none',l]))}</div><button class="btn sm" data-bcl="1" ${n||f.q?'':'disabled'}>Clear</button></div>`;}
+   <div class="bdSel">${sel('set',isPlay()?'Setting':'Set',sets)}${sel('cast',isPlay()?'Character':'Cast',ppl)}${sel('cat','Category',cats)}${isPlay()?'':sel('dn','Day/Night',[['d','Day'],['n','Night']])+sel('day','Script Day',days)+sel('st','Status',STATUS.map(([v,l])=>[v||'none',l]))+(tcAny()||f.tc?`<button type="button" class="btn${f.tc?' on':''}" data-btc="1" aria-pressed="${!!f.tc}">${TC_N}</button>`:'')}</div><button class="btn sm" data-bcl="1" ${n||f.q?'':'disabled'}>Clear</button></div>`;}
 const bdLinks=ks=>ks.map(k=>`<span class="scLk" data-bgo2="${k}" role="button" tabindex="0" title="${esc((SC[k].ie?SC[k].ie+'. ':'')+SC[k].set)}">${esc(SC[k].num)}</span>`).join('');
 const bdNil=(n,any)=>`<tr class="nil"><td colspan="${n}">${any?'No Matches':'Nothing Yet'}</td></tr>`;
 function bdBodyHTML(){const T=bdTab(),f=bdF(),q=(f.q||'').trim().toLowerCase();const ks=SC.map((s,k)=>k).filter(k=>bdMatch(SC[k],f));const tw=x=>`<div class="tblWrap"><table class="t">${x}</table></div>`;const anyF=!!q||BD_F.some(k=>f[k]);
   if(T==='sc'){const rows=ks.filter(k=>{const s=SC[k];return bdHas(q,s.num,s.slug,s.set,s.syn,...(s.mods||[]).map(GroveSlug.modLabel),...CATS.flatMap(([c])=>sceneEls(s,c).map(o=>o.name)));});
     const cell=s=>CATS.filter(([c])=>!isChar(c)).map(([c,n])=>{const l=sceneEls(s,c);return l.length?`<div class="bdEl" style="${catSty(c)}"><i></i><b>${esc(n)}</b> ${esc(l.map(o=>o.name).join(', '))}</div>`:'';}).join('');
-    return tw(`<thead><tr><th>Sc</th><th>I/E</th><th>Set</th><th>Synopsis</th><th>Time</th><th>Length</th><th>Cast</th><th>Featured Extras</th><th>Elements</th><th>Script Day</th><th>Status</th><th>Pg</th></tr></thead><tbody>${rows.map(k=>{const s=SC[k];return `<tr><td class="n"><b>${esc(s.num)}</b></td><td class="n">${esc(s.ie)}</td><td class="bdSet">${esc(s.set)}${(s.mods||[]).map(m=>` <span class="bdMod">· ${esc(GroveSlug.modLabel(m))}</span>`).join('')}</td><td class="bdSyn">${esc(s.syn||'')}</td><td>${timesOf(s).map(x=>todPill(s.ie,x)).join(' ')}</td><td class="n">${lenT(s.e8)}</td><td>${esc(sceneCast(s).map(o=>o.name).join(', '))}</td><td>${esc(sceneDay(s).map(o=>o.name).join(', '))}</td><td class="bdEls">${cell(s)}</td><td class="n">${esc(sdayOf(s))}</td><td>${stOf(s)?esc((STATUS.find(x=>x[0]===stOf(s))||['',''])[1]):''}</td><td class="n">${s.pg}</td></tr>`;}).join('')||bdNil(12,anyF)}</tbody>`);}
+    return tw(`<thead><tr><th>Sc</th><th>I/E</th><th>Set</th><th>Synopsis</th><th>Time</th><th>Length</th><th>Cast</th><th>Featured Extras</th><th>Elements</th><th>Script Day</th><th>Status</th><th>Pg</th></tr></thead><tbody>${rows.map(k=>{const s=SC[k];return `<tr><td class="n"><b>${esc(s.num)}</b></td><td class="n">${esc(s.ie)}</td><td class="bdSet">${esc(s.set)}${(s.mods||[]).map(m=>` <span class="bdMod">· ${esc(GroveSlug.modLabel(m))}</span>`).join('')}${tcIn(k,'y').length?`<div>${tcTag(tcIn(k,'y').length)}</div>`:''}</td><td class="bdSyn">${esc(s.syn||'')}</td><td>${timesOf(s).map(x=>todPill(s.ie,x)).join(' ')}</td><td class="n">${lenT(s.e8)}</td><td>${esc(sceneCast(s).map(o=>o.name).join(', '))}</td><td>${esc(sceneDay(s).map(o=>o.name).join(', '))}</td><td class="bdEls">${cell(s)}</td><td class="n">${esc(sdayOf(s))}</td><td>${stOf(s)?esc((STATUS.find(x=>x[0]===stOf(s))||['',''])[1]):''}</td><td class="n">${s.pg}</td></tr>`;}).join('')||bdNil(12,anyF)}</tbody>`);}
   if(T==='loc'){const m=new Map();ks.forEach(k=>{const s=SC[k];const id=(s.ie+'|'+s.set).toLowerCase();const o=m.get(id)||{ie:s.ie,set:s.set,ks:[],g:new Set(),e:0,t:new Set()};o.ks.push(k);o.g.add(s.grp||s.key);o.e+=s.e8;timesOf(s).forEach(x=>x&&o.t.add(x));m.set(id,o);});const L=[...m.values()].filter(o=>bdHas(q,o.ie,o.set)).sort((a,b)=>b.e-a.e);
     return tw(`<thead><tr><th>I/E</th><th>Set</th><th>Time</th><th>Scenes</th><th>Count</th><th>Length</th></tr></thead><tbody>${L.map(o=>`<tr><td class="n">${esc(o.ie)}</td><td class="bdSet">${esc(o.set)}</td><td>${[...o.t].map(x=>todPill(o.ie,x)).join(' ')}</td><td class="bdSc">${bdLinks(o.ks)}</td><td class="n">${o.g.size}</td><td class="n">${lenT(o.e)}</td></tr>`).join('')||bdNil(6,anyF)}</tbody>`);}
   if(T==='els'){const on=new Set(ks);const all=allEls();const L=CATS.filter(([c])=>all[c]&&!(isPlay()&&PL_TAB[c])&&(!f.cat||f.cat===c)).flatMap(([c,n])=>[...all[c].values()].map(o=>({c,n,o,ks:o.ks.filter(k=>on.has(k))})).filter(x=>x.ks.length&&bdHas(q,x.o.name,n)).sort((a,b)=>b.ks.length-a.ks.length||a.o.name.localeCompare(b.o.name)));
@@ -3271,6 +3283,7 @@ function renderReport(){if(V.view==='rehearse'){renderRh();return;}if(V.view==='
 $('#reportWrap').addEventListener('input',e=>{if(e.target.id!=='bdQ')return;bdF().q=e.target.value;renderReport();});
 $('#reportWrap').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.bf2;if(!k)return;bdF()[k]=e.target.value;renderReport();});
 $('#reportWrap').addEventListener('click',e=>{const T=e.target.closest('[data-bt]');if(T){const w=$('#reportWrap');V.bdY=V.bdY||{};V.bdY[bdTab()]=w.scrollTop;V.bdTab=T.dataset.bt;saveUI();renderReport();w.scrollTop=V.bdY[V.bdTab]||0;return;}
+  if(e.target.closest('[data-btc]')){const f=bdF();f.tc=f.tc?'':'1';renderReport();return;}
   if(e.target.closest('[data-bfo]')){V.bdFo=!V.bdFo;renderReport();return;}
   if(e.target.closest('[data-bcl]')){V.bdF[bdTab()]={q:''};renderReport();$('#bdQ').focus();return;}
   const g=e.target.closest('[data-bgo2]');if(g){setView('script');setCur(+g.dataset.bgo2,true);return;}
@@ -3323,7 +3336,7 @@ function showSelDock(){dockMode='sel';const d=$('#dock');d.hidden=false;d.classN
   d.innerHTML=`<div class="dkRow dkMain">${mkM?`<button class="btn sm dkB mkB" data-mkd="on" aria-pressed="${MK.on}" title="Markup Mode (M)"><span>Markup<i> Mode</i></span></button>`:'<span class="dkSlot" data-slot="markup" aria-hidden="true"></span>'}${mkM&&MK.on?`<button class="btn sm dkB" data-mkd="x" title="Cross Out (Delete)"><span>Cross Out</span></button><button class="btn sm dkB" data-mkd="t" aria-haspopup="true" aria-expanded="false"><span>${esc(mkDkT())} ▾</span></button>`:''}${main.map(k=>T[k]).join('')}${mo?pane('more','More','More'):''}</div>
   <div class="dkPane" data-pane="hl" hidden><span class="dkDots">${dots(-1)}</span></div>
   ${ed?`<div class="dkPane" data-pane="tag" hidden>${rec.length?`<div class="chips">${rec.map(c=>`<button class="chip" data-d="tag" data-cat="${c}" style="${catSty(c)}"><i></i>${esc(CAT[c].name)}</button>`).join('')}</div>`:''}<div class="tagPick"><input class="in" id="dkTag" placeholder="Tag As" aria-label="Tag As" autocomplete="off" spellcheck="false"><div class="tagList" id="dkTagList" hidden></div></div></div>`:''}
-  ${mo?`<div class="dkPane dkMore" data-pane="more" hidden>${rest.map(k=>T[k]).join('')}${ed&&isPlay()?it('enter','Mark An Entrance')+it('exit','Mark An Exit')+it('act','Mark As Act')+it('scene','Mark As Scene')+it('split','Split Into Parts Here')+it('beat','Story Beat')+it('risk',NYU()?'Special Scene…':'Safety Flag…'):ed?it('scene','Mark As Scene Heading')+(fmtId()==='tv'?it('act','Mark As Act'):'')+it('split','Split Into Parts Here')+it('own','Make Its Own Scene')+it('beat','Story Beat')+it('dcut','Cut On The Day')+it('risk',NYU()?'Special Scene…':'Safety Flag…')+it('need','Location Need')+it('clear','Clearance'):''}${curSel.ink?it('circle','Keep The Circle'):''}</div>`:''}`;
+  ${mo?`<div class="dkPane dkMore" data-pane="more" hidden>${rest.map(k=>T[k]).join('')}${ed&&!isPlay()&&curSel&&/^(c|d|p|a)$/.test((S.els[tcBack(curSel.s[0])]||{}).t)?it('tc',(tcAll()[tcBack(curSel.s[0])]||{}).v==='y'?'Not To Camera':TC_N):''}${ed&&isPlay()?it('enter','Mark An Entrance')+it('exit','Mark An Exit')+it('act','Mark As Act')+it('scene','Mark As Scene')+it('split','Split Into Parts Here')+it('beat','Story Beat')+it('risk',NYU()?'Special Scene…':'Safety Flag…'):ed?it('scene','Mark As Scene Heading')+(fmtId()==='tv'?it('act','Mark As Act'):'')+it('split','Split Into Parts Here')+it('own','Make Its Own Scene')+it('beat','Story Beat')+it('dcut','Cut On The Day')+it('risk',NYU()?'Special Scene…':'Safety Flag…')+it('need','Location Need')+it('clear','Clearance'):''}${curSel.ink?it('circle','Keep The Circle'):''}</div>`:''}`;
   placeDock();if(d.scrollWidth>d.clientWidth+1){d.classList.add('tight');placeDock();}}
 // one of Tag, Highlight ▾ and More opens under the row at a time
 function dkPane(p){const d=$('#dock');let on=null;d.querySelectorAll('[data-pane]').forEach(x=>{x.hidden=x.dataset.pane!==p;if(!x.hidden)on=x;});d.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-expanded',String(!!on&&b.dataset.p===p)));placeDock();
@@ -3371,6 +3384,7 @@ dock.addEventListener('click',e=>{dockTouch=Date.now();const b=e.target.closest(
   if(d==='pane'){const p=b.dataset.p,was=dkOpen();try{hlPickClose();}catch(x){}if(was===p){dkFold();return;}if(p==='hl')hlPickOpen();else dkPane(p);return;}
   if(d==='circle'&&curSel&&curSel.ink){pushUndo();(S.ink||(S.ink=[])).push(curSel.ink);window.getSelection().removeAllRanges();hideDock();renderInk();scheduleSave();return;}
   if(d==='hl'&&curSel){V.lastHl=+b.dataset.c;saveUI();addAnno({k:'hl',c:+b.dataset.c});window.getSelection().removeAllRanges();hideDock();return;}
+  if(d==='tc'&&curSel){const i=tcBack(curSel.s[0]);window.getSelection().removeAllRanges();hideDock();tcSet([i],(tcAll()[i]||{}).v==='y'?0:1);return;}
   if(d==='beat'&&curSel){let i=curSel.s[0];while(i>0&&isDl(S.els[i]))i--;window.getSelection().removeAllRanges();hideDock();beatDialog(null,i);return;}
   if(isPlay()&&curSel&&(d==='enter'||d==='exit')){frDock(d==='enter'?'in':'out');return;}
   if(isPlay()&&curSel&&(d==='act'||d==='scene')){playMark(d==='act');return;}if(fmtId()==='tv'&&curSel&&d==='act'){const i=curSel.s[0];window.getSelection().removeAllRanges();hideDock();tvMark(i);return;}if(d==='setup'&&isPlay())return;
@@ -3626,6 +3640,7 @@ function openHelp(){openModal(`<h3>How It Works</h3><div class="helpSecs">
  <details class="sec" data-sec="help.mark" ${secOpen('help.mark',true)?'open':''}><summary>Mark Up</summary><p>Select words in the script. The pop-up beside them has <b>Note</b>, <b>Shot</b>, <b>Tag</b>, <b>Highlight</b> and <b>More</b>. Click marked words to edit or remove them.</p></details>
  <details class="sec" data-sec="help.tag" ${secOpen('help.tag',false)?'open':''}><summary>Tag And Break Down</summary><p>A tag adds its element to the scene on the <b>Scene</b> tab. The <b>Elements</b> tab is where an element is renamed, merged or moved. The <b>Breakdown</b> view has tabs for <b>Scenes</b>, <b>Locations</b>, <b>Elements</b> and <b>Shooting</b>.</p></details>
  <details class="sec" data-sec="help.review" ${secOpen('help.review',false)?'open':''}><summary>Review</summary><p>What Script Desk spots, and changes from Shot Plot and The Grove, wait on the <b>Review</b> tab, by scene. <b>✓</b> accepts, <b>×</b> dismisses. A dot in the scene list marks a scene with something to review.</p></details>
+ <details class="sec" data-sec="help.tc" ${secOpen('help.tc',false)?'open':''}><summary>To Camera</summary><p>A line with (to camera) beside or under the name is marked <b>To Camera</b>. A look at camera, and a speech that keeps going after one, wait on the <b>Review</b> tab. <b>To Camera</b>, under <b>More</b> with words selected, marks or unmarks any line.</p></details>
  <details class="sec" data-sec="help.pass" ${secOpen('help.pass',false)?'open':''}><summary>Passes</summary><p>The menu at the left of the bar under the script sets the tools, layers and side panel for one job: <b>Breakdown</b>, <b>Lining</b>, <b>Notes</b>, <b>Revisions</b> or <b>Markup</b>. Every other tool is under <b>More</b>.</p></details>
  <details class="sec" data-sec="help.markup" ${secOpen('help.markup',false)?'open':''}><summary>Markup Mode</summary><p>Turn on <b>Markup Mode</b> with <b>M</b> or from the pop-up beside selected words, then click in the script and type. What you add and cross out shows in your color and never changes the writer’s draft. <b>Marked</b>, <b>Applied</b> and <b>Original</b> under the script show it three ways. Click a suggestion to reply.</p><p>With <b>I’m The Writer</b> on, in the draft menu, a suggestion has <b>Accept</b> and <b>Reject</b>, and <b>Make Draft</b> puts the accepted ones into one new draft.</p></details>
  <details class="sec" data-sec="help.shots" ${secOpen('help.shots',false)?'open':''}><summary>Shots</summary><p>Select exactly what one shot covers and choose <b>Shot</b>. Its line runs down the page from the first word to the last. <b>Coverage</b> on the Scene tab shows what each shot covers.</p></details>
@@ -3733,7 +3748,7 @@ const FIELDS=[['gGone','a','copy'],['gRm','o','copy'],['rep','o','copy'],['v','f
   ['alias','o','copy',{u:1}],['notCast','o','copy',{u:1}],['dayP','o','match',{u:1}],['gIn','o','copy'],['gLk','f','keep',{f:o=>o.gLk?1:0}],['gOf','z','match'],['gAns','o','copy'],['gRen','o','copy'],['renLog','a','copy'],['minorsG','o','copy'],['minors','o','copy',{u:1,i:1}],['clear','o','copy',{u:1,i:1}],['clearNo','o','copy',{u:1}],['needNo','o','copy',{u:1}],
   ['pass','s','keep',{m:1}],['locNeeds','o','copy',{u:1}],['permits','o','copy',{u:1,i:1}],['permitNo','o','copy',{u:1}],['credit','s','keep',{r:1,l:5}],['contact','s','keep'],['ep','s','own',{u:1,r:1,l:2}],['epT','s','own',{u:1,r:1,l:3}],['tp','z','own'],['chars','z','own'],['outl','z','new'],['shareOpt','z','keep',{l:6}],['bdEdit','o','new',{u:1}],
   ['chunks','n','new',{m:1}],['example','b','new'],['fam','s','match',{m:1}],['next','s','new'],['lock','z','copy',{r:1}],['pgLab','z','new'],['pgCol','z','new'],['shotLog','a','copy'],['made','n','new'],['sum','f','new',{f:()=>dfSum()}],
-  ['geo','z','new',{u:1,r:1}],['inf','z','own',{u:1}],['mpp','n','keep',{u:1}],['catsP','r','keep'],['fmt','f','keep',{f:o=>fmtId(o),u:1,r:1}],['ser','s','keep',{u:1,r:1}],['epk','s','keep',{u:1,r:1}],['acts','o','match',{u:1,r:1}],['mk','a','new',{u:'id',i:1}],['rp','a','match',{u:'id',i:1}],
+  ['geo','z','new',{u:1,r:1}],['inf','z','own',{u:1}],['mpp','n','keep',{u:1}],['catsP','r','keep'],['fmt','f','keep',{f:o=>fmtId(o),u:1,r:1}],['ser','s','keep',{u:1,r:1}],['epk','s','keep',{u:1,r:1}],['acts','o','match',{u:1,r:1}],['tc','o','match',{u:1,r:1}],['mk','a','new',{u:'id',i:1}],['rp','a','match',{u:'id',i:1}],
   ['ent','a','match',{u:'id'}],['frL','a','match',{u:'id'}],['looks','o','copy',{u:1}],['wear','a','match',{u:'id'}],['cosW','o','copy',{u:1}],['qc','n','keep',{u:1}],
   ['rh','a','match',{u:'id',i:1}],['ply','o','copy',{u:1}],['plyE','o','copy',{u:1,i:1}],['pc','z','copy',{u:1,r:1}],['pb','a','match',{u:'id',i:1}],['pbs','o','copy',{u:1}],['pf','a','match',{u:'id',i:1}]];
 const FK={};FIELDS.forEach(([k,t,d,o])=>{FK[k]=Object.assign({t,d},o);});
@@ -4233,7 +4248,7 @@ function sidesPDF(o){const {jsPDF}=window.jspdf;const half=!!o.half;const doc=br
       if(start){doc.setFont('courier','normal');doc.setFontSize((q.e.t==='h'?12:9)*sc);const pt=half&&/^(.+?) (pt \d+)$/.exec(start.num);// in a half page's margin "4 pt 1" takes two lines
         const num=(x,al)=>{if(!pt)return doc.text(pdfSafe(start.num),x,Y(q.row),{align:al});doc.text(pdfSafe(pt[1]),x,Y(q.row),{align:al});const z=doc.getFontSize();doc.setFontSize(6);doc.text(pt[2],x,Y(q.row)+7,{align:al});doc.setFontSize(z);};
         num(X(96),'right');if(q.e.t==='h')num(X(552),'left');}
-      else if(isPlay()&&isOmit(q.e)){doc.setFont('courier','normal');doc.setFontSize(9*sc);doc.text(pdfSafe(q.e.num),X(96),Y(q.row),{align:'right'});}});
+      else if(isPlay()&&isOmit(q.e)){doc.setFont('courier','normal');doc.setFontSize(9*sc);doc.text(pdfSafe(q.e.num),X(96),Y(q.row),{align:'right'});}if(!o.full&&sel)tcPrint(doc,q.i,X(540),Y(q.row),sc);});
     doc.setTextColor(0);if(!o.full&&o.cross!==false)crossOut(doc,lay,inSel,q=>[X(104),X(544),YY(72+q.r0*lh-2),YY(72+q.r1*lh+1)],sc);});
   return {blob:doc.output('blob'),pages:seq.length,sheets:doc.getNumberOfPages()};}
 // the whole script as plain pages: no marks, its own name at the top
@@ -4318,9 +4333,10 @@ function buildDraft(res,label){const oldE=S.els,newE=res.els;const A=tokenize(ol
     const [hs,ht]=A.range[s.at==null?s.i:s.at];let hm=0;for(let k=hs;k<ht;k++)if(ma[k]>=0&&B.T[ma[k]].e===best)hm++;const headSame=best>=0&&ht>hs&&hm>=.8*(ht-hs);
     if(best>=0&&(bc>=.3*tot||headSame))claims.push({s,key:'h'+best,ne:best,bc,tot});else cutScenes.push({num:s.num,slug:s.slug,e8:s.e8});});
   claims.sort((x,y)=>y.bc-x.bc).forEach(c=>{if(!c.forced&&Object.values(keyMap).some(m=>m.key===c.key)){cutScenes.push({num:c.s.num,slug:c.s.slug,e8:c.s.e8});return;}keyMap[c.s.key]={key:c.key,ne:c.ne,old:c.s,bc:c.bc,tot:c.tot,forced:!!c.forced};});
-  const N={v:1,id:'s'+uid(),title:S.title,ep:res.ep||'',epT:res.epT||'',tp:res.tp&&Object.keys(res.tp).length?res.tp:null,geo:res.geo||null,inf:res.inf||null,chars:res.chars||null,outl:res.outl||null,draft:label,prev:S.id,updated:Date.now(),R:res.R||54,els:newE,chunks:0,sc:{},an:[],splits:{},unhead:{},acts:{},gn:[],beats:[],setups:[],days:[],lost:[]};dfCarry(N);
+  const N={v:1,id:'s'+uid(),title:S.title,ep:res.ep||'',epT:res.epT||'',tp:res.tp&&Object.keys(res.tp).length?res.tp:null,geo:res.geo||null,inf:res.inf||null,chars:res.chars||null,outl:res.outl||null,draft:label,prev:S.id,updated:Date.now(),R:res.R||54,els:newE,chunks:0,sc:{},an:[],splits:{},unhead:{},acts:{},tc:{},gn:[],beats:[],setups:[],days:[],lost:[]};dfCarry(N);
   // what was turned down stays turned down: a word by its line, a flag by its scene
   N.spotNo={};Object.keys(S.spotNo||{}).forEach(k=>{if(k.startsWith('brk|')){const j=first(+k.slice(4));if(j>=0)N.spotNo['brk|'+j]=1;return;}const h=/^h\|(.+)\|([^|]+)$/.exec(k);if(!h){N.spotNo[k]=1;return;}const m=keyMap[h[1]];if(m)N.spotNo['h|'+m.key+'|'+h[2]]=1;});
+  if(!isPlay())tcCarry(N,newE,major);
   const fromLabel=S.draft||'the previous draft';
   Object.keys(S.sc).forEach(k0=>{let k=k0,m=keyMap[k0];let nk=m&&m.key;const tl=k0.match(/^(.*)(~\d+)$/);if(!m&&tl&&keyMap[tl[1]]){m=keyMap[tl[1]];nk=m.key+tl[2];}if(m){const v=JSON.parse(JSON.stringify(S.sc[k0]));const o=N.sc[nk];if(o){(v.els||[]).forEach(x=>{o.els=o.els||[];if(!o.els.some(y=>y.cat===x.cat&&keyOf(y.name)===keyOf(x.name)))o.els.push(x);});}else N.sc[nk]=v;}});
   Object.keys(S.splits).forEach(i=>{const sp=S.splits[i];if(sp&&sp.act){const a=fwd(+i,elSc[i]>=0?SC[elSc[i]].end:+i);if(a>=0)N.splits[a]=JSON.parse(JSON.stringify(sp));return;}const s=SC.find(x=>x.i===+i&&(x.manual||x.split));if(s&&keyMap[s.key])N.splits[keyMap[s.key].ne]=JSON.parse(JSON.stringify(sp));});
@@ -5147,7 +5163,7 @@ function suggestOff(u){if(u.offTouched)return;const wide=/^(WS|2-shot)$/.test(u.
   if(wide||!hit.length){u.off=[];return;}const pos=n=>{const ws=[n,...n.split(' ').filter(w=>w.length>2)];return Math.min(...ws.map(w=>{const m=D.search(new RegExp('\\b'+w.replace(/[^A-Z0-9 ]/g,'')+'\\b'));return m<0?1e9:m;}));};const who=hit.sort((a,b)=>pos(a)-pos(b))[0];u.off=[];for(let i=u.e0;i<=u.e1;i++)if(/^(d|ly)$/.test(S.els[i].t)&&speakerOf(i)!==who)u.off.push(i);}
 function shotById(id){return S&&(S.setups.find(u=>u.id===id)||realShots().find(u=>u.id===id));}
 // one of the Shot List's shots: everything about it is changed there
-function realCard(u,inl){return `<div class="mnote shotCard real${inl?' inl':''}" data-sc="${u.id}" style="--nc:${SHOTCOL[u.id]||'var(--accent)'}"><div class="scHead"><b class="scNm">${esc(u.label)}</b><span class="scSpec">${esc(specTxt(u))}</span><span class="sp"></span><button class="mnBtn" data-sx title="Done (Esc)" aria-label="Close">×</button></div>${u.desc?`<div class="scRd">${esc(u.desc)}</div>`:''}<div class="scBar"><span class="pill">The Grove · Shot List</span></div></div>`;}
+function realCard(u,inl){return `<div class="mnote shotCard real${inl?' inl':''}" data-sc="${u.id}" style="--nc:${SHOTCOL[u.id]||'var(--accent)'}"><div class="scHead"><b class="scNm">${esc(u.label)}</b><span class="scSpec">${esc(specTxt(u))}</span><span class="sp"></span><button class="mnBtn" data-sx title="Done (Esc)" aria-label="Close">×</button></div>${u.desc?`<div class="scRd">${esc(u.desc)}</div>`:''}${tcShotHTML(u)}<div class="scBar"><span class="pill">The Grove · Shot List</span></div></div>`;}
 function createShot(range){const k=elSc[range.e0];if(k<0){toast('That text comes before the first scene heading');return;}pushUndo();
   const u={id:'u'+uid(),label:nextSetupLabel(k),desc:'',e0:range.e0,e1:range.e1,o0:range.o0||0,o1:range.o1==null?null:range.o1,shot:false,off:[]};if(linkedG())u.nw=1;S.setups.push(u);S.linesHidden=false;
   afterSetups();activateShot(u.id,true);}
@@ -5159,7 +5175,7 @@ function shotCard(u,inl){if(u.real)return realCard(u,inl);const sug=isSug(u);con
   const k=elSc[u.e0];const grps=[...new Set(setupsIn(k).map(x=>x.grp).filter(Boolean))].sort((a,b)=>a-b);
   return `<div class="mnote shotCard${inl?' inl':''}" data-sc="${u.id}" style="--nc:${SHOTCOL[u.id]||'var(--accent)'}">
    <div class="scHead"><input class="scName" value="${esc(u.label)}" maxlength="12" aria-label="Shot name" spellcheck="false"><span class="scSpec">${esc(spec)}</span><span class="sp"></span>${sug?'<span class="pill sugP">Proposed</span>':''}<button class="mnBtn" data-sx title="Done (Esc)" aria-label="Close">×</button></div>
-   <div class="mnText scDesc" contenteditable="true" spellcheck="true" data-ph="What the camera sees (optional)" aria-label="Shot description">${esc(u.desc||'')}</div>
+   <div class="mnText scDesc" contenteditable="true" spellcheck="true" data-ph="What the camera sees (optional)" aria-label="Shot description">${esc(u.desc||'')}</div>${tcShotHTML(u)}
    <div class="scDet"${det?'':' hidden'}>${['sz','ang','mv'].map(q=>`<div class="scRow"><span>${SPECN[q]}</span><div>${chips(q)}</div></div>`).join('')}
     <div class="scRow"><span>Lens and setup</span><div class="scTwo"><input class="in" data-slens value="${esc(u.lens||'')}" placeholder="50mm" aria-label="Lens"><select class="in" data-sgrp aria-label="Setup"><option value="">No Setup</option>${grps.map(g=>`<option value="${g}" ${u.grp===g?'selected':''}>Setup ${g}</option>`).join('')}<option value="new">New Setup</option></select></div></div><div class="scRow"><span>Continuity Notes</span><textarea class="in" data-scont rows="2" aria-label="Continuity Notes">${esc(u.cont||'')}</textarea></div></div>
    <div class="scBar"><button class="scLink" data-sdet>${det?'Hide Details':'Details'}</button><span class="sp"></span>${sug?'':`<button class="scFilm${u.shot?' on':''}" data-sfilm >${u.shot?'Filmed ✓':'Filmed'}</button>`}<button class="mnBtn txt" data-stk>Range</button><button class="mnBtn txt" data-sdel title="${sug?'Delete Proposed Shot':'Delete Shot'}">Delete</button></div></div>`;}
@@ -5407,6 +5423,7 @@ function sugBuild(){SUGC={byEl:{},byScene:{}};if(!S)return SUGC;const ply=isPlay
           while(words.length&&stop(words[0]))words.shift();while(words.length&&stop(words[words.length-1]))words.pop();
           const txt=words.join(' ');if(!txt||txt.length<2||/^\d+$/.test(txt)||ply&&(words.every(w=>PLAY_STOP.has(w))||ini.has(txt)||playNoProp(txt,e.x,m.index+Math.max(0,m[0].indexOf(txt)),m.index+Math.max(0,m[0].indexOf(txt))+txt.length,cast)))continue;const rel=m[0].indexOf(txt);if(rel<0)continue;const a=m.index+rel,b=a+txt.length;
           if(cast.has(txt)||words.every(w=>cast.has(w)))continue; // a character's name
+          if(!ply&&/^CAMERA$/.test(words.join(' ').replace(/['’]S?$/,'')))continue; // the lens, not a prop
           if(/^\s*\(\s*\d/.test(e.x.slice(b)))continue; // NAME (30s): a character introduced
           if(skip(txt))continue; // a set, a heading or the title
           {const r=txt.match(SP_ROOM);if(r&&(r[2]||/^\s*#?\d/.test(e.x.slice(b))))continue;} // ROOM 9, UNIT 4B
@@ -5446,7 +5463,7 @@ function sugIn(k,w){if(!SUGC)sugBuild();return Object.values(SUGC.byEl).flat().f
    script, yes(), no(), more() the dialog with its details}. Spotted = Script Desk's own; 'plot' a change proposed in Shot Plot;
    'grove' The Grove's. Room for Markup: its suggestions are one more kind, last in RV_K, with their own look.
    ============================================================ */
-const RV_K=[['brk','Acts And Scenes'],['ent','Entrances And Exits'],['tag','Tags And Elements'],['split','Montages'],['syn','Synopses'],['day','Script Days'],['need','Location Needs'],['flag','Safety Flags'],['pm','Permits And Approvals'],['cl','Clearances']],RV_X=[['plot','Shot Plot'],['grove','The Grove']];
+const RV_K=[['brk','Acts And Scenes'],['ent','Entrances And Exits'],['tc','To Camera'],['tag','Tags And Elements'],['split','Montages'],['syn','Synopses'],['day','Script Days'],['need','Location Needs'],['flag','Safety Flags'],['pm','Permits And Approvals'],['cl','Clearances']],RV_X=[['plot','Shot Plot'],['grove','The Grove']];
 const rvKn=k=>k==='flag'&&NYU()?'Special Scenes':(RV_K.concat(RV_X).find(x=>x[0]===k)||['',''])[1];
 const CAT_ONE={dayplayers:'Featured Extra',stunts:'Stunt',props:'Prop',vehicles:'Vehicle',animals:'Animal',sfx:'Special Effect',vfx:'Visual Effect',sound:'Sound',misc:'Production Note'};
 // one of a category: "Prop". A category renamed by hand keeps its own name
@@ -5472,6 +5489,7 @@ function rvBuild(){const L=[];if(!S||!CAN.edit||SHARE_ID||!SC.length&&!LK.ask)re
     const cx=cxSug(s),twin=h=>cx.find(c=>c.kind==='sf'?c.cat===h.cat:c.kind==='rk'&&c.cat===hazPre(h).cat&&c.sub===hazPre(h).sub);const cxNo=c=>()=>{pushUndo();const t=scState(s);t.cxNo=(t.cxNo||[]).concat(c.id);rvDone();};
     cx.filter(c=>c.kind==='el').forEach(c=>add(k,'tag',s.key+'|'+c.id,catOne(c.cat),c.name,{cat:c.cat,yes(){pushUndo();const t=scState(s);t.els=(t.els||[]).concat({cat:c.cat,name:c.name});rvDone();},no:cxNo(c)}));
     {const bt=beatsOf(s);if(bt&&!st.monNo&&!bt.B.some(b=>S.splits[b.i]))add(k,'split',s.key,hasMod(s,/SERIES OF SHOTS/)?'Series Of Shots':'Montage',`Break Up Into ${bt.B.length} Parts`,{at:[bt.B[0].i,0,0],yes(){monDialog(s);},no(){pushUndo();scState(s).monNo=1;rvDone();}});}
+    if(!PLY)tcRv(k,add);
     {const g=!s.syn&&synSug(s);if(g&&st.synRej!==g)add(k,'syn',s.key,'Synopsis',g,{yes(){pushUndo();scState(s).syn=g;s.syn=g;rvDone();},no(){pushUndo();scState(s).synRej=g;rvDone();}});}
     {const g=!PLY&&sdaySug(k);if(g&&st.sdayRej!==g)add(k,'day',s.key,'Script Day',g,{yes(){pushUndo();const t=scState(s);t.sday=g;t.sdayEd=Date.now();rvDone();},no(){pushUndo();scState(s).sdayRej=g;rvDone();}});}
     (needBy[k]||[]).forEach(n=>add(k,'need',setKey(n.s)+'|'+keyOf(n.x),'Location Need',n.x,{mono:1,yes(){addNeed(n.s,n.x);},no(){pushUndo();S.needNo=S.needNo||{};S.needNo[keyOf(n.x)]=1;rvDone();}}));
@@ -5502,9 +5520,9 @@ function rvRow(x,multi){const on=V.rvSel===x.id,nm=`${x.lab}: ${x.x}`;let d='';
   return `<div class="rvR${on?' on':''}" data-id="${esc(x.id)}"><button class="rvT" data-rvt aria-expanded="${on}">${x.cat?`<i style="${catSty(x.cat)}"></i>`:''}<b>${esc(x.lab)}:</b> <span${x.mono?' class="sc"':''}>${esc(x.x)}</span>${x.word?` <span class="sc">“${esc(x.word)}”</span>`:''}${x.sub?` <small>· ${esc(x.sub)}</small>`:''}${multi?` <small class="mono">· pt ${esc(String(SC[x.k].pt||''))}</small>`:''}</button><button class="rvB" data-rvy title="Accept" aria-label="Accept ${esc(nm)}">✓</button><button class="rvB" data-rvn title="Dismiss" aria-label="Dismiss ${esc(nm)}">×</button>${d}</div>`;}
 function panelReview(){if(!V.rvOpen||V.rvFor!==S.id)rvEnter();const A=rvAll(),f=rvF();if(V.rvF!==f)V.rvF=f;if(!A.length)return '<div class="rvNil">Nothing To Review</div>';
   const n=g=>A.filter(x=>x.g===g).length,opt=(v,l,c)=>`<option value="${v}" ${v===f?'selected':''}>${l} (${c})</option>`;const own=RV_K.filter(([g])=>n(g)),sp=own.reduce((t,[g])=>t+n(g),0),ns=n('syn');
-  return `<div class="rvTop"><label for="rvF">Show</label><select class="in" id="rvF">${opt('all','All',A.length)}${own.length?`<optgroup label="Spotted">${own.length>1?opt('spot','All Spotted',sp):''}${own.map(([g])=>opt(g,rvKn(g),n(g))).join('')}</optgroup>`:''}${RV_X.filter(([g])=>n(g)).map(([g,l])=>opt(g,l,n(g))).join('')}</select>${ns>1&&/^(all|spot|syn)$/.test(f)?`<button class="btn sm" data-rvsyn>Accept All ${mono(ns)} Synopses</button>`:''}</div>
+  return `<div class="rvTop"><label for="rvF">Show</label><select class="in" id="rvF">${opt('all','All',A.length)}${own.length?`<optgroup label="Spotted">${own.length>1?opt('spot','All Spotted',sp):''}${own.map(([g])=>opt(g,rvKn(g),n(g))).join('')}</optgroup>`:''}${RV_X.filter(([g])=>n(g)).map(([g,l])=>opt(g,l,n(g))).join('')}</select>${ns>1&&/^(all|spot|syn)$/.test(f)?`<button class="btn sm" data-rvsyn>Accept All ${mono(ns)} Synopses</button>`:''}</div>${f==='tc'?tcRvB('*',n('tc'),1):''}
    ${rvGroups().map(g=>{const s=g.gk==='_'?null:SC.find(z=>(z.grp||z.key)===g.gk),parts=s?SC.filter(z=>(z.grp||z.key)===g.gk).length>1:false,nt=g.L.filter(x=>x.o).length;
-    return `<details class="rvG" data-id="g~${esc(g.gk)}" ${g.open?'open':''}><summary data-rvg="${esc(g.gk)}"><span class="rwH">${s?`${mono(esc(s.base||s.num))} · ${esc(parts?s.slug:scTitle(s))}`:'Whole Script'}</span><b class="mono">${g.L.length}</b></summary>${g.open?g.L.map(x=>rvRow(x,parts)).join('')+(nt>1?`<button class="btn sm rvTa" data-rvtags>Tag All ${mono(nt)}</button>`:''):''}</details>`;}).join('')}`;}
+    return `<details class="rvG" data-id="g~${esc(g.gk)}" ${g.open?'open':''}><summary data-rvg="${esc(g.gk)}"><span class="rwH">${s?`${mono(esc(s.base||s.num))} · ${esc(parts?s.slug:scTitle(s))}`:'Whole Script'}</span><b class="mono">${g.L.length}</b></summary>${g.open?g.L.map(x=>rvRow(x,parts)).join('')+tcRvB(g.gk,g.L.filter(x=>x.g==='tc').length,f==='tc')+(nt>1?`<button class="btn sm rvTa" data-rvtags>Tag All ${mono(nt)}</button>`:''):''}</details>`;}).join('')}`;}
 // bring something in the side panel into view without moving the page
 function panIn(n){const p=$('#panel');if(!n)return;const a=n.getBoundingClientRect(),b=p.getBoundingClientRect();if(a.top<b.top+46)p.scrollTop+=a.top-b.top-46;else if(a.bottom>b.bottom-8)p.scrollTop+=Math.min(a.bottom-b.bottom+8,a.top-b.top-46);}
 const rvEl=id=>[...document.querySelectorAll('#panel [data-id]')].find(n=>n.dataset.id===id);
@@ -8779,6 +8797,63 @@ $('#bExport').onclick=()=>openExportHub();
 addEventListener('resize',()=>{if(V.view==='series')srShow();});
 // a refresh on a series' page comes back to it
 {const _b=boot;boot=async function(){const id=LS.get('sdesk.serOpen');const r=await _b.apply(this,arguments);if(id&&!SHARE_ID&&!JOIN&&!GOTO&&srGet(id)){if(ACCT_FB&&LS.get('sdesk.acct')){SX.id=id;SX.got=false;LS.set('sdesk.serOpen',id);setView('series');srShow();await srSigned();for(let i=0;i<60&&(PJ.loading||!COL);i++)await new Promise(z=>setTimeout(z,150));if(V.view!=='series')setView('series');}openSeries(id);}return r;};}
+
+/* ============================================================
+   To Camera (TV 1, Dec 26): a line spoken into the lens. Films and episodes only; a play is played to its audience.
+   tcRead(E, cue) reads a script's lines and says, for each one that matters, 'y' (marked by itself) or 'q' (waits in Review) and why.
+   ============================================================ */
+const TC_W='(?:the\\s+)?(?:camera(?!\\s*(?:crew|man|men|woman|guy|operator|phone|bag|case|shop|store|shy|roll|flash))|cam|lens)\\b(?![’\'\\u2019]?s\\b)',TC_US='(?:the\\s+)?(?:us|viewers?)\\b';
+const TC_TO=new RegExp('\\b(?:in)?to\\s+(?:'+TC_W+'|'+TC_US+')','i'),TC_AUD=/\b(?:in)?to\s+(?:the\s+)?audience\b/i,TC_ANY=new RegExp('\\b'+TC_W,'i');
+const TC_LOOK=/\b(looks?|looking|glanc\w*|star(?:es?|ing)|gestur\w*|motion\w*|nods?|nodding|turns?|turning|points?|pointing|eyes?|gaz\w*|peek\w*|peer\w*|squint\w*|winks?|winking|switch\w*|moves?|walks?|runs?|crosses|leans?|back)\b[^,;.]*$/i;
+const TC_VERB=/\b(look|glanc|star(e|ing)|gaz|turn|smil|smirk|grin|wink|nod|speak|talk|address|frown|shrug|scoff|chuckl|laugh|eye|direct|gestur|motion|point|peek|squint|glar)\w*/i;
+const TC_AT=new RegExp('\\b(?:at|to|into|toward|towards|for)\\s+(?:(?:directly|straight|right|almost)\\s+)*'+TC_W+'|\\b(?:fac(?:es|ing)|shoots?|shooting|death stares?|eyes|breaks? to)\\s+'+TC_W,'i');
+const TC_NOT=new RegExp('\\b(?:not|avoid\\w*|never|n[o’\']t|without)\\b[^.;]{0,40}\\b'+TC_W,'i');
+// a direction in parentheses: 'y' spoken to the lens, 'q' only a look or not clear, '' nothing to do with it
+function tcPar(x){const t=String(x);if(TC_NOT.test(t))return '';const m=t.match(TC_TO);if(m)return TC_LOOK.test(t.slice(0,m.index))?'q':'y';if(TC_AUD.test(t))return 'q';return TC_ANY.test(t)?'q':'';}
+/* cue(x) names who a cue belongs to, off(x) says a cue is only heard (V.O.), no(i) says a line was unmarked by hand.
+   A direction under the name can last: the same character's next speeches wait in Review until someone else speaks. Typed beside the name,
+   NELL (to camera), it is for that speech alone (Arsh Dhillon, Dec 26). */
+function tcRead(E,cue,off,no){const R={};let who='',run='';
+  for(let i=0;i<E.length;i++){const e=E[i];
+    if(e.t==='c'){who=cue(e.x);const side=(e.x.match(/\([^)]*\)/g)||[]).map(tcPar);let v=side.includes('y')?'y':side.includes('q')?'q':'',at=null,under='',dir=false,said=-1;
+      for(let j=i+1;j<E.length&&(E[j].t==='p'||E[j].t==='d'||E[j].t==='ly');j++){const x=E[j].x,take=(w,a,b)=>{if(!w)return;if(!at||w==='y'&&under!=='y')at=[j,a,b];if(w==='y'||!under)under=w;};
+        if(E[j].t==='p'){const w=tcPar(x);take(w,0,x.length);if(!w&&/\bto\s+(?!him ?self|her ?self|them ?sel|self\b|it ?self|my ?self)(?:the\s+)?[\w.’']+/i.test(x)&&/^\W*(?:[^,]*,\s*)?(?:\w+ly\s+)?to\s/i.test(x))dir=true;}
+        else{if(said<0)said=j;for(const m of x.matchAll(/\([^)]*\)/g))take(tcPar(m[0]),m.index,m.index+m[0].length);}}
+      if(v!=='y'&&under&&(under==='y'||!v))v=under;
+      if(v)R[i]={v,why:v==='y'?'said':'look',who,at:at||[i,0,e.x.length]};else if(run===who&&!dir&&said>=0&&!off(e.x))R[i]={v:'q',why:'on',who,at:[said,0,0]};
+      if(under==='y'&&!no(i))run=who;else if(run!==who||dir||no(i)&&v==='y')run='';
+    }else if(e.t==='a'){const m=e.x.match(TC_AT);if(m&&!TC_NOT.test(e.x)&&(/\bCAMERA\b/.test(m[0])||TC_VERB.test(e.x.slice(0,m.index+m[0].length))))R[i]={v:'q',why:'look',who:'',at:[i,m.index,m.index+m[0].length]};}}
+  return R;}
+let TCC=null;
+const TC_N='To Camera',tcOn=()=>!!S&&!!S.els&&!isPlay();
+// every line to camera: {line:{v 'y'|'q', why, who, at, by a hand}}. Worked out from the words; only an answer is stored, in S.tc[line]
+function tcAll(){if(!tcOn())return {};const o=S.tc||{},j=JSON.stringify(o)+JSON.stringify(S.alias||'');if(TCC&&TCC.S===S&&TCC.E===S.els&&TCC.j===j)return TCC.R;const R=tcRead(S.els,x=>keyOf(canon('cast',cueName(x))),x=>OFFCUE.test(x),i=>o[i]===0);
+  Object.keys(o).forEach(i=>{const e=S.els[i];if(!e)return;if(o[i]===0)delete R[i];else R[i]=Object.assign({why:'said',who:e.t==='c'?keyOf(canon('cast',cueName(e.x))):'',at:[+i,0,0]},R[i],{v:'y',hand:1});});TCC={S,E:S.els,j,R};return R;}
+const tcIn=(k,v)=>{const R=tcAll(),L=[];for(const i in R)if(elSc[i]===k&&R[i].v===v)L.push(+i);return L;};
+const tcAny=()=>Object.values(tcAll()).some(r=>r.v==='y');
+const tcWho=i=>{const e=S.els[i];return e.t==='c'?canon('cast',cueName(e.x)):'';};
+// its words: what is said, or the action line around the look
+function tcWords(i){const e=S.els[i];if(e.t!=='c')return e.x;const L=[];for(let j=i+1;j<S.els.length&&isDl(S.els[j]);j++)if(S.els[j].t!=='p')L.push(S.els[j].x);return L.join(' ');}
+const tcCut=(x,n)=>x.length>n?x.slice(0,n).replace(/\s+\S*$/,'')+'…':x;
+const tcBack=i=>{while(i>0&&isDl(S.els[i]))i--;return i;};
+function tcSet(L,v){pushUndo();const o=Object.assign({},S.tc),raw=tcRead(S.els,x=>keyOf(canon('cast',cueName(x))),x=>OFFCUE.test(x),()=>false);L.forEach(i=>{const r=raw[i];if(v?r&&r.v==='y':!r)delete o[i];else o[i]=v?1:0;});S.tc=o;TCC=null;rvDone();}
+// what was answered goes with its line into the next draft; a line newly typed "(to camera)" is marked whatever was said of it before
+function tcCarry(N,newE,to){const o=S.tc||{},K=Object.keys(o);if(!K.length)return;const f=E=>tcRead(E,x=>keyOf(canon('cast',cueName(x))),x=>OFFCUE.test(x),()=>false),A=f(S.els),B=f(newE);K.forEach(i=>{const j=to(+i);if(j<0||!newE[j]||newE[j].t!==S.els[i].t)return;const a=(A[i]||{}).v,b=(B[j]||{}).v;if(o[i]===0?b==='y'&&a!=='y':b==='y')return;N.tc[j]=o[i];});}
+const tcTag=(n,c)=>`<span class="tcT${c||''}">${TC_N}${n?' '+mono(n):''}</span>`;
+const tcPill=i=>{const r=tcAll()[i];if(!r||r.v==='q'&&(!CAN.edit||SHARE_ID))return '';return `<div class="tcM${S.els[i].t==='c'?'':' ax'}"><button type="button" class="tcT${r.v==='q'?' q':''}" data-tcm="${i}" tabindex="-1">${TC_N}</button></div>`;};
+function tcPart(k){const L=tcIn(k,'y');return L.length?scSec('tc',TC_N,true,mono(L.length),L.map(i=>`<div class="tcL"><button type="button" class="tcG" data-tcg="${i}">${tcWho(i)?`<b>${esc(tcWho(i))}</b>`:''}<span class="mono">${esc(tcCut(tcWords(i),90))}</span></button>${CAN.edit&&!SHARE_ID?`<button type="button" class="rvB" data-tcx="${i}" title="Not To Camera" aria-label="Not To Camera: ${esc(tcCut(tcWords(i),40))}">×</button>`:''}</div>`).join('')):'';}
+const tcRv=(k,add)=>tcIn(k,'q').forEach(i=>{const r=tcAll()[i],w=tcWho(i);add(k,'tc',String(i),TC_N,r.why==='on'||w?w:tcCut(S.els[i].x.slice(Math.max(0,r.at[1]-30)).replace(/^\S*\s/,r.at[1]>30?'…':'$&'),70),{word:r.why==='on'?tcCut(tcWords(i),60):'',sub:r.why==='on'?'Keeps Talking':'Look',at:r.at,i,yes(){tcSet([i],1);},no(){tcSet([i],0);}});});
+const tcRvB=(gk,n,all)=>n>1?`<div class="scBtns tcA"><button class="btn sm" data-tcall="1|${esc(gk)}">Mark All ${mono(n)}${all?'':' '+TC_N}</button><button class="btn sm" data-tcall="0|${esc(gk)}">Dismiss All ${mono(n)}${all?'':' '+TC_N}</button></div>`:'';
+$('#panel').addEventListener('click',e=>{const t=e.target.closest('[data-tcg],[data-tcx],[data-tcall]');if(!t)return;const D=t.dataset;if(D.tcg){if(V.narrow){V.side=false;applyUI();}goEl(+D.tcg,true);return;}
+  if(!CAN.edit)return;if(D.tcx){tcSet([+D.tcx],0);return;}const [v,gk]=D.tcall.split('|');const L=(gk==='*'?rvAll():rvIn(gk)).filter(x=>x.g==='tc').map(x=>x.i);V.rvSel=null;tcSet(L,v==='1'?1:0);});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#page [data-tcm]');if(!t)return;e.stopPropagation();hideDock();const i=+t.dataset.tcm,r=tcAll()[i];if(!r)return;if(r.v==='q')rvShow(rvGk(elSc[i]),'tc~'+i);else goSec(elSc[i],'tc');},true);
+// the filter beside All Characters
+function tcFilter(){const m=[...new Set(SC.map((s,k)=>tcIn(k,'y').length?s.grp||s.key:'').filter(Boolean))].length;if(!m)V.tcF=false;let b=$('#navTc');if(!b){if(!m)return;const w=document.createElement('div');w.id='navFil';$('#navChar').after(w);w.append($('#navChar'));w.insertAdjacentHTML('beforeend','<button type="button" class="btn" id="navTc"></button>');b=$('#navTc');b.onclick=()=>{V.tcF=!V.tcF;renderNav();if(V.tcF&&!tcIn(cur,'y').length){const k=SC.findIndex((s,j)=>tcIn(j,'y').length);if(k>=0)setCur(k,true);}};}
+  b.hidden=!m;b.innerHTML=`${TC_N} ${mono(m)}`;b.classList.toggle('on',!!V.tcF);b.setAttribute('aria-pressed',String(!!V.tcF));}
+const tcShot=u=>{const L=[];if(u.e0>=0)for(let i=u.e0;i<=u.e1;i++){const r=tcAll()[i];if(r&&r.v==='y'&&!(u.off||[]).includes(i))L.push(i);}return L;};
+const tcShotHTML=u=>{const L=tcShot(u);return L.length?`<div class="tcSh">${tcTag()}${L.slice(0,4).map(i=>`<div>${tcWho(i)?`<b>${esc(tcWho(i))}</b> `:''}<span class="mono">${esc(tcCut(tcWords(i),60))}</span></div>`).join('')}${L.length>4?`<div class="mono">+${L.length-4}</div>`:''}</div>`:'';};
+// on Sides: level with a name, at the right edge; for an action line, in the space above it. x is that edge
+function tcPrint(doc,i,x,y,sc){const r=tcAll()[i];if(!r||r.v!=='y')return;doc.setFont('helvetica','bold');doc.setFontSize(6.5*sc);const w=doc.getTextWidth(TC_N)+9*sc;x-=w;if(S.els[i].t!=='c')y-=11*sc;doc.setFillColor(17,17,17);doc.roundedRect(x,y-7.6*sc,w,10*sc,5*sc,5*sc,'F');doc.setTextColor(255);doc.text(TC_N,x+4.5*sc,y-.6*sc);doc.setTextColor(0);}
 
 window.addEventListener('resize',onResize);onResize();applyUI();if(SHARE_ID)bootShare();else{boot().then(()=>{if(GOTO&&!(ACCT_FB&&(LS.get('sdesk.acct')||LS.get('cf.acct')||CFAccount.returning())))goLink();});setTimeout(()=>{pjChrome();if(JOIN)bootJoin();},0);}
 /* offline: keep a copy of the app on this device; say so in the save status when the connection drops */

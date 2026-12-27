@@ -387,6 +387,17 @@ Built: the block that starts "TV Single-Cam" in index.html.
 Tested (made-up episodes from `gen19.py`): `cmp12.mjs` nothing differs for a film or a play; `p19.mjs` and `p19lock.mjs` at 1440, 1280, 1024x1366 and 390; `p19team.mjs` at 1440 and 390. p4, p7, p12 and p13 expect the new import step.
 Not tested: the .fdx in Final Draft itself; a real iPad or iPhone.
 
+### To Camera (same build; boards 15 to 22 of that page)
+- `tcRead` reads the lines, films and episodes only: 'y' is spoken to the lens ("(to camera)", "(to us)", "(to the lens)"), under the name or beside it; 'q' waits in Review: a look, an action line, "to the audience",
+  or the same character's next speeches until someone else speaks. Typed beside the name it is for that speech alone. `tcAll()` is worked out from the words; only an answer is stored, in `S.tc[line]` (1 marked, 0 not), and `tcCarry` takes it into a new draft.
+- Shown: the page, the scene list and its filter, the Scene tab, Breakdown and its filter, Review, the shot card, Sides. Not on the Lined Script, Clean Script or anything sent to The Grove.
+- CAMERA alone in capitals is never offered as a prop in a film or an episode.
+- `cueLo`: a name in capitals with small letters in parentheses beside it is a name, in Fountain, text and PDF, films and episodes.
+- Tested: `gen20.py` and `p20.mjs` at all four sizes.
+- **If The Grove should show it** (not changed): the link data would need, per scene, how many lines are to camera and whose, and per shot whether it covers one. The call sheet's scene row and the Shot List's row are where it would show.
+
 For final fixes, from this build:
+- Films, from a PDF: a name that ends in an initial and a period ("NELL R.") is read as dialogue. The .fdx is right.
+- Films, from a PDF: a heading that runs onto a second line can lose its last word to the action below, and Script Desk's own "12 pt 1" numbers aren't read back.
 - Films: Final Draft's capitals, name and parenthesis columns, plain headings and act style, as episodes have now.
 - Films: a heading typed with a double dash ("PIER--DAWN.") has no time of day. `slug.js` is shared with The Grove, whose own Final Draft import has the same gap.
