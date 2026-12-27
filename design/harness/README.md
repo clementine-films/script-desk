@@ -341,3 +341,31 @@ How it is put together (the block that starts "Performances (Stage Play 5"):
 - **Breaks**: `playBreaks` finds them, `sure` or not. `autoBreaks` makes the sure ones when a play with nothing typed is read, marked `a` so they go if it is made a film. `plTo` reads the place, `plSamePlace` gives one place one name.
   A play already open, and a new draft, get nothing by themselves: there they wait in Review.
 Fixed here: "(BLACKOUT.)" on a line of its own in a text file was read as a character's name.
+
+## Tests (Stage Play 6, Dec 26 2026)
+Markup Mode. `mklib.mjs` holds what its tests share. `samples/greenhouse.txt` and `greenhouse-plain.txt` are made-up plays for the two fixes. :8005 is the version before, at 9f232e9 (scriptdesk-v67).
+- `cmp12.mjs`: every film sample, the version before against this one: nothing differs.
+- `p18.mjs` (1440, 1280, 1024x1366, 390), on a film and then a play: turning it on three ways; typing, deleting, replacing, one letter; every letter key types while it is on; selecting by mouse and by keys; the arrows; Return, Tab, names, times;
+  a line's type; cut and paste as one move; a cut scene, a new one (12A); a line broken in two and two run together; typing in empty space; the card, its replies, stepping; whose show; the Notes tab; the passes it is off in; I'm The Writer,
+  Accept, Reject and Undo; leaving, coming back, a refresh. The script's lines, lengths and counts are compared before and after.
+- `p18lock.mjs` (all four sizes): Make Draft from four kinds of file, tags and a shot kept, the undecided one carried with its reply; a cut and a new scene with typed numbers; side by side (made, not made, made differently) and Suggest Again;
+  Marked Script, Applied Script and Changes List, their panes and file names; sides, clean and lined scripts, breakdown sheets and the link the same with and without suggestions; the Final Draft file read back line for line from ten samples;
+  a locked film; a play's cues, standbys, blocking, ground plan, French scenes and show report through a draft made here and through Blue.
+- `p18team.mjs` (1440, 390): an Owner, two Editors, a Commenter, a Viewer; two typing at once; My Pen shared, and carried into a new draft; two on the same words; Editors Can Accept Suggestions; a locked play.
+- `p18caps.mjs`: capitals in a play's directions, and furniture brought on at the end of a long sentence.
+- Not tested: opening the .fdx in Final Draft itself; a real iPad or iPhone keyboard, dictation and an Apple Pencil; Safari.
+- Changed for what moved: p13 (three more exports, one more pass), p12 (one more tab in Print & Export), p4 (I'm The Writer in the script's menu), p5 (Markup Mode first beside selected words), keys (M turns Markup Mode on).
+
+How it is put together (the block that starts "Markup Mode (Stage Play 6"):
+- **`S.mk`** holds the suggestions; what one is, is told at the top of the block and at `isMk`. Replies are in `S.rp` with the suggestion's id in `p`, saved on a script of one's own now too.
+- **`mkIndexOf(lines, suggestions)`** says what each line loses and gains; the page, the prints, side by side and the new draft are all made from it. `mkTake` gives the lines with the suggestions taken; `mkPages` their pages.
+- **On the page** suggested letters are drawn from an attribute (`data-x`), never as text, so every place that counts a line's letters still counts the writer's.
+- **The caret** is between atoms (`mkAtoms`): `{i, o}` in the writer's line or `{m, c}` in a suggestion. Typing goes through the hidden `#mkIn`, so a phone's keyboard works. `mkPut` puts words in, `mkDel` takes them out; both join what touches.
+- **Make Draft** (`mkMake`) goes through the same review as an imported file. `mkMapOf` finds a place in the new draft by its letters when it was made here, by its words when it came in a file.
+- **Final Draft tracked changes** were left out (no sample; the format isn't published). `fdxOf` writes an ordinary file.
+- **Room for TV**: the types are `MK_T`, their order `mkNext`; multi-cam needs its own.
+
+For final fixes, from this build:
+- A Return in the middle of a line, on the page, shows what follows at that line's own margin even if the new line's type has another; the new draft and the prints have it right.
+- Marked and Applied Script fit an added passage by tightening that page's lines; a very long one makes its page small.
+- Shoot Day Line Change waits for The Grove's Stage C.

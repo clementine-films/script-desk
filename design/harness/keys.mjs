@@ -62,7 +62,7 @@ else ok('K12: note editor has the typing cursor', false, 'no contenteditable foc
 await p.keyboard.press('Escape'); await wait(p, 200); await clearSel();
 // --- M and Q are kept free
 await dbl(act[7]); n0 = await an(); const su1 = await ev(() => S.setups.length);
-await p.keyboard.press('m'); await p.keyboard.press('q'); await wait(p, 250);
+await p.keyboard.press('q'); await wait(p, 250);
 ok('K10/K11: M and Q do nothing yet', (await an()) === n0 && (await ev(() => S.setups.length)) === su1);
 await clearSel();
 // --- Scene tab field: keys must not fire
@@ -81,6 +81,7 @@ await p.keyboard.press('Escape'); await wait(p, 200);
 // --- tooltips
 ok('SV25: tooltips read ⌘Z and ⇧⌘Z', await ev(() => $('#bUndo').title === 'Undo (⌘Z)' && $('#bRedo').title === 'Redo (⇧⌘Z)'));
 // --- P in Script view, not in Breakdown (K8, BD69); ⌥K the same
+await p.keyboard.press('m'); await wait(p, 150); ok('M turns Markup Mode on (Stage Play 6)', await ev(() => MK.on)); await p.keyboard.press('Escape'); await p.keyboard.press('Escape'); await wait(p, 100); ok('Esc twice turns it off', await ev(() => !MK.on));
 await p.keyboard.press('p'); await wait(p, 200); ok('K8: P turns the pen on in the Script view', await ev(() => !!V.pen));
 await p.keyboard.press('p'); await wait(p, 200); ok('K8: P turns it off again', await ev(() => !V.pen));
 await goView(p, 'report'); await wait(p, 400);
