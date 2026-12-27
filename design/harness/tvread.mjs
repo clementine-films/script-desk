@@ -1,0 +1,6 @@
+// TV 1: what an episode file is read as. node tvread.mjs <file> ... ; a private script is passed by its path outside the repo, and only counts are printed
+import fs from 'fs';import {browser,ctx,open} from './lib.mjs';
+const b=await browser(),p=await open(await ctx(b)),F=process.argv.slice(2);
+for(const f of F.length?F:['samples/harbor-line-101.fdx','samples/harbor-line-101.pdf','samples/harbor-line-102.fountain','samples/low-tide-motel.fdx','samples/corner-booth.fountain','samples/lighthouse-keepers.txt']){const d=[...fs.readFileSync(f)];const r=await p.evaluate(async([f,a])=>{const buf=new Uint8Array(a).buffer,t=()=>new TextDecoder().decode(buf);const r=f.endsWith('.pdf')?await parsePDF(buf):f.endsWith('.fdx')?parseFDX(t()):parseText(t());const g=fmtGuess(r);if(g!=='tv')return g;const T=tvOf(r);
+ return {lines:[T.els.length,T.parts.reduce((n,q)=>n+q.els.length,0)],parts:T.parts.map(q=>dfWith(Object.assign({id:'x'},q),()=>({ep:q.ep,pages:q.els[q.els.length-1].pg,scenes:SC.length,acts:(tvGroups()||[]).map(g=>g.t+' '+g.ks.length),noTime:SC.filter(s=>!s.tod).length,flashbacks:SC.filter(s=>(s.mods||[]).length).length})))};},[f,d]);console.log(f.split('/').pop(),JSON.stringify(r));}
+await b.close();

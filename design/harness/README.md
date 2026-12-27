@@ -369,3 +369,18 @@ For final fixes, from this build:
 - A Return in the middle of a line, on the page, shows what follows at that line's own margin even if the new line's type has another; the new draft and the prints have it right.
 - Marked and Applied Script fit an added passage by tightening that page's lines; a very long one makes its page small.
 - Shoot Day Line Change waits for The Grove's Stage C.
+
+## TV 1, Series And Blocks (in progress, branch `tv1`, not live; started Dec 26 2026 from 05be2e3, scriptdesk-v68)
+Approved mocks: the page "TV 1 · Dec 26" of the Formats and TV series canvas, 14 boards. :8005 for `cmp12.mjs` is `git worktree add /home/claude/sd-v68 origin/main`.
+Built: the block that starts "TV Single-Cam" in index.html.
+- **Reading**: the film reader reads the file, `tvOf(res)` makes it an episode and gives `parts`, one for each "EPISODE TWO: ..." line (`epMarks`). That line stays on the page as `t:'act'` with `f.ep`, in no act and no scene.
+  `res.fd` is what a Final Draft file says about its own look. `fmtGuess` says tv from an episode number, an episode line, a teaser or an END OF ACT; more than one lettered scene (multi-cam) still says film.
+- **Final Draft's look, episodes only** (Arsh Dhillon, Dec 26: "A"): `S.geo` holds the columns and `geo.st` the heading and act styles; `tvLook` and `boldT` read it. Eighths keep Script Desk's own rounding.
+- **Headings**: `tvHead` reads "PIER--DAWN." and "FLASHBACK. KITCHEN" for an episode only. **Acts**: `tvActs`, `tvGroups`; `S.acts[line]` is an act named or turned off by hand (no button for it yet).
+- `tvread.mjs` prints what a file is read as, in counts.
+Tested: `cmp12.mjs` 222, 0 failed. p7 and p13 fail where they expect two formats and the old review step: correct them with the new import step.
+Not built: the import step for TV (boards 1, 2), carrying `acts` into a new draft, a new draft of an episode through `tvOf`, `epk`, My Scripts, the series page, Blocks, Across Episodes, labels, sharing a series, the phone, the export, Send To The Grove (hidden until The Grove's half is live), `tv` tests.
+
+For final fixes, from this build:
+- Films: Final Draft's capitals, name and parenthesis columns, plain headings and act style, as episodes have now.
+- Films: a heading typed with a double dash ("PIER--DAWN.") has no time of day. `slug.js` is shared with The Grove, whose own Final Draft import has the same gap.

@@ -222,6 +222,7 @@ body.narrow #scriptWrap{padding:8px 18px 170px}@media (max-width:640px){body.nar
 .el.t-d{margin-left:6em;width:21em;margin-top:0}
 .el.t-p{margin-left:9.6em;width:15.6em;margin-top:0}
 .el.t-tr{text-align:right}
+#page.tvPg .el.t-h,#page.tvPg .el.t-c,#page.tvPg .el.t-tr,#page.tvPg .el.t-act{text-transform:uppercase}#page.hPl .el.t-h{font-weight:400}#page.hUn .el.t-h{text-decoration:underline}#page.aUn .el.t-act{text-decoration:underline}
 .el.t-act,.el.t-sm{text-align:center;font-weight:700}.el.t-act{margin-top:2.4em}.el.t-act+.el.t-sm{margin-top:1.2em}.el.t-sm{text-decoration:underline}.el.cen{text-align:center}
 .el.t-ly{margin-left:6em;width:21em;margin-top:0;font-style:italic}.el:not(.t-c):not(.t-d):not(.t-p):not(.t-ly)+.el.t-ly{margin-top:1.2em}.el.t-dr{margin-left:6em;width:27em}
 .el.dd1.t-c{margin-left:4.4em;width:15.6em}.el.dd1.t-d,.el.dd1.t-ly{margin-left:0;width:15.7em}.el.dd1.t-p{margin-left:2.4em;width:10.9em}
@@ -846,7 +847,7 @@ body.shareView #passWrap,body.shareView #bCmp{display:none!important}
           <button data-m="lockT">Lock As Shooting Script</button>
           <hr>
           <div id="lkBox" hidden></div>
-          <div class="mh fmtItem">Format</div><button data-m="fmt:film" class="fmtItem tgl rad" role="menuitemradio">Film</button><button data-m="fmt:stage" class="fmtItem tgl rad" role="menuitemradio">Stage Play</button><hr class="fmtItem">
+          <div class="mh fmtItem">Format</div><button data-m="fmt:film" class="fmtItem tgl rad" role="menuitemradio">Film</button><button data-m="fmt:tv" class="fmtItem tgl rad" role="menuitemradio">TV Single-Cam</button><button data-m="fmt:stage" class="fmtItem tgl rad" role="menuitemradio">Stage Play</button><hr class="fmtItem">
           <button data-m="nyu" class="nyuItem tgl">NYU Tisch Features</button>
           <hr>
           <button id="save" type="button"><i></i><span>Starting…</span></button>
@@ -1022,7 +1023,7 @@ function headEl(s,raw){const m=s.match(HEAD);if(!m){const mh=GroveSlug.montageHe
 // a heading typed in any case: "int. house - day", "Int./Ext. car - night" (AS27). Headings show in capitals
 const HEADLOW=/^(?:[A-Za-z]{0,2}\d+[A-Za-z]{0,2}\.?\s+)?(?:(?:int|ext)\.?\s*\/\s*(?:int|ext)\.?|i\/e\.?|int\.|ext\.|(?:int|ext)(?=\s.*\s[-–—]{1,2}\s))\s*\S/i;
 function headAny(s,raw){const h=headEl(s,raw);if(h||!HEADLOW.test(s)||s.length>140)return h;return headEl(s.toUpperCase(),raw?raw.toUpperCase():raw);}
-function parseSlug(x){const p=GroveSlug.parseHead(x);return {ie:p.ie,set:p.set,tod:p.tod||p.rel,rel:p.rel,mods:p.mods,todW:p.tod,other:p.other,day:p.day||''};}
+function parseSlug(x){const p=GroveSlug.parseHead(typeof S!=='undefined'&&S&&S.fmt==='tv'?tvHead(x):x);return {ie:p.ie,set:p.set,tod:p.tod||p.rel,rel:p.rel,mods:p.mods,todW:p.tod,other:p.other,day:p.day||''};}
 const cueName=x=>x.replace(/\s*\([^)]*\)\s*/g,' ').replace(/\^\s*$/,'').replace(/\s+CONT['’]?D\.?\s*$/i,'').replace(/\s+/g,' ').trim();
 const NOTCUE=/^(CONTINUED|CONT['’]?D|MORE|(SMASH |MATCH |JUMP )?CUT TO|FADE (IN|OUT|TO)( BLACK)?|DISSOLVE TO|BACK TO( SCENE)?|INTERCUT|SUPER|TITLE( CARD)?|INSERT|MONTAGE|END (OF )?MONTAGE|SERIES OF SHOTS|THE END|END|LATER|CONTINUOUS|FLASHBACK|END (OF )?FLASHBACK|OMITTED|BLACK|CREDITS?)\b/i;
 /* Act lines and scene markers. A weak one (THE END, TAG, PROLOGUE) counts only in a script that has acts or scene markers, so a
@@ -1300,7 +1301,7 @@ function parseFDX(txt,fmt){const doc=new DOMParser().parseFromString(txt,'text/x
   let R=54;if(ok){const off=r=>{paginate(els,r);return pins.reduce((t,[i])=>t+Math.abs(els[i].pg-pin[i]),0);};let best=off(54);for(const r of [55,53,56,52,57,51,58,50])if(best){const v=off(r);if(v<best){best=v;R=r;}}}
   paginate(els,R,ok?pin:null);
   let T={title:'',ep:'',epT:''};const tp=kid(root,'TitlePage');if(tp)T=tpRead([...tp.querySelectorAll('Paragraph')].map(p=>p.textContent));
-  const o={els,title:T.title,ep:T.ep,epT:T.epT,R,tp:T.author?{author:T.author}:{}};if(ok)o.pinned=1;if(outl.length)o.outl=outl;o.look={heads:F.heads,act:F.act,sm:F.sm,wide:playFdxWide(root,kid),says:playSays(tp?[...tp.querySelectorAll('Paragraph')].map(p=>p.textContent).join('\n'):'')};return o;}
+  const o={els,title:T.title,ep:T.ep,epT:T.epT,R,tp:T.author?{author:T.author}:{}};if(ok)o.pinned=1;o.fd=tvFdx(root,kid);if(outl.length)o.outl=outl;o.look={heads:F.heads,act:F.act,sm:F.sm,wide:playFdxWide(root,kid),says:playSays(tp?[...tp.querySelectorAll('Paragraph')].map(p=>p.textContent).join('\n'):'')};return o;}
 
 /* ---- PDF ---- */
 async function parsePDF(buf,onProgress,fmt){
@@ -1378,7 +1379,7 @@ const BASE_CATS=[['cast','Cast','#d92d20'],['dayplayers','Featured Extras','#e0a
    Formats (B4). Every script has one, S.fmt: 'film' for every script made before Dec 25, 2026. The format sets how scenes
    are found, how the scene list is grouped, how length is written, the tabs in the top bar, the Scene tab's sections, the Breakdown
    view's tabs, the first list of tag categories, what may be sent and which exports there are; everything reads it through FM() or fx().
-   Only the formats in FMT_ON are offered: Film and Stage Play. The rest are the upgrade's room: null = the upgrade brings its own, and Film's is used until
+   Only the formats in FMT_ON are offered: Film, TV Single-Cam and Stage Play. The rest is the upgrade's room: null = the upgrade brings its own, and Film's is used until
    then, except find, where null finds no scenes.
    find     finds the scenes into SC (U4). Film's is findHeads: INT. and EXT. headings.
    groups   the scene list's top level: [{t, ks, id}], an act for TV and for a play; null = one list
@@ -1400,7 +1401,7 @@ const FORMATS={film:{name:'Film',find:(E,OUT)=>findHeads(E,OUT),groups:null,unit
 FORMATS.tv=Object.assign({},FORMATS.film,{name:'TV Single-Cam',cats:null,eps:true});
 FORMATS.multi=Object.assign({},FORMATS.film,{name:'TV Multi-Cam',find:null,cats:null,eps:true,views:FORMATS.film.views.concat([['rehearse','Rehearsal']])});
 FORMATS.stage={name:'Stage Play',find:null,groups:null,unit:'pg',views:FORMATS.film.views.concat([['rehearse','Rehearsal'],['prompt','Prompt Book'],['shows','Performances']]),sc:null,bd:null,cats:null,send:false,days:false,eps:false};
-const FMT_ON=['film','stage'],fmtId=o=>{o=o||S;return o&&o.fmt||'film';};
+const FMT_ON=['film','tv','stage'],fmtId=o=>{o=o||S;return o&&o.fmt||'film';};
 const FM=()=>FORMATS[fmtId()]||FORMATS.film,fx=k=>FM()[k]||FORMATS.film[k];
 const lenT=e=>UNITS[FM().unit].txt(e),lenR=t=>UNITS[FM().unit].read(t);
 // asked before anything goes to The Grove or Shot Plot; a format this version doesn't know is never sent
@@ -1772,11 +1773,61 @@ function fmtSync(){applyCats(catsNow());SUGC=null;RVC=null;V.bdF={};document.bod
 // the numbers a lock holds are a film's (12) or a play's (I.2): each format keeps its own, so changing back finds them as they were
 function lkFmt(was,v){const Z=S.sc;Object.values(Z).forEach(st=>{if(st&&st.lk){(st.lkN=st.lkN||{})[was]=st.num;delete st.num;delete st.lk;const n=st.lkN[v];if(n){st.num=n;st.lk=1;}}else if(st&&st.lkN&&st.lkN[v]&&!st.num){st.num=st.lkN[v];st.lk=1;}});
   computeScenes();SC.forEach(s=>{const st=Z[s.key]||(Z[s.key]={});if(!st.num){st.num=s.num;st.lk=1;}});}
-function setFmt(v){if(!S||!CAN.edit||v===fmtId()||!FMT_ON.includes(v))return;const at=SC[cur]?SC[cur].i:0;pushUndo();hideDock();clearShot();const was=fmtId();S.fmt=v;if(v==='stage'){if(!S.lock)autoBreaks(S);}else if(!S.lock)Object.keys(S.splits).forEach(i=>{if((S.splits[i]||{}).a)delete S.splits[i];});if(S.lock)lkFmt(was,v);fmtSync();renderAll(true);if(elSc[at]>=0)setCur(elSc[at],false);renderSide();scheduleSave();}
+function setFmt(v){if(!S||!CAN.edit||v===fmtId()||!FMT_ON.includes(v))return;const at=SC[cur]?SC[cur].i:0;pushUndo();hideDock();clearShot();const was=fmtId();S.fmt=v;if(v==='tv')S.geo=S.geo&&S.geo.st?S.geo:fdCopy(TV_G);else if(was==='tv')S.geo=null;if(v==='stage'){if(!S.lock)autoBreaks(S);}else if(!S.lock)Object.keys(S.splits).forEach(i=>{if((S.splits[i]||{}).a)delete S.splits[i];});if(S.lock)lkFmt(was,v);fmtSync();renderAll(true);if(elSc[at]>=0)setCur(elSc[at],false);renderSide();scheduleSave();}
 function syncFmt(){document.querySelectorAll('[data-m^="fmt:"]').forEach(b=>{const on=b.dataset.m.slice(4)===fmtId();b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});}
 // the format of a file that was just read: acts, scenes or "NAME." cues and no INT. / EXT., wide dialogue, or a title page that says so
-function fmtGuess(res){const k=res.look||{};if(k.heads)return k.says&&k.act&&k.act+k.sm>k.heads?'stage':'film';const cues=res.els.filter(e=>e.t==='c').length;return k.act||k.sm||k.play||cues>=4&&(k.wide||k.says)?'stage':'film';}
+function fmtGuess(res){const k=res.look||{};if(k.heads)return k.says&&k.act&&k.act+k.sm>k.heads?'stage':tvSays(res)?'tv':'film';const cues=res.els.filter(e=>e.t==='c').length;return k.act||k.sm||k.play||cues>=4&&(k.wide||k.says)?'stage':'film';}
 FORMATS.stage=Object.assign(FORMATS.stage,{find:findPlay,out:playOut,fix:playFix,measure:playMeasure,groups:playGroups,sc:['pHead','pLen','pFr','els','rv','notes','special'],bd:[['fr','French Scenes'],['psc','Scenes'],['pprop','Props'],['pcos','Costumes'],['pset','Set & Shifts'],['els','Elements']],cats:PLAY_CATS});
+
+/* ============================================================
+   TV Single-Cam. An episode is read as a film is (scenes, eighths, pages), then tvOf makes it look as Final Draft shows it: headings and names
+   in capitals, the file's own columns, its heading and act styles. A film is never touched by any of this.
+   ============================================================ */
+const EPN=Object.assign({},EPW,{ELEVEN:'11',TWELVE:'12',THIRTEEN:'13',FOURTEEN:'14',FIFTEEN:'15',SIXTEEN:'16',SEVENTEEN:'17',EIGHTEEN:'18',NINETEEN:'19',TWENTY:'20'});
+const EP_NW='(\\d{1,4}[A-Z]?|'+Object.keys(EPN).sort((a,b)=>b.length-a.length).join('|')+')';
+const EP_LN=new RegExp('^(?:EPISODE|EP\\.?)\\s*#?\\s*'+EP_NW+'\\b\\s*[:.,\\-–—]*\\s*(.{0,70})$','i'),SEASON_RX=new RegExp('\\b(?:SEASON|SERIES)\\s+'+EP_NW+'\\b','i');
+// a title as typed when it has lowercase of its own; one in capitals gets title case, its small words small
+const titleCase=x=>isUpper(x)?TCASE(x.toLowerCase()).replace(/(?!^)\b(A|An|And|As|At|But|By|For|From|In|Into|Nor|Of|On|Or|Over|The|To|Up|With)\b(?=\s)/g,(m,w,i,t)=>/[:.?!]\s*$/.test(t.slice(0,i))?m:m.toLowerCase()):x;
+const epNum=v=>{v=String(v||'').trim().toUpperCase();return EPN[v]||v;};
+// 101 style: episode 2 of season 1 is 102; a number that already has its season stays
+const ep101=(v,sea)=>{v=epNum(v);return /^\d{1,2}$/.test(v)?String((+sea||1)*100+ +v):v;};
+// Final Draft's own page: columns in characters from the left margin (a parenthesis hangs one out), and which lines are bold or underlined
+const TV_G={a:[0,60],c:[20,38],p:[14,26],d:[10,35],st:{h:'',act:'bu'}};
+function tvFdx(root,kid){const o={},E={};[...root.children].forEach(n=>{if(n.nodeName!=='ElementSettings')return;const s=kid(n,'ParagraphSpec'),f=kid(n,'FontSpec');E[String(n.getAttribute('Type')||'').toLowerCase()]={l:+(s&&s.getAttribute('LeftIndent'))||1.5,r:+(s&&s.getAttribute('RightIndent'))||7.5,fi:+(s&&s.getAttribute('FirstIndent'))||0,np:/^yes$/i.test(s&&s.getAttribute('StartsNewPage')||''),st:f&&f.getAttribute('Style')||''};});
+  const L=(E.action||{l:1.5}).l,col=(k,d)=>{const c=E[k];if(!c)return d;const h=Math.round(c.fi*10);return [Math.max(0,Math.round((c.l-L)*10)+Math.min(0,h)),Math.max(12,Math.floor((c.r-c.l)*10+.01)-Math.min(0,h))];},sty=(k,d)=>E[k]?(/bold/i.test(E[k].st)?'b':'')+(/underline/i.test(E[k].st)?'u':''):d;
+  o.geo={a:col('action',TV_G.a),c:col('character',TV_G.c),p:col('parenthetical',TV_G.p),d:col('dialogue',TV_G.d),st:{h:sty('scene heading',''),act:sty('new act','bu')}};o.np=!!(E['new act']&&E['new act'].np);
+  // a title page can open with a line that holds no words, only a mark to space it down the page
+  const tp=kid(root,'TitlePage');o.t=tp?tpRead([...tp.querySelectorAll('Paragraph')].map(p=>[...p.children].filter(c=>c.nodeName==='Text').map(c=>c.textContent).join('')).filter(x=>/[A-Za-z0-9]/.test(x))):null;return o;}
+// "EPISODE TWO: "THE BREAKWATER"" on a line of its own, however it was styled
+function epLine(e){if(!e||e.t==='c'||isDl(e))return null;const x=e.x.trim(),m=x.match(EP_LN);if(!m)return null;const r=m[2].trim();return !r||/^["“”'‘]/.test(r)||isUpper(x)||e.t==='h'||isOut(e)?{n:epNum(m[1]),t:unq(r).replace(/[.\s]+$/,'')}:null;}
+// where each episode of a file starts; one on its own is a file of one episode
+function epMarks(els){const out=[],seen=new Set();els.forEach((e,i)=>{const m=epLine(e);if(!m||seen.has(m.n))return;seen.add(m.n);out.push(Object.assign({i},m));});return out.filter((m,q)=>els.slice(m.i,q+1<out.length?out[q+1].i:els.length).some(e=>e.t==='h'&&(HEAD.test(e.x)||HEADLOW.test(e.x))));}
+function tvSays(res){const k=res.look||{};if(k.sm>1)return false;return !!res.ep||epMarks(res.els).length>0||res.els.some(e=>e.t==='act'&&/^(TEASER|COLD OPEN(ING)?|END (OF )?(TEASER|COLD OPEN(ING)?|ACT\b.*))[.:]?$/i.test(e.x));}
+// a card typed in the heading style ("SCREEN: A WEEK LATER") is no scene
+/* An episode's heading as the reader knows one: "EXT. PIER--DAWN." is EXT. PIER - DAWN, and "INT. FLASHBACK. KITCHEN - DAY" a
+   flashback in the kitchen. Only how it is read; the words on the page stay as they were typed */
+const tvHead=x=>{let h=String(x).trim().replace(/\s*(?:--+|[–—])\s*/g,' - ').replace(/([A-Za-z])\.$/,'$1');const f=h.match(/^((?:INT|EXT|EST|I\/E)\.?(?:\s*\/\s*(?:INT|EXT)\.?)?)\s+(FLASHBACK|FLASH ?FORWARD|DREAM|DREAM SEQUENCE)\s*[.:]\s*(.+)$/i);return f?`${f[1]} ${f[3]} (${f[2]})`:h;};
+const TV_CARD=/^(?:SCREEN|SUPER|TITLE|CHYRON|CARD)(?:\s+CARD)?\s*:/i;
+function tvOf(res){const fd=res.fd||{},T=fd.t||{},geo=fdCopy(fd.geo||TV_G),raw=res.els,M=epMarks(raw);const head=[res.title,T.title].concat(raw.slice(0,(M[0]?M[0].i:0)+1).map(e=>e.x)).join('\n');const sm=head.match(SEASON_RX),sea=sm&&+epNum(sm[1])||1;
+  let title=/[A-Za-z0-9]/.test(res.title||'')?res.title:T.title||'';
+  const cut=(a,b,mk)=>{const src=raw.slice(a,b),top=src[mk?mk.i-a:0]||src[0],p0=top.pg-1,els=src.map((e,q)=>{const n=Object.assign({},e,e.f?{f:fdCopy(e.f)}:null);n.pg=Math.max(1,n.pg-p0);
+        if(mk&&a+q===mk.i){n.t='act';delete n.num;(n.f=n.f||{}).ep=1;delete n.f.c;}else if(n.t==='h'&&TV_CARD.test(n.x)){n.t='a';delete n.num;}
+        if(n.t==='h'||n.t==='c'||n.t==='tr'||n.t==='act')n.x=n.x.toUpperCase();return n;});
+      const acts=els.filter((e,q)=>q&&e.t==='act'&&!(e.f&&e.f.ep)&&!/^(THE )?END\b/i.test(e.x));if(fd.np)acts.forEach(e=>setF(e,'b',1));
+      // an episode that starts part way down a page of the file starts at the top of its own
+      if(a&&top.row>5||fd.np&&acts.length&&!res.pinned)paginate(els,res.R||54);
+      const o={els,title,R:res.R||54,tp:res.tp,geo,fmt:'tv',look:res.look,ep:ep101(mk?mk.n:res.ep,sea),epT:mk&&mk.t?titleCase(mk.t):res.epT||''};if(res.pages&&!M.length)o.pages=res.pages;
+      const ol=(res.outl||[]).filter(x=>x.i>=a&&x.i<=b).map(x=>Object.assign({},x,{i:x.i-a}));if(ol.length)o.outl=ol;return o;};
+  const parts=M.length?M.map((m,q)=>cut(q?m.i:0,q+1<M.length?M[q+1].i:raw.length,m)):[cut(0,raw.length,null)];const one=cut(0,raw.length,M[0]||null);if(M.length>1){one.ep='';one.epT='';}return Object.assign(one,{parts,again:res.again});}
+// the acts of an episode: Teaser or Cold Open, Act One to the last, Tag. None when it has no act breaks: its scenes are one flat list
+const actName=x=>TCASE(String(x).replace(/\s*\(CONT[^)]*\)/i,'').replace(/[.:]+$/,'').trim().toLowerCase());
+const tvActAt=i=>{const a=S.acts&&S.acts[i];if(a===0||a===false)return '';if(a)return a;const e=S.els[i];return e&&e.t==='act'&&!(e.f&&e.f.ep)&&!/^(THE )?END\b/i.test(e.x)?actName(e.x):'';};
+function tvActs(){const L=[];S.els.forEach((e,i)=>{const t=tvActAt(i);if(t)L.push({t,i,ks:[]});});if(!L.length)return [];const pre={t:'Before '+L[0].t,i:-1,ks:[]};SC.forEach((s,k)=>{let g=pre;for(const a of L)if(a.i<=s.i)g=a;else break;g.ks.push(k);});return (pre.ks.length?[pre]:[]).concat(L);}
+const tvGroups=()=>{const L=tvActs().filter(g=>g.ks.length);return L.length?L.map((g,q)=>({t:g.t,ks:g.ks,id:'act'+q,tv:g})):null;};
+FORMATS.tv.groups=tvGroups;
+// the file's own heading and act styles, on the page and in the script prints
+const tvSt=()=>fmtId()==='tv'&&S.geo&&S.geo.st||null;
+function tvLook(p){const t=tvSt();p.classList.toggle('tvPg',fmtId()==='tv');p.classList.toggle('hPl',!!t&&!/b/.test(t.h));p.classList.toggle('hUn',!!t&&/u/.test(t.h));p.classList.toggle('aUn',!!t&&/u/.test(t.act));}
 /* ============================================================
    French scenes, entrances and exits (Stage Play 2, Dec 25). The third level under Act › Scene: a new one starts when someone enters or
    exits. They are worked out each time the scenes are (frBuild), never rows of SC, so a scene keeps one length, one synopsis and one record.
@@ -2758,7 +2809,7 @@ function pagePaint(ch){const p=$('#page');p.style.setProperty('--z',V.z);p.query
       fresh.forEach(n=>anchor.parentNode.insertBefore(n,anchor));old.forEach(n=>n.remove());PAGE.nodes.set(k,fresh);PAGE.html.set(k,h);PAGE.stale.delete(k);
       if(fresh.reduce((t,n)=>t+(n.offsetHeight||0),0)!==oh)moved=true;}
     if(moved)PAGE.ver++;}
-  {const g=S.geo;p.classList.toggle('geo',!!g);if(g)['a','c','d','p'].forEach(k=>{if(g[k]){p.style.setProperty('--g'+k+'x',(g[k][0]*.6).toFixed(2)+'em');p.style.setProperty('--g'+k+'w',(g[k][1]*.6+.05).toFixed(2)+'em');}});}
+  tvLook(p);{const g=S.geo;p.classList.toggle('geo',!!g);if(g)['a','c','d','p'].forEach(k=>{if(g[k]){p.style.setProperty('--g'+k+'x',(g[k][0]*.6).toFixed(2)+'em');p.style.setProperty('--g'+k+'w',(g[k][1]*.6+.05).toFixed(2)+'em');}});}
   elNode=[];p.querySelectorAll('.el[data-i]').forEach(n=>elNode[+n.dataset.i]=n);duals();rings();heads=SC.map((s,k)=>document.getElementById('sc'+k)||elNode[s.i]);if(typeof renderLines==='function')renderLines();}
 // a piece that kept its old look because a cursor was in it catches up once the cursor leaves
 document.addEventListener('focusout',e=>{if(PAGE.stale.size&&e.target.closest&&e.target.closest('#page'))setTimeout(()=>{if(PAGE.stale.size&&S)renderScript();},0);});
@@ -3652,7 +3703,7 @@ const FIELDS=[['gGone','a','copy'],['gRm','o','copy'],['rep','o','copy'],['v','f
   ['alias','o','copy',{u:1}],['notCast','o','copy',{u:1}],['dayP','o','match',{u:1}],['gIn','o','copy'],['gLk','f','keep',{f:o=>o.gLk?1:0}],['gOf','z','match'],['gAns','o','copy'],['gRen','o','copy'],['renLog','a','copy'],['minorsG','o','copy'],['minors','o','copy',{u:1,i:1}],['clear','o','copy',{u:1,i:1}],['clearNo','o','copy',{u:1}],['needNo','o','copy',{u:1}],
   ['pass','s','keep',{m:1}],['locNeeds','o','copy',{u:1}],['permits','o','copy',{u:1,i:1}],['permitNo','o','copy',{u:1}],['credit','s','keep',{r:1,l:5}],['contact','s','keep'],['ep','s','own',{u:1,r:1,l:2}],['epT','s','own',{u:1,r:1,l:3}],['tp','z','own'],['chars','z','own'],['outl','z','new'],['shareOpt','z','keep',{l:6}],['bdEdit','o','new',{u:1}],
   ['chunks','n','new',{m:1}],['example','b','new'],['fam','s','match',{m:1}],['next','s','new'],['lock','z','copy',{r:1}],['pgLab','z','new'],['pgCol','z','new'],['shotLog','a','copy'],['made','n','new'],['sum','f','new',{f:()=>dfSum()}],
-  ['geo','z','new',{r:1}],['inf','z','own',{u:1}],['mpp','n','keep',{u:1}],['catsP','r','keep'],['fmt','f','keep',{f:o=>fmtId(o),u:1,r:1}],['ser','s','keep',{u:1,r:1}],['mk','a','new',{u:'id',i:1}],['rp','a','match',{u:'id',i:1}],
+  ['geo','z','new',{u:1,r:1}],['inf','z','own',{u:1}],['mpp','n','keep',{u:1}],['catsP','r','keep'],['fmt','f','keep',{f:o=>fmtId(o),u:1,r:1}],['ser','s','keep',{u:1,r:1}],['epk','s','keep',{u:1,r:1}],['acts','o','match',{u:1,r:1}],['mk','a','new',{u:'id',i:1}],['rp','a','match',{u:'id',i:1}],
   ['ent','a','match',{u:'id'}],['frL','a','match',{u:'id'}],['looks','o','copy',{u:1}],['wear','a','match',{u:'id'}],['cosW','o','copy',{u:1}],['qc','n','keep',{u:1}],
   ['rh','a','match',{u:'id',i:1}],['ply','o','copy',{u:1}],['plyE','o','copy',{u:1,i:1}],['pc','z','copy',{u:1,r:1}],['pb','a','match',{u:'id',i:1}],['pbs','o','copy',{u:1}],['pf','a','match',{u:'id',i:1}]];
 const FK={};FIELDS.forEach(([k,t,d,o])=>{FK[k]=Object.assign({t,d},o);});
@@ -4107,12 +4158,12 @@ const PX={h:108,a:108,c:266,d:180,p:223,tr:540,sh:108,dr:180,ly:180,cl:108},PXD=
 /* The three script prints (sides, lined, annotated) lay a page out and place each line through these: dual dialogue side by side, act
    lines, scene markers and centered text in the middle, emphasis kept. len = the line's length in characters */
 const pxOf=(e,len)=>isOut(e)||(e.f&&e.f.c)?324-len*3.6:ddOf(e)&&PXD[e.t]?PXD[e.t]+(ddOf(e)-1)*216:S.geo&&S.geo[e.t]?108+S.geo[e.t][0]*7.2:PX[e.t]||108;
-const boldT=e=>e.t==='h'||isOut(e);
+const boldT=e=>e.t==='h'?!tvSt()||/b/.test(tvSt().h):isOut(e);
 function layRows(list,wrap){const E=S.els,ply=isPlay();let pv=null;let cur=0,base=0,far=0,was=0;return {lay:list.map(i=>{const e=E[i],dd=ddOf(e);if(was===1&&dd===2){far=cur;cur=base;}else if(was&&(!dd||(was===2&&dd===1))){cur=Math.max(cur,far);far=0;}
     const lines=wrap(e.x,wOf(e),e);let row=Math.max(e.row,cur);
     // a play typed in a narrower type wraps to more lines here: the blank line between speeches is kept, not used up by the extra line
     if(ply&&pv&&!dd&&!was&&pv.pg===e.pg&&(e.row>pv.row+(pv.n||1)||isOmit(pv)||isOmit(e)))row=Math.max(row,cur+1);pv=e;if(dd===1&&was!==1)base=row;was=dd;cur=row+lines.length;return {i,e,lines,row};}),rows:Math.max(cur,far)};}
-function scriptLn(doc,e,ln,x,y,fs){const em=e.f&&e.f.em;if(!em||!ln.toks){if(e.t==='ly')doc.setFont('courier','italic');doc.text(typeof ln==='string'?ln:ln.text,x,y);if(e.t==='ly')doc.setFont('courier','normal');return;}const cw=fs*.6,fk=k=>/b/.test(k)?(/i/.test(k)?'bolditalic':'bold'):/i/.test(k)?'italic':'normal';
+function scriptLn(doc,e,ln,x,y,fs){{const t=e.t==='act'||e.t==='h'?tvSt():null;if(t&&/u/.test(t[e.t])){const n=typeof ln==='string'?ln.length:ln.len||ln.text.length;doc.setLineWidth(fs*.05);doc.line(x,y+fs*.12,x+n*fs*.6,y+fs*.12);}}const em=e.f&&e.f.em;if(!em||!ln.toks){if(e.t==='ly')doc.setFont('courier','italic');doc.text(typeof ln==='string'?ln:ln.text,x,y);if(e.t==='ly')doc.setFont('courier','normal');return;}const cw=fs*.6,fk=k=>/b/.test(k)?(/i/.test(k)?'bolditalic':'bold'):/i/.test(k)?'italic':'normal';
   ln.toks.forEach((tk,q)=>{let c=0;while(c<tk.l){const at=p=>em.filter(([a,b])=>p>=a&&p<b).map(z=>z[2]).join('');const k=at(tk.o+c);let n=1;while(c+n<tk.l&&at(tk.o+c+n)===k)n++;const w=pdfSafe(e.x.substr(tk.o+c,n)),x0=x+(tk.col+pdfSafe(e.x.substr(tk.o,c)).length)*cw;doc.setFont('courier',fk(k));doc.text(w,x0,y);if(/u/.test(k)){const nx=ln.toks[q+1];const sp=c+n>=tk.l&&nx&&/u/.test(at(nx.o))?1:0;doc.setLineWidth(fs*.05);doc.line(x0,y+fs*.12,x0+(w.length+sp)*cw,y+fs*.12);}c+=n;}});doc.setFont('courier','normal');}
 // an act line on a page is printed as its neighbors are: it is never what gets crossed out
 function selNear(i,fn){if(elSc[i]>=0||!S.els.some(isOut))return fn(i);let a=i-1,b=i+1;while(a>=0&&elSc[a]<0)a--;while(b<S.els.length&&elSc[b]<0)b++;return (a>=0&&fn(a))||(b<S.els.length&&fn(b));}
@@ -7774,7 +7825,7 @@ function cmAll(){const L=[],ed=CAN.edit&&!SHARE_ID,own=CAN.manage&&!SHARE_ID,bd=
     if(!dlOff())act('Download A Backup','save file',()=>menuAct('backup'));}
   act('My Scripts','library open projects',()=>openLibrary());act('Import A Script','new pdf final draft fountain fdx',()=>openImport());act('Share','team invite link people',()=>menuAct('shareP'));
   const set=(t,w,go)=>act(t,'settings '+w,go,'Setting');
-  if(sc&&ed)FMT_ON.filter(v=>v!==fmtId()).forEach(v=>set(`Change Format To ${FORMATS[v].name}`,'format film stage play theatre',()=>setFmt(v)));
+  if(sc&&ed)FMT_ON.filter(v=>v!==fmtId()).forEach(v=>set(`Change Format To ${FORMATS[v].name}`,'format film tv series episode stage play theatre',()=>setFmt(v)));
   if(sc&&ed){set(`Turn ${NYU()?'Off':'On'} NYU Tisch Features`,'special scenes level',()=>menuAct('nyu'));set('Tag Categories','colors',()=>openCats());set('Note Types','',()=>openNoteTypes());}
   set(`Turn ${nyuMine()?'Off':'On'} NYU For New Imports`,'default',()=>menuAct('nyuMine'));if(sc&&own)set('Edit Layers','new color',()=>openLayers());set('Light Or Dark Mode','theme',()=>menuAct('theme'));set('How It Works','help keys shortcuts',()=>openHelp());set('Account And Saving','folder backup name',()=>openStorage());
   if(ACCT_FB)if(acctUser())set('Sign Out','account',()=>menuAct('signout'));else set('Sign In','account',()=>menuAct('signin'));
