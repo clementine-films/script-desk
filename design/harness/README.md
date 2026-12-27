@@ -370,7 +370,7 @@ For final fixes, from this build:
 - Marked and Applied Script fit an added passage by tightening that page's lines; a very long one makes its page small.
 - Shoot Day Line Change waits for The Grove's Stage C.
 
-## TV 1, Series And Blocks (branch `tv1`; started Dec 26 2026 from 05be2e3, scriptdesk-v68)
+## TV 1, Series And Blocks (live as scriptdesk-v69; started Dec 26 2026 from 05be2e3, scriptdesk-v68)
 Approved mocks: the page "TV 1 · Dec 26" of the Formats and TV series canvas, 14 boards. :8005 for `cmp12.mjs` is `git worktree add /home/claude/sd-v68 origin/main`.
 Built: the block that starts "TV Single-Cam" in index.html.
 - **Reading**: the film reader reads the file, `tvOf(res)` makes it an episode and gives `parts`, one for each "EPISODE TWO: ..." line (`epMarks`). That line stays on the page as `t:'act'` with `f.ep`, in no act and no scene.
