@@ -370,7 +370,7 @@ For final fixes, from this build:
 - Marked and Applied Script fit an added passage by tightening that page's lines; a very long one makes its page small.
 - Shoot Day Line Change waits for The Grove's Stage C.
 
-## TV 1, Series And Blocks (in progress, branch `tv1`, not live; started Dec 26 2026 from 05be2e3, scriptdesk-v68)
+## TV 1, Series And Blocks (branch `tv1`; started Dec 26 2026 from 05be2e3, scriptdesk-v68)
 Approved mocks: the page "TV 1 · Dec 26" of the Formats and TV series canvas, 14 boards. :8005 for `cmp12.mjs` is `git worktree add /home/claude/sd-v68 origin/main`.
 Built: the block that starts "TV Single-Cam" in index.html.
 - **Reading**: the film reader reads the file, `tvOf(res)` makes it an episode and gives `parts`, one for each "EPISODE TWO: ..." line (`epMarks`). That line stays on the page as `t:'act'` with `f.ep`, in no act and no scene.
@@ -378,8 +378,14 @@ Built: the block that starts "TV Single-Cam" in index.html.
 - **Final Draft's look, episodes only** (Arsh Dhillon, Dec 26: "A"): `S.geo` holds the columns and `geo.st` the heading and act styles; `tvLook` and `boldT` read it. Eighths keep Script Desk's own rounding.
 - **Headings**: `tvHead` reads "PIER--DAWN." and "FLASHBACK. KITCHEN" for an episode only. **Acts**: `tvActs`, `tvGroups`; `S.acts[line]` is an act named or turned off by hand (no button for it yet).
 - `tvread.mjs` prints what a file is read as, in counts.
-Tested: `cmp12.mjs` 222, 0 failed. p7 and p13 fail where they expect two formats and the old review step: correct them with the new import step.
-Not built: the import step for TV (boards 1, 2), carrying `acts` into a new draft, a new draft of an episode through `tvOf`, `epk`, My Scripts, the series page, Blocks, Across Episodes, labels, sharing a series, the phone, the export, Send To The Grove (hidden until The Grove's half is live), `tv` tests.
+- **The import step**: `drawReviewTv` for TV, `impWire` for all three. `IMP.parts` is each episode found in the file. `makeScript(res,title,nyu,fmt,more)` takes the series and number.
+- **A series** is `{id,t,ty 'on'|'lim',plan,lc,lab,blk,by,at,del}`: `sdesk.series` in the browser, `ser_<id>` in the account, `projects/{p}/drafts/{home}/lk/ser` in a team, with each episode's counts in `lk/dig` and `srs` on the project. firestore.rules did not change. An episode holds `S.ser` and `S.epk`, which its drafts share.
+- **The page** is `SX` and the `sr*` functions, one block of code at the end of index.html, headed "TV series". `srDo` changes a series, with its own Undo. Labels are suggested within a season from two episodes up.
+- **Sharing** (`srShare2`): each episode stays its own project; one invite holds a place in each it covers.
+- **Send To The Grove** is built and hidden: `SR_SEND.on`. It opens The Grove at `?sdbk=<block id>`, and the block is saved as `bk_<block id>`.
+- **Paper**: `epT8` adds the episode number to the title printed on pages. A film's and a play's are as they were.
+Tested (made-up episodes from `gen19.py`): `cmp12.mjs` nothing differs for a film or a play; `p19.mjs` and `p19lock.mjs` at 1440, 1280, 1024x1366 and 390; `p19team.mjs` at 1440 and 390. p4, p7, p12 and p13 expect the new import step.
+Not tested: the .fdx in Final Draft itself; a real iPad or iPhone.
 
 For final fixes, from this build:
 - Films: Final Draft's capitals, name and parenthesis columns, plain headings and act style, as episodes have now.
