@@ -464,3 +464,21 @@ For final fixes, from this build:
 - Films: a scene can differ by 1/8 between Script Desk and a page count done by hand, and between the .fdx and the PDF of one draft (4 of 36 scenes in the test film). Shown to Arsh Dhillon; nothing changed.
 - Films: a Final Draft heading typed as action is still read as a heading. That is right, but nothing says so in Review.
 - Still untested anywhere: a Clean Script .fdx opened in Final Draft itself, and multi-cam on a real iPad and iPhone (the harness uses their sizes in Chromium).
+
+## Stage Play 7, Named Units (Dec 27 2026; live as scriptdesk-v74)
+Approved by Arsh Dhillon, Dec 27: 14 boards (claude.ai/artifact/JfwXvc5RqUNskwjJQMuEis). `p25.mjs`, `p25lock.mjs`, `p25el.mjs` (each 1440, 1280, 1024, 390), `p25scan.mjs` (1440) and `p25team.mjs` (1440, 390), on made-up plays from `gen25.py`; `k25.mjs` sets the kitchen up.
+:8005 for `cmp12.mjs` and `cmp24.mjs` is the version before, at 08c0be3 (scriptdesk-v73). The block "Named Units (Stage Play 7" in `index.html` holds most of it.
+- **A unit is the part there already was** (`S.splits`), with a name: `S.sc[key].un`. `isUn(s)` is true only for a play's scene in more than one part; a play with none, a film and an episode go through none of this. Numbers are 1.2, or I.2.3 with acts. A film calls the same split pt 1, pt 2, and the names wait for the play to come back.
+- **Lengths** of a scene's units add up to the scene's own (`unShare`). The list shows Units or French Scenes (`sdesk.navM`), never both.
+- **After a lock** (her answer): a unit started after 1.2 is 1.2A, then 1.2B; one after the last takes the next number (1.6). A number that was joined away isn't used again. `st.uN` holds a unit's number, `st.uU` on the first unit the ones used. Unlock This Version keeps them, as it keeps scene numbers; Unlock And Import renumbers.
+- **`UR`** is the units as Rehearsal and the tables read them, beside `FR`. `dfWith` has to put `UR`, `MVE` and `MVW` back with the rest, or a new draft reads the wrong script.
+- **Moves**: `mvScan` reads one direction; `MVE` is what counts, `MVW` what waits in Review (kind `mv`). By hand, and turned down: `S.mv`. Only scenes with units are read. A sentence that takes a thing and hands it on is one move. "Takes it out" (of a bag) is not off stage; "takes his hat off" waits.
+- **`mvTrack`** follows one thing through its scene. Her answers: someone who goes off holding a prop takes it along ("Off, With Nora") and it is back when they are; a set piece nobody brings on is there from the top. A set piece stays until a move takes it off, whatever the script leaves out.
+- Whatever renames, merges or moves an element calls `mvRen` through `exMove`. A new draft carries `S.mv` with its words.
+- **Rehearsal**: a block called by unit has `u:1`, and so have its marks and notes. Blocks from before are by French scene and stay so.
+- A Viewer and a read-only link get the units' numbers and names and no moves. Nothing of either is in what goes to Shot Plot; plays don't go to The Grove.
+- Moved or renamed in a play: Split Into Parts Here is Start A Unit Here; Join With Part Above, in the ⋯ menu, is Join With Unit Above on the Scene tab. In a scene with units a prop's By and Where are under Starts in its panel.
+- `cmp24.mjs` with `PRIV` ran her own plays in both versions. They, their words and their names are not in this repo.
+- Changed for what moved: p13 (two checks that read "pt 2" in a play).
+
+Later, agreed: several short plays in one evening.

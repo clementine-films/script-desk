@@ -1,0 +1,8 @@
+// the made-up kitchen with its five units, for the Stage Play 7 tests
+export const T = [['^JUNE enters', 'June Arrives'], ['brings on a STEP', 'The Cake'], ['SUITCASE from', 'The Suitcase'], ['^JUNE exits', 'After June']];
+export const imp = async (p, f) => { await p.evaluate(() => { closeModal(); }); await p.setInputFiles('#fileIn', f); await p.waitForSelector('#imGo'); await p.waitForTimeout(200); await p.click('#imGo'); await p.waitForTimeout(900); };
+export const tags = p => p.evaluate(() => { rvAll().filter(x => x.o).forEach(x => acceptSug([x.o], x.cat)); S.an.filter(a => a.k === 'tag' && /STEPLADDER/.test(a.name)).forEach(a => { a.cat = 'setdress'; }); const has = n => S.els.some(e => e.x.includes(n)); ['CHAIRS', 'TABLE', 'BENCH', 'BASKET', 'THERMOS'].filter(has).forEach(n => { const c = /BASK|THER/.test(n) ? 'props' : 'setdress'; if (!plCols()[0].ks.some(k => [...(SC[k].el[c] || [])].length && [...elsIn(plCols()[0], c).values()].some(x => (x.name || x) === n))) elAdd(plCols()[0], c, n); }); renderAll(true); });
+export const start = (p, rx, name) => p.evaluate(([rx, name]) => { const i = S.els.findIndex(e => new RegExp(rx).test(e.x)); curSel = { s: [i, 0], t: [i, 4] }; unStart(); if (name) unSet(SC[cur], name); renderAll(true); }, [rx, name]);
+export const kitchen = async p => { await imp(p, 'samples/kitchen.txt'); await tags(p); for (const [a, n] of T) await start(p, a, n); await p.evaluate(() => { unSet(SC[0], 'The Letter'); scState(SC[0]).pp = { letter: { h: 'set', w: '', x: 'On the table' }, mug: { h: 'set', w: '', x: 'Counter' } }; renderAll(true); }); };
+export const nums = p => p.evaluate(() => SC.map(s => s.num).join());
+export const names = p => p.evaluate(() => SC.map(s => s.num + ' ' + (s.un || '-')).join(' | '));
