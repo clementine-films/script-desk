@@ -482,3 +482,7 @@ Approved by Arsh Dhillon, Dec 27: 14 boards (claude.ai/artifact/JfwXvc5RqUNskwjJ
 - Changed for what moved: p13 (two checks that read "pt 2" in a play).
 
 Later, agreed: several short plays in one evening.
+
+For final fixes, from this build:
+- Still untested: a one-scene play of hers as a Final Draft file (only its PDF was given), and units on a real iPad and iPhone (the harness uses their sizes in Chromium).
+- A direction that says only He or She, with two people on stage, names nobody, so its move waits in Review. A play written that way has more there to go through.
