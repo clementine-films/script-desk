@@ -41,5 +41,5 @@ run p21 1440 900; run p21 1280 800; run p21 1024 1366; run p21 390 844
 run p22 1440 900; run p22 1280 800; run p22 1024 1366; run p22 390 844; run p22team 1440 900; run p22team 390 844
 run p23 1440 900; run p23 1280 800; run p23 1024 1366; run p23 390 844; run p23team 1440 900; run p23team 390 844; run p23grove 1440 900
 python3 gen24.py; run p24 1440 900; run p24 1280 800; run p24 1024 1366; run p24 390 844; run p24lock 1440 900; run p24lock 1280 800; run p24lock 1024 1366; run p24lock 390 844; run p24team 1440 900; run p24team 390 844; run p24grove 1440 900; run cmp24 1440 900
-python3 gen25.py; run p25scan 1440 900; for z in '1440 900' '1280 800' '1024 1366' '390 844'; do run p25 $z; run p25lock $z; run p25el $z; done; run p25team 1440 900; run p25team 390 844; run cmp24 1440 900
+python3 gen25.py; run p25scan 1440 900; for z in '1440 900' '1280 800' '1024 1366' '390 844'; do run p25 $z; run p25lock $z; run p25el $z; done; run p25team 1440 900; run p25team 390 844; run p26team 1440 900; run p26team 390 844; run cmp24 1440 900
 echo ALLDONE

@@ -486,3 +486,9 @@ Later, agreed: several short plays in one evening.
 For final fixes, from this build:
 - Still untested: a one-scene play of hers as a Final Draft file (only its PDF was given), and units on a real iPad and iPhone (the harness uses their sizes in Chromium).
 - A direction that says only He or She, with two people on stage, names nobody, so its move waits in Review. A play written that way has more there to go through.
+
+## Older Drafts (Dec 28 2026; live as scriptdesk-v75)
+Agreed with Arsh Dhillon, Dec 28. `p26team.mjs` (a team project) here; `olddraft-e2e.mjs` in The Grove's harness has the rest, both tools on one account. Each at 1440 and 390.
+- **Nothing goes from an older draft**, and the draft menu says so: `lkPast`, "Older Draft, Not Sending", for The Grove and Shot Plot.
+- **`synBack`**: when the newest draft opens, synopses written on the six before it wait in its Review, beside the one it has. Matched by `sid`. `st.synAt` is when a synopsis was last written or cleared (always write one through `synSet`); the later one wins. `st.synOld` is the last one offered, so × isn't asked again. One with no `synAt` (from before this) is offered only to a blank scene. A team draft's scenes are read from its own `sc` records, not from `dfState`.
+- **`lkRetire`**: older drafts' copies become `lg`, `own:0`, so neither tool's list offers them.

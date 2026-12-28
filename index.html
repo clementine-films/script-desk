@@ -3860,7 +3860,7 @@ function scState(s){return S.sc[s.key]||(S.sc[s.key]={});}
 // take one element off one scene: its tags there, a hand-added one, and a speaking character's own place in the cast
 function scElOff(s,c,k){const st=scState(s),i=SC.indexOf(s);const au=isChar(c)&&(s.autoCast.get(k)||s.autoDay.get(k));if(au)(st.noCast||(st.noCast={}))[k]=au;const hit=x=>(isChar(c)?isChar(x.cat):x.cat===c)&&elKeyOf(x)===k;if(st.els)st.els=st.els.filter(x=>!hit(x));const n=S.an.length;S.an=S.an.filter(a=>!(a.k==='tag'&&hit(a)&&elSc[a.s[0]]===i));return {au:!!au,an:S.an.length!==n};}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){if(b.dataset.t==='review'&&V.tab!=='review')rvEnter();V.tab=b.dataset.t;saveUI();renderSide();}});
-$('#panel').addEventListener('input',e=>{const t=e.target,s=SC[cur];if(t.dataset.gx){const n=S.gn.find(x=>x.id===t.dataset.gx);if(n){if(!t._u){pushUndo();t._u=1;}n.x=t.value;scheduleSave();}return;}if(t.dataset.sf==='dayNote'&&s){if(!t._u){pushUndo();t._u=1;}const st=scState(s);if(t.value)st.dayNote=t.value;else delete st.dayNote;scheduleSave();return;}if(t.dataset.sf==='sday'&&s){if(!t._u){pushUndo();t._u=1;}const st=scState(s);const v=t.value.trim();if(v)st.sday=v;else delete st.sday;st.sdayEd=Date.now();scheduleSave();return;}if(t.dataset.sf==='syn'&&s){if(!t._u){pushUndo();t._u=1;}scState(s).syn=t.value;s.syn=t.value;scheduleSave();}});
+$('#panel').addEventListener('input',e=>{const t=e.target,s=SC[cur];if(t.dataset.gx){const n=S.gn.find(x=>x.id===t.dataset.gx);if(n){if(!t._u){pushUndo();t._u=1;}n.x=t.value;scheduleSave();}return;}if(t.dataset.sf==='dayNote'&&s){if(!t._u){pushUndo();t._u=1;}const st=scState(s);if(t.value)st.dayNote=t.value;else delete st.dayNote;scheduleSave();return;}if(t.dataset.sf==='sday'&&s){if(!t._u){pushUndo();t._u=1;}const st=scState(s);const v=t.value.trim();if(v)st.sday=v;else delete st.sday;st.sdayEd=Date.now();scheduleSave();return;}if(t.dataset.sf==='syn'&&s){if(!t._u){pushUndo();t._u=1;}synSet(s,t.value);scheduleSave();}});
 $('#panel').addEventListener('change',e=>{const t=e.target,s=SC[cur];
   if(t.dataset.gt){const n=S.gn.find(x=>x.id===t.dataset.gt);if(n){pushUndo();n.ty=t.value;V.lastTy=t.value;saveUI();scheduleSave();}return;}
   if(t.dataset.ntf){V.noteTy=t.value;renderSide();return;}
@@ -4398,7 +4398,20 @@ function synAct(s){if(typeof Syn==='undefined'||!window.SPOT_WORDS||s.i==null||b
 function synRv(add,k,s,st){const w=st.synIn,cur=s.syn||'';if(w&&(w.x||'').trim()===cur.trim()&&cur)return;const g=w?null:!cur&&synAct(s);if(!w&&(!g||st.synRej===g.x))return;
   add(k,'syn',s.key,'Synopsis',w?w.x:g.x,{syn:s,cur:w?cur:'',at:g&&g.at,
     yes(){pushUndo();synTake(this);rvDone();},no(){pushUndo();const t=scState(s);if(w){delete t.synIn;const r=synAct(s);if(r)t.synRej=r.x;}else t.synRej=g.x;rvDone();}});}
-function synTake(x){const s=x.syn,t=scState(s),v=String(t.synIn?t.synIn.x:x.x).replace(/\s+/g,' ').trim();if(v){t.syn=v;s.syn=v;}delete t.synIn;}
+function synTake(x){const s=x.syn,t=scState(s),v=String(t.synIn?t.synIn.x:x.x).replace(/\s+/g,' ').trim();if(v)synSet(s,v);delete t.synIn;}
+// synAt: when it was last written, or cleared, by hand or by ✓
+function synSet(s,v){const t=scState(s);t.syn=v;s.syn=v;t.synAt=Date.now();}
+/* A synopsis written on an older draft after this one was made (agreed with Arsh Dhillon, Dec 28 2026): the newest draft offers it in
+   Review, beside the one it has. Scenes are matched by their stable id. st.synOld is the last one offered, so ✕ is never asked again;
+   one written or cleared here since is newer and stays. The six drafts before this one are read, once each time it opens. */
+async function synBack(id){const me=S,ok=()=>S===me&&S.id===id&&CAN.edit&&!S.sample&&!S.example&&!SHARE_ID&&SC.length&&!(inPJ()&&(PJ.loading||!PJ.doc));
+  if(!S||!ok()||!S.prev&&!inPJ()||!await lkCur()||!ok())return;const old=[];
+  try{if(inPJ()){const L=(PJ.doc.drafts||[]).map(d=>d.id);for(const d of L.slice(0,Math.max(0,L.indexOf(id))).slice(-6).reverse())old.push({sc:Object.fromEntries((await pjGetAll(pjD(d)+'/sc')).map(([,v])=>[v.k,v.v]))});}
+    else{const seen=new Set([id]);let p=S.prev;while(p&&!seen.has(p)&&old.length<6){seen.add(p);const o=await dfState(p);if(!o)break;old.push(o);p=o.prev;}}}catch(e){return;}
+  if(!ok())return;const best=new Map();
+  old.forEach(o=>Object.values(o.sc||{}).forEach(q=>{const x=String(q.syn||'').replace(/\s+/g,' ').trim(),b=best.get(q.sid);if(q.sid&&x&&(!b||(q.synAt||0)>b.at))best.set(q.sid,{x,at:q.synAt||0});}));
+  const put=SC.filter(s=>{const b=best.get(s.sid),t=S.sc[s.key]||{},c=String(s.syn||'').replace(/\s+/g,' ').trim();return b&&b.x!==c&&!t.synIn&&t.synOld!==b.x&&(c?b.at>(t.synAt||0):b.at>=(t.synAt||0));});
+  if(!put.length)return;uCommit();put.forEach(s=>{const t=scState(s);t.synOld=best.get(s.sid).x;t.synIn={x:t.synOld};});uRebase();RVC=null;rvSoon();scheduleSave();}
 // waiting for its scene in Review; one already waiting there with other words goes back to No Match, never lost
 function synWait(s,x){const t=scState(s);if((s.syn||'').trim()===x){delete t.synIn;return false;}t.synIn={x};return true;}
 const synMiss=(x,n)=>{S.synX=S.synX||{};if(Object.values(S.synX).includes(x))return;S.synX['l'+Date.now().toString(36)+String(n||0).padStart(4,'0')]=x;};
@@ -6178,6 +6191,11 @@ function lkFresh(){if(LK.id===S.id)return;LK.id=S.id;LK.list=[];LK.up=0;LK.st={}
 async function lkCur(){if(inPJ())return PJ.did===PJ.doc.cur;if(!S.next)return true;const me=S,n=S.next;if(LK.old===S.id+n||LS.get('sdesk.a.'+n)||!COL)return false;
   try{if((await COL.doc('m_'+n).get({source:'server'})).exists){LK.old=me.id+n;return false;}}catch(e){return false;}
   if(S!==me)return false;S.next='';scheduleSave();return true;}
+// an older draft is open: nothing goes from it, and the menu says so (Dec 28)
+const lkPast=()=>inPJ()?!!PJ.doc&&PJ.did!==PJ.doc.cur:!!(S&&S.next&&(LK.old===S.id+S.next||(LS.get('sdesk.index')||{})[S.next]));
+// the drafts before this one aren't offered in The Grove's or Shot Plot's lists any more: their copies stay, marked as older ones
+async function lkRetire(id,keep){const L=(S.gOf||[]).filter(h=>h!==id&&!keep.has(h)),k=id+L.join();if(!L.length||LK.ret===k)return;
+  for(const h of L){const r=COL.doc('l_'+h),d=await r.get();if(d.exists&&d.data().kind==='lm')await CW(r.update({kind:'lg',own:0}));delete linkLast[h];}LK.ret=k;}
 // drafts made before S.gOf: the ones before this, once
 async function lkChain(){if(S.gOf||!S.prev||inPJ())return;const me=S,out=[];let p=S.prev,n=0;while(p&&p!==me.id&&!out.includes(p)&&n++<60){out.unshift(p);const x=await dfState(p);p=x&&x.prev;}if(S===me&&!S.gOf){S.gOf=out;scheduleSave();}}
 /* the productions this script feeds: [{p, h (its home), own (in this person's own list), t, at}], and what each home's records say.
@@ -6240,7 +6258,7 @@ async function lkGo(id){if(!lkOn(id)||inPJ()&&!CAN.edit)return;if(LK.busy){LK.ag
       try{st.at=await lkSend(x,str,up);st.err=st.wait='';st.ses=1;if(!lkOn(id))return;linkHeld(id,d);}
       catch(e){if(lkWait(e)){st.wait='line';bad=true;}else if(!x.own&&e&&e.code==='permission-denied')st.wait='owner';else{console.error('The Grove',e);if(e&&e.code==='permission-denied')st.err='shut';else{st.err='send';bad=true;}}}}
     if(F&&F.any&&inPJ())try{await lkShare(F,up);}catch(e){if(!lkWait(e))console.error('The Grove',e);}
-    if(!dlOff())try{if(!lkOn(id))return;LK.k=lkPlan(F&&F.L)?'lg':'lm';await lkCopy(id,LK.k,str,up);for(const h of new Set(F?F.L.filter(x=>x.own&&x.h!==id).map(x=>x.h):[]))await lkCopy(h,'lg',str,up);if(inPJ())await lkLine(id);else LK.sp={at:Date.now(),err:''};}
+    if(!dlOff())try{if(!lkOn(id))return;LK.k=lkPlan(F&&F.L)?'lg':'lm';await lkCopy(id,LK.k,str,up);for(const h of new Set(F?F.L.filter(x=>x.own&&x.h!==id).map(x=>x.h):[]))await lkCopy(h,'lg',str,up);if(inPJ())await lkLine(id);else{LK.sp={at:Date.now(),err:''};try{await lkRetire(id,new Set(F?F.L.map(x=>x.h):[]));}catch(e){}}}
       catch(e){bad=true;if(!inPJ())LK.sp=Object.assign({},LK.sp,lkWait(e)?{wait:'line'}:{err:'send'});if(!lkWait(e))console.error('Shot Plot',e);}
     if(!bad)linkLast[id]=str;}
   catch(e){console.error('link',e);}
@@ -6250,13 +6268,13 @@ async function lkGo(id){if(!lkOn(id)||inPJ()&&!CAN.edit)return;if(LK.busy){LK.ag
 const lkTime=t=>{const d=new Date(t),h=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return (d.toDateString()===new Date().toDateString()?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' ')+'at '+h;};
 function lkBad(){if(!S||S.id!==LK.id||!COL)return '';return LK.list.some(x=>(LK.st[x.p]||{}).err)?'Couldn’t Send To The Grove':LK.pull?'Couldn’t Get Changes From The Grove':LK.sp.err?'Couldn’t Send To Shot Plot':'';}
 function lkDraw(){rvSoon();const h=$('#lkBox');if(!h)return;chipDot();const on=!!S&&LK.id===S.id&&lkOn(S.id)&&!!S.els.length&&CAN.edit;h.hidden=!on;if(!on){h.innerHTML='';return;}
-  const row=(c,t,sub,btns)=>`<div class="lkR"><i class="${c}"></i><b>${t}</b>${sub?`<span>${sub}</span>`:''}<div class="lkB">${btns}</div></div>`;const again='<button type="button" class="btn pri" data-lk="again">Try Again</button>';
+  const row=(c,t,sub,btns)=>`<div class="lkR"><i class="${c}"></i><b>${t}</b>${sub?`<span>${sub}</span>`:''}<div class="lkB">${btns}</div></div>`;const again='<button type="button" class="btn pri" data-lk="again">Try Again</button>',past=lkPast(),PAST='Older Draft, Not Sending';
   const sent=t=>t?'Sent '+lkTime(t):'Not Sent Yet',wait={owner:'Sends when an Owner opens this script',line:'Sends when you’re online'};
-  const G=LK.list.map(x=>{const s=LK.st[x.p]||{at:x.at},e=s.err;return row(e||LK.pull?'bad':s.wait?'wait':s.at?'':'wait',`Linked to ${esc(x.t||'A Production')}`,[e?'Couldn’t Send':LK.pull?'Couldn’t Get Changes':s.wait?wait[s.wait]:'',s.at||!s.wait&&!e?(e||LK.pull?sent(s.at).replace(/^Sent/,'Last sent'):sent(s.at)):''].filter(Boolean).join('<br>'),
-      `${e||LK.pull?again:''}${e==='shut'?`<button type="button" class="btn" data-lk="drop" data-p="${esc(x.p)}">Remove This Link</button>`:''}${x.own||LK.t[x.p]?`<button type="button" class="btn" data-lk="open" data-p="${esc(x.p)}">Open In The Grove</button>`:''}`);}).join('')||
-    row(LK.pull?'bad':'no',LK.pull?'Couldn’t Get Changes':'Not Linked','',`${LK.pull?again:''}<button type="button" class="btn" data-lk="open">Open The Grove</button>`);
+  const G=LK.list.map(x=>{const s=LK.st[x.p]||{at:x.at},e=s.err;return row(past?'wait':e||LK.pull?'bad':s.wait?'wait':s.at?'':'wait',`Linked to ${esc(x.t||'A Production')}`,past?PAST:[e?'Couldn’t Send':LK.pull?'Couldn’t Get Changes':s.wait?wait[s.wait]:'',s.at||!s.wait&&!e?(e||LK.pull?sent(s.at).replace(/^Sent/,'Last sent'):sent(s.at)):''].filter(Boolean).join('<br>'),
+      `${!past&&(e||LK.pull)?again:''}${e==='shut'?`<button type="button" class="btn" data-lk="drop" data-p="${esc(x.p)}">Remove This Link</button>`:''}${x.own||LK.t[x.p]?`<button type="button" class="btn" data-lk="open" data-p="${esc(x.p)}">Open In The Grove</button>`:''}`);}).join('')||
+    row(LK.pull?'bad':past?'wait':'no',LK.pull?'Couldn’t Get Changes':past?PAST:'Not Linked','',`${LK.pull?again:''}<button type="button" class="btn" data-lk="open">Open The Grove</button>`);
   const thru=inPJ()?(PJ.doc.grove||[]).length:lkPlan(),p=LK.sp;
-  h.innerHTML=`<div class="lkS"><h4>The Grove</h4>${G}</div><hr><div class="lkS"><h4>Shot Plot</h4>${row(thru?'':p.err?'bad':p.wait||!p.at?'wait':'',thru?'Linked Through The Grove':p.err?'Couldn’t Send':sent(p.at),!thru&&p.err&&p.at?'Last s'+sent(p.at).slice(1):!thru&&p.wait?wait.line:'',`${p.err&&!thru?again:''}<button type="button" class="btn" data-lk="plot">Open Shot Plot</button>`)}</div><hr>`;}
+  h.innerHTML=`<div class="lkS"><h4>The Grove</h4>${G}</div><hr><div class="lkS"><h4>Shot Plot</h4>${past&&!thru?row('wait',PAST,'','<button type="button" class="btn" data-lk="plot">Open Shot Plot</button>'):row(thru?'':p.err?'bad':p.wait||!p.at?'wait':'',thru?'Linked Through The Grove':p.err?'Couldn’t Send':sent(p.at),!thru&&p.err&&p.at?'Last s'+sent(p.at).slice(1):!thru&&p.wait?wait.line:'',`${p.err&&!thru?again:''}<button type="button" class="btn" data-lk="plot">Open Shot Plot</button>`)}</div><hr>`;}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#lkBox [data-lk]');if(!b)return;const k=b.dataset.lk,p=b.dataset.p;
   if(k==='open'||k==='plot'){closeMenus();window.open(k==='plot'?SPLOT_URL:GROVE_URL+(p?`?p=${encodeURIComponent(p)}&tool=hub`:''),k==='plot'?'cf-shotplot':'cf-grove');return;}
   b.disabled=true;if(k==='again'){lkAgain();return;}
@@ -6358,7 +6376,7 @@ function lkTake(o,home,R,later){let ch=false;
     if((g.ed||0)>(hd.ed||0)&&(g.ie!=null||g.set!=null||g.tod!=null||g.mods)){const n=Object.assign({},hd);if(g.ie!=null)n.ie=g.ie;if(g.set!=null)n.set=g.set;if(g.tod!=null){if(g.tod)n.tod=g.tod;else{delete n.tod;n.inhOk=1;}}if(g.mods)n.mods=g.mods.slice();n.ed=g.ed;st.hd=n;ch=true;}
     if(g.sday!=null&&(g.ed||0)>(st.sdayEd||0)&&String(g.sday)!==String(st.sday||'')){if(g.sday)st.sday=String(g.sday);else delete st.sday;st.sdayEd=g.ed;ch=true;}}
   return ch;}
-{const _ss=setScript;setScript=function(){PAL_PROD=null;const r=_ss.apply(this,arguments);setTimeout(()=>{if(S&&S.id){linkPull(S.id);linkPush(S.id)}},1500);return r};}
+{const _ss=setScript;setScript=function(){PAL_PROD=null;const r=_ss.apply(this,arguments);setTimeout(()=>{if(S&&S.id){linkPull(S.id);linkPush(S.id);synBack(S.id)}},1500);return r};}
 let pullN=0;setInterval(()=>{if(COL&&S&&S.id&&!S.sample&&!S.example&&(++pullN%3===0))linkPull(S.id)},20000);
 lkDraw();
 setInterval(()=>{if(COL&&S&&S.id&&!S.sample&&!S.example)linkPush(S.id)},20000);
@@ -6784,7 +6802,7 @@ function openBreakdownPDF(){if(!SC.length){toast('Import a script with scenes fi
    foot:dlBtn('bdDl','Download PDF','',!bdScenes(o).length),preview:{paged:bdPlan,empty:()=>'No Scenes Ticked'},
    change:t=>{if(t.dataset.bk){if(t.checked)K.off.delete(t.dataset.bk);else K.off.add(t.dataset.bk);const b=$('#bdDl');if(b)b.disabled=!bdScenes(bdOpt()).length;return;}if(t.id.startsWith('bd_')){K[t.id.slice(3)]=t.checked;return;}
      if(t.id==='rvSc'){BD.k=t.value;$('#bdR').innerHTML=bdRevHTML();P.to(BD.k);return false;}if(t.id==='rvCat')return false;if(t.dataset.rsyn!=null||t.dataset.rgn){light();return;}},
-   input:t=>{const s=SC.find(x=>x.key===BD.k);if(!s)return;if(t.dataset.rsyn!=null){if(!t._u){pushUndo();t._u=1;}scState(s).syn=t.value;s.syn=t.value;scheduleSave();P.at(BD.k);return;}
+   input:t=>{const s=SC.find(x=>x.key===BD.k);if(!s)return;if(t.dataset.rsyn!=null){if(!t._u){pushUndo();t._u=1;}synSet(s,t.value);scheduleSave();P.at(BD.k);return;}
      if(t.dataset.rgn){const n=S.gn.find(x=>x.id===t.dataset.rgn);if(n){if(!t._u){pushUndo();t._u=1;}n.x=t.value;scheduleSave();P.at(BD.k);}return;}return false;},
    click:t=>{if(t.dataset.bs){K.pick=t.dataset.bs==='pick';document.querySelectorAll('#bdScope button').forEach(b=>{const on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});$('#bdPick').hidden=!K.pick;const b=$('#bdDl');if(b)b.disabled=!bdScenes(bdOpt()).length;P.refresh();return;}
      if(t.id==='bdDl'){const o2=bdOpt();saveDoc(exFile('bdPDF',o2.keys&&o2.keys.length<SC.length?'some':'all'),'pdf',()=>breakdownPDF(o2));return;}bdRevClick(t,P);}});
@@ -6814,7 +6832,7 @@ function bdRevClick(t,P){const s=SC.find(x=>x.key===BD.k);if(!s)return;const don
    accept into the script or drop; a copy with nothing left in it is deleted (BD55). A part the copy left out altogether may only have been
    switched off when it was made, so nothing is read into that. */
 function bdOld(){const out=[],CN=castNumbers();SC.forEach(s=>{const e=(S.bdEdit||{})[s.key];if(!e)return;const no=new Set(e.no||[]),a=bdAuto(s,{},CN);const add=(w,x,op,go)=>{const id=w+'|'+op+'|'+keyOf(x);if(x&&!no.has(id))out.push({key:s.key,num:s.num,w,x,op,id,go});};
-    if(e.syn&&e.syn.trim()!==(a.syn||'').trim())add('Synopsis',e.syn.trim(),'to',()=>{scState(s).syn=e.syn.trim();});
+    if(e.syn&&e.syn.trim()!==(a.syn||'').trim())add('Synopsis',e.syn.trim(),'to',()=>{synSet(s,e.syn.trim());});
     const bare=x=>String(x).replace(/^\d+\s{2}/,'').replace(/ \(minor\)$/,'').trim();
     (e.blocks||[]).forEach(b=>{if(b.c==='_clear')return;const mine=new Map((b.items||[]).map(x=>[keyOf(bare(x)),bare(x)]).filter(x=>x[0]));
       if(b.c==='_needs'){const L=needsOf(s),had=new Set(L.map(n=>keyOf(n.x)));mine.forEach((x,k)=>{if(!had.has(k))add('Location Needs',x,'add',()=>{const q=setKey(s);(S.locNeeds[q]||(S.locNeeds[q]=[])).push({id:'n'+uid(),x:x.slice(0,80),sc:s.num,q:''});});});if(mine.size)L.forEach(n=>{if(!mine.has(keyOf(n.x)))add('Location Needs',n.x,'rm',()=>{const q=setKey(s);S.locNeeds[q]=needsOf(s).filter(z=>z.id!==n.id);S.gGone=(S.gGone||[]).concat([n.id]).slice(-300);});});return;}
